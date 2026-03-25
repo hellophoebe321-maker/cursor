@@ -1,6 +1,14 @@
 # ~/Desktop/Cursor/square_config.py
 import os
 
+# ── 本地状态文件 ──────────────────────────────────────
+_HOME = os.path.expanduser("~")
+SNAPSHOT_FILE    = os.path.join(_HOME, ".square_hype_snapshot.json")
+CACHE_FILE       = os.path.join(_HOME, ".square_social_hype_cache.json")
+COOLDOWN_FILE    = os.path.join(_HOME, ".square_cooldown.json")
+DAILY_COUNT_FILE = os.path.join(_HOME, ".square_daily_count.json")
+OI_SNAPSHOT_FILE = os.path.join(_HOME, ".square_oi_snapshot.json")
+
 # ── Square API ────────────────────────────────────────
 SQUARE_API_KEY = os.environ.get("SQUARE_API_KEY", "")
 SQUARE_POST_URL = "https://www.binance.com/bapi/composite/v1/public/pgc/openApi/content/add"
@@ -33,12 +41,3 @@ FUTURES_PRICE_CHANGE_MIN = 5.0    # 24h 价格变动最低绝对值 %
 COOLDOWN_HOURS = 4
 DAILY_POST_LIMIT = 10
 FUTURES_POLL_INTERVAL_SECS = 1800  # 30 分钟
-
-# ── 本地状态文件 ──────────────────────────────────────
-import os as _os
-_HOME = _os.path.expanduser("~")
-SNAPSHOT_FILE = _os.path.join(_HOME, ".square_hype_snapshot.json")
-CACHE_FILE     = _os.path.join(_HOME, ".square_social_hype_cache.json")
-COOLDOWN_FILE  = _os.path.join(_HOME, ".square_cooldown.json")
-DAILY_COUNT_FILE = _os.path.join(_HOME, ".square_daily_count.json")
-OI_SNAPSHOT_FILE = _os.path.join(_HOME, ".square_oi_snapshot.json")
