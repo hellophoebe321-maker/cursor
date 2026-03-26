@@ -56,7 +56,7 @@ def run():
                 time.sleep(30)
 
     if not tokens:
-        print("[ERROR] Failed to fetch Social Hype data after 3 attempts. Skipping A track.")
+        print("[ERROR] Failed to fetch Social Hype data after 3 attempts. Skipping A and B tracks.")
         return
 
     # 3. A 轨：快照 diff（save_snapshot 在发帖成功后才调用，避免失败时丢失昨日快照）
@@ -74,7 +74,12 @@ def run():
             for t in tokens[:3]:
                 set_cooldown(t["symbol"])
             save_snapshot(tokens)   # 发帖成功后才存快照
-        print(f"[INFO] A track done.")
+            print("[INFO] A track posted successfully.")
+        elif result.get("code") == "dry_run":
+            print("[INFO] A track dry run completed.")
+        else:
+            print(f"[WARN] A track post failed: code={result.get('code')}")
+        print("[INFO] A track done.")
     else:
         print("[WARN] Daily limit reached before A track. Skipping.")
 
@@ -84,13 +89,19 @@ def run():
 
     if b_decision.get("should_post") and not is_daily_limit_reached():
         token_sym = b_decision.get("token", "").lstrip("$")
-        if not is_on_cooldown(token_sym):
+        if not token_sym:
+            print("[WARN] B track: LLM returned empty token symbol. Skipping.")
+        elif not is_on_cooldown(token_sym):
             content_b = b_decision.get("content", "")
             if content_b:
                 result = post_to_square(content_b, dry_run=DRY_RUN)
                 if result.get("code") == "000000" and not DRY_RUN:
                     set_cooldown(token_sym)
-                print(f"[INFO] B track posted for {token_sym}.")
+                    print(f"[INFO] B track posted for {token_sym}.")
+                elif result.get("code") == "dry_run":
+                    print(f"[INFO] B track dry run for {token_sym}.")
+                else:
+                    print(f"[WARN] B track post failed for {token_sym}: code={result.get('code')}")
         else:
             print(f"[INFO] B track skipped: {token_sym} on cooldown.")
     else:
