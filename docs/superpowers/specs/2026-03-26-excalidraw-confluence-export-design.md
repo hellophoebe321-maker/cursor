@@ -111,7 +111,7 @@ Content-Type: multipart/form-data
 
 ### Step 5：嵌入正文
 
-在目标章节末尾插入 Confluence 图片宏：
+在目标章节末尾插入 Confluence 图片宏（章节末尾定义为：目标标题之后、下一个同级或更高级标题之前；如为最后一个章节则插入到文档末尾）：
 ```xml
 <ac:image ac:width="800">
   <ri:attachment ri:filename="{filename}" />
