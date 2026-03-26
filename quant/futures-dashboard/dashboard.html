@@ -467,6 +467,10 @@ function updateAll(d) {
     const frEl = document.getElementById('funding-val');
     frEl.textContent = fr.toFixed(4) + '%';
     frEl.style.color = fr >= 0 ? 'var(--gain)' : 'var(--loss)';
+    const annual = d.funding_rate * 1095 * 100;
+    const subEl = document.getElementById('funding-sub');
+    subEl.textContent = `年化 ${annual >= 0 ? '+' : ''}${annual.toFixed(1)}%`;
+    subEl.style.color = annual >= 0 ? 'var(--gain)' : 'var(--loss)';
     countdownSecs = d.funding_countdown_s || 0;
     if (countdownTimer) clearInterval(countdownTimer);
     countdownTimer = setInterval(() => {
