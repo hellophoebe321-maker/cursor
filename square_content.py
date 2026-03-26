@@ -1,5 +1,6 @@
 # ~/Desktop/Cursor/square_content.py
 import json
+import re
 from square_config import SOCIAL_HYPE_LINK, LLM_MODEL
 from square_utils import call_llm
 
@@ -75,7 +76,7 @@ def llm_evaluate_track_b(top5: list) -> dict:
     prompt = (
         f"以下是今日社媒热度 Top 5 代币数据（JSON）：\n{tokens_json}\n\n"
         "请判断是否有一个代币值得单独发一篇 Binance Square 分析帖。"
-        "判断标准：socialSummaryDetail 有具体事件/KOL观点/项目进展（强正信号）；"
+        "判断标准：summaryDetail 有具体事件/KOL观点/项目进展（强正信号）；"
         "情绪明确 Positive 或 Negative（强正信号）；Tier 1/2 代币（正信号）；"
         "价格变动绝对值>15%且情绪一致（正信号）；内容平淡无具体事件（否决）。"
         "硬规则：Tier 3 代币若正信号不足3个，should_post 必须为 false。\n\n"
@@ -87,16 +88,20 @@ def llm_evaluate_track_b(top5: list) -> dict:
     raw = call_llm(prompt, system=SYSTEM_PROMPT)
     if not raw:
         return {"should_post": False}
+    import re
     try:
-        # 提取 JSON（LLM 有时会加 markdown 代码块）
-        raw = raw.strip()
-        if raw.startswith("```"):
-            raw = raw.split("```")[1]
-            if raw.startswith("json"):
-                raw = raw[4:]
+        # Try direct JSON parse first
         return json.loads(raw.strip())
     except Exception:
-        return {"should_post": False}
+        pass
+    try:
+        # Extract JSON object from response (handles prose + code fences)
+        m = re.search(r'\{[^{}]*"should_post"[^{}]*\}', raw, re.DOTALL)
+        if m:
+            return json.loads(m.group())
+    except Exception:
+        pass
+    return {"should_post": False}
 
 
 def llm_generate_track_c(symbol: str, vol_multiplier: float, oi_change_pct: float,
