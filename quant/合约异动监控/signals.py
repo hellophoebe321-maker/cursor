@@ -27,6 +27,7 @@ def check_long_entry(
 
     if oi_growth_2h_pct < p["oi_growth_2h_pct"]:
         return False
+    # 价格未上涨时跳过 OI/价格 领先比率检验：OI涨但价格未动，可能是早期吸筹（看涨）
     if price_change_2h_pct > 0:
         ratio = oi_growth_2h_pct / price_change_2h_pct
         if ratio < p["oi_ahead_ratio"]:

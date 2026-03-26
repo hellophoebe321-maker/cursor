@@ -1,7 +1,7 @@
 # tests/test_signals.py
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
-from signals import check_scan_filter, check_long_entry, check_short_entry
+from signals import check_scan_filter, check_long_entry, check_short_entry, format_alert
 
 MOCK_PARAMS = {
     "scan": {
@@ -90,3 +90,36 @@ def test_short_entry_fail_not_recovered_enough():
         params=MOCK_PARAMS
     )
     assert result is False
+
+def test_long_entry_pass_when_price_flat():
+    # OI is growing but price hasn't moved yet — this is the accumulation phase
+    result = check_long_entry(
+        oi_growth_2h_pct=8.0,
+        price_change_2h_pct=0.0,   # flat price
+        funding_rate=0.0001,
+        volume_vs_avg=1.5,
+        params=MOCK_PARAMS
+    )
+    assert result is True
+
+def test_format_alert_l2():
+    msg = format_alert("SIRENUSDT", "L2", price=0.1234, funding_rate=0.0001, oi_usdt=5_000_000)
+    assert "SIRENUSDT" in msg
+    assert "[L2]" in msg
+    assert "0.1234" in msg
+    assert "5.0M" in msg
+    assert "🟢" in msg
+
+def test_format_alert_extra():
+    msg = format_alert("XYZUSDT", "L4", price=1.0, funding_rate=-0.0005, oi_usdt=10_000_000,
+                       extra={"OI变化": "+8%"})
+    assert "OI变化" in msg
+    assert "+8%" in msg
+
+def test_scan_filter_fail_oi_growth_too_low():
+    ticker = {
+        "symbol": "XXUSDT",
+        "quoteVolume": "50000000",
+        "priceChangePercent": "12.5",
+    }
+    assert check_scan_filter(ticker, 1.0, MOCK_PARAMS) is False  # OI growth 1% < threshold 3%
