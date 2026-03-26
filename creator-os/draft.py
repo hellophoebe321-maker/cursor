@@ -77,9 +77,13 @@ def call_llm(prompt: str, system: str) -> str:
         api_key = os.environ.get("ANTHROPIC_API_KEY", "")
         if not api_key:
             raise RuntimeError("ANTHROPIC_API_KEY 环境变量未设置")
-        client = anthropic.Anthropic(api_key=api_key)
+        base_url = os.environ.get("ANTHROPIC_BASE_URL")
+        kwargs = {"api_key": api_key}
+        if base_url:
+            kwargs["base_url"] = base_url
+        client = anthropic.Anthropic(**kwargs)
         resp = client.messages.create(
-            model=os.environ.get("LLM_MODEL", "claude-sonnet-4-6"),
+            model=os.environ.get("LLM_MODEL", "anthropic/claude-sonnet-4.6"),
             max_tokens=1024,
             system=system,
             messages=[{"role": "user", "content": prompt}],
