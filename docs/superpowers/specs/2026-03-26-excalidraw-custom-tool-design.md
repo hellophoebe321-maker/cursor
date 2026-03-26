@@ -90,8 +90,10 @@ Excalidraw 组件封装：
 
 1. 用户点击左侧模板卡片
 2. 前端读取对应模板的 elements 数组
-3. 调用 `excalidrawAPI.updateScene({ elements: [...currentElements, ...templateElements] })`
-4. 模板图形出现在画布中央，用户可立即移动/编辑文字
+3. 通过 `excalidrawAPI.getAppState()` 获取当前视口中心坐标
+4. 对模板 elements 的 x/y 坐标施加偏移，使其插入到视口中央位置
+5. 调用 `excalidrawAPI.updateScene({ elements: [...currentElements, ...offsetTemplateElements] })`
+6. 模板图形出现在当前可见画布的中央，用户可立即移动/编辑文字
 
 ---
 
@@ -103,7 +105,8 @@ Excalidraw 组件封装：
 
 **日常启动：**
 - 双击项目根目录下的 `启动.command` 脚本
-- 浏览器自动打开 `http://localhost:5173`
+- 脚本内容：`cd` 到项目目录 → 执行 `npm run dev` → 自动打开浏览器 `http://localhost:5173`
+- 浏览器自动打开后即可使用，无需任何命令行操作
 
 **扩展模板：**
 - 编辑 `src/templates.js`，追加新模板对象
