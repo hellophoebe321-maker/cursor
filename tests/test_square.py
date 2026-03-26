@@ -89,3 +89,17 @@ def test_format_track_a_no_diff():
     result = format_track_a(tokens, "主线主题", [], [])
     assert "新上榜" not in result
     assert "已下榜" not in result
+
+
+def test_detect_anomaly_triggered():
+    from square_monitor import detect_anomaly
+    # 1h volume 是 24h avg 的 4 倍，price change 8%
+    assert detect_anomaly(vol_1h=4000, vol_24h=24000, price_change_pct=8.0) == True
+
+def test_detect_anomaly_not_triggered_low_vol():
+    from square_monitor import detect_anomaly
+    assert detect_anomaly(vol_1h=1000, vol_24h=24000, price_change_pct=8.0) == False
+
+def test_detect_anomaly_not_triggered_low_price():
+    from square_monitor import detect_anomaly
+    assert detect_anomaly(vol_1h=4000, vol_24h=24000, price_change_pct=2.0) == False
