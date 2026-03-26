@@ -1,16 +1,16 @@
 [
   {
-    "symbol": "BLUAIUSDT",
-    "added_ts": "2026-03-26T14:42:18.138064+00:00",
-    "price_at_add": 0.007894,
-    "oi_growth_1h": 7.667722944402929,
-    "price_change_24h": 32.294
+    "symbol": "PARTIUSDT",
+    "added_ts": "2026-03-26T15:07:27.796134+00:00",
+    "price_at_add": 0.10458,
+    "oi_growth_1h": 4.643421112076431,
+    "price_change_24h": 10.212
   },
   {
-    "symbol": "PARTIUSDT",
-    "added_ts": "2026-03-26T14:42:23.371734+00:00",
-    "price_at_add": 0.10637,
-    "oi_growth_1h": 5.519415187063804,
-    "price_change_24h": 12.122
+    "symbol": "GRIFFAINUSDT",
+    "added_ts": "2026-03-26T15:08:04.954921+00:00",
+    "price_at_add": 0.011472,
+    "oi_growth_1h": 3.1229950880314044,
+    "price_change_24h": 10.808
   }
 ]
