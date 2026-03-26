@@ -175,11 +175,178 @@ body { background: var(--bg); color: var(--text); font-family: -apple-system, 'P
 </div>
 
 <script>
-// ── Placeholder JS — wired in Task 8 & 9 ──
+// ════════════════════════════════════════════════════════════
+// Config
+// ════════════════════════════════════════════════════════════
+const CHART_MAX_POINTS = 60;
+let currentSymbol = null;
+let currentPeriod  = '15m';
+let sideMultiplier = 2;   // 双边 default
+let evtSource      = null;
+let countdownTimer = null;
+let countdownSecs  = 0;
+
+// Snapshot of first OI value per session (for % change display)
+let baseOiQty = null, baseOiUsd = null;
+
+// ════════════════════════════════════════════════════════════
+// Chart setup
+// ════════════════════════════════════════════════════════════
+const ctx = document.getElementById('oi-chart').getContext('2d');
+const oiChart = new Chart(ctx, {
+  data: {
+    labels: [],
+    datasets: [
+      {
+        type: 'bar',
+        label: '持仓数量',
+        data: [],
+        backgroundColor: 'rgba(240,185,11,0.75)',
+        borderColor: 'rgba(240,185,11,0)',
+        borderWidth: 0,
+        yAxisID: 'yQty',
+        order: 2,
+      },
+      {
+        type: 'line',
+        label: '持仓金额 USDT',
+        data: [],
+        borderColor: '#E0E0E0',
+        borderWidth: 1.8,
+        pointBackgroundColor: '#E0E0E0',
+        pointBorderColor: '#1E2026',
+        pointBorderWidth: 1.5,
+        pointRadius: 3,
+        tension: 0,
+        yAxisID: 'yUsd',
+        order: 1,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#2B2F36',
+        titleColor: '#848E9C',
+        bodyColor: '#EAECEF',
+        callbacks: {
+          label: ctx => {
+            const v = ctx.parsed.y;
+            if (ctx.datasetIndex === 0) return ` 数量: ${fmtQty(v / sideMultiplier)} (×${sideMultiplier})`;
+            return ` 金额: ${fmtUsd(v / sideMultiplier)}`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        ticks: { color: '#848E9C', font: { size: 10 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 8 },
+        grid: { color: '#2B2F36' },
+      },
+      yQty: {
+        position: 'left',
+        ticks: { color: '#848E9C', font: { size: 10 }, callback: v => fmtQtyShort(v) },
+        grid: { color: '#2B2F36' },
+      },
+      yUsd: {
+        position: 'right',
+        ticks: { color: '#848E9C', font: { size: 10 }, callback: v => fmtUsdShort(v) },
+        grid: { drawOnChartArea: false },
+      }
+    }
+  }
+});
+
+// ════════════════════════════════════════════════════════════
+// Formatters
+// ════════════════════════════════════════════════════════════
+function fmtQty(n)      { return n >= 1e6 ? (n/1e6).toFixed(2)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : n.toFixed(2); }
+function fmtQtyShort(n) { return n >= 1e6 ? (n/1e6).toFixed(1)+'M' : (n/1e3).toFixed(0)+'K'; }
+function fmtUsd(n)      { return n >= 1e9 ? '$'+(n/1e9).toFixed(3)+'B' : '$'+(n/1e6).toFixed(1)+'M'; }
+function fmtUsdShort(n) { return n >= 1e9 ? '$'+(n/1e9).toFixed(1)+'B' : '$'+(n/1e6).toFixed(0)+'M'; }
+function fmtTs(ts)      { const d = new Date(ts); return `${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')}`; }
+function fmtChg(now, base) {
+  if (!base || base === 0) return '';
+  const pct = ((now - base) / base * 100);
+  const color = pct >= 0 ? 'var(--gain)' : 'var(--loss)';
+  return `<span style="color:${color}">${pct >= 0 ? '▲' : '▼'} ${Math.abs(pct).toFixed(2)}%</span>`;
+}
+
+// ════════════════════════════════════════════════════════════
+// Load history → populate chart
+// ════════════════════════════════════════════════════════════
+function loadHistory(symbol, period) {
+  fetch(`/api/history/${symbol}?period=${period}`)
+    .then(r => r.json())
+    .then(data => {
+      const labels = data.oi_hist.map(p => fmtTs(p.t));
+      const qtys   = data.oi_hist.map(p => p.qty * sideMultiplier);
+      const usds   = data.oi_hist.map(p => p.usd * sideMultiplier);
+
+      oiChart.data.labels          = labels;
+      oiChart.data.datasets[0].data = qtys;
+      oiChart.data.datasets[1].data = usds;
+      oiChart.update();
+
+      // Populate L/S sparkbars from history
+      renderSparkbar('ls-pos-hist', data.ls_position_hist, '--gain');
+      renderSparkbar('ls-acc-hist', data.ls_account_hist,  '--gain');
+    })
+    .catch(e => console.error('history load failed:', e));
+}
+
+function renderSparkbar(elId, hist, colorVar) {
+  const el = document.getElementById(elId);
+  if (!el || !hist || !hist.length) return;
+  const vals = hist.map(p => p.v);
+  const min = Math.min(...vals), max = Math.max(...vals);
+  const range = max - min || 1;
+  el.innerHTML = vals.map(v => {
+    const h = Math.round(((v - min) / range) * 100);
+    return `<span style="height:${Math.max(h,8)}%;background:var(${colorVar},#0ECB8155)"></span>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════════════════════
+// Period & side controls
+// ════════════════════════════════════════════════════════════
+document.getElementById('period-btns').addEventListener('click', e => {
+  const btn = e.target.closest('[data-period]');
+  const sideBtn = e.target.closest('[data-side]');
+
+  if (btn) {
+    document.querySelectorAll('[data-period]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentPeriod = btn.dataset.period;
+    if (currentSymbol) loadHistory(currentSymbol, currentPeriod);
+  }
+  if (sideBtn) {
+    sideMultiplier = sideMultiplier === 2 ? 1 : 2;
+    sideBtn.textContent = sideMultiplier === 2 ? '双边' : '单边';
+    // Re-scale chart data in place
+    const factor = sideMultiplier === 2 ? 2 : 0.5;
+    oiChart.data.datasets[0].data = oiChart.data.datasets[0].data.map(v => v * factor);
+    oiChart.data.datasets[1].data = oiChart.data.datasets[1].data.map(v => v * factor);
+    oiChart.update();
+  }
+});
+
+// ════════════════════════════════════════════════════════════
 // Symbols datalist
+// ════════════════════════════════════════════════════════════
 fetch('/api/symbols').then(r => r.json()).then(syms => {
   const dl = document.getElementById('sym-list');
   syms.forEach(s => { const o = document.createElement('option'); o.value = s; dl.appendChild(o); });
+});
+
+document.getElementById('search').addEventListener('change', e => {
+  const sym = e.target.value.trim().toUpperCase();
+  if (sym) connectSymbol(sym);
 });
 </script>
 </body>
