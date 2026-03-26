@@ -18,7 +18,7 @@
   --accent:  #F0B90B;
   --oi-line: #E0E0E0;
 }
-body { background: var(--bg); color: var(--text); font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif; padding: 16px 20px; min-height: 100vh; }
+body { background: var(--bg); color: var(--text); font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif; padding: 16px 20px; min-height: 100vh; max-width: 1200px; margin: 0 auto; }
 
 /* ── Top bar ─────────────────────────────────────────────── */
 .topbar { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
@@ -102,6 +102,7 @@ body { background: var(--bg); color: var(--text); font-family: -apple-system, 'P
     </div>
     <div>
       <div class="ctrl-group" id="period-btns">
+        <button class="ctrl-btn" data-period="rt">实时</button>
         <button class="ctrl-btn" data-period="5m">5分</button>
         <button class="ctrl-btn active" data-period="15m">15分</button>
         <button class="ctrl-btn" data-period="1h">1小时</button>
@@ -281,6 +282,14 @@ function fmtChg(now, base) {
 // Load history → populate chart
 // ════════════════════════════════════════════════════════════
 function loadHistory(symbol, period) {
+  if (period === 'rt') {
+    // Real-time mode: clear chart, accumulate live SSE ticks
+    oiChart.data.labels = [];
+    oiChart.data.datasets[0].data = [];
+    oiChart.data.datasets[1].data = [];
+    oiChart.update();
+    return;
+  }
   fetch(`/api/history/${symbol}?period=${period}`)
     .then(r => r.json())
     .then(data => {
