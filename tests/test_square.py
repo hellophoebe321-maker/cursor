@@ -64,3 +64,28 @@ def test_merge_and_sort():
     # B (tier1, hype 95) should rank above A (tier3, hype 100) because gap < 10%
     assert result[0]["symbol"] == "B"
     assert result[2]["symbol"] == "C"
+
+
+def test_format_track_a():
+    from square_content import format_track_a
+    tokens = [
+        {"symbol": "BTC", "sentiment": "Positive", "priceChange": 5.2, "tier": 1,
+         "summaryBrief": "BTC突破关键阻力位，多头情绪高涨。"},
+        {"symbol": "PEPE", "sentiment": "Negative", "priceChange": -3.1, "tier": 3,
+         "summaryBrief": "社区对PEPE鲸鱼抛售感到担忧。"},
+        {"symbol": "WIF", "sentiment": "Neutral", "priceChange": 1.0, "tier": 2,
+         "summaryBrief": "WIF进入Alpha，社区关注度上升。"},
+    ]
+    result = format_track_a(tokens, "AI叙事热度回升", ["NEW1"], ["OLD1"])
+    assert "$BTC" in result
+    assert "新上榜" in result
+    assert "已下榜" in result
+    assert "Binance Alpha" in result
+
+def test_format_track_a_no_diff():
+    from square_content import format_track_a
+    tokens = [{"symbol": "BTC", "sentiment": "Positive", "priceChange": 5.0, "tier": 1,
+               "summaryBrief": "测试摘要"}]
+    result = format_track_a(tokens, "主线主题", [], [])
+    assert "新上榜" not in result
+    assert "已下榜" not in result
