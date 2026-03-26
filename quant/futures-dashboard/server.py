@@ -46,6 +46,70 @@ def history(symbol):
     return jsonify({"oi_hist": oi, **ls})
 
 
+def _sse_generator(symbol):
+    """Poll loop: yields SSE events. Runs inside a streaming response."""
+    # Per-symbol cache for slow-updating fields
+    cache = {
+        "ls_top_position": {"ratio": None, "long_pct": None, "short_pct": None},
+        "ls_top_account":  {"ratio": None, "long_pct": None, "short_pct": None},
+        "ls_global":       {"ratio": None, "long_pct": None, "short_pct": None},
+        "taker_buy_ratio": None,
+        "chg_pct": None,   # 24h price change percent — refreshed every 30s
+    }
+    last_ls = 0.0
+    last_taker = 0.0
+
+    # Validate symbol exists
+    with _symbols_lock:
+        known = symbol in _symbols
+    if not known and _symbols:   # only reject when list is populated
+        yield f"data: {json.dumps({'error': 'symbol_not_found'})}\n\n"
+        return
+
+    while True:
+        now = time.time()
+        stale = False
+
+        # --- 3s: OI + price/funding/basis ---
+        try:
+            snap = api.get_realtime_snapshot(symbol)
+        except Exception:
+            stale = True
+            snap = {}
+
+        # --- 30s: L/S ratios + 24h change ---
+        if now - last_ls >= 30:
+            try:
+                cache["ls_top_position"] = api.get_ls_top_position(symbol)
+                cache["ls_top_account"]  = api.get_ls_top_account(symbol)
+                cache["ls_global"]       = api.get_ls_global(symbol)
+                cache["chg_pct"]         = api.get_ticker_24h(symbol)
+                last_ls = now
+            except Exception:
+                pass
+
+        # --- 60s: taker volume ---
+        if now - last_taker >= 60:
+            try:
+                cache["taker_buy_ratio"] = api.get_taker_buy_ratio(symbol)
+                last_taker = now
+            except Exception:
+                pass
+
+        payload = {**snap, **cache, "stale": stale}
+        yield f"data: {json.dumps(payload)}\n\n"
+        time.sleep(3)
+
+
+@app.route("/stream/<symbol>")
+def stream(symbol):
+    return Response(
+        _sse_generator(symbol.upper()),
+        content_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
 @app.route("/")
 def index():
     return app.send_static_file("dashboard.html")
