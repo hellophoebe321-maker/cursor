@@ -32,6 +32,20 @@ def symbols():
     return jsonify(result)
 
 
+PERIOD_LIMIT_MAP = {"5m": 60, "15m": 60, "1h": 48, "4h": 30}
+
+@app.route("/api/history/<symbol>")
+def history(symbol):
+    period = request.args.get("period", "5m")
+    limit = PERIOD_LIMIT_MAP.get(period, 60)
+    try:
+        oi = api.get_oi_history(symbol, period=period, limit=limit)
+        ls = api.get_ls_history(symbol, period=period, limit=24)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 502
+    return jsonify({"oi_hist": oi, **ls})
+
+
 @app.route("/")
 def index():
     return app.send_static_file("dashboard.html")
