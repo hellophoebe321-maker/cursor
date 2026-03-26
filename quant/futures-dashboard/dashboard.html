@@ -366,6 +366,15 @@ document.getElementById('search').addEventListener('change', e => {
   if (sym) connectSymbol(sym);
 });
 
+// Tab 重新变成前台时，检查 SSE 是否断开并自动重连
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && currentSymbol) {
+    if (!evtSource || evtSource.readyState === EventSource.CLOSED) {
+      connectSymbol(currentSymbol);
+    }
+  }
+});
+
 // ════════════════════════════════════════════════════════════
 // SSE connection
 // ════════════════════════════════════════════════════════════
