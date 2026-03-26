@@ -50,8 +50,12 @@ def _compute_oi_change(futures_symbol: str, oi_now: float) -> float:
     snap[futures_symbol] = oi_now
     with open(OI_SNAPSHOT_FILE, "w") as f:
         json.dump(snap, f)
-    if prev and prev > 0:
-        return (oi_now - prev) / prev * 100
+    try:
+        prev_float = float(prev)
+        if prev_float > 0:
+            return (oi_now - prev_float) / prev_float * 100
+    except (TypeError, ValueError):
+        pass
     return 0.0
 
 
@@ -81,8 +85,6 @@ def run_once(futures_symbols: set):
 
     for symbol in futures_symbols:
         base = symbol.replace("USDT", "")
-        if is_on_cooldown(base):
-            continue
         try:
             ticker = fetch_futures_ticker(symbol)
             vol_24h = float(ticker.get("volume", 0))
@@ -98,7 +100,8 @@ def run_once(futures_symbols: set):
                     "price_change": price_change,
                     "vol_24h": vol_24h,
                 })
-        except Exception:
+        except Exception as e:
+            print(f"[WARN] {symbol} fetch failed: {e}")
             continue
 
     if not anomalies:
@@ -154,7 +157,8 @@ def run_once(futures_symbols: set):
         result = post_to_square(content, dry_run=DRY_RUN)
         if result.get("code") == "000000" and not DRY_RUN:
             set_cooldown(sym)
-        print(f"[{datetime.datetime.now().strftime('%H:%M')}] C track posted for {sym} (x{vol_mult:.1f}).")
+        track_label = "BC" if b_content else "C"
+        print(f"[{datetime.datetime.now().strftime('%H:%M')}] {track_label} track posted for {sym} (x{vol_mult:.1f}).")
 
 
 def main():
