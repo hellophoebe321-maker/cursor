@@ -1,12 +1,14 @@
 # ~/Desktop/Cursor/square_data.py
 import json
+import os
+import datetime
 import urllib.request
 import urllib.parse
 
 from square_config import (
     SOCIAL_HYPE_URL, SOCIAL_HYPE_CHAINS,
     UNIFIED_RANK_URL, FAPI_BASE,
-    CACHE_FILE,
+    CACHE_FILE, SNAPSHOT_FILE,
 )
 
 
@@ -14,25 +16,33 @@ from square_config import (
 
 def get_futures_symbols() -> set:
     """从 Binance Futures exchangeInfo 获取所有 USDT-M 合约 symbol。"""
-    url = f"{FAPI_BASE}/fapi/v1/exchangeInfo"
-    req = urllib.request.Request(url, headers={"Accept-Encoding": "identity"})
-    with urllib.request.urlopen(req, timeout=10) as resp:
-        data = json.loads(resp.read())
-    return {s["symbol"] for s in data.get("symbols", []) if s.get("quoteAsset") == "USDT"}
+    try:
+        url = f"{FAPI_BASE}/fapi/v1/exchangeInfo"
+        req = urllib.request.Request(url, headers={"Accept-Encoding": "identity"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read())
+        return {s["symbol"] for s in data.get("symbols", []) if s.get("quoteAsset") == "USDT"}
+    except Exception as e:
+        print(f"[ERROR] Failed to get futures symbols: {e}")
+        raise
 
 
 def get_alpha_symbols() -> set:
     """从 Unified Token Rank (rankType=20) 获取 Alpha 代币 symbol 集合。"""
-    payload = json.dumps({"rankType": 20, "page": 1, "size": 200}).encode()
-    req = urllib.request.Request(
-        UNIFIED_RANK_URL,
-        data=payload,
-        headers={"Content-Type": "application/json", "Accept-Encoding": "identity"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=10) as resp:
-        data = json.loads(resp.read())
-    return {t["symbol"].upper() for t in data.get("data", {}).get("tokens", [])}
+    try:
+        payload = json.dumps({"rankType": 20, "page": 1, "size": 200}).encode()
+        req = urllib.request.Request(
+            UNIFIED_RANK_URL,
+            data=payload,
+            headers={"Content-Type": "application/json", "Accept-Encoding": "identity"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read())
+        return {t["symbol"].upper() for t in data.get("data", {}).get("tokens", [])}
+    except Exception as e:
+        print(f"[ERROR] Failed to get alpha symbols: {e}")
+        raise
 
 
 def classify_tier(symbol: str, futures_symbols: set, alpha_symbols: set) -> int:
@@ -65,9 +75,6 @@ def merge_and_sort(tokens: list) -> list:
     """
     合并多链代币，去重（同 symbol 保留 hype 最高的），
     按 socialHype 降序排列，Tier 1 在 <10% 热度差距时优先。
-
-    优先逻辑：对于每个 Tier 1 代币，若其 hype 与排序中紧前方的
-    非 Tier 1 代币差距 <10%，则将 Tier 1 代币提升到该位置之前。
     """
     seen = {}
     for t in tokens:
@@ -77,28 +84,25 @@ def merge_and_sort(tokens: list) -> list:
 
     sorted_tokens = sorted(seen.values(), key=lambda x: x["socialHype"], reverse=True)
 
-    # 将所有代币放入列表，然后对 Tier 1 做冒泡提升
+    # Tier 1 优先：bubble sort pass — Tier 1 可以越过紧邻的非 Tier 1 代币
+    # 只要和前一个代币的热度差距 < 10%，Tier 1 就往前挪
     result = list(sorted_tokens)
-    for i in range(len(result)):
-        if result[i]["tier"] == 1:
-            # 尝试将 result[i] 向前移，只要前一个不是 Tier 1 且 hype 差距 <10%
-            j = i
-            while j > 0 and result[j - 1]["tier"] != 1:
-                prev = result[j - 1]
-                cur = result[j]
+    changed = True
+    while changed:
+        changed = False
+        for i in range(1, len(result)):
+            cur = result[i]
+            prev = result[i - 1]
+            if cur["tier"] == 1 and prev["tier"] != 1:
                 gap = (prev["socialHype"] - cur["socialHype"]) / prev["socialHype"] if prev["socialHype"] > 0 else 1.0
                 if gap < 0.10:
-                    result[j - 1], result[j] = result[j], result[j - 1]
-                    j -= 1
-                else:
-                    break
+                    result[i - 1], result[i] = result[i], result[i - 1]
+                    changed = True
     return result
 
 
 def fetch_all_social_hype(futures_symbols: set, alpha_symbols: set) -> list:
     """拉取三链 Social Hype，分级，合并排序，存缓存，返回列表。"""
-    import os, datetime
-
     all_tokens = []
     for chain in SOCIAL_HYPE_CHAINS:
         try:
@@ -132,7 +136,6 @@ def fetch_all_social_hype(futures_symbols: set, alpha_symbols: set) -> list:
 
 def load_social_hype_cache() -> list:
     """读取今日 Social Hype 缓存（C 轨使用）。"""
-    import datetime, os
     if not os.path.exists(CACHE_FILE):
         return []
     with open(CACHE_FILE) as f:
@@ -145,8 +148,6 @@ def load_social_hype_cache() -> list:
 # ── 快照 Diff ─────────────────────────────────────────
 
 def load_snapshot() -> dict:
-    import os
-    from square_config import SNAPSHOT_FILE
     if not os.path.exists(SNAPSHOT_FILE):
         return {}
     with open(SNAPSHOT_FILE) as f:
@@ -154,8 +155,6 @@ def load_snapshot() -> dict:
 
 
 def save_snapshot(top10: list):
-    import datetime
-    from square_config import SNAPSHOT_FILE
     data = {
         "date": datetime.date.today().isoformat(),
         "top10": [{"symbol": t["symbol"], "rank": i+1, "socialHype": t["socialHype"], "tier": t["tier"]}
@@ -178,45 +177,65 @@ def compute_diff(current_top10: list, snapshot: dict) -> tuple:
 # ── 期货数据拉取 ──────────────────────────────────────
 
 def fetch_futures_ticker(symbol: str) -> dict:
-    url = f"{FAPI_BASE}/fapi/v1/ticker/24hr?symbol={symbol}"
-    req = urllib.request.Request(url, headers={"Accept-Encoding": "identity"})
-    with urllib.request.urlopen(req, timeout=10) as resp:
-        return json.loads(resp.read())
+    try:
+        url = f"{FAPI_BASE}/fapi/v1/ticker/24hr?symbol={symbol}"
+        req = urllib.request.Request(url, headers={"Accept-Encoding": "identity"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return json.loads(resp.read())
+    except Exception as e:
+        print(f"[WARN] fetch_futures_ticker failed for {symbol}: {e}")
+        raise
 
 
 def fetch_klines_1h_volume(symbol: str) -> float:
     """返回最近一根完整 1h K 线的成交量（USDT）。"""
-    url = f"{FAPI_BASE}/fapi/v1/klines?symbol={symbol}&interval=1h&limit=2"
-    req = urllib.request.Request(url, headers={"Accept-Encoding": "identity"})
-    with urllib.request.urlopen(req, timeout=10) as resp:
-        klines = json.loads(resp.read())
-    # Binance 返回升序，[-2] 是上一根完整 K 线，[-1] 是当前未完成
-    if len(klines) < 2:
-        return 0.0
-    return float(klines[-2][7])  # index 7 = quote asset volume (USDT)
+    try:
+        url = f"{FAPI_BASE}/fapi/v1/klines?symbol={symbol}&interval=1h&limit=2"
+        req = urllib.request.Request(url, headers={"Accept-Encoding": "identity"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            klines = json.loads(resp.read())
+        # Binance 返回升序，[-2] 是上一根完整 K 线，[-1] 是当前未完成
+        if len(klines) < 2:
+            return 0.0
+        return float(klines[-2][7])  # index 7 = quote asset volume (USDT)
+    except Exception as e:
+        print(f"[WARN] fetch_klines_1h_volume failed for {symbol}: {e}")
+        raise
 
 
 def fetch_open_interest(symbol: str) -> float:
-    url = f"{FAPI_BASE}/fapi/v1/openInterest?symbol={symbol}"
-    req = urllib.request.Request(url, headers={"Accept-Encoding": "identity"})
-    with urllib.request.urlopen(req, timeout=10) as resp:
-        data = json.loads(resp.read())
-    return float(data.get("openInterest", 0))
+    try:
+        url = f"{FAPI_BASE}/fapi/v1/openInterest?symbol={symbol}"
+        req = urllib.request.Request(url, headers={"Accept-Encoding": "identity"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read())
+        return float(data.get("openInterest", 0))
+    except Exception as e:
+        print(f"[WARN] fetch_open_interest failed for {symbol}: {e}")
+        raise
 
 
 def fetch_funding_rate(symbol: str) -> float:
-    url = f"{FAPI_BASE}/fapi/v2/premiumIndex?symbol={symbol}"
-    req = urllib.request.Request(url, headers={"Accept-Encoding": "identity"})
-    with urllib.request.urlopen(req, timeout=10) as resp:
-        data = json.loads(resp.read())
-    return float(data.get("lastFundingRate", 0))
+    try:
+        url = f"{FAPI_BASE}/fapi/v2/premiumIndex?symbol={symbol}"
+        req = urllib.request.Request(url, headers={"Accept-Encoding": "identity"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read())
+        return float(data.get("lastFundingRate", 0))
+    except Exception as e:
+        print(f"[WARN] fetch_funding_rate failed for {symbol}: {e}")
+        raise
 
 
 def fetch_long_short_ratio(symbol: str) -> float:
-    url = f"{FAPI_BASE}/futures/data/globalLongShortAccountRatio?symbol={symbol}&period=1h&limit=1"
-    req = urllib.request.Request(url, headers={"Accept-Encoding": "identity"})
-    with urllib.request.urlopen(req, timeout=10) as resp:
-        data = json.loads(resp.read())
-    if data:
-        return float(data[0].get("longShortRatio", 1.0))
-    return 1.0
+    try:
+        url = f"{FAPI_BASE}/futures/data/globalLongShortAccountRatio?symbol={symbol}&period=1h&limit=1"
+        req = urllib.request.Request(url, headers={"Accept-Encoding": "identity"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read())
+        if data:
+            return float(data[0].get("longShortRatio", 1.0))
+        return 1.0
+    except Exception as e:
+        print(f"[WARN] fetch_long_short_ratio failed for {symbol}: {e}")
+        raise
