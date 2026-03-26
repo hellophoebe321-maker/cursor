@@ -1,12 +1,13 @@
 import sys
 import os
-import json
-from unittest.mock import patch, MagicMock
+import pytest
+from unittest.mock import patch
 
 # 让测试能 import creator-os 下的模块
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 import draft
+from draft import VALID_FORMATS
 
 # ── 测试：brand bible 加载 ─────────────────────────────
 
@@ -18,11 +19,8 @@ def test_load_brand_bible_returns_content(tmp_path):
 
 
 def test_load_brand_bible_missing_file_raises():
-    try:
+    with pytest.raises(FileNotFoundError):
         draft.load_brand_bible("/nonexistent/path.md")
-        assert False, "should have raised"
-    except FileNotFoundError:
-        pass
 
 
 # ── 测试：格式提示词加载 ───────────────────────────────
@@ -36,14 +34,9 @@ def test_load_format_prompt_flash(tmp_path):
 
 
 def test_load_format_prompt_unknown_raises(tmp_path):
-    try:
+    with pytest.raises(ValueError):
         draft.load_format_prompt("unknown_format", str(tmp_path))
-        assert False, "should have raised"
-    except ValueError:
-        pass
 
-
-VALID_FORMATS = ["flash", "narrative", "recap", "dissect", "ai_explore"]
 
 def test_all_formats_accepted(tmp_path):
     prompts_dir = tmp_path / "prompts"
@@ -76,13 +69,13 @@ def test_generate_draft_calls_llm_and_returns_text():
         )
     assert result == "这是一篇测试草稿"
     mock_llm.assert_called_once()
+    call_args = mock_llm.call_args
+    assert "SUI热度涨了3倍" in call_args[0][0]
+    assert call_args[1]["system"] == "你是分析师"
 
 
 def test_generate_draft_raises_on_empty_llm_response():
     with patch("draft.call_llm") as mock_llm:
         mock_llm.return_value = ""
-        try:
+        with pytest.raises(RuntimeError):
             draft.generate_draft(signal="test", system_prompt="test")
-            assert False, "should have raised"
-        except RuntimeError:
-            pass
