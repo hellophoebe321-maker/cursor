@@ -10,7 +10,7 @@ def _get(path, params=None, retries=3):
             r = requests.get(BASE + path, params=params, timeout=10)
             r.raise_for_status()
             return r.json()
-        except Exception as e:
+        except requests.exceptions.RequestException as e:
             if i == retries - 1:
                 raise
             time.sleep(2 ** i)

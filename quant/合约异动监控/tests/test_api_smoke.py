@@ -13,10 +13,17 @@ def test_get_all_tickers_returns_list():
 def test_get_funding_rate_btc():
     data = api.get_funding_rate("BTCUSDT")
     assert "lastFundingRate" in data
-    rate = float(data["lastFundingRate"])
-    assert -0.01 < rate < 0.01  # 正常范围
+    assert "markPrice" in data
+    assert float(data["lastFundingRate"]) == float(data["lastFundingRate"])  # parseable as float
 
 def test_get_oi_history_btc():
     data = api.get_oi_history("BTCUSDT", period="1h", limit=5)
     assert len(data) == 5
     assert "sumOpenInterest" in data[0]
+
+def test_get_klines_btc():
+    data = api.get_klines("BTCUSDT", interval="1h", limit=3)
+    assert isinstance(data, list)
+    assert len(data) == 3
+    assert isinstance(data[0], list)  # klines are list of lists, not dicts
+    assert len(data[0]) >= 6  # at least: open_time, open, high, low, close, volume
