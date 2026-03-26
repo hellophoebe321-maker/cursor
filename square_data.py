@@ -116,8 +116,8 @@ def fetch_all_social_hype(futures_symbols: set, alpha_symbols: set) -> list:
                     "chain": chain,
                     "socialHype": item.get("socialHypeInfo", {}).get("socialHype", 0),
                     "sentiment": item.get("socialHypeInfo", {}).get("sentiment", "Neutral"),
-                    "summaryBrief": item.get("socialHypeInfo", {}).get("socialSummaryBriefTranslated", ""),
-                    "summaryDetail": item.get("socialHypeInfo", {}).get("socialSummaryDetailTranslated", ""),
+                    "summaryBrief": item.get("socialHypeInfo", {}).get("socialSummaryBriefTranslated") or "",
+                    "summaryDetail": item.get("socialHypeInfo", {}).get("socialSummaryDetailTranslated") or "",
                     "priceChange": item.get("marketInfo", {}).get("priceChange", 0),
                     "tier": classify_tier(sym, futures_symbols, alpha_symbols),
                 })

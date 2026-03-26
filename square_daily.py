@@ -70,13 +70,14 @@ def run():
     if not is_daily_limit_reached():
         content_a = format_track_a(tokens[:3], narrative, new_entries, dropped)
         result = post_to_square(content_a, dry_run=DRY_RUN)
-        if result.get("code") == "000000" and not DRY_RUN:
-            for t in tokens[:3]:
-                set_cooldown(t["symbol"])
-            save_snapshot(tokens)   # 发帖成功后才存快照
-            print("[INFO] A track posted successfully.")
-        elif result.get("code") == "dry_run":
-            print("[INFO] A track dry run completed.")
+        if result.get("code") == "000000":
+            if not DRY_RUN:
+                for t in tokens[:3]:
+                    set_cooldown(t["symbol"])
+                save_snapshot(tokens)   # 发帖成功后才存快照
+                print("[INFO] A track posted successfully.")
+            else:
+                print("[INFO] A track dry run completed.")
         else:
             print(f"[WARN] A track post failed: code={result.get('code')}")
         print("[INFO] A track done.")
@@ -95,11 +96,12 @@ def run():
             content_b = b_decision.get("content", "")
             if content_b:
                 result = post_to_square(content_b, dry_run=DRY_RUN)
-                if result.get("code") == "000000" and not DRY_RUN:
-                    set_cooldown(token_sym)
-                    print(f"[INFO] B track posted for {token_sym}.")
-                elif result.get("code") == "dry_run":
-                    print(f"[INFO] B track dry run for {token_sym}.")
+                if result.get("code") == "000000":
+                    if not DRY_RUN:
+                        set_cooldown(token_sym)
+                        print(f"[INFO] B track posted for {token_sym}.")
+                    else:
+                        print(f"[INFO] B track dry run for {token_sym}.")
                 else:
                     print(f"[WARN] B track post failed for {token_sym}: code={result.get('code')}")
         else:

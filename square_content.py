@@ -45,7 +45,7 @@ def format_track_a(top3: list, narrative: str, new_entries: list, dropped: list)
         sym = t["symbol"]
         sentiment = _sentiment_label(t["sentiment"])
         price = _price_str(t["priceChange"])
-        brief = t.get("summaryBrief", "")
+        brief = t.get("summaryBrief") or ""
         tier_tag = " · Binance Alpha" if t.get("tier", 3) == 2 else ""
         lines.append(f"${sym}{tier_tag} · {sentiment} · 24h {price}")
         lines.append(f"{brief}\n")
