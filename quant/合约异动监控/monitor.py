@@ -9,7 +9,7 @@ from notifier import notify_signal
 from logger import log_signal
 
 # 记录已播报过的信号，避免重复推送（同一币 4h 冷却）
-_notified = {}  # symbol -> (level, timestamp)
+_notified = {}  # key: "symbol:level" -> datetime (UTC); tracks 4h cooldown per symbol+level
 
 def _cooldown_ok(symbol: str, level: str, hours: int = 4) -> bool:
     key = f"{symbol}:{level}"
@@ -76,7 +76,7 @@ def monitor_watchlist():
                     })
                     notify_signal(symbol, level, msg)
                     log_signal(symbol, level, price, funding_now, oi_usdt, PARAMS)
-                    _mark_notified(symbol, "L3")
+                    _mark_notified(symbol, "L3")  # L3 key covers both L3 and L4: once any short signal fires, suppress all short signals for 4h
                     print(f"  [{level}] {symbol} 做空信号触发")
 
             time.sleep(0.2)
