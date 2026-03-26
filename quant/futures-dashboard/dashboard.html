@@ -348,6 +348,139 @@ document.getElementById('search').addEventListener('change', e => {
   const sym = e.target.value.trim().toUpperCase();
   if (sym) connectSymbol(sym);
 });
+
+// ════════════════════════════════════════════════════════════
+// SSE connection
+// ════════════════════════════════════════════════════════════
+function connectSymbol(symbol) {
+  if (evtSource) evtSource.close();
+  if (countdownTimer) clearInterval(countdownTimer);
+  currentSymbol = symbol;
+  baseOiQty = null; baseOiUsd = null;
+
+  document.getElementById('sym-label').textContent = symbol;
+  setStatus('reconnecting', '连接中...');
+
+  // Load history for chart
+  loadHistory(symbol, currentPeriod);
+
+  // Open SSE stream
+  evtSource = new EventSource(`/stream/${symbol}`);
+
+  evtSource.onopen = () => setStatus('live', '实时');
+
+  evtSource.onmessage = e => {
+    const d = JSON.parse(e.data);
+    if (d.error) { setStatus('stale', d.error); return; }
+    if (d.stale)  setStatus('stale', '数据延迟');
+    else          setStatus('live', '实时');
+    updateAll(d);
+  };
+
+  evtSource.onerror = () => {
+    setStatus('reconnecting', '重连中...');
+    evtSource.close();
+    setTimeout(() => connectSymbol(symbol), 3000);
+  };
+}
+
+function setStatus(cls, text) {
+  const el = document.getElementById('status-badge');
+  el.className = 'status-badge ' + cls;
+  el.textContent = text;
+}
+
+// ════════════════════════════════════════════════════════════
+// DOM update — called on every SSE event
+// ════════════════════════════════════════════════════════════
+function updateAll(d) {
+  const m = sideMultiplier;
+
+  // ── Top bar ──
+  const price = d.price || d.mark_price;
+  document.getElementById('price-label').textContent = price ? '$' + price.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '—';
+  if (d.chg_pct != null) {
+    const chgEl = document.getElementById('chg-label');
+    const color = d.chg_pct >= 0 ? 'var(--gain)' : 'var(--loss)';
+    chgEl.innerHTML = `<span style="color:${color}">${d.chg_pct >= 0 ? '▲' : '▼'} ${Math.abs(d.chg_pct).toFixed(2)}%</span>`;
+  }
+
+  // ── OI headline values ──
+  if (d.oi_qty != null) {
+    if (baseOiQty === null) baseOiQty = d.oi_qty;
+    if (baseOiUsd === null) baseOiUsd = d.oi_usd;
+    document.getElementById('oi-qty').textContent = fmtQty(d.oi_qty * m);
+    document.getElementById('oi-usd').textContent = fmtUsd(d.oi_usd * m);
+    document.getElementById('oi-qty-chg').innerHTML = fmtChg(d.oi_qty, baseOiQty);
+    document.getElementById('oi-usd-chg').innerHTML = fmtChg(d.oi_usd, baseOiUsd);
+
+    // Append to rolling chart (push + shift)
+    const labels = oiChart.data.labels;
+    const ds0 = oiChart.data.datasets[0].data;
+    const ds1 = oiChart.data.datasets[1].data;
+    labels.push(fmtTs(d.ts));
+    ds0.push(d.oi_qty * m);
+    ds1.push(d.oi_usd * m);
+    if (labels.length > CHART_MAX_POINTS) { labels.shift(); ds0.shift(); ds1.shift(); }
+    oiChart.update('none');   // 'none' = no animation for smooth real-time feel
+  }
+
+  // ── L/S sub-cards helper ──
+  function updateLsCard(prefix, data) {
+    if (!data || data.ratio == null) return;
+    const longPct  = data.long_pct  * 100;
+    const shortPct = data.short_pct * 100;
+    document.getElementById(`${prefix}-val`).textContent  = data.ratio.toFixed(2);
+    document.getElementById(`${prefix}-long`).style.width = longPct.toFixed(1) + '%';
+    document.getElementById(`${prefix}-lpct`).textContent = `多 ${longPct.toFixed(1)}%`;
+    document.getElementById(`${prefix}-spct`).textContent = `空 ${shortPct.toFixed(1)}%`;
+    const valEl = document.getElementById(`${prefix}-val`);
+    valEl.style.color = data.ratio >= 1 ? 'var(--gain)' : 'var(--loss)';
+  }
+
+  if (d.ls_top_position) updateLsCard('ls-pos',    d.ls_top_position);
+  if (d.ls_top_account)  updateLsCard('ls-acc',    d.ls_top_account);
+  if (d.ls_global)       updateLsCard('ls-global', d.ls_global);
+
+  // ── Funding rate ──
+  if (d.funding_rate != null) {
+    const fr = d.funding_rate * 100;
+    const frEl = document.getElementById('funding-val');
+    frEl.textContent = fr.toFixed(4) + '%';
+    frEl.style.color = fr >= 0 ? 'var(--gain)' : 'var(--loss)';
+    countdownSecs = d.funding_countdown_s || 0;
+    if (countdownTimer) clearInterval(countdownTimer);
+    countdownTimer = setInterval(() => {
+      if (countdownSecs <= 0) { clearInterval(countdownTimer); return; }
+      countdownSecs--;
+      const h = Math.floor(countdownSecs / 3600).toString().padStart(2,'0');
+      const min = Math.floor((countdownSecs % 3600) / 60).toString().padStart(2,'0');
+      const s = (countdownSecs % 60).toString().padStart(2,'0');
+      document.getElementById('funding-countdown').textContent = `⏱ ${h}:${min}:${s}`;
+    }, 1000);
+  }
+
+  // ── Basis ──
+  if (d.basis != null) {
+    const bEl = document.getElementById('basis-val');
+    bEl.textContent = (d.basis >= 0 ? '+' : '') + d.basis.toFixed(2);
+    bEl.style.color = d.basis >= 0 ? 'var(--gain)' : 'var(--loss)';
+    document.getElementById('basis-sub').textContent =
+      d.basis >= 0 ? '合约溢价现货' : '合约折价现货';
+  }
+
+  // ── Taker buy/sell ──
+  if (d.taker_buy_ratio != null) {
+    const buyPct  = d.taker_buy_ratio * 100;
+    const sellPct = 100 - buyPct;
+    const tEl = document.getElementById('taker-val');
+    tEl.textContent = buyPct.toFixed(1) + '% 买入';
+    tEl.style.color = buyPct >= 50 ? 'var(--gain)' : 'var(--loss)';
+    document.getElementById('taker-long').style.width = buyPct.toFixed(1) + '%';
+    document.getElementById('taker-buy-pct').textContent  = `买 ${buyPct.toFixed(1)}%`;
+    document.getElementById('taker-sell-pct').textContent = `卖 ${sellPct.toFixed(1)}%`;
+  }
+}
 </script>
 </body>
 </html>
