@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>合约看板</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:      #181A20;
+  --card:    #1E2026;
+  --border:  #2B2F36;
+  --text:    #EAECEF;
+  --sub:     #848E9C;
+  --gain:    #0ECB81;
+  --loss:    #F6465D;
+  --accent:  #F0B90B;
+  --oi-line: #E0E0E0;
+}
+body { background: var(--bg); color: var(--text); font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif; padding: 16px 20px; min-height: 100vh; }
+
+/* ── Top bar ─────────────────────────────────────────────── */
+.topbar { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
+#search { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 7px 14px; color: var(--text); font-size: 13px; width: 200px; outline: none; }
+#search:focus { border-color: var(--accent); }
+.sym-label { font-size: 17px; font-weight: 700; }
+.price-label { font-size: 22px; font-weight: 700; color: var(--accent); }
+.chg-label { font-size: 12px; }
+.status-badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: var(--border); color: var(--sub); margin-left: auto; }
+.status-badge.live { background: #0ECB8122; color: var(--gain); }
+.status-badge.stale { background: #F6465D22; color: var(--loss); }
+.status-badge.reconnecting { background: #F0B90B22; color: var(--accent); }
+
+/* ── OI Hero card ────────────────────────────────────────── */
+.oi-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px 12px; margin-bottom: 10px; }
+.oi-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.oi-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.oi-vals { display: flex; gap: 24px; }
+.oi-kv-label { font-size: 11px; color: var(--sub); margin-bottom: 2px; }
+.oi-kv-val { font-size: 18px; font-weight: 700; }
+.oi-chg { font-size: 11px; margin-top: 2px; }
+.chart-legend { display: flex; gap: 16px; margin-top: 8px; }
+.leg { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--sub); }
+.leg-bar { width: 12px; height: 10px; background: var(--accent); border-radius: 2px; }
+.leg-dot { width: 10px; height: 2px; background: var(--oi-line); border-radius: 1px; position: relative; }
+.leg-dot::after { content: ''; position: absolute; width: 6px; height: 6px; background: var(--oi-line); border-radius: 50%; border: 1.5px solid var(--card); top: -2px; left: 2px; }
+
+/* ── Controls ────────────────────────────────────────────── */
+.ctrl-group { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.ctrl-btn { background: var(--border); border: none; color: var(--sub); font-size: 11px; padding: 4px 10px; border-radius: 4px; cursor: pointer; }
+.ctrl-btn.active { background: #F0B90B22; color: var(--accent); }
+.ctrl-btn:hover { color: var(--text); }
+
+/* ── Sub-cards grid ──────────────────────────────────────── */
+.cards-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+@media (max-width: 1100px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px)  { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 11px 12px; }
+.card-label { font-size: 10px; color: var(--sub); margin-bottom: 5px; letter-spacing: 0.3px; }
+.card-val { font-size: 17px; font-weight: 700; }
+.card-sub { font-size: 11px; color: var(--sub); margin-top: 3px; }
+.ls-bar-wrap { margin-top: 7px; }
+.ls-bar { height: 4px; border-radius: 2px; overflow: hidden; display: flex; }
+.ls-long { background: var(--gain); transition: width 0.4s; }
+.ls-short { background: var(--loss); transition: width 0.4s; }
+.ls-labels { display: flex; justify-content: space-between; margin-top: 3px; font-size: 10px; }
+.mini-bars { display: flex; align-items: flex-end; gap: 1.5px; height: 22px; margin-top: 6px; }
+.mini-bars span { flex: 1; border-radius: 1px 1px 0 0; background: #0ECB8155; }
+.countdown { font-size: 13px; color: var(--accent); font-variant-numeric: tabular-nums; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <input id="search" type="text" list="sym-list" placeholder="🔍 搜索币对，如 BTCUSDT" autocomplete="off">
+  <datalist id="sym-list"></datalist>
+  <span class="sym-label" id="sym-label">—</span>
+  <span class="price-label" id="price-label">—</span>
+  <span class="chg-label" id="chg-label"></span>
+  <span class="status-badge" id="status-badge">未连接</span>
+</div>
+
+<!-- OI Hero card -->
+<div class="oi-card">
+  <div class="oi-card-header">
+    <div>
+      <div class="oi-title">合约持仓量</div>
+      <div class="oi-vals">
+        <div>
+          <div class="oi-kv-label">持仓数量</div>
+          <div class="oi-kv-val" id="oi-qty" style="color:var(--accent)">—</div>
+          <div class="oi-chg" id="oi-qty-chg"></div>
+        </div>
+        <div>
+          <div class="oi-kv-label">持仓金额</div>
+          <div class="oi-kv-val" id="oi-usd" style="color:var(--oi-line)">—</div>
+          <div class="oi-chg" id="oi-usd-chg"></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="ctrl-group" id="period-btns">
+        <button class="ctrl-btn" data-period="5m">5分</button>
+        <button class="ctrl-btn active" data-period="15m">15分</button>
+        <button class="ctrl-btn" data-period="1h">1小时</button>
+        <button class="ctrl-btn" data-period="4h">4小时</button>
+        <button class="ctrl-btn active" id="side-btn" data-side="双边">双边</button>
+      </div>
+    </div>
+  </div>
+  <div style="position:relative;height:160px">
+    <canvas id="oi-chart"></canvas>
+  </div>
+  <div class="chart-legend">
+    <div class="leg"><div class="leg-bar"></div>持仓总数量</div>
+    <div class="leg"><div class="leg-dot"></div>持仓总价值 (USDT)</div>
+  </div>
+</div>
+
+<!-- Sub-cards -->
+<div class="cards-grid">
+  <!-- 大户持仓多空比 -->
+  <div class="card">
+    <div class="card-label">大户持仓多空比</div>
+    <div class="card-val" id="ls-pos-val">—</div>
+    <div class="ls-bar-wrap">
+      <div class="ls-bar"><div class="ls-long" id="ls-pos-long" style="width:50%"></div><div class="ls-short" style="flex:1"></div></div>
+      <div class="ls-labels"><span class="gain" id="ls-pos-lpct" style="color:var(--gain)">多—</span><span id="ls-pos-spct" style="color:var(--loss)">空—</span></div>
+    </div>
+    <div class="mini-bars" id="ls-pos-hist"></div>
+  </div>
+  <!-- 大户账户多空比 -->
+  <div class="card">
+    <div class="card-label">大户账户多空比</div>
+    <div class="card-val" id="ls-acc-val">—</div>
+    <div class="ls-bar-wrap">
+      <div class="ls-bar"><div class="ls-long" id="ls-acc-long" style="width:50%"></div><div class="ls-short" style="flex:1"></div></div>
+      <div class="ls-labels"><span id="ls-acc-lpct" style="color:var(--gain)">多—</span><span id="ls-acc-spct" style="color:var(--loss)">空—</span></div>
+    </div>
+    <div class="mini-bars" id="ls-acc-hist"></div>
+  </div>
+  <!-- 多空账户数比 -->
+  <div class="card">
+    <div class="card-label">多空账户数比</div>
+    <div class="card-val" id="ls-global-val">—</div>
+    <div class="ls-bar-wrap">
+      <div class="ls-bar"><div class="ls-long" id="ls-global-long" style="width:50%"></div><div class="ls-short" style="flex:1"></div></div>
+      <div class="ls-labels"><span id="ls-global-lpct" style="color:var(--gain)">多—</span><span id="ls-global-spct" style="color:var(--loss)">空—</span></div>
+    </div>
+  </div>
+  <!-- 资金费率 -->
+  <div class="card">
+    <div class="card-label">资金费率 / 8h</div>
+    <div class="card-val" id="funding-val">—</div>
+    <div class="countdown" id="funding-countdown">—</div>
+    <div class="card-sub" id="funding-sub"></div>
+  </div>
+  <!-- 基差 -->
+  <div class="card">
+    <div class="card-label">基差 (合约 − 现货)</div>
+    <div class="card-val" id="basis-val">—</div>
+    <div class="card-sub" id="basis-sub"></div>
+  </div>
+  <!-- 主动买卖量 -->
+  <div class="card">
+    <div class="card-label">主动买卖量</div>
+    <div class="card-val" id="taker-val">—</div>
+    <div class="ls-bar-wrap">
+      <div class="ls-bar"><div class="ls-long" id="taker-long" style="width:50%"></div><div class="ls-short" style="flex:1"></div></div>
+      <div class="ls-labels"><span id="taker-buy-pct" style="color:var(--gain)">买—</span><span id="taker-sell-pct" style="color:var(--loss)">卖—</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Placeholder JS — wired in Task 8 & 9 ──
+// Symbols datalist
+fetch('/api/symbols').then(r => r.json()).then(syms => {
+  const dl = document.getElementById('sym-list');
+  syms.forEach(s => { const o = document.createElement('option'); o.value = s; dl.appendChild(o); });
+});
+</script>
+</body>
+</html>
