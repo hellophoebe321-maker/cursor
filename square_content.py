@@ -36,6 +36,9 @@ def llm_extract_narrative(top5: list) -> str:
 
 
 def format_track_a(top3: list, narrative: str, new_entries: list, dropped: list) -> str:
+    if not top3:
+        return "📅 今日社媒热度日报\n\n（暂无数据）"
+
     lines = ["📅 今日社媒热度日报\n", "热度 Top 3：\n"]
 
     for t in top3[:3]:
@@ -43,7 +46,7 @@ def format_track_a(top3: list, narrative: str, new_entries: list, dropped: list)
         sentiment = _sentiment_label(t["sentiment"])
         price = _price_str(t["priceChange"])
         brief = t.get("summaryBrief", "")
-        tier_tag = " · Binance Alpha" if t["tier"] == 2 else ""
+        tier_tag = " · Binance Alpha" if t.get("tier", 3) == 2 else ""
         lines.append(f"${sym}{tier_tag} · {sentiment} · 24h {price}")
         lines.append(f"{brief}\n")
 
@@ -88,7 +91,6 @@ def llm_evaluate_track_b(top5: list) -> dict:
     raw = call_llm(prompt, system=SYSTEM_PROMPT)
     if not raw:
         return {"should_post": False}
-    import re
     try:
         # Try direct JSON parse first
         return json.loads(raw.strip())
@@ -96,7 +98,7 @@ def llm_evaluate_track_b(top5: list) -> dict:
         pass
     try:
         # Extract JSON object from response (handles prose + code fences)
-        m = re.search(r'\{[^{}]*"should_post"[^{}]*\}', raw, re.DOTALL)
+        m = re.search(r'\{.*?"should_post".*?\}', raw, re.DOTALL)
         if m:
             return json.loads(m.group())
     except Exception:
