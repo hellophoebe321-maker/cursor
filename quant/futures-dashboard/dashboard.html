@@ -283,11 +283,18 @@ function fmtChg(now, base) {
 // ════════════════════════════════════════════════════════════
 function loadHistory(symbol, period) {
   if (period === 'rt') {
-    // Real-time mode: clear chart, accumulate live SSE ticks
-    oiChart.data.labels = [];
-    oiChart.data.datasets[0].data = [];
-    oiChart.data.datasets[1].data = [];
-    oiChart.update();
+    // Real-time mode: seed chart with recent 5m history as warm start, then append 3s live ticks
+    fetch(`/api/history/${symbol}?period=5m`)
+      .then(r => r.json())
+      .then(data => {
+        oiChart.data.labels           = data.oi_hist.map(p => fmtTs(p.t));
+        oiChart.data.datasets[0].data = data.oi_hist.map(p => p.qty * sideMultiplier);
+        oiChart.data.datasets[1].data = data.oi_hist.map(p => p.usd * sideMultiplier);
+        oiChart.update();
+        renderSparkbar('ls-pos-hist', data.ls_position_hist, '--gain');
+        renderSparkbar('ls-acc-hist', data.ls_account_hist,  '--gain');
+      })
+      .catch(e => console.error('rt history seed failed:', e));
     return;
   }
   fetch(`/api/history/${symbol}?period=${period}`)
