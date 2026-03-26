@@ -36,3 +36,31 @@ def test_daily_count_increments():
         assert square_utils.get_daily_count() == 0
         square_utils.increment_daily_count()
         assert square_utils.get_daily_count() == 1
+
+
+def test_tier_classification_futures():
+    futures_symbols = {"BTCUSDT", "ETHUSDT", "SOLUSDT"}
+    from square_data import classify_tier
+    assert classify_tier("BTC", futures_symbols, set()) == 1
+
+def test_tier_classification_alpha():
+    futures_symbols = {"BTCUSDT"}
+    alpha_symbols = {"PEPE", "WIF"}
+    from square_data import classify_tier
+    assert classify_tier("PEPE", futures_symbols, alpha_symbols) == 2
+
+def test_tier_classification_meme():
+    from square_data import classify_tier
+    assert classify_tier("RANDOMCOIN", {"BTCUSDT"}, {"PEPE"}) == 3
+
+def test_merge_and_sort():
+    from square_data import merge_and_sort
+    tokens = [
+        {"symbol": "A", "socialHype": 100, "tier": 3},
+        {"symbol": "B", "socialHype": 95, "tier": 1},   # Tier 1, close hype
+        {"symbol": "C", "socialHype": 50, "tier": 2},
+    ]
+    result = merge_and_sort(tokens)
+    # B (tier1, hype 95) should rank above A (tier3, hype 100) because gap < 10%
+    assert result[0]["symbol"] == "B"
+    assert result[2]["symbol"] == "C"
