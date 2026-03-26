@@ -431,15 +431,17 @@ function updateAll(d) {
     document.getElementById('oi-qty-chg').innerHTML = fmtChg(d.oi_qty, baseOiQty);
     document.getElementById('oi-usd-chg').innerHTML = fmtChg(d.oi_usd, baseOiUsd);
 
-    // Append to rolling chart (push + shift)
-    const labels = oiChart.data.labels;
-    const ds0 = oiChart.data.datasets[0].data;
-    const ds1 = oiChart.data.datasets[1].data;
-    labels.push(currentPeriod === 'rt' ? fmtTsSec(d.ts) : fmtTs(d.ts));
-    ds0.push(d.oi_qty * m);
-    ds1.push(d.oi_usd * m);
-    if (labels.length > CHART_MAX_POINTS) { labels.shift(); ds0.shift(); ds1.shift(); }
-    oiChart.update();
+    // 实时模式才追加数据点；其他粒度保持历史K线不动
+    if (currentPeriod === 'rt') {
+      const labels = oiChart.data.labels;
+      const ds0 = oiChart.data.datasets[0].data;
+      const ds1 = oiChart.data.datasets[1].data;
+      labels.push(fmtTsSec(d.ts));
+      ds0.push(d.oi_qty * m);
+      ds1.push(d.oi_usd * m);
+      if (labels.length > CHART_MAX_POINTS) { labels.shift(); ds0.shift(); ds1.shift(); }
+      oiChart.update();
+    }
   }
 
   // ── L/S sub-cards helper ──
