@@ -21,8 +21,8 @@ PARAMS = {
     "short_entry": {
         "funding_extreme_negative": -0.0005,
         "funding_recovery_delta": 0.00005,
-        "oi_change_pct": 5.0,
-        "price_from_peak_pct": 80.0,
+        "oi_big_change_pct": 5.0,  # OI 出现大幅变化（增或减）的阈值（%），配合资金费率回升使用
+        "price_rise_from_launch_pct": 80.0,  # 价格从底部启动点涨幅需超过（%），确认已充分拉盘
     },
     # 仓位止损止盈（仅用于播报提示，不自动交易）
     "exit": {
