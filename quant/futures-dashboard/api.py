@@ -50,23 +50,10 @@ def get_realtime_snapshot(symbol):
     }
 
 
-def _get_data(path, params=None, retries=3):
-    """futures/data subdomain helper."""
-    for i in range(retries):
-        try:
-            r = requests.get("https://fapi.binance.com" + path, params=params, timeout=10)
-            r.raise_for_status()
-            return r.json()
-        except requests.exceptions.RequestException:
-            if i == retries - 1:
-                raise
-            time.sleep(2 ** i)
-
-
 def get_ls_top_position(symbol, period="5m", limit=1):
     """大户持仓多空比 — returns latest entry {ratio, long_pct, short_pct}."""
-    rows = _get_data("/futures/data/topLongShortPositionRatio",
-                     {"symbol": symbol, "period": period, "limit": limit})
+    rows = _get("/futures/data/topLongShortPositionRatio",
+                {"symbol": symbol, "period": period, "limit": limit})
     latest = rows[-1]
     return {
         "ratio": float(latest["longShortRatio"]),
@@ -77,8 +64,8 @@ def get_ls_top_position(symbol, period="5m", limit=1):
 
 def get_ls_top_account(symbol, period="5m", limit=1):
     """大户账户多空比."""
-    rows = _get_data("/futures/data/topLongShortAccountRatio",
-                     {"symbol": symbol, "period": period, "limit": limit})
+    rows = _get("/futures/data/topLongShortAccountRatio",
+                {"symbol": symbol, "period": period, "limit": limit})
     latest = rows[-1]
     return {
         "ratio": float(latest["longShortRatio"]),
@@ -89,8 +76,8 @@ def get_ls_top_account(symbol, period="5m", limit=1):
 
 def get_ls_global(symbol, period="5m", limit=1):
     """全市场多空账户数比."""
-    rows = _get_data("/futures/data/globalLongShortAccountRatio",
-                     {"symbol": symbol, "period": period, "limit": limit})
+    rows = _get("/futures/data/globalLongShortAccountRatio",
+               {"symbol": symbol, "period": period, "limit": limit})
     latest = rows[-1]
     return {
         "ratio": float(latest["longShortRatio"]),
@@ -119,8 +106,8 @@ def get_taker_buy_ratio(symbol):
 
 def get_oi_history(symbol, period="5m", limit=60):
     """OI 历史，用于图表初始化."""
-    rows = _get_data("/futures/data/openInterestHist",
-                     {"symbol": symbol, "period": period, "limit": limit})
+    rows = _get("/futures/data/openInterestHist",
+                {"symbol": symbol, "period": period, "limit": limit})
     return [
         {"t": int(r["timestamp"]), "qty": float(r["sumOpenInterest"]),
          "usd": float(r["sumOpenInterestValue"])}
@@ -130,10 +117,10 @@ def get_oi_history(symbol, period="5m", limit=60):
 
 def get_ls_history(symbol, period="5m", limit=24):
     """返回大户持仓比 + 大户账户比历史列表，用于子卡片 sparkbar."""
-    pos_rows = _get_data("/futures/data/topLongShortPositionRatio",
-                         {"symbol": symbol, "period": period, "limit": limit})
-    acc_rows = _get_data("/futures/data/topLongShortAccountRatio",
-                         {"symbol": symbol, "period": period, "limit": limit})
+    pos_rows = _get("/futures/data/topLongShortPositionRatio",
+                    {"symbol": symbol, "period": period, "limit": limit})
+    acc_rows = _get("/futures/data/topLongShortAccountRatio",
+                    {"symbol": symbol, "period": period, "limit": limit})
     return {
         "ls_position_hist": [{"t": int(r["timestamp"]), "v": float(r["longShortRatio"])} for r in pos_rows],
         "ls_account_hist":  [{"t": int(r["timestamp"]), "v": float(r["longShortRatio"])} for r in acc_rows],
