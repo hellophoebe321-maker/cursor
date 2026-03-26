@@ -25,7 +25,7 @@ pip3 install requests apscheduler
 ## 快速启动
 
 ```bash
-# 启动庄控盘监控
-cd 庄控盘
+# 启动山寨主力追踪
+cd 山寨主力追踪
 bash run.sh
 ```
