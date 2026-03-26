@@ -271,6 +271,7 @@ function fmtQtyShort(n) { return n >= 1e6 ? (n/1e6).toFixed(1)+'M' : (n/1e3).toF
 function fmtUsd(n)      { return n >= 1e9 ? '$'+(n/1e9).toFixed(3)+'B' : '$'+(n/1e6).toFixed(1)+'M'; }
 function fmtUsdShort(n) { return n >= 1e9 ? '$'+(n/1e9).toFixed(1)+'B' : '$'+(n/1e6).toFixed(0)+'M'; }
 function fmtTs(ts)      { const d = new Date(ts); return `${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')}`; }
+function fmtTsSec(ts)   { const d = new Date(ts); return `${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')}:${d.getSeconds().toString().padStart(2,'0')}`; }
 function fmtChg(now, base) {
   if (!base || base === 0) return '';
   const pct = ((now - base) / base * 100);
@@ -434,11 +435,11 @@ function updateAll(d) {
     const labels = oiChart.data.labels;
     const ds0 = oiChart.data.datasets[0].data;
     const ds1 = oiChart.data.datasets[1].data;
-    labels.push(fmtTs(d.ts));
+    labels.push(currentPeriod === 'rt' ? fmtTsSec(d.ts) : fmtTs(d.ts));
     ds0.push(d.oi_qty * m);
     ds1.push(d.oi_usd * m);
     if (labels.length > CHART_MAX_POINTS) { labels.shift(); ds0.shift(); ds1.shift(); }
-    oiChart.update('none');   // 'none' = no animation for smooth real-time feel
+    oiChart.update();
   }
 
   // ── L/S sub-cards helper ──
