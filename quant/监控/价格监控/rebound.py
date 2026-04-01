@@ -9,15 +9,22 @@
 设计文档：SPEC-rebound.md
 """
 
+import io
 import time
 from collections import deque
 from datetime import datetime
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
 
 import api
 import notifier
 from config import REBOUND
 
 _WIN_MIN      = REBOUND["window_minutes"]
+_CHART_MIN    = REBOUND.get("chart_minutes", 120)
 _BUFFER_SEC   = (_WIN_MIN + 5) * 60        # 多保留 5 分钟防边界缺数据
 _DROP_THR     = REBOUND["drop_threshold_pct"]
 _REBOUND_PCT  = REBOUND["rebound_pct"]
@@ -41,8 +48,8 @@ def _set_cooldown(sym: str):
     _cooldown_map[sym] = time.time()
 
 
-def _get_window_extremes(sym: str) -> tuple[float, float] | None:
-    """返回 (window_high, window_low)；缓冲不足时返回 None。
+def _get_window_stats(sym: str) -> tuple[float, float, float] | None:
+    """返回 (window_high, window_low, low_ts)；缓冲不足时返回 None。
 
     缓冲充足判定：最早快照必须早于 window_minutes 分钟前，
     确保启动后前 window_minutes 分钟内不触发。
@@ -51,13 +58,80 @@ def _get_window_extremes(sym: str) -> tuple[float, float] | None:
     if not buf:
         return None
     cutoff = time.time() - _WIN_MIN * 60
-    window = [price for ts, price in buf if ts >= cutoff]
+    window = [(ts, price) for ts, price in buf if ts >= cutoff]
     if not window:
         return None
     # 最早快照须早于 cutoff，否则缓冲历史深度不足
     if buf[0][0] > cutoff:
         return None
-    return max(window), min(window)
+    window_high = max(p for _, p in window)
+    window_low  = min(p for _, p in window)
+    low_ts      = next(ts for ts, p in window if p == window_low)
+    return window_high, window_low, low_ts
+
+
+def _make_chart(sym: str, window_high: float, window_low: float, low_ts: float) -> bytes:
+    """用 Binance K 线 API 拉 2h 历史数据画图，返回 PNG bytes"""
+    klines = api.get_klines(sym, interval="1m", limit=_CHART_MIN)
+    if not klines:
+        return b""
+
+    now = time.time()
+    window_cutoff = now - _WIN_MIN * 60
+
+    times  = [datetime.fromtimestamp(ts) for ts, _ in klines]
+    prices = [p for _, p in klines]
+
+    fig, ax = plt.subplots(figsize=(8, 4))
+    fig.patch.set_facecolor("#181A20")
+    ax.set_facecolor("#1E2026")
+
+    ax.plot(times, prices, color="#C8CAD0", linewidth=1.2, zorder=3)
+
+    # 60min 检测窗口背景
+    win_start = datetime.fromtimestamp(window_cutoff)
+    if win_start < times[-1]:
+        ax.axvspan(win_start, times[-1], alpha=0.10, color="#F0B90B", zorder=1)
+
+    # 低点标记（绿）
+    low_dt = datetime.fromtimestamp(low_ts)
+    ax.scatter([low_dt], [window_low], color="#0ECB81", s=55, zorder=5)
+    ax.annotate(
+        f" {window_low:.4g}",
+        xy=(low_dt, window_low),
+        xytext=(5, -13), textcoords="offset points",
+        color="#0ECB81", fontsize=8,
+    )
+
+    # 高点标记（红，60min 窗口内）
+    win_klines = [(ts, p) for ts, p in klines if ts >= window_cutoff]
+    if win_klines:
+        high_ts_val, high_p = max(win_klines, key=lambda x: x[1])
+        ax.scatter([datetime.fromtimestamp(high_ts_val)], [high_p], color="#F6465D", s=55, zorder=5)
+        ax.annotate(
+            f" {high_p:.4g}",
+            xy=(datetime.fromtimestamp(high_ts_val), high_p),
+            xytext=(5, 5), textcoords="offset points",
+            color="#F6465D", fontsize=8,
+        )
+
+    # 当前价虚线（黄）
+    ax.axhline(y=prices[-1], color="#F0B90B", linewidth=0.8, linestyle="--", zorder=4)
+
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
+    ax.xaxis.set_major_locator(mdates.MinuteLocator(byminute=[0, 30]))
+    ax.tick_params(colors="#848E9C", labelsize=8)
+    for spine in ax.spines.values():
+        spine.set_edgecolor("#2B2F36")
+    ax.set_title(f"{sym}  2h", color="#EAECEF", fontsize=10, pad=6)
+    ax.set_ylabel("Price", color="#848E9C", fontsize=8)
+
+    plt.tight_layout(pad=0.6)
+    buf = io.BytesIO()
+    plt.savefig(buf, format="png", dpi=120, facecolor=fig.get_facecolor())
+    plt.close(fig)
+    buf.seek(0)
+    return buf.read()
 
 
 def run_once():
@@ -80,10 +154,10 @@ def run_once():
             buf.popleft()
 
         # 2. 缓冲不足，跳过
-        extremes = _get_window_extremes(sym)
-        if extremes is None:
+        stats = _get_window_stats(sym)
+        if stats is None:
             continue
-        window_high, window_low = extremes
+        window_high, window_low, low_ts = stats
         if window_low == 0:
             continue
 
@@ -101,16 +175,22 @@ def run_once():
         elif drop_pct >= _DROP_THR and price < window_high and rebound_pct >= _REBOUND_PCT and sym in _was_below:
             # 边沿触发
             w = _WIN_MIN
-            msg = (
+            minutes_since_low = (now - low_ts) / 60
+            caption = (
                 f"🟢 <b>日内反弹</b>\n"
                 f"币种：{sym}\n"
                 f"当前价：{price:.6g}\n"
                 f"{w}min 低点：{window_low:.6g}（已反弹 <b>{rebound_pct:+.2f}%</b>）\n"
-                f"{w}min 跌幅：<b>-{drop_pct:.2f}%</b>（{w}min 高点 {window_high:.6g}）"
+                f"低点出现于：<b>{minutes_since_low:.0f} 分钟前</b>\n"
+                f"{w}min 跌幅：<b>-{drop_pct:.2f}%</b>（高点 {window_high:.6g}）"
             )
             print(f"[{datetime.now():%H:%M:%S}] 日内反弹 {sym}  "
-                  f"跌{drop_pct:.1f}% 反弹{rebound_pct:.1f}%")
-            notifier.send(msg)
+                  f"跌{drop_pct:.1f}% 反弹{rebound_pct:.1f}%  低点{minutes_since_low:.0f}min前")
+            chart_png = _make_chart(sym, window_high, window_low, low_ts)
+            if chart_png:
+                notifier.send_photo(chart_png, caption)
+            else:
+                notifier.send(caption)
             _was_below.discard(sym)
             _set_cooldown(sym)
             triggered_count += 1

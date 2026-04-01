@@ -39,20 +39,20 @@ def _reset_state():
     rebound._cooldown_map.clear()
 
 
-# ── _get_window_extremes ──────────────────────────────────────────────────────
+# ── _get_window_stats ─────────────────────────────────────────────────────────
 
-class TestGetWindowExtremes:
+class TestGetWindowStats:
 
     def setup_method(self):
         _reset_state()
 
     def test_returns_none_when_no_snapshots(self):
-        assert rebound._get_window_extremes("BTCUSDT") is None
+        assert rebound._get_window_stats("BTCUSDT") is None
 
     def test_returns_none_when_buffer_insufficient(self):
         # 只有 30 秒的数据，窗口需要 60 分钟
         rebound._snapshots["BTCUSDT"] = _make_snapshots([(100.0, 30)])
-        assert rebound._get_window_extremes("BTCUSDT") is None
+        assert rebound._get_window_stats("BTCUSDT") is None
 
     def test_returns_none_when_history_too_shallow(self):
         # 有 2 个快照，但都是 5 分钟内的 — 缓冲历史深度不足 60 分钟
@@ -60,7 +60,7 @@ class TestGetWindowExtremes:
             (100.0, 2 * 60),   # 2 分钟前
             (99.0,  4 * 60),   # 4 分钟前
         ])
-        assert rebound._get_window_extremes("BTCUSDT") is None
+        assert rebound._get_window_stats("BTCUSDT") is None
 
     def test_returns_high_low_within_window(self):
         # 60min 窗口内有三个快照：10min前=100, 30min前=80, 50min前=90
@@ -71,9 +71,9 @@ class TestGetWindowExtremes:
             (80.0,  30 * 60),
             (90.0,  50 * 60),
         ])
-        result = rebound._get_window_extremes("BTCUSDT")
+        result = rebound._get_window_stats("BTCUSDT")
         assert result is not None
-        high, low = result
+        high, low, low_ts = result
         assert high == 100.0
         assert low == 80.0
 
@@ -83,9 +83,9 @@ class TestGetWindowExtremes:
             (50.0,  65 * 60),   # 超出窗口，应忽略（同时也是历史深度锚点）
             (100.0, 10 * 60),   # 在窗口内
         ])
-        result = rebound._get_window_extremes("BTCUSDT")
+        result = rebound._get_window_stats("BTCUSDT")
         assert result is not None
-        high, low = result
+        high, low, low_ts = result
         # 窗口内只有 100.0 一个点，high == low
         assert high == 100.0
         assert low == 100.0
@@ -152,6 +152,7 @@ class TestEdgeTrigger:
         # sym 在 _was_below 中，rebound_pct 首次 ≥ 5%
         # window_high=100, window_low=80 → drop=20%
         # current=84.1 → rebound=(84.1-80)/80*100=5.125%
+        # get_klines 返回空列表 → _make_chart 返回 b"" → 走 notifier.send
         rebound._was_below.add("XYZUSDT")
         rebound._snapshots["XYZUSDT"] = _make_snapshots([
             (80.0,  62 * 60),   # 锚点
@@ -159,6 +160,7 @@ class TestEdgeTrigger:
             (80.0,  30 * 60),
         ])
         with patch("rebound.api.get_all_futures_prices", return_value={"XYZUSDT": 84.1}), \
+             patch("rebound.api.get_klines", return_value=[]), \
              patch("rebound.notifier.send") as mock_send:
             rebound.run_once()
         mock_send.assert_called_once()
