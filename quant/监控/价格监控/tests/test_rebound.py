@@ -54,9 +54,19 @@ class TestGetWindowExtremes:
         rebound._snapshots["BTCUSDT"] = _make_snapshots([(100.0, 30)])
         assert rebound._get_window_extremes("BTCUSDT") is None
 
+    def test_returns_none_when_history_too_shallow(self):
+        # 有 2 个快照，但都是 5 分钟内的 — 缓冲历史深度不足 60 分钟
+        rebound._snapshots["BTCUSDT"] = _make_snapshots([
+            (100.0, 2 * 60),   # 2 分钟前
+            (99.0,  4 * 60),   # 4 分钟前
+        ])
+        assert rebound._get_window_extremes("BTCUSDT") is None
+
     def test_returns_high_low_within_window(self):
         # 60min 窗口内有三个快照：10min前=100, 30min前=80, 50min前=90
+        # 加一个 70min 前的锚点满足历史深度要求（该点在窗口外，不影响结果）
         rebound._snapshots["BTCUSDT"] = _make_snapshots([
+            (90.0,  62 * 60),   # 锚点：窗口外，满足历史深度校验
             (100.0, 10 * 60),
             (80.0,  30 * 60),
             (90.0,  50 * 60),
@@ -70,8 +80,8 @@ class TestGetWindowExtremes:
     def test_excludes_snapshots_older_than_window(self):
         # 65min 前的快照超出窗口（60min），应被忽略
         rebound._snapshots["BTCUSDT"] = _make_snapshots([
+            (50.0,  65 * 60),   # 超出窗口，应忽略（同时也是历史深度锚点）
             (100.0, 10 * 60),   # 在窗口内
-            (50.0,  65 * 60),   # 超出窗口，应忽略
         ])
         result = rebound._get_window_extremes("BTCUSDT")
         assert result is not None
@@ -92,7 +102,9 @@ class TestWasBelow:
         # drop=20%（满足15%阈值），rebound=2%（不满足5%阈值）
         # window_high=100, window_low=80 → drop=20%
         # current=81.6 → rebound=(81.6-80)/80*100=2%
+        # 65min 前锚点满足历史深度要求，不进入 60min 窗口
         rebound._snapshots["XYZUSDT"] = _make_snapshots([
+            (85.0,  62 * 60),   # 锚点
             (100.0, 10 * 60),
             (80.0,  30 * 60),
             (85.0,  50 * 60),
@@ -106,6 +118,7 @@ class TestWasBelow:
     def test_does_not_add_when_drop_not_met(self):
         # drop=10%（不满足15%阈值）
         rebound._snapshots["XYZUSDT"] = _make_snapshots([
+            (90.0,  62 * 60),   # 锚点
             (100.0, 10 * 60),
             (90.0,  30 * 60),
         ])
@@ -118,6 +131,7 @@ class TestWasBelow:
         # 先加入 _was_below，然后跌幅恢复（<15%），应被 discard
         rebound._was_below.add("XYZUSDT")
         rebound._snapshots["XYZUSDT"] = _make_snapshots([
+            (92.0,  62 * 60),   # 锚点
             (100.0, 10 * 60),
             (92.0,  30 * 60),   # drop=8%，不满足15%
         ])
@@ -140,6 +154,7 @@ class TestEdgeTrigger:
         # current=84.1 → rebound=(84.1-80)/80*100=5.125%
         rebound._was_below.add("XYZUSDT")
         rebound._snapshots["XYZUSDT"] = _make_snapshots([
+            (80.0,  62 * 60),   # 锚点
             (100.0, 10 * 60),
             (80.0,  30 * 60),
         ])
@@ -153,6 +168,7 @@ class TestEdgeTrigger:
     def test_does_not_trigger_without_was_below(self):
         # rebound_pct ≥ 5% 但 sym 不在 _was_below 中（启动后第一轮就已经反弹）
         rebound._snapshots["XYZUSDT"] = _make_snapshots([
+            (80.0,  62 * 60),   # 锚点
             (100.0, 10 * 60),
             (80.0,  30 * 60),
         ])
@@ -165,6 +181,7 @@ class TestEdgeTrigger:
         # current > window_high，条件③不满足
         rebound._was_below.add("XYZUSDT")
         rebound._snapshots["XYZUSDT"] = _make_snapshots([
+            (80.0,  62 * 60),   # 锚点
             (100.0, 10 * 60),
             (80.0,  30 * 60),
         ])
@@ -186,6 +203,7 @@ class TestCooldown:
         # 冷却中，即使 drop 满足也不往 _was_below 写入
         rebound._cooldown_map["XYZUSDT"] = time.time()  # 刚刚触发过
         rebound._snapshots["XYZUSDT"] = _make_snapshots([
+            (80.0,  62 * 60),   # 锚点
             (100.0, 10 * 60),
             (80.0,  30 * 60),
         ])
@@ -199,6 +217,7 @@ class TestCooldown:
         # 冷却过期后，sym 可以重新进入 _was_below
         rebound._cooldown_map["XYZUSDT"] = time.time() - 3601  # 冷却已过期
         rebound._snapshots["XYZUSDT"] = _make_snapshots([
+            (80.0,  62 * 60),   # 锚点
             (100.0, 10 * 60),
             (80.0,  30 * 60),
         ])

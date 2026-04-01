@@ -42,16 +42,20 @@ def _set_cooldown(sym: str):
 
 
 def _get_window_extremes(sym: str) -> tuple[float, float] | None:
-    """返回 (window_high, window_low)；缓冲不足时返回 None
+    """返回 (window_high, window_low)；缓冲不足时返回 None。
 
-    缓冲充足判定：至少 2 个快照（防止刚启动时只有 1 个采样点就触发）。
+    缓冲充足判定：最早快照必须早于 window_minutes 分钟前，
+    确保启动后前 window_minutes 分钟内不触发。
     """
     buf = _snapshots.get(sym)
-    if not buf or len(buf) < 2:
+    if not buf:
         return None
     cutoff = time.time() - _WIN_MIN * 60
     window = [price for ts, price in buf if ts >= cutoff]
     if not window:
+        return None
+    # 最早快照须早于 cutoff，否则缓冲历史深度不足
+    if buf[0][0] > cutoff:
         return None
     return max(window), min(window)
 
