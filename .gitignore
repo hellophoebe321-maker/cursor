@@ -7,3 +7,7 @@ venv/
 .venv/
 *.log
 .gstack/
+.playwright-mcp/
+.env
+notified.json
+monitor.pid
