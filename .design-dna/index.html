@@ -598,6 +598,17 @@
   .effect-demo .fade-up { animation: fadeUp 1.5s ease-out infinite alternate !important; }
   .effect-demo .slide-in-left { animation: slideInLeft 1.5s ease-out infinite alternate !important; }
 
+  /* Library demo animations */
+  .effect-demo-box.effect-lib-aos,
+  .effect-demo-box.effect-lib-animate-css {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; color: #fff; letter-spacing: 0.5px;
+  }
+  @keyframes aosDemo { 0% { opacity: 0; transform: translateY(16px); } 40%,60% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-16px); } }
+  .effect-lib-aos { animation: aosDemo 2.5s ease-in-out infinite; }
+  @keyframes animateCssDemo { 0% { opacity: 0; transform: scale(0.5) rotate(-5deg); } 30%,70% { opacity: 1; transform: scale(1) rotate(0); } 100% { opacity: 0; transform: scale(0.5) rotate(5deg); } }
+  .effect-lib-animate-css { animation: animateCssDemo 2.5s ease-in-out infinite; }
+
   @media (max-width: 860px) {
     .asset-gallery { padding: 0 20px 40px; }
   }
@@ -1514,38 +1525,48 @@ function copyFromStore(id, btn) {
   });
 }
 
-// ── Sample icon SVGs for preview grid ────────────────────────
-const _ICON_SHAPES = [
-  // home
-  (sw) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
-  // search
-  (sw) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
-  // heart
-  (sw) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
-  // star
-  (sw) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
-  // user
-  (sw) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/></svg>`,
-  // bell
-  (sw) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`,
-  // settings
-  (sw) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>`,
-  // check-square
-  (sw) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg>`,
-];
-
+// ── Per-library icon SVGs — distinct shapes showing each library's character ──
 const SAMPLE_ICONS = {
-  lucide: _ICON_SHAPES.map(fn => fn('2')),
-  tabler: _ICON_SHAPES.map(fn => fn('1.5')),
-  heroicons: _ICON_SHAPES.map(fn => fn('1.5')),
-  phosphor: _ICON_SHAPES.map((fn, i) => {
-    // Every other icon gets a subtle duotone fill to show Phosphor's fill variant style
-    const base = fn('1.5');
-    if (i % 2 === 1) {
-      return base.replace('fill="none"', 'fill="currentColor" fill-opacity="0.12"');
-    }
-    return base;
-  }),
+  // Lucide: clean minimal strokes, sw=2, rounded joins — dashboard / docs / saas
+  lucide: [
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m8 21 4-4 4 4"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+  ],
+  // Phosphor: multi-weight, duotone fills — saas / mobile / social
+  phosphor: [
+    `<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path opacity="0.2" d="M216,40H40A16,16,0,0,0,24,56v58.77c0,89.61,75.82,119.34,91,124.39a15.53,15.53,0,0,0,10.06,0C140.18,234.11,232,204.38,232,114.77V56A16,16,0,0,0,216,40Z"/><path d="M128,246a15.75,15.75,0,0,1-5-1c-17.38-5.77-96.22-39.12-96.22-130.23V56A24,24,0,0,1,50.78,32H216a24,24,0,0,1,24,24v58.77c0,91.11-78.84,124.46-96.22,130.23A15.75,15.75,0,0,1,128,246Z" opacity="0"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path opacity="0.2" d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-88V80a8,8,0,0,1,16,0v48a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,176Z"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path opacity="0.2" d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM128,176a48,48,0,1,1,48-48A48,48,0,0,1,128,176Z"/><circle cx="128" cy="128" r="48" fill="none" stroke="currentColor" stroke-width="12"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path opacity="0.2" d="M128,24A104,104,0,1,0,232,128,104,104,0,0,0,128,24Zm40,112H88a8,8,0,0,1,0-16h80a8,8,0,0,1,0,16Z"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm40,112H88a8,8,0,0,1,0-16h80a8,8,0,0,1,0,16Z"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path opacity="0.2" d="M232,96v16H152V32h16A64.07,64.07,0,0,1,232,96Z"/><path d="M168,24H88A64.07,64.07,0,0,0,24,88v80a64.07,64.07,0,0,0,64,64h80a64.07,64.07,0,0,0,64-64V88A64.07,64.07,0,0,0,168,24ZM120,176a8,8,0,0,1-16,0V136a8,8,0,0,1,16,0Zm32,0a8,8,0,0,1-16,0V136a8,8,0,0,1,16,0ZM104,104a12,12,0,1,1,12-12A12,12,0,0,1,104,104Zm60,0a12,12,0,1,1,12-12A12,12,0,0,1,164,104Z" opacity="0"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path opacity="0.2" d="M216,64V168l-55.27-31L128,155.68,95.27,137,40,168V64Z"/><path d="M128,16a8,8,0,0,1,8-8h80a8,8,0,0,1,0,16H136A8,8,0,0,1,128,16Zm96,48v104a8,8,0,0,1-12,6.93L128,125.07,44,174.93A8,8,0,0,1,32,168V64A16,16,0,0,1,48,48H208A16,16,0,0,1,224,64Z"/></svg>`,
+  ],
+  // Tabler: bold sw=2, consistent 24x24 — dashboard / corporate / fintech
+  tabler: [
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M7 20h10"/><path d="M9 16v4"/><path d="M15 16v4"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h10l4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2"/><path d="M12 14l4-4"/><path d="M12 14v-4h4"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>`,
+  ],
+  // Heroicons: rounded / solid fills — landing / saas / e-commerce
+  heroicons: [
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M9.315 7.584C12.195 3.883 16.695 1.5 21.75 1.5a.75.75 0 0 1 .75.75c0 5.056-2.383 9.555-6.084 12.436A6.75 6.75 0 0 1 9.75 22.5a.75.75 0 0 1-.75-.75v-4.131A15.838 15.838 0 0 1 1.5 12.1V9.375a.75.75 0 0 1 .75-.75 15.838 15.838 0 0 0 7.065-2.041Z" clip-rule="evenodd"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 0 0-1.071-.136 9.742 9.742 0 0 0-3.539 6.176A7.547 7.547 0 0 1 6.648 6.61a.75.75 0 0 0-1.152.082A9 9 0 1 0 15.68 4.534a7.46 7.46 0 0 1-2.717-2.248ZM15.75 14.25a3.75 3.75 0 1 1-7.313-1.172c.628.465 1.35.81 2.133 1a5.99 5.99 0 0 0 1.925-3.546 3.75 3.75 0 0 1 3.255 3.718Z" clip-rule="evenodd"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z" clip-rule="evenodd"/></svg>`,
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd"/></svg>`,
+  ],
 };
 
 // ── Icons Gallery ─────────────────────────────────────────────
@@ -1691,9 +1712,16 @@ function renderEffectsGallery() {
       ? `<div class="asset-code">${escHtml(item.code)}</div>
          <button class="copy-btn" onclick="copyFromStore('${storeCopy(item.code)}', this)">Copy CSS</button>`
       : '';
-    // Demo box — apply actual class for animations; interactive label for transitions
+    // Demo box — every card type gets a visual preview
     let demoHtml = '';
-    if (item._cat === 'animation') {
+    if (item._cat === 'effect-lib') {
+      // Library demo: show a looping representative animation
+      if (item.id === 'aos') {
+        demoHtml = `<div class="effect-demo"><div class="effect-demo-box effect-lib-aos">AOS</div></div>`;
+      } else if (item.id === 'animate-css') {
+        demoHtml = `<div class="effect-demo"><div class="effect-demo-box effect-lib-animate-css">Animate</div></div>`;
+      }
+    } else if (item._cat === 'animation') {
       demoHtml = `<div class="effect-demo"><div class="effect-demo-box ${item.id}"></div></div>`;
     } else if (item._cat === 'transition') {
       const label = item.id.includes('hover') ? 'Hover' : 'Click';
