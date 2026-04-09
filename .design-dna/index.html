@@ -425,7 +425,7 @@
 
   /* ── Asset Gallery (Icons / Elements / Snippets / Effects) ── */
   .asset-gallery {
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
     padding-top: 24px;
   }
   .asset-card {
@@ -555,6 +555,48 @@
   .icon-count {
     font-size: 12px; color: var(--text-muted); font-weight: 400;
   }
+
+  /* Icon preview grid */
+  .icon-preview-grid {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    padding: 16px; background: #FAFAFA;
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    justify-content: center;
+  }
+  .icon-sample {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; color: var(--text);
+  }
+  .icon-sample svg { display: block; }
+
+  /* Copy Path button */
+  .copy-path-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; font-weight: 500; color: var(--text-muted);
+    background: transparent; border: 1px solid var(--border);
+    border-radius: var(--radius-pill); padding: 3px 10px;
+    cursor: pointer; font-family: var(--font-body);
+    transition: all 0.15s; white-space: nowrap;
+  }
+  .copy-path-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .copy-path-btn.copied { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Texture live preview */
+  .texture-live-preview { position: relative; }
+
+  /* Snippet preview max-height + fade */
+  .snippet-preview {
+    max-height: 280px; overflow: hidden; position: relative;
+  }
+  .snippet-preview::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 40px; background: linear-gradient(transparent, #1A1A2E);
+    pointer-events: none;
+  }
+
+  /* Effects animation loop overrides */
+  .effect-demo .fade-up { animation: fadeUp 1.5s ease-out infinite alternate !important; }
+  .effect-demo .slide-in-left { animation: slideInLeft 1.5s ease-out infinite alternate !important; }
 
   @media (max-width: 860px) {
     .asset-gallery { padding: 0 20px 40px; }
@@ -1143,8 +1185,9 @@ function renderFontGallery() {
           <div style="margin-top:8px;display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;">${weightChips}${italicLine}</div>
         </div>
         ${monoLine}
-        <div class="font-combo-css" style="padding:8px 24px;font-size:11px;">
-          ${font.family}; <span style="opacity:0.4;margin-left:8px;">${font.source}</span>
+        <div class="font-combo-css" style="padding:8px 24px;font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <span>${font.family}; <span style="opacity:0.4;margin-left:8px;">${font.source}</span></span>
+          <button class="copy-path-btn" onclick="event.stopPropagation(); copyFromStore('${storeCopy('.design-dna/fonts/meta/' + font.name.replace(/\s+/g, '-') + '.json')}', this)" style="flex-shrink:0;">Copy Path</button>
         </div>
       </div>`;
   });
@@ -1168,7 +1211,10 @@ function renderFontGallery() {
           <div style="font-family:${combo.bodyFont};font-size:12px;color:${mutedColor};margin-bottom:12px;">${combo.sample.subtitle}</div>
           <div style="font-family:${combo.bodyFont};font-size:13px;color:${textColor};line-height:1.7;opacity:0.85;">${bodyLines}</div>
         </div>
-        <div class="font-combo-css">${combo.css}</div>
+        <div class="font-combo-css" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <span>${combo.css}</span>
+          <button class="copy-path-btn" onclick="event.stopPropagation(); copyFromStore('${storeCopy('.design-dna/fonts/index.json')}', this)" style="flex-shrink:0;">Copy Path</button>
+        </div>
       </div>`;
   });
 
@@ -1213,6 +1259,7 @@ function renderGallery() {
         <div class="card-body">
           <div class="card-name">${dna.meta.name}</div>
           <div class="tags">${(dna.meta.categories||[]).map(c=>`<span class="tag">${c}</span>`).join('')}</div>
+          ${dna._file ? `<div style="margin-top:8px;"><button class="copy-path-btn" onclick="event.stopPropagation(); copyFromStore('${storeCopy('.design-dna/styles/' + dna._file)}', this)">Copy Path</button></div>` : ''}
         </div>
       </div>`;
   }).join('');
@@ -1467,6 +1514,40 @@ function copyFromStore(id, btn) {
   });
 }
 
+// ── Sample icon SVGs for preview grid ────────────────────────
+const _ICON_SHAPES = [
+  // home
+  (sw) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+  // search
+  (sw) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+  // heart
+  (sw) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+  // star
+  (sw) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  // user
+  (sw) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/></svg>`,
+  // bell
+  (sw) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`,
+  // settings
+  (sw) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>`,
+  // check-square
+  (sw) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg>`,
+];
+
+const SAMPLE_ICONS = {
+  lucide: _ICON_SHAPES.map(fn => fn('2')),
+  tabler: _ICON_SHAPES.map(fn => fn('1.5')),
+  heroicons: _ICON_SHAPES.map(fn => fn('1.5')),
+  phosphor: _ICON_SHAPES.map((fn, i) => {
+    // Every other icon gets a subtle duotone fill to show Phosphor's fill variant style
+    const base = fn('1.5');
+    if (i % 2 === 1) {
+      return base.replace('fill="none"', 'fill="currentColor" fill-opacity="0.12"');
+    }
+    return base;
+  }),
+};
+
 // ── Icons Gallery ─────────────────────────────────────────────
 function renderIconsGallery() {
   const container = document.getElementById('iconsGallery');
@@ -1484,12 +1565,18 @@ function renderIconsGallery() {
     const bestFor = (lib.bestFor || []).map(t => `<span class="asset-tag">${t}</span>`).join('');
     const usageCode = lib.usage ? `<div class="asset-code">${escHtml(lib.usage)}</div>` : '';
     const styleBadge = lib.style ? `<span class="asset-tag">${lib.style}</span>` : '';
+    const sampleIcons = SAMPLE_ICONS[lib.id] || [];
+    const iconPreview = sampleIcons.length
+      ? `<div class="icon-preview-grid">${sampleIcons.map(svg => `<span class="icon-sample">${svg}</span>`).join('')}</div>`
+      : '';
+    const copyPathBtn = `<button class="copy-path-btn" onclick="event.stopPropagation(); copyFromStore('${storeCopy('.design-dna/icons/index.json')}', this)">Copy Path</button>`;
     return `<div class="asset-card">
       <div class="asset-card-header">
         <h3>${escHtml(lib.name || lib.id)}</h3>
         <span class="cat-badge library">Library</span>
       </div>
       <div class="asset-card-body">
+        ${iconPreview}
         <div class="asset-meta-row">
           ${styleBadge}
           ${lib.count ? `<span class="icon-count">${lib.count} icons</span>` : ''}
@@ -1497,7 +1584,7 @@ function renderIconsGallery() {
         ${bestFor ? `<div class="best-for-row"><span class="asset-meta-label">Best for:</span>${bestFor}</div>` : ''}
         ${usageCode}
       </div>
-      <div class="asset-card-footer">${cdnHtml}${homeLink}</div>
+      <div class="asset-card-footer">${cdnHtml}${homeLink}${copyPathBtn}</div>
     </div>`;
   }).join('');
 }
@@ -1515,12 +1602,25 @@ function renderElementsGallery() {
   if (!items.length) { container.innerHTML = '<p style="padding:40px;color:var(--text-muted);text-align:center;">No element data loaded.</p>'; return; }
   container.innerHTML = items.map(item => {
     const styleTags = (item.style || []).map(t => `<span class="asset-tag">${t}</span>`).join('');
-    const previewHtml = item.code
-      ? `<div class="asset-preview">${item.code}</div>`
-      : '';
+    let previewHtml = '';
+    if (item.code) {
+      if (item._cat === 'pattern') {
+        // Tile the SVG as a CSS background-image pattern
+        previewHtml = `<div class="asset-preview" style="background-image: url('data:image/svg+xml,${encodeURIComponent(item.code)}'); background-repeat: repeat; min-height: 80px; padding: 0;"></div>`;
+      } else if (item._cat === 'texture') {
+        // Extract class name from CSS code (e.g. ".texture-noise { ... }" → "texture-noise")
+        const classMatch = item.code.match(/\.([\w-]+)\s*\{/);
+        const className = classMatch ? classMatch[1] : '';
+        const bgColor = item.id && item.id.includes('noise') ? '#d4cfc8' : '#f5f0e8';
+        previewHtml = `<style>${item.code}</style><div class="asset-preview texture-live-preview ${className}" style="min-height:100px; background: ${bgColor}; padding: 0;"></div>`;
+      } else {
+        previewHtml = `<div class="asset-preview">${item.code}</div>`;
+      }
+    }
     const copyCodeBtn = item.code
       ? `<button class="copy-btn" onclick="copyFromStore('${storeCopy(item.code)}', this)">Copy Code</button>`
       : '';
+    const copyPathBtn = `<button class="copy-path-btn" onclick="event.stopPropagation(); copyFromStore('${storeCopy('.design-dna/elements/index.json')}', this)">Copy Path</button>`;
     return `<div class="asset-card">
       <div class="asset-card-header">
         <h3>${escHtml(item.name || item.id)}</h3>
@@ -1531,7 +1631,7 @@ function renderElementsGallery() {
         ${item.description ? `<p class="asset-desc">${escHtml(item.description)}</p>` : ''}
         ${styleTags ? `<div class="asset-meta-row">${styleTags}</div>` : ''}
       </div>
-      ${copyCodeBtn ? `<div class="asset-card-footer">${copyCodeBtn}</div>` : ''}
+      <div class="asset-card-footer">${copyCodeBtn ? copyCodeBtn : ''}${copyPathBtn}</div>
     </div>`;
   }).join('');
 }
@@ -1550,6 +1650,8 @@ function renderSnippetsGallery() {
     const copyBtn = sn.code
       ? `<button class="copy-btn" onclick="copyFromStore('${storeCopy(sn.code)}', this)">Copy Source</button>`
       : '';
+    const snippetPath = sn.file ? '.design-dna/snippets/' + sn.file : '.design-dna/snippets/index.json';
+    const copyPathBtn = `<button class="copy-path-btn" onclick="event.stopPropagation(); copyFromStore('${storeCopy(snippetPath)}', this)">Copy Path</button>`;
     return `<div class="asset-card">
       <div class="asset-card-header">
         <h3>${escHtml(sn.name || sn.id)}</h3>
@@ -1560,7 +1662,7 @@ function renderSnippetsGallery() {
         ${previewHtml}
         ${tagChips ? `<div class="asset-meta-row">${tagChips}</div>` : ''}
       </div>
-      ${copyBtn ? `<div class="asset-card-footer">${copyBtn}</div>` : ''}
+      <div class="asset-card-footer">${copyBtn}${copyPathBtn}</div>
     </div>`;
   }).join('');
 }
@@ -1576,7 +1678,7 @@ function renderEffectsGallery() {
     ...(d.transitions || []).map(x => ({...x, _cat: 'transition'})),
   ];
   if (!items.length) { container.innerHTML = '<p style="padding:40px;color:var(--text-muted);text-align:center;">No effects data loaded.</p>'; return; }
-  container.innerHTML = items.map(item => {
+  const cardsHtml = items.map(item => {
     const catLabel = item._cat === 'effect-lib' ? 'Library' : item._cat.charAt(0).toUpperCase() + item._cat.slice(1);
     const bestFor = (item.bestFor || []).map(t => `<span class="asset-tag">${t}</span>`).join('');
     // CDN line for libraries
@@ -1589,10 +1691,15 @@ function renderEffectsGallery() {
       ? `<div class="asset-code">${escHtml(item.code)}</div>
          <button class="copy-btn" onclick="copyFromStore('${storeCopy(item.code)}', this)">Copy CSS</button>`
       : '';
-    // Demo box
-    const demoHtml = item._cat !== 'effect-lib'
-      ? `<div class="effect-demo"><div class="effect-demo-box" style="${item._cat==='animation'?'animation:'+item.id+' '+(item.duration||'1s')+' infinite alternate':''}"></div></div>`
-      : '';
+    // Demo box — apply actual class for animations; interactive label for transitions
+    let demoHtml = '';
+    if (item._cat === 'animation') {
+      demoHtml = `<div class="effect-demo"><div class="effect-demo-box ${item.id}"></div></div>`;
+    } else if (item._cat === 'transition') {
+      const label = item.id.includes('hover') ? 'Hover' : 'Click';
+      demoHtml = `<div class="effect-demo"><div class="effect-demo-box ${item.id}" style="cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:500;">${label}</div></div>`;
+    }
+    const copyPathBtn = `<button class="copy-path-btn" onclick="event.stopPropagation(); copyFromStore('${storeCopy('.design-dna/effects/index.json')}', this)">Copy Path</button>`;
     const usageHtml = item.usage ? `<p class="asset-desc">${escHtml(item.usage)}</p>` : '';
     const descHtml  = item.description ? `<p class="asset-desc">${escHtml(item.description)}</p>` : '';
     return `<div class="asset-card">
@@ -1606,9 +1713,12 @@ function renderEffectsGallery() {
         ${bestFor ? `<div class="best-for-row">${bestFor}</div>` : ''}
         ${codeHtml ? `<div>${codeHtml}</div>` : ''}
       </div>
-      ${cdnHtml ? `<div class="asset-card-footer">${cdnHtml}</div>` : ''}
+      <div class="asset-card-footer">${cdnHtml}${copyPathBtn}</div>
     </div>`;
   }).join('');
+  // Inject all animation/transition CSS so @keyframes are available
+  const allCss = items.filter(i => i.code).map(i => i.code).join('\n');
+  container.innerHTML = `<style>${allCss}</style>` + cardsHtml;
 }
 
 // ── HTML escape helper ────────────────────────────────────────
