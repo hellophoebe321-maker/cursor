@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design DNA Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Typewriter fonts for font gallery preview -->
+<style>
+  @font-face { font-family: 'LXGW WenKai Mono'; src: url('./fonts/ttf/LXGWWenKaiMono-Regular.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'LXGW WenKai Mono'; src: url('./fonts/ttf/LXGWWenKaiMono-Medium.ttf') format('truetype'); font-weight: 500; }
+  @font-face { font-family: 'LXGW WenKai Mono'; src: url('./fonts/ttf/LXGWWenKaiMono-Light.ttf') format('truetype'); font-weight: 300; }
+  @font-face { font-family: 'Courier Prime'; src: url('./fonts/ttf/CourierPrime-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+  @font-face { font-family: 'Courier Prime'; src: url('./fonts/ttf/CourierPrime-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; }
+  @font-face { font-family: 'Courier Prime'; src: url('./fonts/ttf/CourierPrime-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+  @font-face { font-family: 'Courier Prime'; src: url('./fonts/ttf/CourierPrime-BoldItalic.ttf') format('truetype'); font-weight: 700; font-style: italic; }
+  /* New Chinese fonts */
+  @font-face { font-family: 'SmileySans'; src: url('./fonts/ttf/SmileySans-Oblique.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'LXGW WenKai'; src: url('./fonts/ttf/LXGWWenKai-Regular.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'Noto Serif SC'; src: url('./fonts/ttf/NotoSerifSC-Variable.ttf') format('truetype'); font-weight: 100 900; }
+  @font-face { font-family: 'ZCOOL QingKe HuangYou'; src: url('./fonts/ttf/ZCOOLQingKeHuangYou-Regular.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'ZCOOL XiaoWei'; src: url('./fonts/ttf/ZCOOLXiaoWei-Regular.ttf') format('truetype'); font-weight: 400; }
+  /* New English pairing fonts */
+  @font-face { font-family: 'EB Garamond'; src: url('./fonts/ttf/EBGaramond-Variable.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+  @font-face { font-family: 'EB Garamond'; src: url('./fonts/ttf/EBGaramond-Italic-Variable.ttf') format('truetype'); font-weight: 100 900; font-style: italic; }
+  @font-face { font-family: 'Space Grotesk'; src: url('./fonts/ttf/SpaceGrotesk-Variable.ttf') format('truetype'); font-weight: 100 900; }
+  @font-face { font-family: 'Playfair Display'; src: url('./fonts/ttf/PlayfairDisplay-Variable.ttf') format('truetype'); font-weight: 100 900; }
+</style>
+<style>
+  :root {
+    --bg: #F3F4F6;
+    --surface: #FFFFFF;
+    --surface-hover: rgba(45,106,79,0.04);
+    --border: #E5E7EB;
+    --border-style: 1px solid #E5E7EB;
+    --text: #1A1A2E;
+    --text-secondary: #6B7280;
+    --text-muted: #9CA3AF;
+    --accent: #2D6A4F;
+    --accent-dim: rgba(45,106,79,0.06);
+    --sage: #D4E8D0;
+    --radius: 12px;
+    --radius-sm: 6px;
+    --radius-pill: 9999px;
+    --font-heading: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+    --font-body: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+    --shadow-low: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-med: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Sage gradient wash ── */
+  body::before {
+    content: '';
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 420px;
+    background: linear-gradient(180deg, rgba(212,232,208,0.35) 0%, rgba(232,240,230,0.18) 50%, transparent 100%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ── Header ── */
+  .header {
+    position: sticky; top: 0; z-index: 50;
+    padding: 20px 64px 0;
+    max-width: 1400px;
+    margin: 0 auto;
+    background: var(--bg);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  .header h1 {
+    font-family: var(--font-heading);
+    font-size: 28px; font-weight: 600; letter-spacing: -0.01em;
+    line-height: 1.25; color: var(--text);
+  }
+  .header p {
+    color: var(--text-secondary); font-size: 14px; margin-top: 8px;
+    font-weight: 400; line-height: 1.5;
+  }
+  .header .count {
+    display: inline-block; background: var(--accent-dim); color: var(--accent);
+    font-size: 12px; font-weight: 500; padding: 2px 10px;
+    margin-left: 12px; vertical-align: middle;
+    font-family: var(--font-body); border-radius: var(--radius-pill);
+  }
+
+  /* ── Gallery grid ── */
+  .gallery {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 16px; padding: 0 64px 80px; max-width: 1400px; margin: 0 auto;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden; cursor: pointer;
+    box-shadow: var(--shadow-low);
+    transition: box-shadow 0.25s cubic-bezier(0.4,0,0.2,1), transform 0.25s cubic-bezier(0.4,0,0.2,1);
+  }
+  .card:hover { box-shadow: var(--shadow-med); transform: translateY(-2px); }
+
+  /* ── Mini UI Preview in card ── */
+  .mini-preview {
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .mini-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: 500;
+  }
+  .mini-nav-links { display: flex; gap: 10px; font-size: 10px; opacity: 0.7; }
+  .mini-card-row { display: flex; gap: 8px; }
+  .mini-card {
+    flex: 1; padding: 10px; border-radius: 6px; font-size: 10px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .mini-card .num { font-size: 18px; font-weight: 600; }
+  .mini-card .lbl { opacity: 0.6; font-size: 9px; }
+  .mini-btn {
+    display: inline-block; padding: 5px 14px; font-size: 10px; font-weight: 500;
+    border: none; cursor: default; text-align: center; border-radius: 6px;
+  }
+  .mini-btn-row { display: flex; gap: 6px; align-items: center; }
+  .mini-table {
+    width: 100%; font-size: 9px; border-collapse: collapse;
+  }
+  .mini-table th, .mini-table td {
+    padding: 4px 6px; text-align: left;
+  }
+  .mini-table th { opacity: 0.5; font-weight: 400; }
+  .mini-badge {
+    display: inline-block; padding: 1px 6px; border-radius: var(--radius-pill);
+    font-size: 8px; font-weight: 500;
+  }
+
+  .card-body {
+    padding: 16px 20px 20px;
+    border-top: 1px solid var(--border);
+  }
+  .card-name {
+    font-family: var(--font-body);
+    font-size: 14px; font-weight: 600; margin-bottom: 8px;
+    letter-spacing: 0; color: var(--text);
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0; }
+  .tag {
+    font-size: 11px; padding: 2px 8px; border-radius: var(--radius-pill);
+    border: 1px solid var(--border); color: var(--text-secondary);
+    font-weight: 400; background: var(--bg);
+  }
+  .tag::after { content: none; }
+  .tag:last-child::after { content: none; }
+
+  /* ── Detail Page ── */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(243,244,246,0.85);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    z-index: 100; display: none; overflow-y: auto;
+  }
+  .overlay.active { display: block; }
+  .overlay-inner {
+    max-width: 960px; margin: 0 auto; padding: 48px 40px 80px;
+    background: var(--surface); min-height: 100vh;
+    border-left: 1px solid var(--border); border-right: 1px solid var(--border);
+    box-shadow: var(--shadow-med);
+  }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 13px;
+    color: var(--text-secondary); background: none; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); cursor: pointer;
+    padding: 6px 14px; margin-bottom: 40px; font-weight: 500;
+    font-family: var(--font-body);
+    transition: all 0.15s;
+  }
+  .back-btn:hover { background: var(--surface-hover); color: var(--accent); }
+  .detail-header { margin-bottom: 48px; }
+  .detail-header h2 {
+    font-family: var(--font-heading);
+    font-size: 28px; font-weight: 600; margin-bottom: 12px;
+    letter-spacing: -0.01em; line-height: 1.25; color: var(--text);
+  }
+  .detail-header .desc {
+    font-size: 14px; color: var(--text-secondary); line-height: 1.5; max-width: 720px;
+    font-weight: 400;
+  }
+  .detail-header .meta-row {
+    margin-top: 16px; font-size: 12px; color: var(--text-muted);
+    display: flex; gap: 24px;
+    padding-top: 16px; border-top: 1px solid var(--border);
+  }
+
+  /* Full preview area */
+  .full-preview {
+    border-radius: var(--radius); overflow: hidden; margin-bottom: 48px;
+    border: 1px solid var(--border); box-shadow: var(--shadow-low);
+  }
+  .fp-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px; font-size: 13px; font-weight: 600;
+  }
+  .fp-nav-links { display: flex; gap: 16px; font-size: 12px; opacity: 0.5; }
+  .fp-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .fp-cards { display: flex; gap: 12px; }
+  .fp-card {
+    flex: 1; padding: 16px; border-radius: 12px; font-size: 12px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .fp-card .num { font-size: 24px; font-weight: 600; }
+  .fp-card .lbl { opacity: 0.5; font-size: 11px; }
+  .fp-btn {
+    display: inline-block; padding: 8px 20px; font-size: 13px; font-weight: 500;
+    border: none; cursor: default; border-radius: 8px;
+  }
+  .fp-btn-ghost {
+    display: inline-block; padding: 8px 20px; font-size: 13px; font-weight: 400;
+    background: transparent; cursor: default; border-radius: 8px;
+  }
+  .fp-btn-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .fp-table { width: 100%; font-size: 12px; border-collapse: collapse; }
+  .fp-table th, .fp-table td { padding: 8px 12px; text-align: left; }
+  .fp-table th { opacity: 0.5; font-weight: 400; font-size: 11px; }
+  .fp-badge {
+    display: inline-block; padding: 2px 8px; border-radius: var(--radius-pill);
+    font-size: 10px; font-weight: 500;
+  }
+  .fp-heading { font-size: 20px; font-weight: 600; }
+  .fp-body-text { font-size: 13px; opacity: 0.6; line-height: 1.5; }
+  .fp-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fp-chip {
+    padding: 4px 12px; font-size: 11px; font-weight: 400; border-radius: var(--radius-pill);
+  }
+
+  .detail-colors { margin-bottom: 48px; }
+  .detail-colors h3 {
+    font-size: 13px; font-weight: 600; color: var(--text-secondary);
+    text-transform: none; letter-spacing: 0; margin-bottom: 16px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .color-grid { display: flex; gap: 12px; flex-wrap: wrap; }
+  .color-swatch { width: 72px; text-align: center; }
+  .color-swatch .swatch { width: 72px; height: 48px; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 4px; }
+  .color-swatch .hex { font-size: 10px; font-family: 'SF Mono', 'JetBrains Mono', monospace; color: var(--text-muted); }
+  .color-swatch .label { font-size: 9px; color: var(--text-muted); margin-top: 1px; }
+
+  .section-block {
+    background: transparent; border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0; padding: 28px 0; margin-bottom: 0;
+  }
+  .section-block h3 {
+    font-family: var(--font-body);
+    font-size: 14px; font-weight: 600; margin-bottom: 20px; color: var(--text);
+    letter-spacing: 0;
+  }
+  .section-block h4 {
+    font-size: 12px; font-weight: 500; color: var(--text-muted);
+    text-transform: none; letter-spacing: 0;
+    margin: 20px 0 8px;
+  }
+  .section-block h4:first-child { margin-top: 0; }
+  .kv-table { display: grid; grid-template-columns: 130px 1fr; gap: 6px 20px; font-size: 13px; }
+  .kv-table dt { color: var(--text-muted); font-weight: 400; }
+  .kv-table dd { color: var(--text-secondary); }
+  .type-preview { display: flex; flex-direction: column; gap: 8px; }
+  .type-row { display: flex; align-items: baseline; gap: 14px; }
+  .type-label { font-size: 10px; color: var(--text-muted); width: 76px; flex-shrink: 0; text-align: right; }
+  .component-chips { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--text-secondary); line-height: 1.4; }
+  .effect-tag {
+    display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: var(--radius-pill); margin: 2px 4px 2px 0;
+    border: 1px solid var(--border);
+  }
+  .effect-on { color: var(--accent); font-weight: 500; background: var(--accent-dim); border-color: rgba(45,106,79,0.2); }
+  .effect-off { color: var(--text-muted); font-weight: 400; background: transparent; }
+
+  .filter-bar-sticky {
+    position: sticky; top: 0; z-index: 49;
+    background: var(--bg);
+    padding: 0 64px; max-width: 1400px; margin: 0 auto;
+  }
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0 10px;
+  }
+  .filter-chip {
+    font-size: 13px; padding: 6px 16px; border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    cursor: pointer; transition: all 0.15s;
+    background: var(--surface);
+    font-family: var(--font-body); font-weight: 400;
+  }
+  .filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-chip.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); font-weight: 500; }
+
+  /* ── Links ── */
+  a {
+    color: var(--accent); text-decoration: none;
+    transition: color 0.15s;
+  }
+  a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ── Section Tabs ── */
+  .header::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 1px; background: var(--border);
+  }
+  .section-tabs {
+    display: flex; gap: 0; margin-top: 12px;
+  }
+  .section-tab {
+    padding: 10px 24px; font-size: 14px; font-weight: 500;
+    color: var(--text-muted); cursor: pointer;
+    border: none; background: none; font-family: var(--font-body);
+    position: relative; transition: color 0.15s;
+  }
+  .section-tab:hover { color: var(--text-secondary); }
+  .section-tab.active { color: var(--accent); font-weight: 600; }
+  .section-tab.active::after {
+    content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
+    height: 2px; background: var(--accent); border-radius: 1px;
+  }
+  .section-tab .tab-count {
+    font-size: 11px; color: var(--text-muted); margin-left: 6px;
+    font-weight: 400;
+  }
+
+  /* ── Font Gallery ── */
+  .font-gallery {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 20px; padding: 20px 64px 80px; max-width: 1400px; margin: 0 auto;
+  }
+  .font-sub-grid { display: contents; }
+  .font-sub-hidden { display: none !important; }
+  .font-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow-low);
+    transition: box-shadow 0.25s cubic-bezier(0.4,0,0.2,1);
+  }
+  .font-card:hover { box-shadow: var(--shadow-med); }
+  .font-card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px; border-bottom: 1px solid var(--border);
+  }
+  .font-card-header h3 {
+    font-size: 16px; font-weight: 600; color: var(--text);
+    font-family: var(--font-heading);
+  }
+  .font-card-header .font-meta {
+    font-size: 12px; color: var(--text-muted);
+    display: flex; gap: 12px; align-items: center;
+  }
+  .font-card-header .font-lang {
+    font-size: 11px; padding: 2px 10px; border-radius: var(--radius-pill);
+    background: var(--accent-dim); color: var(--accent); font-weight: 500;
+  }
+  .font-preview-area {
+    padding: 20px 24px;
+  }
+  .font-preview-row {
+    margin-bottom: 20px;
+  }
+  .font-preview-row:last-child { margin-bottom: 0; }
+  .font-preview-label {
+    font-size: 10px; color: var(--text-muted); margin-bottom: 6px;
+    font-family: var(--font-body); text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .font-preview-text {
+    line-height: 1.5; color: var(--text);
+  }
+  .font-combo-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow-low);
+    transition: box-shadow 0.25s cubic-bezier(0.4,0,0.2,1);
+  }
+  .font-combo-card:hover { box-shadow: var(--shadow-med); }
+  .font-combo-header {
+    padding: 20px 24px; border-bottom: 1px solid var(--border);
+  }
+  .font-combo-header h3 { font-size: 16px; font-weight: 600; color: var(--text); }
+  .font-combo-header p { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .font-combo-preview {
+    padding: 24px 24px; background: #FAFAFA;
+  }
+  .font-combo-preview.dark-preview {
+    background: #1A1A2E; color: #EAECEF;
+  }
+  .font-combo-css {
+    padding: 16px 24px; border-top: 1px solid var(--border);
+    font-family: 'SF Mono', 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--text-muted); background: var(--bg);
+  }
+  .font-weight-row {
+    display: flex; gap: 32px; flex-wrap: wrap; margin-top: 8px;
+  }
+  .font-weight-sample {
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .font-weight-sample .weight-label {
+    font-size: 10px; color: var(--text-muted); font-family: var(--font-body);
+  }
+
+  @media (max-width: 860px) {
+    .gallery { grid-template-columns: 1fr; padding: 0 20px 40px; gap: 16px; }
+    .font-gallery { padding: 0 20px 40px; grid-template-columns: 1fr; }
+    .header { padding: 32px 20px 24px; }
+    .header h1 { font-size: 22px; }
+    .overlay-inner { padding: 24px 16px 40px; }
+    .fp-cards { flex-direction: column; }
+    .fp-card { border-right: none; }
+  }
+
+  /* ── Asset Gallery (Icons / Elements / Snippets / Effects) ── */
+  .asset-gallery {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    padding-top: 24px;
+  }
+  .asset-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-low);
+    transition: box-shadow 0.25s cubic-bezier(0.4,0,0.2,1);
+    display: flex; flex-direction: column;
+  }
+  .asset-card:hover { box-shadow: var(--shadow-med); }
+  .asset-card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px; border-bottom: 1px solid var(--border);
+    gap: 10px;
+  }
+  .asset-card-header h3 {
+    font-size: 15px; font-weight: 600; color: var(--text);
+    font-family: var(--font-heading); margin: 0; flex: 1; min-width: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .asset-card-body { padding: 16px 20px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+  .asset-card-footer { padding: 12px 20px; border-top: 1px solid var(--border); display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Category badge */
+  .cat-badge {
+    display: inline-flex; align-items: center;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    padding: 2px 9px; border-radius: var(--radius-pill);
+    flex-shrink: 0;
+  }
+  .cat-badge.icons   { background: rgba(45,106,79,0.10); color: #2D6A4F; }
+  .cat-badge.library { background: rgba(45,106,79,0.10); color: #2D6A4F; }
+  .cat-badge.divider { background: rgba(99,102,241,0.10); color: #6366f1; }
+  .cat-badge.pattern { background: rgba(245,158,11,0.10); color: #d97706; }
+  .cat-badge.texture { background: rgba(239,68,68,0.10);  color: #dc2626; }
+  .cat-badge.snippet { background: rgba(16,185,129,0.10); color: #059669; }
+  .cat-badge.animation  { background: rgba(139,92,246,0.10); color: #7c3aed; }
+  .cat-badge.transition { background: rgba(236,72,153,0.10); color: #db2777; }
+  .cat-badge.effect-lib { background: rgba(45,106,79,0.10); color: #2D6A4F; }
+
+  /* Tag chips */
+  .asset-tag {
+    display: inline-block; font-size: 11px; color: var(--text-secondary);
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius-pill); padding: 2px 9px;
+  }
+
+  /* Code block */
+  .asset-code {
+    background: #f8f9fa; border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-family: 'Menlo', 'SF Mono', 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--text-secondary);
+    line-height: 1.6;
+    max-height: 140px; overflow-y: auto;
+    white-space: pre-wrap; word-break: break-all;
+  }
+
+  /* Copy button */
+  .copy-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 500; color: var(--accent);
+    background: var(--accent-dim); border: none; border-radius: var(--radius-pill);
+    padding: 4px 12px; cursor: pointer; font-family: var(--font-body);
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .copy-btn:hover { background: var(--sage); color: var(--accent); }
+  .copy-btn.copied { background: var(--accent); color: #fff; }
+
+  /* Link button */
+  .link-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 500; color: var(--text-secondary);
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius-pill); padding: 4px 12px;
+    text-decoration: none; transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .link-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* Description text */
+  .asset-desc {
+    font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin: 0;
+  }
+  .asset-meta-row {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .asset-meta-label { font-size: 11px; color: var(--text-muted); }
+  .asset-meta-value { font-size: 11px; color: var(--text-secondary); font-weight: 500; }
+
+  /* Preview area for elements / snippets */
+  .asset-preview {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: #FAFAFA; padding: 16px; min-height: 60px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .asset-preview svg { max-width: 100%; height: auto; }
+
+  /* Snippet preview — dark neutral */
+  .snippet-preview {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: #1A1A2E; padding: 12px; min-height: 64px;
+    overflow: hidden; position: relative;
+  }
+  .snippet-preview * { box-sizing: border-box; }
+
+  /* Animation demo box */
+  .effect-demo {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: #FAFAFA; padding: 16px; min-height: 64px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .effect-demo-box {
+    width: 48px; height: 48px; border-radius: 8px;
+    background: var(--accent); opacity: 0.7;
+  }
+
+  /* Best-for tags row */
+  .best-for-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+  /* Icon count badge */
+  .icon-count {
+    font-size: 12px; color: var(--text-muted); font-weight: 400;
+  }
+
+  @media (max-width: 860px) {
+    .asset-gallery { padding: 0 20px 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Design DNA <span class="count" id="count"></span></h1>
+  <p>A calm collection of visual identities, extracted and organized.</p>
+  <div class="section-tabs">
+    <button class="section-tab active" onclick="switchSection('web')" id="tabWeb">Web Design <span class="tab-count" id="webCount"></span></button>
+    <button class="section-tab" onclick="switchSection('fonts')" id="tabFonts">Font Styles <span class="tab-count" id="fontCount"></span></button>
+    <button class="section-tab" onclick="switchSection('icons')" id="tabIcons">Icons <span class="tab-count" id="iconsCount"></span></button>
+    <button class="section-tab" onclick="switchSection('elements')" id="tabElements">Elements <span class="tab-count" id="elementsCount"></span></button>
+    <button class="section-tab" onclick="switchSection('snippets')" id="tabSnippets">Snippets <span class="tab-count" id="snippetsCount"></span></button>
+    <button class="section-tab" onclick="switchSection('effects')" id="tabEffects">Effects <span class="tab-count" id="effectsCount"></span></button>
+  </div>
+  <div class="section-tabs" id="fontSubTabs" style="display:none;padding-left:8px;">
+    <button class="section-tab active" onclick="switchFontTab('individual')" id="tabFontIndividual" style="font-size:13px;padding:8px 16px;">Individual Fonts</button>
+    <button class="section-tab" onclick="switchFontTab('combos')" id="tabFontCombos" style="font-size:13px;padding:8px 16px;">Recommended Combos</button>
+  </div>
+</div>
+
+<!-- Web Design Section -->
+<div id="sectionWeb">
+  <div class="filter-bar-sticky" id="filterBarWrap">
+    <div class="filter-bar" id="filterBar"></div>
+  </div>
+  <div class="gallery" id="gallery"></div>
+</div>
+
+<!-- Font Styles Section -->
+<div id="sectionFonts" style="display:none;">
+  <div class="font-gallery" id="fontGallery">
+    <div id="fontIndividual" class="font-sub-grid"></div>
+    <div id="fontCombos" class="font-sub-grid font-sub-hidden"></div>
+  </div>
+</div>
+<!-- Icons Section -->
+<div id="sectionIcons" style="display:none;">
+  <div class="gallery asset-gallery" id="iconsGallery"></div>
+</div>
+
+<!-- Elements Section -->
+<div id="sectionElements" style="display:none;">
+  <div class="gallery asset-gallery" id="elementsGallery"></div>
+</div>
+
+<!-- Snippets Section -->
+<div id="sectionSnippets" style="display:none;">
+  <div class="gallery asset-gallery" id="snippetsGallery"></div>
+</div>
+
+<!-- Effects Section -->
+<div id="sectionEffects" style="display:none;">
+  <div class="gallery asset-gallery" id="effectsGallery"></div>
+</div>
+
+<div class="overlay" id="overlay"><div class="overlay-inner" id="detail"></div></div>
+
+<script src="styles/dna-data.js"></script>
+<script src="fonts/font-data.js"></script>
+<script src="icons/icons-data.js"></script>
+<script src="elements/elements-data.js"></script>
+<script src="snippets/snippets-data.js"></script>
+<script src="effects/effects-data.js"></script>
+<script>
+let allDNA = [];
+let activeFilter = null;
+let activeSection = 'web';
+
+const FONT_DATA = (typeof FONT_INLINE_DATA !== 'undefined') ? FONT_INLINE_DATA : [];
+const FONT_COMBOS = (typeof FONT_INLINE_COMBOS !== 'undefined') ? FONT_INLINE_COMBOS : [];
+
+function loadAll() {
+  if (typeof DNA_INLINE_DATA !== 'undefined') allDNA = DNA_INLINE_DATA;
+  document.getElementById('webCount').textContent = allDNA.length;
+  document.getElementById('fontCount').textContent = FONT_DATA.length + ' + ' + FONT_COMBOS.length;
+  const iData  = typeof ICONS_DATA    !== 'undefined' ? ICONS_DATA    : {};
+  const eData  = typeof ELEMENTS_DATA !== 'undefined' ? ELEMENTS_DATA : {};
+  const sData  = typeof SNIPPETS_DATA !== 'undefined' ? SNIPPETS_DATA : {};
+  const efData = typeof EFFECTS_DATA  !== 'undefined' ? EFFECTS_DATA  : {};
+  document.getElementById('iconsCount').textContent    = (iData.libraries||[]).length;
+  document.getElementById('elementsCount').textContent = (eData.dividers||[]).length + (eData.patterns||[]).length + (eData.textures||[]).length;
+  document.getElementById('snippetsCount').textContent = (sData.snippets||[]).length;
+  document.getElementById('effectsCount').textContent  = (efData.libraries||[]).length + (efData.animations||[]).length + (efData.transitions||[]).length;
+  updateCount();
+  renderFilterBar();
+  renderGallery();
+  renderFontGallery();
+  renderIconsGallery();
+  renderElementsGallery();
+  renderSnippetsGallery();
+  renderEffectsGallery();
+}
+
+function updateCount() {
+  const countEl = document.getElementById('count');
+  if (activeSection === 'web') {
+    const filtered = activeFilter ? allDNA.filter(d => (d.meta.categories||[]).includes(activeFilter)) : allDNA;
+    countEl.textContent = filtered.length + (activeFilter ? ' / ' + allDNA.length : '') + ' styles';
+  } else if (activeSection === 'fonts') {
+    countEl.textContent = FONT_DATA.length + ' fonts · ' + FONT_COMBOS.length + ' combos';
+  } else if (activeSection === 'icons') {
+    const d = typeof ICONS_DATA !== 'undefined' ? ICONS_DATA : {};
+    countEl.textContent = (d.libraries||[]).length + ' libraries';
+  } else if (activeSection === 'elements') {
+    const d = typeof ELEMENTS_DATA !== 'undefined' ? ELEMENTS_DATA : {};
+    const total = (d.dividers||[]).length + (d.patterns||[]).length + (d.textures||[]).length;
+    countEl.textContent = total + ' elements';
+  } else if (activeSection === 'snippets') {
+    const d = typeof SNIPPETS_DATA !== 'undefined' ? SNIPPETS_DATA : {};
+    countEl.textContent = (d.snippets||[]).length + ' snippets';
+  } else if (activeSection === 'effects') {
+    const d = typeof EFFECTS_DATA !== 'undefined' ? EFFECTS_DATA : {};
+    const total = (d.libraries||[]).length + (d.animations||[]).length + (d.transitions||[]).length;
+    countEl.textContent = total + ' effects';
+  }
+}
+
+let activeFontTab = 'individual';
+
+function switchSection(section) {
+  activeSection = section;
+  const tabs = ['web', 'fonts', 'icons', 'elements', 'snippets', 'effects'];
+  tabs.forEach(t => {
+    const tabId = 'tab' + t.charAt(0).toUpperCase() + t.slice(1);
+    const sectionId = 'section' + t.charAt(0).toUpperCase() + t.slice(1);
+    const tabEl = document.getElementById(tabId);
+    const sectionEl = document.getElementById(sectionId);
+    if (tabEl) tabEl.classList.toggle('active', t === section);
+    if (sectionEl) sectionEl.style.display = t === section ? '' : 'none';
+  });
+  document.getElementById('fontSubTabs').style.display = section === 'fonts' ? '' : 'none';
+  updateCount();
+}
+
+function switchFontTab(tab) {
+  activeFontTab = tab;
+  document.getElementById('tabFontIndividual').classList.toggle('active', tab === 'individual');
+  document.getElementById('tabFontCombos').classList.toggle('active', tab === 'combos');
+  document.getElementById('fontIndividual').classList.toggle('font-sub-hidden', tab !== 'individual');
+  document.getElementById('fontCombos').classList.toggle('font-sub-hidden', tab !== 'combos');
+}
+
+function renderFilterBar() {
+  const counts = {};
+  allDNA.forEach(d => (d.meta.categories||[]).forEach(c => { counts[c] = (counts[c]||0) + 1; }));
+  const sorted = Object.keys(counts).sort((a,b) => counts[b] - counts[a]);
+  document.getElementById('filterBar').innerHTML =
+    `<button class="filter-chip ${!activeFilter?'active':''}" onclick="setFilter(null)">All <span style="opacity:.5;margin-left:4px">${allDNA.length}</span></button>` +
+    sorted.map(c => `<button class="filter-chip ${activeFilter===c?'active':''}" onclick="setFilter('${c}')">${c} <span style="opacity:.5;margin-left:4px">${counts[c]}</span></button>`).join('');
+}
+
+function setFilter(cat) {
+  activeFilter = cat;
+  renderFilterBar();
+  renderGallery();
+}
+
+function tc(hex) {
+  if (!hex || hex.includes('rgba')) return '#fff';
+  const c = hex.replace('#','');
+  const r = parseInt(c.substr(0,2),16), g = parseInt(c.substr(2,2),16), b = parseInt(c.substr(4,2),16);
+  return (r*0.299 + g*0.587 + b*0.114) > 150 ? '#000' : '#fff';
+}
+function mix(hex, amt) {
+  if (!hex || hex.includes('rgba')) return 'rgba(255,255,255,0.1)';
+  const c = hex.replace('#','');
+  const r = parseInt(c.substr(0,2),16), g = parseInt(c.substr(2,2),16), b = parseInt(c.substr(4,2),16);
+  return `rgba(${r},${g},${b},${amt})`;
+}
+
+function miniPreview(cat, t) {
+  const nav = (links) => `<div class="mini-nav" style="background:${t.card};color:${t.tcard};border-bottom:2px solid ${mix(t.tbg,0.15)}">
+    <span style="font-family:${t.hFont};font-size:12px;">Logo</span>
+    <div class="mini-nav-links">${links.map((l,i)=>`<span${i===1?` style="opacity:1;color:${t.pri}"`:``}>${l}</span>`).join('')}</div></div>`;
+
+  const btn = (label, primary) => primary
+    ? `<span class="mini-btn" style="background:${t.pri};color:${t.tpri};border-radius:${t.rad}">${label}</span>`
+    : `<span class="mini-btn" style="background:transparent;color:${t.tbg};border:2px solid ${mix(t.tbg,0.2)};border-radius:${t.rad}">${label}</span>`;
+
+  const badge = (label, color) => `<span class="mini-badge" style="background:${mix(color,0.15)};color:${color}">${label}</span>`;
+
+  const kpiCard = (lbl, num, delta, deltaColor) => `<div class="mini-card" style="background:${t.card};color:${t.tcard};border:2px solid ${mix(t.tbg,0.12)};border-radius:${t.radSm}">
+    <span class="lbl">${lbl}</span><span class="num" style="color:${t.tcard}">${num}</span>
+    <span style="color:${deltaColor};font-size:9px">${delta}</span></div>`;
+
+  switch(cat) {
+    case 'portfolio': case 'creative':
+      if (t.hasScallop && t.featureFill) {
+        // Scalloped frame variant — renders the signature organic border
+        const sf = t.featureFill;
+        const tsf = tc(sf);
+        return nav(['Work','<b>Projects</b>','About']) + `
+          <div style="position:relative;margin:4px 8px 0;flex:1;display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 340 90" style="position:absolute;inset:0;width:100%;height:100%;" preserveAspectRatio="xMidYMid meet">
+              <path d="M16,2 ${Array.from({length:15},(_,i)=>`a10,10 0 0,0 20,0`).join(' ')} l2,8 ${Array.from({length:4},(_,i)=>`a10,10 0 0,0 0,18`).join(' ')} l-2,4 ${Array.from({length:15},(_,i)=>`a10,10 0 0,0 -20,0`).join(' ')} l-2,-4 ${Array.from({length:4},(_,i)=>`a10,10 0 0,0 0,-18`).join(' ')} Z" fill="${sf}" stroke="none"/>
+            </svg>
+            <div style="position:relative;z-index:1;text-align:center;padding:12px 20px;">
+              <div style="font-family:${t.hFont};font-size:14px;font-weight:300;color:${tsf};letter-spacing:-0.8px;line-height:1.2;">clarity, character,<br>and intent.</div>
+            </div>
+          </div>`;
+      }
+      return nav(['Work','<b>Projects</b>','About']) + `
+        <div style="font-family:${t.hFont};font-size:20px;font-weight:700;margin:4px 0 2px;">Selected Works</div>
+        <div style="font-size:10px;opacity:0.5;margin-bottom:6px;">Curated design & development projects</div>
+        <div style="display:flex;gap:8px;">
+          <div style="flex:1;background:${t.card};border:2px solid ${mix(t.tbg,0.12)};border-radius:${t.radSm};padding:10px;">
+            <div style="height:32px;background:${mix(t.pri,0.2)};border-radius:${t.radSm};margin-bottom:6px;"></div>
+            <div style="font-size:10px;font-weight:600;">Brand Identity</div>
+            <div style="font-size:9px;opacity:0.5;">2024 · Visual Design</div>
+          </div>
+          <div style="flex:1;background:${t.card};border:2px solid ${mix(t.tbg,0.12)};border-radius:${t.radSm};padding:10px;">
+            <div style="height:32px;background:${mix(t.pri,0.15)};border-radius:${t.radSm};margin-bottom:6px;"></div>
+            <div style="font-size:10px;font-weight:600;">Web Platform</div>
+            <div style="font-size:9px;opacity:0.5;">2024 · Development</div>
+          </div>
+        </div>`;
+
+    case 'landing-page': case 'corporate':
+      return nav(['Product','<b>Features</b>','Pricing']) + `
+        <div style="text-align:center;padding:8px 0;">
+          <div style="font-family:${t.hFont};font-size:18px;font-weight:700;margin-bottom:4px;">Build faster, ship more</div>
+          <div style="font-size:10px;opacity:0.5;margin-bottom:10px;">The modern platform for ambitious teams</div>
+          <div class="mini-btn-row" style="justify-content:center;">
+            ${btn('Get Started', true)}
+            ${btn('Learn More', false)}
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;justify-content:center;">
+          ${badge('4.9 ★', t.pri)} ${badge('10k+ users', t.succ)} ${badge('99.9% uptime', t.pri)}
+        </div>`;
+
+    case 'editorial':
+      return nav(['Latest','<b>Featured</b>','Topics']) + `
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="flex:1;">
+            <div style="font-size:9px;color:${t.pri};font-weight:600;margin-bottom:3px;">FEATURED</div>
+            <div style="font-family:${t.hFont};font-size:14px;font-weight:700;line-height:1.3;margin-bottom:4px;">The Future of Digital Design Systems</div>
+            <div style="font-size:9px;opacity:0.5;">By Sarah Chen · 5 min read</div>
+          </div>
+          <div style="width:60px;height:60px;background:${mix(t.pri,0.15)};border-radius:${t.radSm};flex-shrink:0;"></div>
+        </div>
+        <div style="height:1px;background:${mix(t.tbg,0.1)};"></div>
+        <div style="display:flex;gap:10px;">
+          <div style="flex:1;font-size:10px;"><div style="font-weight:600;">Design Tokens at Scale</div><div style="opacity:0.5;">Mar 2024 · 3 min</div></div>
+          <div style="flex:1;font-size:10px;"><div style="font-weight:600;">Color Theory for UI</div><div style="opacity:0.5;">Feb 2024 · 4 min</div></div>
+        </div>`;
+
+    case 'e-commerce':
+      return nav(['Shop','<b>New</b>','Sale']) + `
+        <div style="display:flex;gap:8px;">
+          <div style="flex:1;background:${t.card};border:2px solid ${mix(t.tbg,0.12)};border-radius:${t.radSm};padding:8px;text-align:center;">
+            <div style="height:36px;background:${mix(t.pri,0.12)};border-radius:${t.radSm};margin-bottom:6px;"></div>
+            <div style="font-size:10px;font-weight:600;">Classic Tee</div>
+            <div style="font-size:10px;color:${t.pri};font-weight:700;">$29</div>
+          </div>
+          <div style="flex:1;background:${t.card};border:2px solid ${mix(t.tbg,0.12)};border-radius:${t.radSm};padding:8px;text-align:center;">
+            <div style="height:36px;background:${mix(t.pri,0.08)};border-radius:${t.radSm};margin-bottom:6px;"></div>
+            <div style="font-size:10px;font-weight:600;">Zip Hoodie</div>
+            <div style="font-size:10px;color:${t.pri};font-weight:700;">$59</div>
+          </div>
+          <div style="flex:1;background:${t.card};border:2px solid ${mix(t.tbg,0.12)};border-radius:${t.radSm};padding:8px;text-align:center;">
+            <div style="height:36px;background:${mix(t.succ,0.12)};border-radius:${t.radSm};margin-bottom:6px;"></div>
+            <div style="font-size:10px;font-weight:600;">Cap</div>
+            <div style="font-size:10px;color:${t.pri};font-weight:700;">$19</div>
+          </div>
+        </div>
+        <div class="mini-btn-row">${btn('Add to Cart', true)} ${badge('Free shipping', t.succ)}</div>`;
+
+    case 'fintech':
+      return nav(['Markets','<b>Trade</b>','Portfolio']) + `
+        <div class="mini-card-row">
+          ${kpiCard('BTC/USDT', '$67,432', '+2.4%', t.succ)}
+          ${kpiCard('ETH/USDT', '$3,521', '-1.2%', t.err)}
+          <div class="mini-card" style="background:${t.pri};color:${t.tpri};border-radius:${t.radSm}">
+            <span class="lbl" style="opacity:0.7">P&L</span><span class="num">+18.7%</span>
+            <span style="font-size:9px;opacity:0.7">This month</span></div>
+        </div>
+        <div class="mini-btn-row">${btn('Buy', true)} ${btn('Sell', false)} ${badge('Spot', t.pri)} ${badge('Futures', t.warn)}</div>`;
+
+    case 'documentation':
+      return `<div style="display:flex;gap:8px;height:100%;">
+        <div style="width:80px;background:${t.card};border:2px solid ${mix(t.tbg,0.12)};border-radius:${t.radSm};padding:8px;font-size:9px;">
+          <div style="font-weight:600;margin-bottom:6px;color:${t.pri};">Docs</div>
+          <div style="opacity:0.7;margin-bottom:3px;">Getting Started</div>
+          <div style="color:${t.pri};font-weight:600;margin-bottom:3px;">API Reference</div>
+          <div style="opacity:0.7;margin-bottom:3px;">Components</div>
+          <div style="opacity:0.7;">Guides</div>
+        </div>
+        <div style="flex:1;">
+          <div style="font-family:${t.hFont};font-size:14px;font-weight:700;margin-bottom:4px;">API Reference</div>
+          <div style="font-size:9px;opacity:0.5;margin-bottom:8px;">Complete guide to the REST API endpoints</div>
+          <div style="background:${t.card};border:2px solid ${mix(t.tbg,0.12)};border-radius:${t.radSm};padding:6px 8px;font-size:9px;font-family:monospace;opacity:0.7;">GET /api/v1/tokens</div>
+          <div style="background:${t.card};border:2px solid ${mix(t.tbg,0.12)};border-radius:${t.radSm};padding:6px 8px;font-size:9px;font-family:monospace;opacity:0.7;margin-top:4px;">POST /api/v1/swap</div>
+        </div>
+      </div>`;
+
+    case 'social':
+      return nav(['Feed','<b>Explore</b>','Messages']) + `
+        <div style="background:${t.card};border:2px solid ${mix(t.tbg,0.12)};border-radius:${t.radSm};padding:10px;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+            <div style="width:20px;height:20px;border-radius:50%;background:${mix(t.pri,0.3)};"></div>
+            <div style="font-size:10px;font-weight:600;">alex.design</div>
+            <div style="font-size:9px;opacity:0.4;margin-left:auto;">2h ago</div>
+          </div>
+          <div style="font-size:10px;opacity:0.7;line-height:1.4;">Just shipped the new design system. Dark mode looks incredible.</div>
+          <div style="display:flex;gap:12px;margin-top:6px;font-size:9px;opacity:0.5;">
+            <span>♡ 42</span><span>↩ 5</span><span>⟳ 12</span>
+          </div>
+        </div>
+        <div class="mini-btn-row">${btn('Post', true)} ${badge('Trending', t.pri)}</div>`;
+
+    // saas, mobile-app, or default → dashboard
+    default:
+      return nav(['Home','<b>Dashboard</b>','Settings']) + `
+        <div class="mini-card-row">
+          ${kpiCard('Revenue', '$24.5k', '+12.3%', t.succ)}
+          ${kpiCard('Users', '1,847', '-2.1%', t.err)}
+          <div class="mini-card" style="background:${t.pri};color:${t.tpri};border-radius:${t.radSm}">
+            <span class="lbl" style="opacity:0.7">Score</span><span class="num">92</span>
+            <span style="font-size:9px;opacity:0.7">Excellent</span></div>
+        </div>
+        <div class="mini-btn-row">${btn('Primary', true)} ${btn('Secondary', false)} ${badge('Active', t.succ)} ${badge('Pending', t.warn)}</div>`;
+  }
+}
+
+function fullPreview(cat, t) {
+  const fpNav = (links) => `<div class="fp-nav" style="background:${t.card};color:${t.tcard};border-bottom:${t.borderStyle}">
+    <span style="font-family:${t.hFont};font-size:15px;font-weight:700">AppName</span>
+    <div class="fp-nav-links">${links.map((l,i)=>`<span${i===1?` style="opacity:1;color:${t.pri};font-weight:600"`:``}>${l}</span>`).join('')}</div></div>`;
+
+  const fpBtn = (label, primary) => primary
+    ? `<span class="fp-btn" style="background:${t.pri};color:${t.tpri};border-radius:${t.rad}">${label}</span>`
+    : `<span class="fp-btn-ghost" style="color:${t.tbg};border:${t.borderStyle};border-radius:${t.rad}">${label}</span>`;
+
+  const fpBadge = (label, color) => `<span class="fp-badge" style="background:${mix(color,0.15)};color:${color}">${label}</span>`;
+  const fpChip = (label, color) => `<span class="fp-chip" style="background:${mix(color,0.15)};color:${color}">${label}</span>`;
+
+  const fpCard = (lbl, num, delta, deltaColor) => `<div class="fp-card" style="background:${t.card};color:${t.tcard};border:${t.borderStyle};border-radius:${t.rad};box-shadow:${t.shadow}">
+    <span class="lbl">${lbl}</span><span class="num">${num}</span>
+    <span style="color:${deltaColor};font-size:11px">${delta}</span></div>`;
+
+  switch(cat) {
+    case 'portfolio': case 'creative':
+      if (t.hasScallop && t.featureFill) {
+        const sf = t.featureFill;
+        const tsf = tc(sf);
+        return fpNav(['solutions','why us','work','let\'s talk']) + `<div class="fp-body" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:240px;padding:24px;">
+          <div style="position:relative;width:100%;max-width:680px;display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 680 200" style="position:absolute;inset:0;width:100%;height:100%;" preserveAspectRatio="xMidYMid meet">
+              <path d="M20,2 ${Array.from({length:32},()=>`a10,10 0 0,0 20,0`).join(' ')} l2,10 ${Array.from({length:9},()=>`a10,10 0 0,0 0,20`).join(' ')} l-2,8 ${Array.from({length:32},()=>`a10,10 0 0,0 -20,0`).join(' ')} l-2,-8 ${Array.from({length:9},()=>`a10,10 0 0,0 0,-20`).join(' ')} Z" fill="${sf}" stroke="none"/>
+            </svg>
+            <div style="position:relative;z-index:1;text-align:center;padding:32px 48px;">
+              <div style="font-family:${t.hFont};font-size:22px;font-weight:300;color:${tsf};letter-spacing:-1.2px;line-height:1.25;">We're a creative partner to people<br>building purposeful brands, helping<br>them show up with clarity,<br>character, and intent.</div>
+            </div>
+          </div>
+          <div class="fp-btn-row" style="margin-top:20px;">
+            ${fpBtn('let\'s talk', true)} ${fpBtn('why us', false)}
+          </div>
+        </div>`;
+      }
+      return fpNav(['Work','Projects','About','Contact']) + `<div class="fp-body">
+        <div style="font-family:${t.hFont};font-size:22px;font-weight:700;margin-bottom:4px;">Selected Works</div>
+        <div class="fp-body-text" style="margin-bottom:16px;">A curated collection of design & development projects spanning brand identity, digital products, and creative direction.</div>
+        <div class="fp-cards">
+          <div style="flex:1;background:${t.card};border:${t.borderStyle};border-radius:${t.rad};overflow:hidden;">
+            <div style="height:100px;background:${mix(t.pri,0.15)};"></div>
+            <div style="padding:16px;">
+              <div style="font-family:${t.hFont};font-size:15px;font-weight:700;">Brand Identity System</div>
+              <div style="font-size:12px;opacity:0.5;margin-top:4px;">2024 · Visual Design · Branding</div>
+              <div style="font-size:12px;opacity:0.6;margin-top:8px;line-height:1.4;">Complete visual identity including logo, type system, color palette, and brand guidelines for a luxury fashion label.</div>
+            </div>
+          </div>
+          <div style="flex:1;background:${t.card};border:${t.borderStyle};border-radius:${t.rad};overflow:hidden;">
+            <div style="height:100px;background:${mix(t.pri,0.08)};"></div>
+            <div style="padding:16px;">
+              <div style="font-family:${t.hFont};font-size:15px;font-weight:700;">E-Commerce Platform</div>
+              <div style="font-size:12px;opacity:0.5;margin-top:4px;">2024 · Web Development</div>
+              <div style="font-size:12px;opacity:0.6;margin-top:8px;line-height:1.4;">Full-stack web application with real-time inventory, payment processing, and admin dashboard.</div>
+            </div>
+          </div>
+        </div>
+        <div class="fp-btn-row" style="margin-top:16px;">${fpBtn('View All Projects', true)} ${fpBtn('About Me', false)}</div>
+      </div>`;
+
+    case 'landing-page': case 'corporate':
+      return fpNav(['Product','Features','Pricing','Blog']) + `<div class="fp-body" style="text-align:center;">
+        <div style="font-family:${t.hFont};font-size:28px;font-weight:700;margin:16px 0 8px;">Ship faster. Scale smarter.</div>
+        <div class="fp-body-text" style="max-width:480px;margin:0 auto 20px;">The all-in-one platform that helps ambitious teams build, deploy, and iterate on products without the infrastructure headache.</div>
+        <div class="fp-btn-row" style="justify-content:center;margin-bottom:20px;">
+          ${fpBtn('Start Free Trial', true)} ${fpBtn('Watch Demo', false)}
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;">
+          ${fpChip('4.9 ★ on G2', t.pri)} ${fpChip('10,000+ teams', t.succ)} ${fpChip('99.99% uptime', t.pri)} ${fpChip('SOC 2 certified', t.info)}
+        </div>
+        <div class="fp-cards">
+          <div class="fp-card" style="background:${t.card};color:${t.tcard};border:${t.borderStyle};border-radius:${t.rad};text-align:left;">
+            <span style="font-size:20px;">⚡</span>
+            <span style="font-weight:600;font-size:14px;">Lightning Fast</span>
+            <span class="lbl">Deploy in under 30 seconds with zero config.</span>
+          </div>
+          <div class="fp-card" style="background:${t.card};color:${t.tcard};border:${t.borderStyle};border-radius:${t.rad};text-align:left;">
+            <span style="font-size:20px;">🔒</span>
+            <span style="font-weight:600;font-size:14px;">Enterprise Security</span>
+            <span class="lbl">End-to-end encryption with role-based access.</span>
+          </div>
+          <div class="fp-card" style="background:${t.card};color:${t.tcard};border:${t.borderStyle};border-radius:${t.rad};text-align:left;">
+            <span style="font-size:20px;">📊</span>
+            <span style="font-weight:600;font-size:14px;">Real-time Analytics</span>
+            <span class="lbl">Monitor performance with live dashboards.</span>
+          </div>
+        </div>
+      </div>`;
+
+    case 'editorial':
+      return fpNav(['Latest','Featured','Opinion','Subscribe']) + `<div class="fp-body">
+        <div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:16px;">
+          <div style="flex:1;">
+            <div style="font-size:11px;color:${t.pri};font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">Featured Story</div>
+            <div style="font-family:${t.hFont};font-size:22px;font-weight:700;line-height:1.3;margin-bottom:8px;">The Quiet Revolution in Digital Typography</div>
+            <div style="font-size:13px;opacity:0.6;line-height:1.5;margin-bottom:8px;">How a new generation of type designers is reshaping the way we read on screens — and why it matters more than you think.</div>
+            <div style="font-size:11px;opacity:0.5;">By Sarah Chen · 8 min read · March 2024</div>
+          </div>
+          <div style="width:140px;height:140px;background:${mix(t.pri,0.12)};border-radius:${t.radSm};flex-shrink:0;"></div>
+        </div>
+        <div style="height:1px;background:${mix(t.tbg,0.1)};margin:8px 0;"></div>
+        <div style="display:flex;gap:16px;">
+          <div style="flex:1;"><div style="font-weight:600;font-size:13px;margin-bottom:3px;">Design Tokens at Scale</div><div style="font-size:11px;opacity:0.5;">Mar 2024 · 4 min · Systems</div></div>
+          <div style="flex:1;"><div style="font-weight:600;font-size:13px;margin-bottom:3px;">Color Theory for Product UI</div><div style="font-size:11px;opacity:0.5;">Feb 2024 · 6 min · Visual</div></div>
+          <div style="flex:1;"><div style="font-weight:600;font-size:13px;margin-bottom:3px;">The Case Against Dark Mode</div><div style="font-size:11px;opacity:0.5;">Jan 2024 · 5 min · Opinion</div></div>
+        </div>
+      </div>`;
+
+    case 'e-commerce':
+      return fpNav(['Shop','New Arrivals','Sale','Cart (2)']) + `<div class="fp-body">
+        <div style="font-family:${t.hFont};font-size:20px;font-weight:700;margin-bottom:4px;">New Arrivals</div>
+        <div class="fp-body-text" style="margin-bottom:16px;">Fresh drops this week — limited quantities available.</div>
+        <div class="fp-cards">
+          ${['Classic Tee|$29|Essentials', 'Zip Hoodie|$59|Outerwear', 'Canvas Cap|$19|Accessories', 'Cargo Pants|$45|Bottoms'].map((item,j)=>{
+            const [name,price,tag] = item.split('|');
+            return `<div style="flex:1;background:${t.card};border:${t.borderStyle};border-radius:${t.rad};overflow:hidden;text-align:center;">
+              <div style="height:80px;background:${mix(t.pri, 0.06 + j*0.04)};"></div>
+              <div style="padding:12px;">
+                <div style="font-size:12px;font-weight:600;">${name}</div>
+                <div style="font-size:13px;color:${t.pri};font-weight:700;margin:4px 0;">${price}</div>
+                <div style="font-size:10px;opacity:0.5;">${tag}</div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+        <div class="fp-btn-row" style="margin-top:14px;">${fpBtn('Add to Cart', true)} ${fpBtn('View All', false)} ${fpChip('Free shipping over $50', t.succ)}</div>
+      </div>`;
+
+    case 'fintech':
+      return fpNav(['Markets','Trade','Portfolio','Wallet']) + `<div class="fp-body">
+        <div class="fp-cards">
+          ${fpCard('BTC/USDT', '$67,432.50', '+2.41%', t.succ)}
+          ${fpCard('ETH/USDT', '$3,521.80', '-1.23%', t.err)}
+          <div class="fp-card" style="background:${t.pri};color:${t.tpri};border-radius:${t.rad}">
+            <span class="lbl" style="opacity:0.7">Portfolio P&L</span><span class="num">+$12,847</span>
+            <span style="font-size:11px;opacity:0.7">+18.7% this month</span></div>
+        </div>
+        <div class="fp-btn-row">${fpBtn('Buy', true)} ${fpBtn('Sell', false)} ${fpChip('Spot', t.pri)} ${fpChip('Futures', t.warn)} ${fpChip('Margin', t.info)}</div>
+        <div style="background:${t.card};border:${t.borderStyle};border-radius:${t.rad};overflow:hidden;box-shadow:${t.shadow}">
+          <table class="fp-table" style="color:${t.tcard}">
+            <thead><tr style="border-bottom:${t.borderStyle}"><th>Pair</th><th>Price</th><th>24h Change</th><th>Volume</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:${t.borderStyle}"><td style="font-weight:500">BTC/USDT</td><td>$67,432</td><td style="color:${t.succ}">+2.41%</td><td style="opacity:0.6">$1.2B</td></tr>
+              <tr style="border-bottom:${t.borderStyle}"><td style="font-weight:500">ETH/USDT</td><td>$3,521</td><td style="color:${t.err}">-1.23%</td><td style="opacity:0.6">$890M</td></tr>
+              <tr><td style="font-weight:500">SOL/USDT</td><td>$142.30</td><td style="color:${t.succ}">+5.67%</td><td style="opacity:0.6">$320M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    case 'documentation':
+      return `<div style="display:flex;border-bottom:${t.borderStyle};"><div style="width:220px;background:${t.card};border-right:${t.borderStyle};padding:16px;font-size:12px;">
+        <div style="font-weight:700;color:${t.pri};margin-bottom:12px;font-size:14px;">Documentation</div>
+        <div style="opacity:0.6;margin-bottom:6px;">Getting Started</div>
+        <div style="color:${t.pri};font-weight:600;margin-bottom:6px;padding-left:8px;border-left:2px solid ${t.pri};">API Reference</div>
+        <div style="opacity:0.6;margin-bottom:6px;">Authentication</div>
+        <div style="opacity:0.6;margin-bottom:6px;">Components</div>
+        <div style="opacity:0.6;margin-bottom:6px;">Webhooks</div>
+        <div style="opacity:0.6;">Changelog</div>
+      </div><div style="flex:1;padding:20px;">
+        <div style="font-family:${t.hFont};font-size:22px;font-weight:700;margin-bottom:8px;">API Reference</div>
+        <div class="fp-body-text" style="margin-bottom:16px;">Complete guide to the REST API. All endpoints require authentication via Bearer token.</div>
+        <div style="background:${t.card};border:${t.borderStyle};border-radius:${t.radSm};padding:10px 14px;font-family:monospace;font-size:12px;opacity:0.8;margin-bottom:8px;">GET /api/v1/tokens — List all tokens</div>
+        <div style="background:${t.card};border:${t.borderStyle};border-radius:${t.radSm};padding:10px 14px;font-family:monospace;font-size:12px;opacity:0.8;margin-bottom:8px;">POST /api/v1/swap — Execute a swap</div>
+        <div style="background:${t.card};border:${t.borderStyle};border-radius:${t.radSm};padding:10px 14px;font-family:monospace;font-size:12px;opacity:0.8;">DELETE /api/v1/orders/:id — Cancel order</div>
+      </div></div>`;
+
+    case 'social':
+      return fpNav(['Feed','Explore','Messages','Profile']) + `<div class="fp-body">
+        <div style="background:${t.card};border:${t.borderStyle};border-radius:${t.rad};padding:16px;margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:${mix(t.pri,0.25)};"></div>
+            <div><div style="font-size:13px;font-weight:600;">alex.design</div><div style="font-size:11px;opacity:0.4;">2 hours ago</div></div>
+          </div>
+          <div style="font-size:13px;opacity:0.8;line-height:1.5;margin-bottom:10px;">Just shipped the new design system. Dark mode support across 48 components. The team crushed it this sprint.</div>
+          <div style="height:60px;background:${mix(t.pri,0.08)};border-radius:${t.radSm};margin-bottom:10px;"></div>
+          <div style="display:flex;gap:20px;font-size:11px;opacity:0.5;"><span>♡ 142</span><span>↩ 23</span><span>⟳ 56</span><span>⇪ Share</span></div>
+        </div>
+        <div style="background:${t.card};border:${t.borderStyle};border-radius:${t.rad};padding:16px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:${mix(t.succ,0.25)};"></div>
+            <div><div style="font-size:13px;font-weight:600;">maya.codes</div><div style="font-size:11px;opacity:0.4;">5 hours ago</div></div>
+          </div>
+          <div style="font-size:13px;opacity:0.8;line-height:1.5;">Hot take: the best design systems are the ones nobody notices. If your devs are reading docs constantly, something's wrong.</div>
+          <div style="display:flex;gap:20px;margin-top:10px;font-size:11px;opacity:0.5;"><span>♡ 89</span><span>↩ 47</span><span>⟳ 31</span></div>
+        </div>
+      </div>`;
+
+    // saas, mobile-app, dashboard, or default
+    default:
+      return fpNav(['Overview','Dashboard','Reports','Settings']) + `<div class="fp-body">
+        <div style="font-family:${t.hFont};font-size:22px;font-weight:700">Good morning, Alex</div>
+        <div style="font-size:13px;opacity:0.6">Here's what's happening with your projects today.</div>
+        <div class="fp-cards">
+          ${fpCard('Total Revenue', '$45,231', '+20.1% from last month', t.succ)}
+          ${fpCard('Active Users', '2,350', '+180 this week', t.succ)}
+          <div class="fp-card" style="background:${t.pri};color:${t.tpri};border-radius:${t.rad}">
+            <span class="lbl" style="opacity:0.7">Conversion</span><span class="num">12.8%</span>
+            <span style="font-size:11px;opacity:0.7">Above target</span></div>
+        </div>
+        <div class="fp-btn-row">
+          ${fpBtn('Create Project', true)} ${fpBtn('Export Data', false)}
+          ${fpChip('Active', t.succ)} ${fpChip('Pending', t.warn)} ${fpChip('At Risk', t.err)} ${fpChip('Review', t.info)}
+        </div>
+        <div style="background:${t.card};border:${t.borderStyle};border-radius:${t.rad};overflow:hidden;box-shadow:${t.shadow}">
+          <table class="fp-table" style="color:${t.tcard}">
+            <thead><tr style="border-bottom:${t.borderStyle}"><th>Project</th><th>Status</th><th>Progress</th><th>Team</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:${t.borderStyle}"><td style="font-weight:500">Website Redesign</td><td>${fpBadge('On Track',t.succ)}</td><td>75%</td><td style="opacity:0.6">4 members</td></tr>
+              <tr style="border-bottom:${t.borderStyle}"><td style="font-weight:500">Mobile App v2</td><td>${fpBadge('At Risk',t.warn)}</td><td>42%</td><td style="opacity:0.6">6 members</td></tr>
+              <tr><td style="font-weight:500">API Migration</td><td>${fpBadge('In Review',t.info)}</td><td>91%</td><td style="opacity:0.6">3 members</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+}
+
+function renderFontGallery() {
+  let htmlIndividual = '';
+
+  // Individual font cards — compact layout
+  FONT_DATA.forEach(font => {
+    const sample = font.sampleZh || font.sampleEn;
+    const sampleSub = font.sampleZh ? font.sampleEn : (font.sampleLong || '').split('\n')[0];
+
+    // Weights inline
+    const weightChips = font.weights.map(w =>
+      `<span style="font-family:${font.family};font-weight:${w.value};font-size:13px;">${w.label}</span>`
+    ).join('<span style="color:var(--text-muted);margin:0 4px;">·</span>');
+
+    // Mono variant line
+    const monoLine = font.hasMono ? `
+      <div style="border-top:1px solid var(--border);padding:10px 24px;display:flex;align-items:baseline;gap:12px;">
+        <span style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;flex-shrink:0;">Mono</span>
+        <span style="font-family:${font.familyMono};font-size:13px;color:var(--text-secondary);">${font.monoSampleEn}</span>
+      </div>` : '';
+
+    // Italic line
+    const italicLine = font.hasItalic ? `
+      <span style="font-family:${font.family};font-style:italic;font-size:13px;color:var(--text-secondary);margin-left:8px;">Italic</span>` : '';
+
+    htmlIndividual += `
+      <div class="font-card">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:16px 24px;">
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:2px;">
+              <span style="font-size:14px;font-weight:600;color:var(--text);">${font.name}</span>
+              ${font.nameZh ? `<span style="font-size:13px;color:var(--text-muted);">${font.nameZh}</span>` : ''}
+              <span class="font-lang" style="font-size:10px;padding:1px 8px;">${font.lang}</span>
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);">${font.description}</div>
+          </div>
+        </div>
+        <div style="padding:2px 24px 14px;">
+          <div style="font-family:${font.family};font-size:20px;font-weight:400;line-height:1.5;color:var(--text);margin-bottom:4px;">${sample}</div>
+          <div style="font-family:${font.family};font-size:13px;font-weight:400;line-height:1.5;color:var(--text-secondary);">${sampleSub}</div>
+          <div style="margin-top:8px;display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;">${weightChips}${italicLine}</div>
+        </div>
+        ${monoLine}
+        <div class="font-combo-css" style="padding:8px 24px;font-size:11px;">
+          ${font.family}; <span style="opacity:0.4;margin-left:8px;">${font.source}</span>
+        </div>
+      </div>`;
+  });
+
+  let htmlCombos = '';
+
+  FONT_COMBOS.forEach(combo => {
+    const darkCls = combo.dark ? ' dark-preview' : '';
+    const textColor = combo.dark ? '#EAECEF' : 'var(--text)';
+    const mutedColor = combo.dark ? '#848E9C' : 'var(--text-muted)';
+    const bodyLines = combo.sample.body.split('\n').map(l => l || '<br>').join('<br>');
+
+    htmlCombos += `
+      <div class="font-combo-card">
+        <div class="font-combo-header">
+          <h3>${combo.name}</h3>
+          <p>${combo.description}</p>
+        </div>
+        <div class="font-combo-preview${darkCls}">
+          <div style="font-family:${combo.headingFont};font-size:20px;font-weight:500;color:${textColor};margin-bottom:4px;line-height:1.3;">${combo.sample.heading}</div>
+          <div style="font-family:${combo.bodyFont};font-size:12px;color:${mutedColor};margin-bottom:12px;">${combo.sample.subtitle}</div>
+          <div style="font-family:${combo.bodyFont};font-size:13px;color:${textColor};line-height:1.7;opacity:0.85;">${bodyLines}</div>
+        </div>
+        <div class="font-combo-css">${combo.css}</div>
+      </div>`;
+  });
+
+  document.getElementById('fontIndividual').innerHTML = htmlIndividual;
+  document.getElementById('fontCombos').innerHTML = htmlCombos;
+}
+
+function renderGallery() {
+  const filtered = activeFilter
+    ? allDNA.map((d,i)=>({d,i})).filter(({d})=>(d.meta.categories||[]).includes(activeFilter))
+    : allDNA.map((d,i)=>({d,i}));
+  updateCount();
+  document.getElementById('gallery').innerHTML = filtered.map(({d: dna, i}) => {
+    const ds = dna.design_system;
+    const bg = ds.color.surface?.background || '#181A20';
+    const card = ds.color.surface?.card || '#1E2026';
+    const pri = ds.color.primary?.hex || '#F0B90B';
+    const sec = ds.color.secondary?.hex || '#333';
+    const succ = ds.color.semantic?.success || '#0ECB81';
+    const err = ds.color.semantic?.error || '#F6465D';
+    const warn = ds.color.semantic?.warning || '#F59E0B';
+    const tbg = tc(bg);
+    const tcard = tc(card);
+    const tpri = tc(pri);
+    const rad = ds.shape?.border_radius?.medium || '8px';
+    const radSm = ds.shape?.border_radius?.small || '4px';
+    const hFont = ds.typography?.font_families?.heading || 'sans-serif';
+    const bFont = ds.typography?.font_families?.body || 'sans-serif';
+    const shadow = ds.elevation?.levels?.low || 'none';
+    const borderStyle = ds.shape?.border_usage?.includes('2px') ? '2px solid ' + (ds.color.primary?.hex === '#FFDB33' ? '#000' : tbg === '#000' ? '#ddd' : '#333') : '1px solid ' + mix(tbg, 0.12);
+
+    const cat = (dna.meta.categories||[])[0] || 'dashboard';
+    const featureFill = ds.color.feature_fill?.hex || null;
+    const hasScallop = !!ds.shape?.scalloped_frame;
+    const preview = miniPreview(cat, {bg,card,pri,sec,succ,err,warn,tbg,tcard,tpri,rad,radSm,hFont,bFont,shadow,borderStyle,featureFill,hasScallop});
+
+    return `
+      <div class="card" onclick="showDetail(${i})">
+        <div class="mini-preview" style="background:${bg}; color:${tbg}; font-family:${bFont}">
+          ${preview}
+        </div>
+        <div class="card-body">
+          <div class="card-name">${dna.meta.name}</div>
+          <div class="tags">${(dna.meta.categories||[]).map(c=>`<span class="tag">${c}</span>`).join('')}</div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function showDetail(idx) {
+  const dna = allDNA[idx];
+  const ds = dna.design_system;
+  const style = dna.design_style;
+  const fx = dna.visual_effects;
+  const overlay = document.getElementById('overlay');
+  const detail = document.getElementById('detail');
+
+  const bg = ds.color.surface?.background || '#181A20';
+  const card = ds.color.surface?.card || '#1E2026';
+  const elev = ds.color.surface?.elevated || '#2B2F36';
+  const pri = ds.color.primary?.hex || '#F0B90B';
+  const sec = ds.color.secondary?.hex || '#333';
+  const succ = ds.color.semantic?.success || '#0ECB81';
+  const err = ds.color.semantic?.error || '#F6465D';
+  const warn = ds.color.semantic?.warning || '#F59E0B';
+  const info = ds.color.semantic?.info || '#3B82F6';
+  const tbg = tc(bg); const tcard = tc(card); const tpri = tc(pri);
+  const rad = ds.shape?.border_radius?.medium || '8px';
+  const radSm = ds.shape?.border_radius?.small || '4px';
+  const radLg = ds.shape?.border_radius?.large || '12px';
+  const hFont = ds.typography?.font_families?.heading || 'sans-serif';
+  const bFont = ds.typography?.font_families?.body || 'sans-serif';
+  const mFont = ds.typography?.font_families?.mono || 'monospace';
+  const shadow = ds.elevation?.levels?.medium || '0 2px 8px rgba(0,0,0,0.1)';
+  const borderStyle = ds.shape?.border_usage?.includes('2px') ? '2px solid ' + (pri === '#FFDB33' ? '#000' : tbg === '#000' ? '#ddd' : '#333') : '1px solid ' + mix(tbg, 0.12);
+  const featureFill = ds.color.feature_fill?.hex || null;
+  const hasScallop = !!ds.shape?.scalloped_frame;
+
+  const colorEntries = [];
+  if (ds.color.primary) colorEntries.push({ ...ds.color.primary, label: 'Primary' });
+  if (ds.color.secondary) colorEntries.push({ ...ds.color.secondary, label: 'Secondary' });
+  if (ds.color.accent?.hex !== ds.color.primary?.hex) colorEntries.push({ ...ds.color.accent, label: 'Accent' });
+  if (ds.color.feature_fill?.hex) colorEntries.push({ ...ds.color.feature_fill, label: 'Feature Fill' });
+  if (ds.color.semantic) Object.entries(ds.color.semantic).forEach(([k,v]) => colorEntries.push({ hex: v, label: k }));
+  if (ds.color.surface) Object.entries(ds.color.surface).forEach(([k,v]) => colorEntries.push({ hex: v, label: k }));
+
+  const effectCats = [
+    { name: 'Background', on: fx?.background_effects?.type !== 'solid' && fx?.background_effects?.type !== 'none' },
+    { name: 'Particles', on: fx?.particle_systems?.enabled },
+    { name: '3D', on: fx?.['3d_elements']?.enabled },
+    { name: 'Shaders', on: fx?.shader_effects?.enabled },
+    { name: 'Parallax', on: fx?.scroll_effects?.parallax?.enabled },
+    { name: 'Scroll Anim', on: fx?.scroll_effects?.scroll_triggered_animations?.enabled },
+    { name: 'Text FX', on: fx?.text_effects?.type !== 'none' },
+    { name: 'Cursor FX', on: fx?.cursor_effects?.enabled },
+    { name: 'Glass/Neu', on: fx?.glassmorphism_neumorphism?.enabled },
+    { name: 'Canvas', on: fx?.canvas_drawings?.enabled },
+    { name: 'SVG Anim', on: fx?.svg_animations?.enabled },
+  ];
+  const typeScale = ds.typography?.type_scale || {};
+
+  detail.innerHTML = `
+    <button class="back-btn" onclick="hideDetail()">\u2190 Back to Gallery</button>
+
+    <div class="detail-header">
+      <h2>${dna.meta.name}</h2>
+      <div class="desc">${dna.meta.description}</div>
+      ${(dna.meta.categories||[]).length ? `<div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">${(dna.meta.categories||[]).map(c=>`<span style="font-size:11px;color:var(--accent);font-weight:500;padding:2px 10px;border-radius:9999px;background:var(--accent-dim);border:1px solid rgba(45,106,79,0.15)">${c}</span>`).join('')}</div>` : ''}
+      <div class="meta-row">
+        <span>Created: ${dna.meta.created_at}</span>
+        <span>Sources: ${(dna.meta.source_references || []).map(s => s.startsWith('http') ? '<a href="'+s+'" target="_blank" style="color:var(--accent)">'+s+'</a>' : s).join(', ')}</span>
+      </div>
+      ${(dna.meta.source_snapshots||[]).length ? `<div class="meta-row"><span>Snapshots: ${dna.meta.source_snapshots.map(s => s.saved_path ? '<a href="'+s.saved_path+'" target="_blank" style="color:var(--accent)">'+s.method+' ('+s.saved_at+')</a>' : s.method).join(', ')}</span></div>` : ''}
+    </div>
+
+    <!-- ===== Full Live Preview ===== -->
+    <div class="full-preview" style="background:${bg}; color:${tbg}; font-family:${bFont}">
+      ${fullPreview((dna.meta.categories||[])[0] || 'dashboard', {bg,card,pri,sec,succ,err,warn,info,tbg,tcard,tpri,rad,radSm,radLg,hFont,bFont,mFont,shadow,borderStyle,featureFill,hasScallop})}
+    </div>
+
+    <!-- Colors -->
+    <div class="detail-colors">
+      <h3>Color Palette</h3>
+      <div class="color-grid">
+        ${colorEntries.filter(c=>c?.hex).map(c => `
+          <div class="color-swatch">
+            <div class="swatch" style="background:${c.hex}"></div>
+            <div class="hex">${c.hex.length > 9 ? 'rgba(...)' : c.hex}</div>
+            <div class="label">${c.label}</div>
+          </div>`).join('')}
+      </div>
+      ${ds.color.neutral?.scale ? `
+        <h3 style="margin-top:16px">Neutral Scale</h3>
+        <div style="display:flex;border-radius:var(--radius-sm);overflow:hidden;height:32px;border:1px solid var(--border)">
+          ${ds.color.neutral.scale.map(h=>`<div style="flex:1;background:${h}"></div>`).join('')}
+        </div>` : ''}
+    </div>
+
+    <!-- Typography -->
+    <div class="section-block">
+      <h3>Typography</h3>
+      <div class="kv-table" style="margin-bottom:16px">
+        <dt>Heading</dt><dd>${hFont}</dd>
+        <dt>Body</dt><dd>${bFont}</dd>
+        <dt>Mono</dt><dd>${mFont}</dd>
+      </div>
+      <h4>Type Scale</h4>
+      <div class="type-preview">
+        ${Object.entries(typeScale).map(([level, spec]) => `
+          <div class="type-row">
+            <span class="type-label">${level.replace('_',' ')}</span>
+            <span style="font-size:min(${spec.size},32px);font-weight:${spec.weight};line-height:${spec.line_height}">${spec.size} / ${spec.weight}</span>
+          </div>`).join('')}
+      </div>
+      ${ds.typography?.font_style_notes ? `<p style="margin-top:14px;font-size:12px;color:var(--text-muted);line-height:1.5">${ds.typography.font_style_notes}</p>` : ''}
+    </div>
+
+    <!-- Spacing & Layout -->
+    <div class="section-block">
+      <h3>Spacing & Layout</h3>
+      <div class="kv-table">
+        <dt>Base unit</dt><dd>${ds.spacing?.base_unit||'--'}</dd>
+        <dt>Scale</dt><dd>${(ds.spacing?.scale||[]).join(' \u00b7 ')}</dd>
+        <dt>Density</dt><dd>${ds.spacing?.content_density||'--'}</dd>
+        <dt>Max width</dt><dd>${ds.layout?.max_content_width||'--'}</dd>
+        <dt>Grid</dt><dd>${ds.layout?.grid_system||'--'}</dd>
+        <dt>Columns</dt><dd>${ds.layout?.columns||'--'}</dd>
+        <dt>Gutter</dt><dd>${ds.layout?.gutter||'--'}</dd>
+      </div>
+    </div>
+
+    <!-- Shape & Elevation -->
+    <div class="section-block">
+      <h3>Shape & Elevation</h3>
+      <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+        ${Object.entries(ds.shape?.border_radius||{}).map(([k,v])=>`
+          <div style="text-align:center">
+            <div style="width:48px;height:48px;border:2px solid ${pri};border-radius:${v};margin-bottom:3px"></div>
+            <div style="font-size:10px;color:var(--text-muted)">${k}<br>${v}</div>
+          </div>`).join('')}
+      </div>
+      <div class="kv-table">
+        <dt>Border usage</dt><dd>${ds.shape?.border_usage||'--'}</dd>
+        <dt>Divider style</dt><dd>${ds.shape?.divider_style||'--'}</dd>
+        <dt>Shadow style</dt><dd>${ds.elevation?.shadow_style||'--'}</dd>
+        <dt>Depth cues</dt><dd>${ds.elevation?.depth_cues||'--'}</dd>
+      </div>
+      ${ds.shape?.scalloped_frame ? `
+      <h4>Scalloped Frame (Signature Element)</h4>
+      <div style="margin-bottom:12px;padding:16px;border-radius:8px;background:${ds.shape.scalloped_frame.fill||'#A3C4F3'};position:relative;text-align:center;">
+        <svg viewBox="0 0 400 120" style="position:absolute;inset:0;width:100%;height:100%;" preserveAspectRatio="none">
+          <defs><clipPath id="scallop-preview"><path d="M20,0 ${Array.from({length:18},(_,i)=>`A10,10 0 0,1 ${(i+1)*20+20},0`).join(' ')} L400,20 ${Array.from({length:5},(_,i)=>`A10,10 0 0,1 400,${(i+1)*20+20}`).join(' ')} L380,120 ${Array.from({length:18},(_,i)=>`A10,10 0 0,1 ${380-(i+1)*20},120`).join(' ')} L0,100 ${Array.from({length:5},(_,i)=>`A10,10 0 0,1 0,${100-(i+1)*20}`).join(' ')} Z"/></clipPath></defs>
+          <rect width="400" height="120" fill="${ds.shape.scalloped_frame.fill||'#A3C4F3'}" clip-path="url(#scallop-preview)" rx="0"/>
+        </svg>
+        <div style="position:relative;z-index:1;font-family:serif;font-size:14px;font-weight:300;color:${tc(ds.shape.scalloped_frame.fill||'#A3C4F3')};padding:8px 0;letter-spacing:-0.5px;">Scalloped Frame Preview</div>
+      </div>
+      <div class="kv-table">
+        <dt>Construction</dt><dd>${ds.shape.scalloped_frame.construction||'--'}</dd>
+        <dt>Fill</dt><dd><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${ds.shape.scalloped_frame.fill};vertical-align:middle;margin-right:4px;border:1px solid var(--border)"></span>${ds.shape.scalloped_frame.fill||'--'}</dd>
+        <dt>Sizing</dt><dd>${ds.shape.scalloped_frame.sizing||'--'}</dd>
+        <dt>Design tension</dt><dd>${ds.shape.scalloped_frame.design_tension||'--'}</dd>
+        <dt>Brand coherence</dt><dd>${ds.shape.scalloped_frame.brand_coherence||'--'}</dd>
+      </div>
+      ${ds.shape.scalloped_frame.variants ? `<h4 style="margin-top:10px">Variants</h4><div style="font-size:12px;color:var(--text-secondary);line-height:1.6">${ds.shape.scalloped_frame.variants.map(v=>'<div>\u2022 '+v+'</div>').join('')}</div>` : ''}
+      ` : ''}
+    </div>
+
+    <!-- Motion -->
+    <div class="section-block">
+      <h3>Motion</h3>
+      <div class="kv-table">
+        <dt>Easing</dt><dd><code style="font-family:${mFont};font-size:13px">${ds.motion?.easing||'--'}</code></dd>
+        <dt>Micro</dt><dd>${ds.motion?.duration_scale?.micro||'--'}</dd>
+        <dt>Normal</dt><dd>${ds.motion?.duration_scale?.normal||'--'}</dd>
+        <dt>Macro</dt><dd>${ds.motion?.duration_scale?.macro||'--'}</dd>
+        <dt>Entrance</dt><dd>${ds.motion?.entrance_pattern||'--'}</dd>
+        <dt>Philosophy</dt><dd>${ds.motion?.philosophy||'--'}</dd>
+      </div>
+    </div>
+
+    <!-- Components -->
+    <div class="section-block">
+      <h3>Components</h3>
+      <div class="component-chips">
+        ${Object.entries(ds.components||{}).filter(([k])=>k!=='component_notes').map(([k,v])=>`
+          <div><strong style="color:var(--text-secondary)">${k.replace('_',' ')}:</strong> ${v}</div>`).join('')}
+        ${ds.components?.component_notes?`<p style="margin-top:8px;font-size:11px;color:var(--text-muted);line-height:1.4;border-top:1px solid var(--border);padding-top:10px">${ds.components.component_notes}</p>`:''}
+      </div>
+    </div>
+
+    <!-- Design Style -->
+    <div class="section-block">
+      <h3>Design Style</h3>
+      <h4>Aesthetic</h4>
+      <div class="kv-table">
+        <dt>Mood</dt><dd>${(style?.aesthetic?.mood||[]).join(', ')}</dd>
+        <dt>Metaphor</dt><dd>${style?.aesthetic?.visual_metaphor||'--'}</dd>
+        <dt>Era</dt><dd>${style?.aesthetic?.era_influence||'--'}</dd>
+        <dt>Genre</dt><dd>${style?.aesthetic?.genre||'--'}</dd>
+        <dt>Personality</dt><dd>${(style?.aesthetic?.personality_traits||[]).join(', ')}</dd>
+        <dt>Adjectives</dt><dd>${(style?.aesthetic?.adjectives||[]).join(', ')}</dd>
+      </div>
+      <h4>Visual Language</h4>
+      <div class="kv-table">
+        <dt>Complexity</dt><dd>${style?.visual_language?.complexity||'--'}</dd>
+        <dt>Whitespace</dt><dd>${style?.visual_language?.whitespace_usage||'--'}</dd>
+        <dt>Contrast</dt><dd>${style?.visual_language?.contrast_level||'--'}</dd>
+        <dt>Texture</dt><dd>${style?.visual_language?.texture_usage||'--'}</dd>
+        <dt>Focal strategy</dt><dd>${style?.visual_language?.focal_strategy||'--'}</dd>
+      </div>
+      <h4>Brand Voice in UI</h4>
+      <div class="kv-table">
+        <dt>Tone</dt><dd>${style?.brand_voice_in_ui?.tone||'--'}</dd>
+        <dt>Formality</dt><dd>${style?.brand_voice_in_ui?.formality||'--'}</dd>
+        <dt>CTA style</dt><dd>${style?.brand_voice_in_ui?.cta_style||'--'}</dd>
+        <dt>Error tone</dt><dd>${style?.brand_voice_in_ui?.error_tone||'--'}</dd>
+      </div>
+    </div>
+
+    <!-- Visual Effects -->
+    <div class="section-block">
+      <h3>Visual Effects</h3>
+      <div class="kv-table" style="margin-bottom:16px">
+        <dt>Intensity</dt><dd>${fx?.overview?.effect_intensity||'--'}</dd>
+        <dt>Performance</dt><dd>${fx?.overview?.performance_tier||'--'}</dd>
+        <dt>Technology</dt><dd>${fx?.overview?.primary_technology||'--'}</dd>
+        <dt>Fallback</dt><dd>${fx?.overview?.fallback_strategy||'--'}</dd>
+      </div>
+      <div>${effectCats.map(e=>`<span class="effect-tag ${e.on?'effect-on':'effect-off'}">${e.on?'\u25cf':'\u25cb'} ${e.name}</span>`).join('')}</div>
+      ${fx?.composite_notes?`<p style="margin-top:14px;font-size:11px;color:var(--text-muted);line-height:1.4;border-top:1px solid var(--border);padding-top:10px">${fx.composite_notes}</p>`:''}
+    </div>
+  `;
+
+  overlay.classList.add('active');
+  overlay.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function hideDetail() {
+  document.getElementById('overlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.getElementById('overlay').addEventListener('click', e => { if (e.target === e.currentTarget) hideDetail(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hideDetail(); });
+
+// ── Copy helper ──────────────────────────────────────────────
+const _copyStore = {};
+let _copyId = 0;
+function storeCopy(text) { const id = '_c' + (++_copyId); _copyStore[id] = text; return id; }
+function copyFromStore(id, btn) {
+  navigator.clipboard.writeText(_copyStore[id] || '').then(() => {
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
+  });
+}
+
+// ── Icons Gallery ─────────────────────────────────────────────
+function renderIconsGallery() {
+  const container = document.getElementById('iconsGallery');
+  if (!container) return;
+  const d = typeof ICONS_DATA !== 'undefined' ? ICONS_DATA : {};
+  const libs = (d.libraries || []).concat(d.custom || []);
+  if (!libs.length) { container.innerHTML = '<p style="padding:40px;color:var(--text-muted);text-align:center;">No icon data loaded.</p>'; return; }
+  container.innerHTML = libs.map(lib => {
+    const cdnHtml = lib.cdn
+      ? `<button class="copy-btn" onclick="copyFromStore('${storeCopy(lib.cdn)}', this)">Copy CDN</button>`
+      : '';
+    const homeLink = lib.homepage
+      ? `<a class="link-btn" href="${lib.homepage}" target="_blank" rel="noopener">Homepage ↗</a>`
+      : '';
+    const bestFor = (lib.bestFor || []).map(t => `<span class="asset-tag">${t}</span>`).join('');
+    const usageCode = lib.usage ? `<div class="asset-code">${escHtml(lib.usage)}</div>` : '';
+    const styleBadge = lib.style ? `<span class="asset-tag">${lib.style}</span>` : '';
+    return `<div class="asset-card">
+      <div class="asset-card-header">
+        <h3>${escHtml(lib.name || lib.id)}</h3>
+        <span class="cat-badge library">Library</span>
+      </div>
+      <div class="asset-card-body">
+        <div class="asset-meta-row">
+          ${styleBadge}
+          ${lib.count ? `<span class="icon-count">${lib.count} icons</span>` : ''}
+        </div>
+        ${bestFor ? `<div class="best-for-row"><span class="asset-meta-label">Best for:</span>${bestFor}</div>` : ''}
+        ${usageCode}
+      </div>
+      <div class="asset-card-footer">${cdnHtml}${homeLink}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── Elements Gallery ──────────────────────────────────────────
+function renderElementsGallery() {
+  const container = document.getElementById('elementsGallery');
+  if (!container) return;
+  const d = typeof ELEMENTS_DATA !== 'undefined' ? ELEMENTS_DATA : {};
+  const items = [
+    ...(d.dividers || []).map(x => ({...x, _cat: 'divider'})),
+    ...(d.patterns  || []).map(x => ({...x, _cat: 'pattern'})),
+    ...(d.textures  || []).map(x => ({...x, _cat: 'texture'})),
+  ];
+  if (!items.length) { container.innerHTML = '<p style="padding:40px;color:var(--text-muted);text-align:center;">No element data loaded.</p>'; return; }
+  container.innerHTML = items.map(item => {
+    const styleTags = (item.style || []).map(t => `<span class="asset-tag">${t}</span>`).join('');
+    const previewHtml = item.code
+      ? `<div class="asset-preview">${item.code}</div>`
+      : '';
+    const copyCodeBtn = item.code
+      ? `<button class="copy-btn" onclick="copyFromStore('${storeCopy(item.code)}', this)">Copy Code</button>`
+      : '';
+    return `<div class="asset-card">
+      <div class="asset-card-header">
+        <h3>${escHtml(item.name || item.id)}</h3>
+        <span class="cat-badge ${item._cat}">${item._cat.charAt(0).toUpperCase() + item._cat.slice(1)}</span>
+      </div>
+      <div class="asset-card-body">
+        ${previewHtml}
+        ${item.description ? `<p class="asset-desc">${escHtml(item.description)}</p>` : ''}
+        ${styleTags ? `<div class="asset-meta-row">${styleTags}</div>` : ''}
+      </div>
+      ${copyCodeBtn ? `<div class="asset-card-footer">${copyCodeBtn}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// ── Snippets Gallery ──────────────────────────────────────────
+function renderSnippetsGallery() {
+  const container = document.getElementById('snippetsGallery');
+  if (!container) return;
+  const d = typeof SNIPPETS_DATA !== 'undefined' ? SNIPPETS_DATA : {};
+  const snippets = d.snippets || [];
+  if (!snippets.length) { container.innerHTML = '<p style="padding:40px;color:var(--text-muted);text-align:center;">No snippet data loaded.</p>'; return; }
+  container.innerHTML = snippets.map(sn => {
+    const tagChips = (sn.tags || []).map(t => `<span class="asset-tag">${t}</span>`).join('');
+    const catLabel = sn.file || 'snippet';
+    const previewHtml = sn.code ? `<div class="snippet-preview">${sn.code}</div>` : '';
+    const copyBtn = sn.code
+      ? `<button class="copy-btn" onclick="copyFromStore('${storeCopy(sn.code)}', this)">Copy Source</button>`
+      : '';
+    return `<div class="asset-card">
+      <div class="asset-card-header">
+        <h3>${escHtml(sn.name || sn.id)}</h3>
+        <span class="cat-badge snippet">Snippet</span>
+      </div>
+      <div class="asset-card-body">
+        ${sn.description ? `<p class="asset-desc">${escHtml(sn.description)}</p>` : ''}
+        ${previewHtml}
+        ${tagChips ? `<div class="asset-meta-row">${tagChips}</div>` : ''}
+      </div>
+      ${copyBtn ? `<div class="asset-card-footer">${copyBtn}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// ── Effects Gallery ───────────────────────────────────────────
+function renderEffectsGallery() {
+  const container = document.getElementById('effectsGallery');
+  if (!container) return;
+  const d = typeof EFFECTS_DATA !== 'undefined' ? EFFECTS_DATA : {};
+  const items = [
+    ...(d.libraries   || []).map(x => ({...x, _cat: 'effect-lib'})),
+    ...(d.animations  || []).map(x => ({...x, _cat: 'animation'})),
+    ...(d.transitions || []).map(x => ({...x, _cat: 'transition'})),
+  ];
+  if (!items.length) { container.innerHTML = '<p style="padding:40px;color:var(--text-muted);text-align:center;">No effects data loaded.</p>'; return; }
+  container.innerHTML = items.map(item => {
+    const catLabel = item._cat === 'effect-lib' ? 'Library' : item._cat.charAt(0).toUpperCase() + item._cat.slice(1);
+    const bestFor = (item.bestFor || []).map(t => `<span class="asset-tag">${t}</span>`).join('');
+    // CDN line for libraries
+    const cdnParts = item.cdn ? [item.cdn.css, item.cdn.js].filter(Boolean) : [];
+    const cdnHtml = cdnParts.length
+      ? cdnParts.map(u => `<button class="copy-btn" onclick="copyFromStore('${storeCopy(u)}', this)">${u.endsWith('.css') ? 'Copy CSS' : 'Copy JS'}</button>`).join('')
+      : '';
+    // Code block for animations/transitions
+    const codeHtml = item.code
+      ? `<div class="asset-code">${escHtml(item.code)}</div>
+         <button class="copy-btn" onclick="copyFromStore('${storeCopy(item.code)}', this)">Copy CSS</button>`
+      : '';
+    // Demo box
+    const demoHtml = item._cat !== 'effect-lib'
+      ? `<div class="effect-demo"><div class="effect-demo-box" style="${item._cat==='animation'?'animation:'+item.id+' '+(item.duration||'1s')+' infinite alternate':''}"></div></div>`
+      : '';
+    const usageHtml = item.usage ? `<p class="asset-desc">${escHtml(item.usage)}</p>` : '';
+    const descHtml  = item.description ? `<p class="asset-desc">${escHtml(item.description)}</p>` : '';
+    return `<div class="asset-card">
+      <div class="asset-card-header">
+        <h3>${escHtml(item.name || item.id)}</h3>
+        <span class="cat-badge ${item._cat}">${catLabel}</span>
+      </div>
+      <div class="asset-card-body">
+        ${demoHtml}
+        ${descHtml}${usageHtml}
+        ${bestFor ? `<div class="best-for-row">${bestFor}</div>` : ''}
+        ${codeHtml ? `<div>${codeHtml}</div>` : ''}
+      </div>
+      ${cdnHtml ? `<div class="asset-card-footer">${cdnHtml}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// ── HTML escape helper ────────────────────────────────────────
+function escHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+loadAll();
+
+// Sync filter bar sticky top with header height
+function syncStickyTop() {
+  const h = document.querySelector('.header').offsetHeight;
+  const wrap = document.getElementById('filterBarWrap');
+  if (wrap) wrap.style.top = h + 'px';
+}
+syncStickyTop();
+window.addEventListener('resize', syncStickyTop);
+// Re-sync when section switches (header height may change with sub-tabs)
+const origSwitch = switchSection;
+switchSection = function(s) { origSwitch(s); requestAnimationFrame(syncStickyTop); };
+</script>
+</body>
+</html>
