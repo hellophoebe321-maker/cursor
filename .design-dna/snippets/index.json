@@ -1,0 +1,61 @@
+{
+  "categories": ["cards", "nav", "forms", "heroes", "tables", "footers"],
+  "snippets": [
+    {
+      "name": "统计卡片",
+      "id": "stat-card",
+      "file": "cards/stat-card.html",
+      "description": "KPI 数字 + 趋势箭头 + 小标签",
+      "tags": ["dashboard", "fintech", "kpi"],
+      "variables": ["--bg", "--surface", "--border", "--text", "--text-secondary", "--accent", "--radius"]
+    },
+    {
+      "name": "图文卡片",
+      "id": "image-card",
+      "file": "cards/image-card.html",
+      "description": "带封面占位区、标题、描述、分类标签的内容卡",
+      "tags": ["content", "blog", "media"],
+      "variables": ["--bg", "--surface", "--border", "--text", "--text-secondary", "--accent", "--radius"]
+    },
+    {
+      "name": "顶部导航栏",
+      "id": "top-nav",
+      "file": "nav/top-nav.html",
+      "description": "Logo + 4 个导航链接 + 操作按钮",
+      "tags": ["nav", "header", "layout"],
+      "variables": ["--bg", "--surface", "--border", "--text", "--text-secondary", "--accent", "--radius"]
+    },
+    {
+      "name": "搜索表单",
+      "id": "search-form",
+      "file": "forms/search-form.html",
+      "description": "带放大镜图标的搜索框 + 分类筛选按钮 + 标签胶囊",
+      "tags": ["form", "search", "filter"],
+      "variables": ["--bg", "--surface", "--border", "--text", "--text-secondary", "--accent", "--radius"]
+    },
+    {
+      "name": "Hero CTA",
+      "id": "hero-cta",
+      "file": "heroes/hero-cta.html",
+      "description": "大标题 + 副标题 + 主/次 CTA 按钮 + 用户头像社会证明",
+      "tags": ["hero", "landing", "cta"],
+      "variables": ["--bg", "--surface", "--border", "--text", "--text-secondary", "--accent", "--radius"]
+    },
+    {
+      "name": "数据表格",
+      "id": "data-table",
+      "file": "tables/data-table.html",
+      "description": "带排序标头、交替行背景、右对齐数字列、状态徽章、分页的数据表",
+      "tags": ["table", "data", "dashboard", "fintech"],
+      "variables": ["--bg", "--surface", "--border", "--text", "--text-secondary", "--accent", "--radius"]
+    },
+    {
+      "name": "简单页脚",
+      "id": "simple-footer",
+      "file": "footers/simple-footer.html",
+      "description": "三栏布局：品牌简介 + 产品链接 + 公司链接，含底部版权栏",
+      "tags": ["footer", "layout"],
+      "variables": ["--bg", "--surface", "--border", "--text", "--text-secondary", "--accent", "--radius"]
+    }
+  ]
+}

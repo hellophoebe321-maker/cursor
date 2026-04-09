@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stat Card</title>
+<style>
+  .stat-card {
+    background: var(--surface, #1E2026);
+    border: 1px solid var(--border, #2B2F36);
+    border-radius: var(--radius, 8px);
+    padding: 20px 24px;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 200px;
+    font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  }
+
+  .stat-card__label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary, #848E9C);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
+  .stat-card__value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text, #EAECEF);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-card__trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .stat-card__trend--up {
+    color: #0ECB81;
+  }
+
+  .stat-card__trend--down {
+    color: #F6465D;
+  }
+
+  .stat-card__trend svg {
+    flex-shrink: 0;
+  }
+
+  .stat-card__period {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-secondary, #848E9C);
+    margin-left: 2px;
+  }
+</style>
+</head>
+<body style="background: var(--bg, #181A20); padding: 32px; display: flex; gap: 16px; flex-wrap: wrap;">
+
+  <!-- Stat Card: Up trend -->
+  <div class="stat-card">
+    <span class="stat-card__label">Active Users</span>
+    <span class="stat-card__value">12,847</span>
+    <div class="stat-card__trend stat-card__trend--up">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M7 2.5L11 6.5H8V11.5H6V6.5H3L7 2.5Z" fill="currentColor"/>
+      </svg>
+      <span>+8.24%</span>
+      <span class="stat-card__period">vs last 7d</span>
+    </div>
+  </div>
+
+  <!-- Stat Card: Down trend -->
+  <div class="stat-card">
+    <span class="stat-card__label">Bounce Rate</span>
+    <span class="stat-card__value">34.2%</span>
+    <div class="stat-card__trend stat-card__trend--down">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M7 11.5L3 7.5H6V2.5H8V7.5H11L7 11.5Z" fill="currentColor"/>
+      </svg>
+      <span>-2.18%</span>
+      <span class="stat-card__period">vs last 7d</span>
+    </div>
+  </div>
+
+  <!-- Stat Card: Revenue -->
+  <div class="stat-card">
+    <span class="stat-card__label">Total Revenue</span>
+    <span class="stat-card__value">$4.87M</span>
+    <div class="stat-card__trend stat-card__trend--up">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M7 2.5L11 6.5H8V11.5H6V6.5H3L7 2.5Z" fill="currentColor"/>
+      </svg>
+      <span>+15.6%</span>
+      <span class="stat-card__period">month over month</span>
+    </div>
+  </div>
+
+</body>
+</html>
