@@ -1,0 +1,38 @@
+{
+  "id": "fresh-creative",
+  "name": "清新文创",
+  "description": "站酷小薇体 + EB Garamond，适合文创品牌、独立杂志、诗集",
+  "dark": false,
+  "headingFont": "'ZCOOL XiaoWei', serif",
+  "bodyFont": "'ZCOOL XiaoWei', 'EB Garamond', serif",
+  "css": "font-family: 'ZCOOL XiaoWei', 'EB Garamond', serif;",
+  "fontFace": [
+    {
+      "family": "ZCOOL XiaoWei",
+      "weight": 400,
+      "file": "ZCOOLXiaoWei-Regular.ttf"
+    },
+    {
+      "family": "EB Garamond",
+      "weight": "400 700",
+      "file": "EBGaramond-Variable.ttf"
+    },
+    {
+      "family": "EB Garamond",
+      "weight": "400 700",
+      "style": "italic",
+      "file": "EBGaramond-Italic-Variable.ttf"
+    }
+  ],
+  "requiredFiles": [
+    "ZCOOLXiaoWei-Regular.ttf",
+    "EBGaramond-Variable.ttf",
+    "EBGaramond-Italic-Variable.ttf"
+  ],
+  "usedFonts": ["zcool-xiaowei", "eb-garamond"],
+  "sample": {
+    "heading": "致未完成的事",
+    "subtitle": "To All The Things Left Undone",
+    "body": "有些事情不需要完成。\n像春天的风不需要目的地，\n像三月的雨不需要解释。\n\nSome things are beautiful precisely because they remain unfinished."
+  }
+}

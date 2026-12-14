@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic Rush × Meme Rush 原型</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #181A20;
+      min-height: 100vh;
+      padding: 40px 20px;
+      font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    /* ===== PHONE FRAME ===== */
+    .phone {
+      width: 390px;
+      background: #0c0c0c;
+      border-radius: 44px;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px #333, 0 40px 100px rgba(0,0,0,0.8);
+      flex-shrink: 0;
+    }
+    .phone-label {
+      text-align: center;
+      color: #848E9C;
+      font-size: 12px;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ===== STATUS BAR ===== */
+    .status-bar {
+      height: 48px;
+      background: #181A20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #EAECEF;
+    }
+    .status-right { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+
+    /* ===== NAV TABS ===== */
+    .nav-row {
+      background: #1E2026;
+      display: flex;
+      padding: 0 16px;
+      border-bottom: 1px solid #2B2F36;
+    }
+    .nav-item {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #848E9C;
+      position: relative;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-item.active { color: #EAECEF; font-weight: 600; }
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 8px; right: 8px;
+      height: 2px;
+      background: #F0B90B;
+      border-radius: 1px;
+    }
+
+    /* ===== FILTER TABS ===== */
+    .filter-row {
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      background: #181A20;
+    }
+    .filter-tab {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      color: #848E9C;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .filter-tab.active {
+      background: #F0B90B;
+      color: #000;
+      font-weight: 700;
+    }
+    .filter-sort {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #848E9C;
+    }
+
+    /* ===== TOKEN CARD ===== */
+    .card-list { padding: 8px 12px 16px; }
+    .token-card {
+      background: #1E2026;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 8px;
+      border: 1px solid #2B2F36;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .token-card:hover { border-color: #474D57; }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .avatar-wrap { position: relative; flex-shrink: 0; }
+    .avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .rank-badge {
+      position: absolute;
+      bottom: -3px; right: -3px;
+      padding: 2px 5px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.2;
+      border: 1px solid #181A20;
+    }
+    .rank-1 { background: #F0B90B; color: #000; }
+    .rank-2 { background: #848E9C; color: #000; }
+
+    .card-meta { flex: 1; min-width: 0; }
+    .name-row { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+    .token-name { font-size: 15px; font-weight: 700; color: #EAECEF; }
+    .token-sym { font-size: 12px; color: #848E9C; }
+    .chain-badge {
+      padding: 1px 6px;
+      background: #2B2F36;
+      border-radius: 4px;
+      font-size: 10px;
+      color: #848E9C;
+      border: 1px solid #2B2F36;
+    }
+    .token-desc {
+      font-size: 11px;
+      color: #848E9C;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.5;
+    }
+
+    /* ===== TOPIC TAG — NEW ELEMENT ===== */
+    .topic-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .topic-tag:hover { opacity: 0.85; }
+    .topic-tag.yellow {
+      background: rgba(240,185,11,0.10);
+      border: 1px solid rgba(240,185,11,0.28);
+      color: #F0B90B;
+    }
+    .topic-tag.blue {
+      background: rgba(88,166,255,0.10);
+      border: 1px solid rgba(88,166,255,0.28);
+      color: #58a6ff;
+    }
+    .topic-tag.green {
+      background: rgba(14,203,129,0.10);
+      border: 1px solid rgba(14,203,129,0.28);
+      color: #0ecb81;
+    }
+    .live-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: blink 1.4s ease-in-out infinite;
+      opacity: 0.8;
+    }
+    @keyframes blink {
+      0%,100% { opacity: 0.8; }
+      50% { opacity: 0.25; }
+    }
+    .topic-arrow { opacity: 0.5; font-size: 10px; margin-left: 1px; }
+
+    /* ===== STATS ROW ===== */
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .stat { display: flex; flex-direction: column; }
+    .stat-label { font-size: 10px; color: #848E9C; margin-bottom: 2px; }
+    .stat-val { font-size: 12px; font-weight: 600; color: #EAECEF; }
+    .stat-val.g { color: #0ecb81; }
+    .stat-val.r { color: #f6465d; }
+
+    .buy-btn {
+      background: #F0B90B;
+      color: #000;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    /* ===== ANNOTATION BOX ===== */
+    .annotation {
+      margin: 0 12px 8px;
+      padding: 8px 12px;
+      background: rgba(0,188,212,0.06);
+      border-left: 3px solid #00bcd4;
+      border-radius: 0 8px 8px 0;
+      font-size: 11px;
+      color: #6dd;
+      line-height: 1.6;
+    }
+    .annotation strong { color: #0ecb81; font-size: 11px; }
+
+    /* ===== SECTION DIVIDER ===== */
+    .section-sep {
+      height: 6px;
+      background: #181A20;
+      border-top: 1px solid #2B2F36;
+      border-bottom: 1px solid #2B2F36;
+    }
+
+    /* ===== MARKETS ENTRY SCREEN ===== */
+    .markets-page { background: #181A20; }
+    .page-title {
+      padding: 12px 16px 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #EAECEF;
+    }
+    .markets-section-title {
+      padding: 4px 16px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #848E9C;
+    }
+    .entry-card {
+      margin: 0 12px 10px;
+      background: #1E2026;
+      border-radius: 8px;
+      padding: 14px;
+      border: 1px solid #2B2F36;
+      cursor: pointer;
+    }
+    .entry-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .entry-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #F0B90B, #e67e22);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .entry-title { font-size: 15px; font-weight: 700; color: #EAECEF; }
+    .entry-sub { font-size: 12px; color: #848E9C; margin-top: 2px; }
+    .entry-live-chip {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 5px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(14,203,129,0.1);
+      border: 1px solid rgba(14,203,129,0.25);
+      font-size: 11px;
+      color: #0ecb81;
+      font-weight: 600;
+    }
+    /* Dynamic topic preview rows inside Markets entry */
+    .topic-preview-row {
+      display: flex;
+      align-items: center;
+      padding: 7px 0;
+      border-top: 1px solid #2B2F36;
+      gap: 8px;
+    }
+    .topic-preview-row:first-child { border-top: none; }
+    .topic-rank-num {
+      font-size: 11px;
+      color: #848E9C;
+      width: 14px;
+      flex-shrink: 0;
+    }
+    .topic-name { font-size: 13px; font-weight: 600; color: #EAECEF; flex: 1; }
+    .topic-tokens { font-size: 11px; color: #848E9C; }
+    .topic-inflow { font-size: 12px; font-weight: 700; color: #0ecb81; }
+    .topic-arrow-btn {
+      font-size: 14px;
+      color: #848E9C;
+      margin-left: 4px;
+    }
+
+    /* Bottom nav */
+    .bottom-nav {
+      height: 72px;
+      background: #1E2026;
+      border-top: 1px solid #2B2F36;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 8px;
+    }
+    .bnav-item {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 10px; color: #848E9C;
+      padding: 6px 12px;
+    }
+    .bnav-item.active { color: #F0B90B; }
+    .bnav-icon { font-size: 22px; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== SCREEN 1: Meme Rush 改造 ===== -->
+  <div>
+    <div class="phone-label">Meme Rush — 话题标签 + 龙一/龙二</div>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-right">
+          <span>▲▲▲</span>
+          <span>WiFi</span>
+          <span>🔋</span>
+        </div>
+      </div>
+
+      <!-- Top nav -->
+      <div class="nav-row">
+        <div class="nav-item">Markets</div>
+        <div class="nav-item">Tracker</div>
+        <div class="nav-item active">Trench</div>
+      </div>
+      <div class="nav-row">
+        <div class="nav-item active">Meme Rush</div>
+        <div class="nav-item">Meme Rank</div>
+        <div class="nav-item">Topic Rush</div>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="filter-row">
+        <div class="filter-tab active">New</div>
+        <div class="filter-tab">Trending</div>
+        <div class="filter-tab">Migrate</div>
+        <div class="filter-sort">⇅ Sort</div>
+      </div>
+
+      <!-- Annotation -->
+      <div class="annotation">
+        <strong>新增</strong>：话题标签（点击直达 Topic Rush 详情）+ 龙一/龙二 排名标识
+      </div>
+
+      <div class="card-list">
+
+        <!-- Card 1: 龙一 with topic tag -->
+        <div class="token-card">
+          <div class="card-top">
+            <div class="avatar-wrap">
+              <div class="avatar" style="background:linear-gradient(135deg,#c0392b,#e74c3c)">🐸</div>
+              <div class="rank-badge rank-1">龙一</div>
+            </div>
+            <div class="card-meta">
+              <div class="name-row">
+                <span class="token-name">PEPE</span>
+                <span class="token-sym">$PEPE</span>
+                <span class="chain-badge">BSC</span>
+              </div>
+              <div class="token-desc">The most memeable memecoin · pump.fun</div>
+            </div>
+            <button class="buy-btn">Buy</button>
+          </div>
+          <!-- NEW: Topic tag -->
+          <div class="topic-tag yellow">
+            <div class="live-dot"></div>
+            Frog Season &nbsp;·&nbsp; 1h净流入 $24K
+            <span class="topic-arrow">›</span>
+          </div>
+          <div class="stats-row">
+            <div class="stat"><div class="stat-label">MC</div><div class="stat-val">$501.2K</div></div>
+            <div class="stat"><div class="stat-label">1h</div><div class="stat-val g">+12.3%</div></div>
+            <div class="stat"><div class="stat-label">5m</div><div class="stat-val g">+2.1%</div></div>
+            <div class="stat"><div class="stat-label">30m</div><div class="stat-val g">+5.8%</div></div>
+          </div>
+        </div>
+
+        <!-- Card 2: 龙二 same topic -->
+        <div class="token-card">
+          <div class="card-top">
+            <div class="avatar-wrap">
+              <div class="avatar" style="background:linear-gradient(135deg,#2c7a3a,#27ae60)">🐸</div>
+              <div class="rank-badge rank-2">龙二</div>
+            </div>
+            <div class="card-meta">
+              <div class="name-row">
+                <span class="token-name">FROGGO</span>
+                <span class="token-sym">$FROGGO</span>
+                <span class="chain-badge">BSC</span>
+              </div>
+              <div class="token-desc">Inspired by the legendary PEPE, hopping to the moon</div>
+            </div>
+            <button class="buy-btn">Buy</button>
+          </div>
+          <div class="topic-tag yellow">
+            <div class="live-dot"></div>
+            Frog Season &nbsp;·&nbsp; 1h净流入 $24K
+            <span class="topic-arrow">›</span>
+          </div>
+          <div class="stats-row">
+            <div class="stat"><div class="stat-label">MC</div><div class="stat-val">$184.6K</div></div>
+            <div class="stat"><div class="stat-label">1h</div><div class="stat-val g">+8.7%</div></div>
+            <div class="stat"><div class="stat-label">5m</div><div class="stat-val r">-1.2%</div></div>
+            <div class="stat"><div class="stat-label">30m</div><div class="stat-val g">+3.4%</div></div>
+          </div>
+        </div>
+
+        <!-- Card 3: no topic match -->
+        <div class="token-card">
+          <div class="card-top">
+            <div class="avatar-wrap">
+              <div class="avatar" style="background:linear-gradient(135deg,#5e35b1,#7e57c2)">🐱</div>
+            </div>
+            <div class="card-meta">
+              <div class="name-row">
+                <span class="token-name">CATCOIN</span>
+                <span class="token-sym">$CAT</span>
+                <span class="chain-badge">BSC</span>
+              </div>
+              <div class="token-desc">The internet's favorite cat meme token ever</div>
+            </div>
+            <button class="buy-btn">Buy</button>
+          </div>
+          <!-- No topic tag: not in any narrative -->
+          <div class="stats-row">
+            <div class="stat"><div class="stat-label">MC</div><div class="stat-val">$92.1K</div></div>
+            <div class="stat"><div class="stat-label">1h</div><div class="stat-val r">-3.2%</div></div>
+            <div class="stat"><div class="stat-label">5m</div><div class="stat-val r">-0.8%</div></div>
+            <div class="stat"><div class="stat-label">30m</div><div class="stat-val r">-2.1%</div></div>
+          </div>
+        </div>
+
+        <!-- Card 4: different topic, 龙一 -->
+        <div class="token-card">
+          <div class="card-top">
+            <div class="avatar-wrap">
+              <div class="avatar" style="background:linear-gradient(135deg,#1565c0,#1976d2)">🇺🇸</div>
+              <div class="rank-badge rank-1">龙一</div>
+            </div>
+            <div class="card-meta">
+              <div class="name-row">
+                <span class="token-name">TRUMP</span>
+                <span class="token-sym">$TRUMP</span>
+                <span class="chain-badge">BSC</span>
+              </div>
+              <div class="token-desc">Official TRUMP token · Make memes great again</div>
+            </div>
+            <button class="buy-btn">Buy</button>
+          </div>
+          <div class="topic-tag blue">
+            <div class="live-dot"></div>
+            TRUMP Season &nbsp;·&nbsp; 1h净流入 $18K
+            <span class="topic-arrow">›</span>
+          </div>
+          <div class="stats-row">
+            <div class="stat"><div class="stat-label">MC</div><div class="stat-val">$329.8K</div></div>
+            <div class="stat"><div class="stat-label">1h</div><div class="stat-val g">+15.6%</div></div>
+            <div class="stat"><div class="stat-label">5m</div><div class="stat-val g">+4.2%</div></div>
+            <div class="stat"><div class="stat-label">30m</div><div class="stat-val g">+9.1%</div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom nav -->
+      <div class="bottom-nav">
+        <div class="bnav-item"><div class="bnav-icon">📈</div>Markets</div>
+        <div class="bnav-item"><div class="bnav-icon">🔍</div>Tracker</div>
+        <div class="bnav-item active"><div class="bnav-icon" style="color:#F0B90B">⚡</div>Trench</div>
+        <div class="bnav-item"><div class="bnav-icon">👤</div>Profile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 2: Markets 入口 — 动态化 ===== -->
+  <div>
+    <div class="phone-label">Markets 入口 — 动态化话题预览</div>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-right"><span>▲▲▲</span><span>WiFi</span><span>🔋</span></div>
+      </div>
+
+      <div class="nav-row">
+        <div class="nav-item active">Markets</div>
+        <div class="nav-item">Tracker</div>
+        <div class="nav-item">Trench</div>
+      </div>
+
+      <div class="markets-page">
+        <div class="page-title">Markets</div>
+
+        <!-- Other market content placeholder -->
+        <div style="margin:0 12px 10px; background:#1E2026; border-radius:8px; padding:14px; border:1px solid #2B2F36; opacity:0.3;">
+          <div style="height:12px; background:#2B2F36; border-radius:4px; width:60%; margin-bottom:8px;"></div>
+          <div style="height:10px; background:#2B2F36; border-radius:4px; width:40%;"></div>
+        </div>
+
+        <div class="annotation" style="margin-bottom:10px;">
+          <strong>现状</strong>：静态标签"话题卡片"<br>
+          <strong>改动</strong>：实时展示当前 Top 3 话题 + 净流入，入口即内容
+        </div>
+
+        <div class="markets-section-title">Hot Topics</div>
+
+        <!-- Dynamic Topic Rush entry card -->
+        <div class="entry-card">
+          <div class="entry-header">
+            <div class="entry-icon">⚡</div>
+            <div>
+              <div class="entry-title">Topic Rush</div>
+              <div class="entry-sub">AI-powered market narratives</div>
+            </div>
+            <div class="entry-live-chip">
+              <div class="live-dot" style="color:#0ecb81"></div>
+              Live
+            </div>
+          </div>
+
+          <!-- Top 3 live topics -->
+          <div class="topic-preview-row" style="border-top:1px solid #2B2F36; padding-top:10px;">
+            <div class="topic-rank-num">1</div>
+            <div>
+              <div class="topic-name">TRUMP Season</div>
+              <div class="topic-tokens" style="margin-top:2px;">12 tokens &nbsp;·&nbsp; $TRUMP $MAGA +3</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="topic-inflow">+$18.2K</div>
+              <div style="font-size:10px;color:#848E9C;margin-top:2px;">1h 净流入</div>
+            </div>
+            <div class="topic-arrow-btn">›</div>
+          </div>
+
+          <div class="topic-preview-row">
+            <div class="topic-rank-num">2</div>
+            <div>
+              <div class="topic-name">Frog Season</div>
+              <div class="topic-tokens" style="margin-top:2px;">8 tokens &nbsp;·&nbsp; $PEPE $FROGGO +6</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="topic-inflow">+$24.1K</div>
+              <div style="font-size:10px;color:#848E9C;margin-top:2px;">1h 净流入</div>
+            </div>
+            <div class="topic-arrow-btn">›</div>
+          </div>
+
+          <div class="topic-preview-row">
+            <div class="topic-rank-num">3</div>
+            <div>
+              <div class="topic-name">AI Agent Wave</div>
+              <div class="topic-tokens" style="margin-top:2px;">6 tokens &nbsp;·&nbsp; $GOAT $LUNA +4</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="topic-inflow">+$9.4K</div>
+              <div style="font-size:10px;color:#848E9C;margin-top:2px;">1h 净流入</div>
+            </div>
+            <div class="topic-arrow-btn">›</div>
+          </div>
+
+          <!-- CTA -->
+          <div style="margin-top:12px; text-align:center; padding:8px; background:#181A20; border-radius:8px; font-size:12px; color:#F0B90B; font-weight:600; cursor:pointer;">
+            View All Topics →
+          </div>
+        </div>
+
+        <!-- Placeholder for rest of Markets -->
+        <div style="margin:0 12px 10px; background:#1E2026; border-radius:8px; padding:14px; border:1px solid #2B2F36; opacity:0.2;">
+          <div style="height:12px; background:#2B2F36; border-radius:4px; width:70%; margin-bottom:8px;"></div>
+          <div style="height:10px; background:#2B2F36; border-radius:4px; width:50%;"></div>
+        </div>
+
+      </div>
+
+      <div class="bottom-nav">
+        <div class="bnav-item active"><div class="bnav-icon" style="color:#F0B90B">📈</div>Markets</div>
+        <div class="bnav-item"><div class="bnav-icon">🔍</div>Tracker</div>
+        <div class="bnav-item"><div class="bnav-icon">⚡</div>Trench</div>
+        <div class="bnav-item"><div class="bnav-icon">👤</div>Profile</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===== SCREEN 3: 新手首次进入 — 昨日最佳战绩 ===== -->
+  <div>
+    <div class="phone-label">Topic Rush — 新手首次进入引导</div>
+    <div class="phone" style="position:relative; overflow:hidden; height:780px; display:flex; flex-direction:column;">
+
+      <!-- Fixed top: status + navs -->
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-right"><span>▲▲▲</span><span>WiFi</span><span>🔋</span></div>
+      </div>
+      <div class="nav-row">
+        <div class="nav-item">Markets</div>
+        <div class="nav-item">Tracker</div>
+        <div class="nav-item active">Trench</div>
+      </div>
+      <div class="nav-row">
+        <div class="nav-item">Meme Rush</div>
+        <div class="nav-item">Meme Rank</div>
+        <div class="nav-item active">Topic Rush</div>
+      </div>
+      <div class="filter-row">
+        <div class="filter-tab active">Early</div>
+        <div class="filter-tab">Rising</div>
+        <div class="filter-sort">⇅ Filter</div>
+      </div>
+
+      <!-- Background: topic list fills remaining space -->
+      <div style="flex:1; pointer-events:none; filter:blur(1.5px); overflow:hidden;">
+        <div style="margin:8px 12px 8px;padding:12px 14px;background:#1E2026;border-radius:8px;border:1px solid #2B2F36;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="font-size:13px;">🇺🇸</span>
+              <span style="font-size:14px;font-weight:700;color:#EAECEF;">TRUMP Season</span>
+              <span style="font-size:10px;padding:2px 7px;background:rgba(14,203,129,0.15);color:#0ecb81;border-radius:10px;">Trending</span>
+            </div>
+            <span style="font-size:12px;font-weight:700;color:#0ecb81;">+$18.2K</span>
+          </div>
+          <div style="font-size:11px;color:#848E9C;margin-bottom:8px;">特朗普政治叙事持续发酵</div>
+          <div style="height:3px;background:#2B2F36;border-radius:2px;"><div style="height:100%;width:74%;background:linear-gradient(90deg,#0ecb81,#00b377);border-radius:2px;"></div></div>
+        </div>
+        <div style="margin:0 12px 8px;padding:12px 14px;background:#1E2026;border-radius:8px;border:1px solid #2B2F36;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="font-size:13px;">🐸</span>
+              <span style="font-size:14px;font-weight:700;color:#EAECEF;">Frog Season</span>
+              <span style="font-size:10px;padding:2px 7px;background:rgba(240,185,11,0.15);color:#F0B90B;border-radius:10px;">Rising</span>
+            </div>
+            <span style="font-size:12px;font-weight:700;color:#0ecb81;">+$24.1K</span>
+          </div>
+          <div style="font-size:11px;color:#848E9C;margin-bottom:8px;">PEPE系列资金回流</div>
+          <div style="height:3px;background:#2B2F36;border-radius:2px;"><div style="height:100%;width:58%;background:linear-gradient(90deg,#F0B90B,#d4a00a);border-radius:2px;"></div></div>
+        </div>
+        <div style="margin:0 12px;padding:12px 14px;background:#1E2026;border-radius:8px;border:1px solid #2B2F36;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="font-size:13px;">🤖</span>
+              <span style="font-size:14px;font-weight:700;color:#EAECEF;">AI Agent Wave</span>
+              <span style="font-size:10px;padding:2px 7px;background:rgba(99,102,241,0.2);color:#818cf8;border-radius:10px;">Early</span>
+            </div>
+            <span style="font-size:12px;font-weight:700;color:#0ecb81;">+$9.4K</span>
+          </div>
+          <div style="font-size:11px;color:#848E9C;margin-bottom:8px;">AI赛道链上异动</div>
+          <div style="height:3px;background:#2B2F36;border-radius:2px;"><div style="height:100%;width:32%;background:linear-gradient(90deg,#818cf8,#6366f1);border-radius:2px;"></div></div>
+        </div>
+      </div>
+
+      <!-- Fixed bottom nav (under overlay) -->
+      <div class="bottom-nav" style="flex-shrink:0;">
+        <div class="bnav-item"><div class="bnav-icon">📈</div>Markets</div>
+        <div class="bnav-item"><div class="bnav-icon">🔍</div>Tracker</div>
+        <div class="bnav-item active"><div class="bnav-icon" style="color:#F0B90B">⚡</div>Trench</div>
+        <div class="bnav-item"><div class="bnav-icon">👤</div>Profile</div>
+      </div>
+
+      <!-- Dark overlay covers everything -->
+      <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.82);pointer-events:none;"></div>
+
+      <!-- Onboarding modal sheet (above overlay) -->
+      <div style="position:absolute;bottom:0;left:0;right:0;">
+        <div style="background:#1E2026;border-radius:24px 24px 0 0;padding:22px 18px 32px;border-top:1px solid #2B2F36;">
+
+          <!-- Handle -->
+          <div style="width:36px;height:4px;background:#474D57;border-radius:2px;margin:0 auto 22px;"></div>
+
+          <!-- Lead-in label -->
+          <div style="font-size:11px;font-weight:600;color:#848E9C;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">昨日 AI 复盘 · 3月15日</div>
+
+          <!-- Story headline -->
+          <div style="font-size:17px;font-weight:800;color:#EAECEF;line-height:1.4;margin-bottom:6px;">
+            AI 昨天识别了 <span style="color:#F0B90B;">TRUMP Season</span>
+          </div>
+          <div style="font-size:13px;color:#848E9C;line-height:1.65;margin-bottom:20px;">
+            话题发布 4 小时后，龙一 $TRUMP 涨幅达到峰值
+          </div>
+
+          <!-- 龙一 highlight card -->
+          <div style="background:#181A20;border-radius:8px;padding:14px 16px;margin-bottom:20px;display:flex;align-items:center;gap:14px;border:1px solid #2B2F36;">
+            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#1565c0,#1976d2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🇺🇸</div>
+            <div style="flex:1;">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+                <span style="font-size:11px;font-weight:700;color:#F0B90B;padding:1px 6px;background:rgba(240,185,11,0.12);border-radius:6px;">龙一</span>
+                <span style="font-size:14px;font-weight:800;color:#EAECEF;">$TRUMP</span>
+              </div>
+              <div style="font-size:11px;color:#848E9C;">净流入 $84K · 话题内最强</div>
+            </div>
+            <div style="font-size:28px;font-weight:900;color:#0ecb81;flex-shrink:0;">+127%</div>
+          </div>
+
+          <!-- CTA -->
+          <button style="width:100%;padding:15px;background:#F0B90B;color:#000;font-size:15px;font-weight:800;border:none;border-radius:8px;cursor:pointer;margin-bottom:12px;">
+            看看今天 AI 抓到了什么 →
+          </button>
+          <div style="text-align:center;font-size:12px;color:#848E9C;cursor:pointer;">以后再说</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 4: 回溯模块 ===== -->
+  <div>
+    <div class="phone-label">Topic Rush — 回溯历史战绩</div>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-right"><span>▲▲▲</span><span>WiFi</span><span>🔋</span></div>
+      </div>
+      <div class="nav-row">
+        <div class="nav-item">Markets</div>
+        <div class="nav-item">Tracker</div>
+        <div class="nav-item active">Trench</div>
+      </div>
+      <div class="nav-row">
+        <div class="nav-item">Meme Rush</div>
+        <div class="nav-item">Meme Rank</div>
+        <div class="nav-item active">Topic Rush</div>
+      </div>
+
+      <!-- Tabs with 回溯 added -->
+      <div class="filter-row" style="gap:6px;">
+        <div class="filter-tab">Early</div>
+        <div class="filter-tab">Rising</div>
+        <div class="filter-tab active" style="display:flex;align-items:center;gap:4px;">
+          <span>⏱</span> 回溯
+        </div>
+        <div class="filter-sort">⇅</div>
+      </div>
+
+      <!-- 7-day date strip -->
+      <div style="padding:10px 12px 6px;display:flex;gap:6px;overflow-x:auto;">
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;background:#1E2026;border:1px solid #2B2F36;">
+          <div style="font-size:10px;color:#848E9C;">周日</div>
+          <div style="font-size:14px;font-weight:700;color:#848E9C;">9</div>
+          <div style="width:4px;height:4px;border-radius:50%;background:#474D57;"></div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;background:#1E2026;border:1px solid #2B2F36;">
+          <div style="font-size:10px;color:#848E9C;">周一</div>
+          <div style="font-size:14px;font-weight:700;color:#848E9C;">10</div>
+          <div style="width:4px;height:4px;border-radius:50%;background:#0ecb81;"></div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;background:#1E2026;border:1px solid #2B2F36;">
+          <div style="font-size:10px;color:#848E9C;">周二</div>
+          <div style="font-size:14px;font-weight:700;color:#848E9C;">11</div>
+          <div style="width:4px;height:4px;border-radius:50%;background:#0ecb81;"></div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;background:#1E2026;border:1px solid #2B2F36;">
+          <div style="font-size:10px;color:#848E9C;">周三</div>
+          <div style="font-size:14px;font-weight:700;color:#848E9C;">12</div>
+          <div style="width:4px;height:4px;border-radius:50%;background:#474D57;"></div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;background:#1E2026;border:1px solid #2B2F36;">
+          <div style="font-size:10px;color:#848E9C;">周四</div>
+          <div style="font-size:14px;font-weight:700;color:#848E9C;">13</div>
+          <div style="width:4px;height:4px;border-radius:50%;background:#0ecb81;"></div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;background:#1E2026;border:1px solid #2B2F36;">
+          <div style="font-size:10px;color:#848E9C;">周五</div>
+          <div style="font-size:14px;font-weight:700;color:#848E9C;">14</div>
+          <div style="width:4px;height:4px;border-radius:50%;background:#F0B90B;"></div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;background:#F0B90B;border:1px solid #F0B90B;">
+          <div style="font-size:10px;color:#000;font-weight:700;">周六</div>
+          <div style="font-size:14px;font-weight:800;color:#000;">15</div>
+          <div style="width:4px;height:4px;border-radius:50%;background:#000;"></div>
+        </div>
+      </div>
+
+      <!-- History list -->
+      <div style="padding:6px 12px 16px;">
+
+        <!-- Day entry: 3/15 昨日 -->
+        <div style="margin-bottom:10px;">
+          <div style="font-size:12px;font-weight:700;color:#848E9C;margin-bottom:8px;padding:0 2px;">3月15日 周六 · 昨日</div>
+          <div style="background:#1E2026;border-radius:8px;padding:12px;border:1px solid #2B2F36;border-left:3px solid #F0B90B;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+              <div style="font-size:13px;font-weight:700;color:#EAECEF;">🏆 TRUMP Season</div>
+              <div style="font-size:11px;color:#848E9C;">发布 08:42</div>
+            </div>
+            <div style="font-size:11px;color:#848E9C;margin-bottom:10px;">特朗普政治叙事持续发酵，多个政治 meme 同步拉升</div>
+            <!-- 龙一 token row -->
+            <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:#181A20;border-radius:8px;margin-bottom:8px;border:1px solid #2B2F36;">
+              <span style="font-size:16px;">🇺🇸</span>
+              <span style="font-size:10px;font-weight:700;color:#F0B90B;padding:1px 5px;background:rgba(240,185,11,0.12);border-radius:4px;">龙一</span>
+              <span style="font-size:12px;font-weight:700;color:#EAECEF;">$TRUMP</span>
+              <span style="font-size:11px;color:#848E9C;flex:1;">特朗普政治 meme</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <div style="flex:1;background:#181A20;border-radius:8px;padding:7px;text-align:center;">
+                <div style="font-size:14px;font-weight:800;color:#0ecb81;">+127%</div>
+                <div style="font-size:10px;color:#848E9C;margin-top:2px;">龙一涨幅</div>
+              </div>
+              <div style="flex:1;background:#181A20;border-radius:8px;padding:7px;text-align:center;">
+                <div style="font-size:14px;font-weight:800;color:#F0B90B;">$84K</div>
+                <div style="font-size:10px;color:#848E9C;margin-top:2px;">话题净流入</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day entry: 3/14 -->
+        <div style="margin-bottom:10px;">
+          <div style="font-size:12px;font-weight:700;color:#848E9C;margin-bottom:8px;padding:0 2px;">3月14日 周五</div>
+          <div style="background:#1E2026;border-radius:8px;padding:12px;border:1px solid #2B2F36;border-left:3px solid #0ecb81;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+              <div style="font-size:13px;font-weight:700;color:#EAECEF;">🏆 AI Agent Wave</div>
+              <div style="font-size:11px;color:#848E9C;">发布 10:15</div>
+            </div>
+            <div style="font-size:11px;color:#848E9C;margin-bottom:10px;">AI Agent 赛道资金持续流入，多个新项目链上数据异动</div>
+            <!-- 龙一 token row -->
+            <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:#181A20;border-radius:8px;margin-bottom:8px;border:1px solid #2B2F36;">
+              <span style="font-size:16px;">🤖</span>
+              <span style="font-size:10px;font-weight:700;color:#F0B90B;padding:1px 5px;background:rgba(240,185,11,0.12);border-radius:4px;">龙一</span>
+              <span style="font-size:12px;font-weight:700;color:#EAECEF;">$GOAT</span>
+              <span style="font-size:11px;color:#848E9C;flex:1;">AI Agent 龙头</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <div style="flex:1;background:#181A20;border-radius:8px;padding:7px;text-align:center;">
+                <div style="font-size:14px;font-weight:800;color:#0ecb81;">+203%</div>
+                <div style="font-size:10px;color:#848E9C;margin-top:2px;">龙一涨幅</div>
+              </div>
+              <div style="flex:1;background:#181A20;border-radius:8px;padding:7px;text-align:center;">
+                <div style="font-size:14px;font-weight:800;color:#F0B90B;">$127K</div>
+                <div style="font-size:10px;color:#848E9C;margin-top:2px;">话题净流入</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day entry: 3/13 -->
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#848E9C;margin-bottom:8px;padding:0 2px;">3月13日 周四</div>
+          <div style="background:#1E2026;border-radius:8px;padding:12px;border:1px solid #2B2F36;border-left:3px solid #474D57;opacity:0.7;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+              <div style="font-size:13px;font-weight:700;color:#848E9C;">Frog Season</div>
+              <div style="font-size:11px;color:#848E9C;">发布 14:30</div>
+            </div>
+            <div style="font-size:11px;color:#848E9C;margin-bottom:10px;">PEPE 系列资金回流，市场整体情绪偏弱</div>
+            <!-- 龙一 token row -->
+            <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:#181A20;border-radius:8px;margin-bottom:8px;border:1px solid #2B2F36;">
+              <span style="font-size:16px;">🐸</span>
+              <span style="font-size:10px;font-weight:700;color:#848E9C;padding:1px 5px;background:rgba(255,255,255,0.05);border-radius:4px;">龙一</span>
+              <span style="font-size:12px;font-weight:700;color:#848E9C;">$PEPE</span>
+              <span style="font-size:11px;color:#848E9C;flex:1;">Frog 系列龙头</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <div style="flex:1;background:#181A20;border-radius:8px;padding:7px;text-align:center;">
+                <div style="font-size:14px;font-weight:800;color:#848E9C;">+38%</div>
+                <div style="font-size:10px;color:#848E9C;margin-top:2px;">龙一涨幅</div>
+              </div>
+              <div style="flex:1;background:#181A20;border-radius:8px;padding:7px;text-align:center;">
+                <div style="font-size:14px;font-weight:800;color:#848E9C;">$21K</div>
+                <div style="font-size:10px;color:#848E9C;margin-top:2px;">话题净流入</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="bottom-nav">
+        <div class="bnav-item"><div class="bnav-icon">📈</div>Markets</div>
+        <div class="bnav-item"><div class="bnav-icon">🔍</div>Tracker</div>
+        <div class="bnav-item active"><div class="bnav-icon" style="color:#F0B90B">⚡</div>Trench</div>
+        <div class="bnav-item"><div class="bnav-icon">👤</div>Profile</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

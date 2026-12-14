@@ -1,0 +1,363 @@
+{
+  "meta": {
+    "name": "暖奶油礼物社区 · Warm Cream Gift Community",
+    "description": "Friendly gift-exchange SaaS landing page — warm cream base, cornflower-blue CTA, serif display headings (Benne), Manrope body, floating illustrated icons with wiggle animation, infinite marquee ticker, and rounded pill buttons. Approachable, joyful, and community-oriented.",
+    "source_references": ["https://swapsmore.com/?ref=onepagelove"],
+    "source_snapshots": [
+      {
+        "url": "https://swapsmore.com/?ref=onepagelove",
+        "saved_path": "/Users/panphoebe/Desktop/Cursor/.design-dna/snapshots/swapsmore-full.png",
+        "saved_at": "2026-04-04",
+        "method": "full_screenshot"
+      }
+    ],
+    "categories": ["saas", "landing-page"],
+    "created_at": "2026-04-04"
+  },
+  "design_guidelines": {
+    "users": {
+      "who": "Friend groups, coworkers, neighbors, and online communities who want to organize themed gift exchanges without spreadsheets or awkward group coordination",
+      "context": "Arriving from social media or word-of-mouth, likely on desktop, curious but low-commitment — need to understand the product and be invited to start a swap in under 60 seconds",
+      "primary_job": "Quickly understand what Swapsmore does and start (or join) a gift exchange with zero friction",
+      "emotional_state": "Playful, social, slightly nostalgic — excited about gifting and connecting with people they care about"
+    },
+    "brand_personality": {
+      "three_words": "Warm. Playful. Connecting.",
+      "voice": "Conversational and cheerful. Copy feels like a friend talking — relatable humor, zero corporate speak. CTAs are inviting, not pushy.",
+      "emotional_goal": "Make the user feel the warmth and anticipation of giving and receiving gifts with people they love — before they even sign up"
+    },
+    "design_principles": [
+      "Joy before function — every section should evoke the feeling of gift-giving, not just explain features",
+      "Approachable typography — Benne serif for display creates warmth and character; Manrope for body ensures readability",
+      "Gentle color, not loud color — cornflower blue is the only saturated accent; everything else is warm neutrals, soft gradients",
+      "Motion serves delight — wiggling illustrated icons and scrolling marquees create life without overwhelming the eye",
+      "Social proof through voice — testimonials use real, casual language to build trust through relatability"
+    ],
+    "anti_references": [
+      "Cold enterprise SaaS — no slate-gray, no dark-mode dashboards, no feature-grid overload",
+      "Aggressive e-commerce — no countdown timers, no urgency tactics, no bright red CTAs",
+      "Over-illustrated startup — not chaotic Dribbble-style illustration dumps; restraint in decorative elements"
+    ],
+    "do_dont": {
+      "do": [
+        "Use warm cream backgrounds (#FFFDF9, #FFF9F0) as the primary surface palette",
+        "Pair Benne serif (weight 400) for large display headings with Manrope for body",
+        "Use cornflower blue (#4670D9) exclusively as the primary action color",
+        "Apply 32px border-radius on cards and pill shapes on buttons",
+        "Include floating illustrated icons with subtle wiggle animation for hero sections",
+        "Use marquee/infinite scroll for category tags to show breadth without overwhelming layout"
+      ],
+      "dont": [
+        "Use dark backgrounds except for the final CTA section (#161B26)",
+        "Use multiple saturated accent colors simultaneously — the secondary palette (green, purple, gold) should appear only in small icon/tag contexts",
+        "Use heavy font weights for headings — Benne at weight 400 is the intended display style",
+        "Add hard shadows or stark borders — elevation is communicated through background color shifts, not drop shadows",
+        "Use generic sans-serif for display text — the Benne serif is load-bearing for brand identity"
+      ]
+    }
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "warm-neutral + single accent",
+      "primary": { "hex": "#4670D9", "role": "Primary CTA button, step indicator dot, border highlight — cornflower blue" },
+      "secondary": { "hex": "#EAF3F6", "role": "Step indicator pill background — light cornflower tint" },
+      "accent": { "hex": "#6B8DE1", "role": "Hover state / lighter cornflower for interactive elements" },
+      "neutral": {
+        "scale": ["#FFFDF9", "#FFF9F0", "#FEFDFB", "#EAF3F6", "#EADBE7", "#222222", "#161B26"],
+        "usage": "Warm whites and creams for surfaces; #222222 for all primary text; #161B26 for dark CTA section at footer"
+      },
+      "semantic": {
+        "success": "#56A839",
+        "warning": "#FEAB01",
+        "error": "#F14F37",
+        "info": "#4670D9"
+      },
+      "surface": {
+        "background": "#FFFDF9",
+        "card": "#FEFDFB",
+        "elevated": "#FFF9F0"
+      },
+      "contrast_strategy": "Dark text (#222222) on warm cream surfaces; white text on cornflower-blue CTAs and dark footer. Soft contrast — no harsh black-on-white."
+    },
+    "typography": {
+      "type_scale": {
+        "display": { "size": "60px", "weight": "400", "line_height": "80px", "tracking": "0" },
+        "heading_1": { "size": "60px", "weight": "400", "line_height": "80px", "tracking": "0" },
+        "heading_2": { "size": "60px", "weight": "400", "line_height": "52-60px", "tracking": "0" },
+        "heading_3": { "size": "48px", "weight": "400", "line_height": "52px", "tracking": "0" },
+        "body": { "size": "24px", "weight": "400", "line_height": "36px", "tracking": "0" },
+        "body_small": { "size": "18px", "weight": "400", "line_height": "28px", "tracking": "0" },
+        "caption": { "size": "13px", "weight": "600", "line_height": "20px", "tracking": "0.05em" },
+        "overline": { "size": "13px", "weight": "600", "line_height": "20px", "tracking": "0.1em" }
+      },
+      "font_families": {
+        "heading": "Benne, serif",
+        "body": "Manrope, sans-serif",
+        "mono": "ui-monospace, monospace"
+      },
+      "font_style_notes": "Benne is a Google Fonts serif with warmth and slight quirkiness — used exclusively for all headings. Manrope (variable weight 200-800) for all body text. No bold or heavy headings — the serif character does the work at 400 weight."
+    },
+    "spacing": {
+      "base_unit": "8px",
+      "scale": ["4px", "8px", "12px", "16px", "24px", "32px", "48px", "64px", "80px", "96px", "144px"],
+      "content_density": "airy — generous vertical padding between sections (96–144px), large body text (24px)",
+      "section_rhythm": "Hero → How it Works (py-12) → Testimonials (py-36) → Marquee → Groups (py-16) → FAQ → CTA. Consistent top/bottom padding with large visual breathing room."
+    },
+    "layout": {
+      "grid_system": "Tailwind CSS responsive grid",
+      "max_content_width": "~1200px (inferred from centered layout)",
+      "columns": "12-column responsive; single-column on mobile, up to 3-4 columns on desktop for feature grids",
+      "gutter": "24-32px",
+      "breakpoints": {
+        "sm": "640px",
+        "md": "768px",
+        "lg": "1024px",
+        "xl": "1280px"
+      },
+      "alignment_tendency": "Center-aligned for hero and section headings; left-aligned for step content and body copy"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "6px",
+        "medium": "16px",
+        "large": "32px",
+        "pill": "9999px (1.67772e+07px computed)"
+      },
+      "border_usage": "Minimal — cornflower-600 border on primary CTA button (1px solid), separator lines between steps. No decorative borders on cards.",
+      "divider_style": "Thin 1px horizontal lines between step items; mostly section breaks handled by background-color shifts"
+    },
+    "elevation": {
+      "shadow_style": "Nearly shadowless — elevation communicated via background color progression from #FFFDF9 → #FFF9F0 → #FEFDFB (lighter)",
+      "levels": {
+        "low": "Background color shift only — no shadow",
+        "medium": "none",
+        "high": "none"
+      },
+      "depth_cues": "Nested card backgrounds slightly lighter (#FEFDFB) than section background (#FFFDF9) — creates subtle layering without shadows"
+    },
+    "iconography": {
+      "style": "Flat illustrated icons / emoji-like decorative graphics (envelope, gift box, calculator, heart, flag, thumbtack, etc.) — hand-drawn feel, colorful, playful",
+      "stroke_weight": "varied (illustration style)",
+      "size_scale": ["32px", "48px", "64px"],
+      "preferred_set": "Custom illustrated icon set — not a standard icon library. Used decoratively in hero with wiggle animation."
+    },
+    "motion": {
+      "easing": "ease-in-out for decorative animations, linear for scroll/marquee",
+      "duration_scale": {
+        "micro": "150ms",
+        "normal": "300ms",
+        "macro": "3000ms (wiggle loop)"
+      },
+      "entrance_pattern": "No scroll-triggered entrance animations detected — content appears statically",
+      "exit_pattern": "None detected",
+      "philosophy": "Motion is decorative and ambient, not functional. Wiggling icons signal life and playfulness; marquee scroll communicates abundance of swap categories without pagination."
+    },
+    "components": {
+      "button_style": "Primary: pill shape (border-radius ~9999px), cornflower blue bg (#4670D9), white text, 16px 32px padding, 18px/500 font, 1px solid border matching bg. No shadow. Secondary: white bg with inset-shadow chip style (small, 6px radius, 13px/500).",
+      "input_style": "Not prominently displayed on landing page — standard Tailwind form styling assumed",
+      "card_style": "32px border-radius, warm near-white bg (#FEFDFB), 32px padding, no shadow — gradient from warm-100 to cornflower-100 on step cards",
+      "navigation_pattern": "Minimal sticky nav — logo centered + Log In button right. Clean, transparent bg. No mega-menu or complex navigation.",
+      "modal_style": "Not observed on landing page",
+      "list_style": "Step list: numbered (Step 1–4) with cornflower dot indicator and overline pill label. Feature list: 3-column grid of group types. FAQ: accordion with chevron toggle.",
+      "component_notes": "Accordion FAQ uses chevron-rotate expand pattern. Testimonial cards laid out in infinite horizontal marquee scroll. Step indicator uses cornflower-colored small circle dot + uppercase overline label."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["warm", "joyful", "friendly", "nostalgic", "inviting"],
+      "visual_metaphor": "A cozy mailbox moment — the anticipation of receiving an unexpected gift from a friend across the world",
+      "era_influence": "Contemporary (2024-2026 SaaS aesthetic) with nostalgic warmth reminiscent of handwritten letters and physical mail",
+      "genre": "Friendly consumer SaaS / community platform",
+      "personality_traits": ["approachable", "playful", "sincere", "community-first", "low-friction"],
+      "adjectives": ["warm", "cream", "serif", "rounded", "illustrated", "cheerful", "spacious"]
+    },
+    "visual_language": {
+      "complexity": "low-medium — clean layout with generous whitespace, but hero is layered with floating illustrated icons",
+      "ornamentation": "moderate — floating illustrated icons in hero, colored dot indicators, step number badges",
+      "whitespace_usage": "generous — large section padding, large body text, breathing room between elements signals ease and approachability",
+      "visual_weight_distribution": "top-heavy with large serif display heading; lower sections are lighter and more airy",
+      "focal_strategy": "Central headline + single cornflower-blue CTA button as the primary focal point; everything else recedes to warm neutral",
+      "contrast_level": "soft — dark text on cream background, no harsh black-on-white. High-contrast only on the CTA button (white on cornflower blue).",
+      "texture_usage": "None — flat colored backgrounds with no texture overlays or patterns"
+    },
+    "composition": {
+      "hierarchy_method": "Size + font family — Benne serif headings at 60px dominate; supporting copy in Manrope 24px recedes",
+      "balance_type": "Symmetrical / centered — all sections centered, hero is axially balanced with floating icons symmetric around headline",
+      "flow_direction": "Top-to-bottom vertical flow; marquee ticker creates horizontal motion mid-page",
+      "grouping_strategy": "Section-based grouping with background color transitions marking new content areas",
+      "negative_space_role": "Generous negative space signals low-friction, friendliness, and approachability — opposite of high-density trading tools"
+    },
+    "imagery": {
+      "photo_treatment": "User avatar circles (small, rounded) for testimonials — no hero photography",
+      "illustration_style": "Flat emoji-like illustrated icons scattered in hero section — gift boxes, envelopes, hearts, calculators, flags — colorful, hand-drawn feel",
+      "graphic_elements": "Decorative floating icons in hero; small avatar circles; colored dot indicators",
+      "pattern_usage": "No repeating patterns or textures",
+      "image_shape": "Circular avatars for testimonials; freeform scattered icon layout in hero"
+    },
+    "interaction_feel": {
+      "feedback_style": "Understated — buttons likely have hover state color shift; no heavy hover effects detected",
+      "hover_behavior": "Subtle background/border color shift on interactive elements",
+      "transition_personality": "Gentle and smooth — ease-in-out on animated elements",
+      "loading_style": "Not observed",
+      "microinteraction_density": "Low on functional elements; ambient wiggle animation on decorative icons adds playful micro-motion"
+    },
+    "brand_voice_in_ui": {
+      "tone": "Conversational, warm, and self-aware — copy leans into puns and playful phrasing ('minus the hassle', 'rediscover the magic of your mailbox')",
+      "formality": "Casual — uses contractions, friendly humor, and relatable scenarios",
+      "cta_style": "Action-first, friendly: 'Start a Swap', 'Create Your Swap' — not 'Get Started' or 'Sign Up'",
+      "empty_state_approach": "Not observed — platform is pre-auth landing page only",
+      "error_tone": "Not observed"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "light",
+      "performance_tier": "tier-1 (CSS animations only, no WebGL)",
+      "fallback_strategy": "All animations are decorative CSS keyframes — graceful degradation with prefers-reduced-motion",
+      "primary_technology": "CSS keyframe animation (Tailwind custom 'wiggle') + react-fast-marquee for scroll ticker"
+    },
+    "background_effects": {
+      "type": "static-gradient",
+      "description": "Soft vertical gradient transitions between warm cream surfaces — warm-100 (#FFF9F0) to cornflower-100 (#EAF3F6) on step/how-it-works cards; cornflower-100 to purp-200 (#EADBE7) on 'Perfect for any group' section",
+      "technology": "CSS background-image linear-gradient (Tailwind oklab interpolation)",
+      "params": {
+        "color_palette": ["#FFF9F0", "#EAF3F6", "#EADBE7"],
+        "speed": "static",
+        "density": "full-bleed section backgrounds",
+        "opacity": "1.0",
+        "blend_mode": "normal"
+      }
+    },
+    "particle_systems": {
+      "enabled": false,
+      "type": "none",
+      "description": "No particle system",
+      "technology": "none",
+      "params": {
+        "count": "0",
+        "shape": "none",
+        "size_range": "none",
+        "movement_pattern": "none",
+        "color_behavior": "none",
+        "interaction": "none",
+        "spawn_area": "none"
+      }
+    },
+    "3d_elements": {
+      "enabled": false,
+      "type": "none",
+      "description": "No 3D elements",
+      "technology": "none",
+      "params": {
+        "renderer": "none",
+        "lighting": "none",
+        "camera": "none",
+        "materials": "none",
+        "geometry": "none",
+        "post_processing": [],
+        "interaction_model": "none"
+      }
+    },
+    "shader_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "No shader effects",
+      "technology": "none",
+      "params": {
+        "uniforms": {},
+        "vertex_manipulation": "none",
+        "fragment_output": "none",
+        "noise_type": "none",
+        "distortion": "none"
+      }
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": false,
+        "layers": "none",
+        "depth_range": "none",
+        "speed_curve": "none"
+      },
+      "scroll_triggered_animations": {
+        "enabled": false,
+        "trigger_points": "none detected",
+        "animation_type": "none",
+        "scrub_behavior": "none"
+      },
+      "scroll_morphing": {
+        "enabled": false,
+        "description": "none"
+      }
+    },
+    "text_effects": {
+      "type": "none",
+      "description": "No text animation effects — all headings appear statically",
+      "technology": "none",
+      "params": {
+        "split_strategy": "none",
+        "animation_per_unit": "none",
+        "stagger": "none",
+        "effect_style": "none"
+      }
+    },
+    "cursor_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "Standard browser cursor — no custom cursor",
+      "params": {
+        "shape": "default",
+        "size": "default",
+        "blend_mode": "none",
+        "trail": "none",
+        "interaction_zone": "none"
+      }
+    },
+    "image_effects": {
+      "type": "wiggle-animation",
+      "description": "Decorative illustrated icons in the hero section have a continuous 'wiggle' CSS keyframe animation (3s, ease-in-out, infinite). Each icon is pre-rotated at different angles to create an organic scattered layout effect.",
+      "technology": "CSS @keyframes wiggle — custom Tailwind animation class 'animate-wiggle'",
+      "params": {
+        "filter_pipeline": [],
+        "hover_transform": "none",
+        "reveal_animation": "none",
+        "distortion_type": "rotational oscillation"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": false,
+      "style": "none",
+      "params": {
+        "blur_radius": "0",
+        "transparency": "0",
+        "border_treatment": "none",
+        "shadow_type": "none",
+        "light_source_angle": "none"
+      }
+    },
+    "canvas_drawings": {
+      "enabled": false,
+      "type": "none",
+      "description": "No canvas drawings",
+      "technology": "none",
+      "params": {
+        "draw_method": "none",
+        "animation_loop": "none",
+        "color_scheme": "none",
+        "responsiveness": "none",
+        "interaction": "none"
+      }
+    },
+    "svg_animations": {
+      "enabled": false,
+      "type": "none",
+      "description": "No SVG path or stroke animations detected",
+      "params": {
+        "animation_method": "none",
+        "path_morphing": "none",
+        "stroke_animation": "none",
+        "filter_effects": "none"
+      }
+    },
+    "composite_notes": "The signature visual effect is the react-fast-marquee (rfm-marquee) infinite horizontal scroll ticker used twice on the page — once for swap category tags ('Fuzzy Socks', 'Postcards', 'White Elephant'...) and once for testimonial cards. Animation durations of 48-640s (linear) create a slow, ambient scroll that communicates abundance. Combined with the wiggle-animated illustrated icons in the hero, the overall motion vocabulary is ambient and playful rather than attention-demanding."
+  }
+}

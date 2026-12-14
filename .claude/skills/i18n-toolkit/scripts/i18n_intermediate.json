@@ -1,0 +1,290 @@
+[
+  {
+    "key": "topic-tag-group-high-profile",
+    "english": "High Profile People",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238143 > label > Frame 2147238142 > Lebel",
+    "parent_frame": "Frame 2147238142",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 60
+  },
+  {
+    "key": "topic-tag-group-core-theme",
+    "english": "Core Themes",
+    "found_in_figma": false,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238143 > label > Frame 2147238142 > Lebel (Inferred from neighbor: topic-tag-group-high-profile)",
+    "parent_frame": "Frame 2147238142",
+    "visual_type": "Body/Label",
+    "suggested_max_length": ""
+  },
+  {
+    "key": "topic-tag-group-community",
+    "english": "Community",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > Frame 2147238144 > Frame 2147238140 > StatusTag > Community",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 10
+  },
+  {
+    "key": "topic-tag-group-event-driven",
+    "english": "Event",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238146 > label > Frame 2147238142 > Lebel",
+    "parent_frame": "Frame 2147238142",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 60
+  },
+  {
+    "key": "topic-tag-group-hot-source",
+    "english": "Source",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238147 > label > Frame 2147238142 > Lebel",
+    "parent_frame": "Frame 2147238142",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 60
+  },
+  {
+    "key": "topic-tags",
+    "english": "Topic Tags",
+    "found_in_figma": false,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238147 > label > Frame 2147238142 > Lebel (Inferred from neighbor: topic-tag-group-hot-source)",
+    "parent_frame": "Frame 2147238142",
+    "visual_type": "Body/Label",
+    "suggested_max_length": ""
+  },
+  {
+    "key": "topic-label-community",
+    "english": "Community",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > Frame 2147238144 > Frame 2147238140 > StatusTag > Community",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 10
+  },
+  {
+    "key": "topic-label-solana-tweet",
+    "english": "Solana Tweet",
+    "found_in_figma": false,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > Frame 2147238144 > Frame 2147238140 > StatusTag > Community (Inferred from neighbor: topic-label-community)",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": ""
+  },
+  {
+    "key": "topic-label-cz-tweet",
+    "english": "CZ Tweet",
+    "found_in_figma": false,
+    "context_path": "",
+    "parent_frame": "",
+    "visual_type": "Unknown",
+    "suggested_max_length": ""
+  },
+  {
+    "key": "topic-label-elon-tweet",
+    "english": "Elon Tweet",
+    "found_in_figma": false,
+    "context_path": "",
+    "parent_frame": "",
+    "visual_type": "Unknown",
+    "suggested_max_length": ""
+  },
+  {
+    "key": "topic-label-yihe-tweet",
+    "english": "YiHe Tweet",
+    "found_in_figma": false,
+    "context_path": "",
+    "parent_frame": "",
+    "visual_type": "Unknown",
+    "suggested_max_length": ""
+  },
+  {
+    "key": "topic-label-okx-tweet",
+    "english": "OKX Tweet",
+    "found_in_figma": false,
+    "context_path": "",
+    "parent_frame": "",
+    "visual_type": "Unknown",
+    "suggested_max_length": ""
+  },
+  {
+    "key": "topic-label-trump-tweet",
+    "english": "Trump Tweet",
+    "found_in_figma": false,
+    "context_path": "",
+    "parent_frame": "",
+    "visual_type": "Unknown",
+    "suggested_max_length": ""
+  },
+  {
+    "key": "topic-label-vitalik-tweet",
+    "english": "Vitalik Tweet",
+    "found_in_figma": false,
+    "context_path": "",
+    "parent_frame": "",
+    "visual_type": "Unknown",
+    "suggested_max_length": ""
+  },
+  {
+    "key": "topic-label-binance-eco",
+    "english": "Binance Eco",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238143 > Frame 2147238141 > StatusTag > Binance Eco",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 15
+  },
+  {
+    "key": "topic-label-whitehouse-tweet",
+    "english": "White House Tweet",
+    "found_in_figma": false,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238143 > Frame 2147238141 > StatusTag > Binance Eco (Inferred from neighbor: topic-label-binance-eco)",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": ""
+  },
+  {
+    "key": "topic-label-cobie-tweet",
+    "english": "Cobie Tweet",
+    "found_in_figma": false,
+    "context_path": "",
+    "parent_frame": "",
+    "visual_type": "Unknown",
+    "suggested_max_length": ""
+  },
+  {
+    "key": "topic-label-ai-theme",
+    "english": "AI Theme",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238145 > Frame 2147238140 > StatusTag > AI Theme",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 10
+  },
+  {
+    "key": "topic-label-cn-culture",
+    "english": "CN Culture",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238145 > Frame 2147238140 > StatusTag > CN Culture",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 10
+  },
+  {
+    "key": "topic-label-culture",
+    "english": "Culture",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667473 > Frame 2085667542 > Topic tag/Culture > StatusTag > Unverified",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 10
+  },
+  {
+    "key": "topic-label-crypto-native",
+    "english": "Crypto-Native",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238145 > Frame 2147238140 > StatusTag > Crypto Native",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 15
+  },
+  {
+    "key": "topic-label-zoo",
+    "english": "Zoo",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238145 > Frame 2147238140 > StatusTag > Zoo",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 5
+  },
+  {
+    "key": "topic-label-binance-theme",
+    "english": "Binance Theme",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238145 > Frame 2147238141 > StatusTag > Binance Theme",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 15
+  },
+  {
+    "key": "topic-label-project-driven",
+    "english": "Project Driven",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > Frame 2147238144 > Frame 2147238140 > StatusTag > Project Driven",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 15
+  },
+  {
+    "key": "topic-label-us-events",
+    "english": "US Events",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238146 > Frame 2147238140 > StatusTag > US Events",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 10
+  },
+  {
+    "key": "topic-label-cn-events",
+    "english": "CN Events",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238146 > Frame 2147238140 > StatusTag > CN Events",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 10
+  },
+  {
+    "key": "topic-label-world-events",
+    "english": "World Events",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238146 > Frame 2147238140 > StatusTag > World Events",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 15
+  },
+  {
+    "key": "topic-label-celebrity",
+    "english": "Celebrity",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238146 > Frame 2147238140 > StatusTag > Celebrity",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 10
+  },
+  {
+    "key": "topic-label-douyin",
+    "english": "Douyin",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238147 > Frame 2147238140 > StatusTag > Douyin",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 5
+  },
+  {
+    "key": "topic-label-weibo",
+    "english": "Weibo",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238147 > Frame 2147238140 > StatusTag > Weibo",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 5
+  },
+  {
+    "key": "topic-label-tiktok",
+    "english": "TikTok",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238147 > Frame 2147238140 > StatusTag > Tiktok",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 5
+  },
+  {
+    "key": "topic-label-instagram",
+    "english": "Instagram",
+    "found_in_figma": true,
+    "context_path": "20260304_\u65b0\u589e\u5173\u8054\u6807\u7b7e > Filter > New Preset > Frame 2085667018 > Frame 2085667477 > textfield > Frame 2147238147 > Frame 2147238140 > StatusTag > Instgram",
+    "parent_frame": "StatusTag",
+    "visual_type": "Body/Label",
+    "suggested_max_length": 10
+  }
+]

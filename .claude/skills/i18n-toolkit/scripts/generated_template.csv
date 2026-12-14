@@ -1,0 +1,4 @@
+key_(variant),string_content,instruction,max_length,support_type,placeholder_name
+markets-filters-hide-wash-trade-checkbox,Hide Wash Trade,,,,
+markets-filters-hide-dev-wash-trade-checkbox,Hide Dev Wash Trade,,,,
+markets-filters-hide-insider-wash-trade-checkbox,Hide Insider Wash Trade,,,,

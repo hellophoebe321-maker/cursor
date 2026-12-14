@@ -1,0 +1,17 @@
+// Build artifacts / dependencies
+node_modules
+__pycache__
+*.pyc
+.venv
+venv
+
+// Git submodules — each machine clone independently
+side-projects/tingjian/.git
+side-projects/trading/A9-monitor/.git
+
+// OS junk
+.DS_Store
+Thumbs.db
+
+// Large generated files that can be regenerated
+*.log

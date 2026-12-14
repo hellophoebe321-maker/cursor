@@ -1,0 +1,37 @@
+{
+  "id": "industrial-mono",
+  "name": "Industrial Mono",
+  "description": "工业/技术风，适合开发者工具、CLI 文档、技术博客",
+  "dark": true,
+  "headingFont": "'Courier Prime', monospace",
+  "bodyFont": "'Courier Prime', 'LXGW WenKai Mono', monospace",
+  "css": "font-family: 'Courier Prime', 'LXGW WenKai Mono', monospace;",
+  "fontFace": [
+    {
+      "family": "Courier Prime",
+      "weight": 400,
+      "file": "CourierPrime-Regular.ttf"
+    },
+    {
+      "family": "Courier Prime",
+      "weight": 700,
+      "file": "CourierPrime-Bold.ttf"
+    },
+    {
+      "family": "LXGW WenKai Mono",
+      "weight": 400,
+      "file": "LXGWWenKaiMono-Regular.ttf"
+    }
+  ],
+  "requiredFiles": [
+    "CourierPrime-Regular.ttf",
+    "CourierPrime-Bold.ttf",
+    "LXGWWenKaiMono-Regular.ttf"
+  ],
+  "usedFonts": ["courier-prime", "lxgw-wenkai"],
+  "sample": {
+    "heading": "SYSTEM LOG",
+    "subtitle": "> status: operational",
+    "body": "All systems nominal. Deployment completed at 14:32 UTC.\nNext scheduled maintenance: 2026-04-15.\n\n这是一个中英混排的技术日志场景，确认字体回退正常。"
+  }
+}

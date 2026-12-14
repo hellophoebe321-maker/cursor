@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "name": "手工匠人招牌 · Artisan Signpainter",
+    "description": "Hand-painted Italian artisan sign shop aesthetic: warm parchment backgrounds with paper-texture overlays, all-custom calligraphic and display typefaces, ink-on-paper text clipping effect, antique gold + brick red + near-black palette, skewed/rotated elements, brush-stroke underlines, and oval rotated CTAs. Feels like a 19th-century Torino bottega brought to the web.",
+    "source_references": ["https://illetterista.it/"],
+    "source_snapshots": [],
+    "categories": ["portfolio"],
+    "created_at": "2026-04-04"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "warm analogous with high-contrast dark anchor",
+      "primary": {
+        "hex": "#141826",
+        "role": "Primary dark ink — near-black with warm blue undertone; used for body text, nav background, card borders, footer background"
+      },
+      "secondary": {
+        "hex": "#f0eadd",
+        "role": "Parchment cream — page background, card fill, light text on dark surfaces; the dominant surface color"
+      },
+      "accent": {
+        "hex": "#c79851",
+        "role": "Antique gold — h4 headings, nav CTA highlights, hover states, badge fills, selection background, link hover; the prestige signal"
+      },
+      "neutral": {
+        "scale": ["#141826", "#787773", "#b6b3ad", "#dad7d0", "#edeae3", "#f0eadd"],
+        "usage": "All neutrals are warm-toned (slightly yellow-grey), never cool grey. Intermediate steps used for muted body copy and dividers."
+      },
+      "semantic": {
+        "success": "#c79851",
+        "warning": "#c79851",
+        "error": "#c7462a",
+        "info": "#141826"
+      },
+      "surface": {
+        "background": "#f0eadd",
+        "card": "#f0eadd",
+        "elevated": "#141826"
+      },
+      "contrast_strategy": "Dark ink on parchment (primary reading mode). Dark sections invert to parchment text on dark ground. Gold used as mid-accent on both light and dark surfaces. Red (#c7462a) reserved for links and error states only."
+    },
+    "typography": {
+      "type_scale": {
+        "display": {
+          "size": "80px",
+          "weight": "400",
+          "line_height": "80px",
+          "tracking": "0.04em"
+        },
+        "heading_1": {
+          "size": "36px",
+          "weight": "400",
+          "line_height": "47px",
+          "tracking": "0"
+        },
+        "heading_2": {
+          "size": "80px",
+          "weight": "400",
+          "line_height": "80px",
+          "tracking": "0.04em"
+        },
+        "heading_3": {
+          "size": "48px",
+          "weight": "400",
+          "line_height": "48px",
+          "tracking": "0.05em"
+        },
+        "body": {
+          "size": "16px",
+          "weight": "400",
+          "line_height": "20px",
+          "tracking": "0.05em"
+        },
+        "body_small": {
+          "size": "14px",
+          "weight": "400",
+          "line_height": "22px",
+          "tracking": "0.05em"
+        },
+        "caption": {
+          "size": "12px",
+          "weight": "400",
+          "line_height": "18px",
+          "tracking": "0.05em"
+        },
+        "overline": {
+          "size": "14px",
+          "weight": "400",
+          "line_height": "14px",
+          "tracking": "0.05em"
+        }
+      },
+      "font_families": {
+        "heading": "'TUBO WEB' — custom display typeface, all-caps, geometric with artisan character; used for h2/h3 and nav CTA boxes",
+        "body": "Tratto-Medio — custom hand-drawn serifed italic; body text, nav links, paragraphs; variant Tratto-Netto for neutral/prose contexts",
+        "mono": "Tratto-Netto — the 'clean' sibling of Tratto-Medio; used for p-netto prose blocks"
+      },
+      "font_substitutes": {
+        "heading": "'Dela Gothic One', 'Bebas Neue', sans-serif — closest free substitute for TUBO WEB: heavy geometric display, all-caps. Google Fonts import: Dela+Gothic+One or Bebas+Neue",
+        "body": "'Playfair Display:ital@1', 'EB Garamond:ital@1', serif — serifed italic replaces hand-drawn Tratto-Medio feel. Use italic weight as default body style.",
+        "script": "'Caveat', 'Satisfy', cursive — replaces IL Vernacolare calligraphic script for h4/subheadings. Always in gold (#c79851).",
+        "google_fonts_import": "https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Playfair+Display:ital@1&family=Caveat:wght@600&display=swap"
+      },
+      "font_style_notes": "h4 uses 'IL Vernacolare Regolare' — a custom calligraphic/script font, always rendered in gold (#c79851). All paragraph text uses font-variant: small-caps + text-transform: lowercase, creating a distinctly artisanal typographic texture. All headings use font-feature-settings for kern+liga+ss01+ss02. Body text selection color is gold (#c79851) on dark (#141826). CRITICAL FOR REPRODUCTION: headings MUST be all-caps + letter-spacing 0.04em; body MUST use small-caps; h4 subheadings MUST be italic script in gold — without these three rules the typography loses all artisan character."
+    },
+    "spacing": {
+      "base_unit": "8px",
+      "scale": ["4px", "8px", "12px", "16px", "20px", "24px", "30px", "40px", "60px", "80px"],
+      "content_density": "medium-loose — generous padding inside sections (40px+ vertical), tightly packed type within components",
+      "section_rhythm": "Full-width sections with 80px+ vertical breathing room between them. Each section has its own texture/color identity, creating strong visual segmentation."
+    },
+    "layout": {
+      "grid_system": "Bootstrap 4 12-column grid",
+      "max_content_width": "1200px (Bootstrap container)",
+      "columns": "12",
+      "gutter": "30px",
+      "breakpoints": {
+        "sm": "576px",
+        "md": "768px",
+        "lg": "992px",
+        "xl": "1200px"
+      },
+      "alignment_tendency": "Mixed: editorial left-alignment for text blocks, centered display moments, and deliberate off-axis tilted elements (skew, rotate) that break the grid on purpose"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "20px (pill tags)",
+        "medium": "0px (cards, dropdowns — sharp corners)",
+        "large": "0px",
+        "pill": "90px/70px (oval CTA button, elliptical, rotated -8deg)"
+      },
+      "border_usage": "Thick 4px solid borders using #141826 with bg-texture fill — creating a paper-layered border-shadow effect. The border and shadow are separate DOM elements both with texture backgrounds. Dropdown menus: 4px solid #141826, radius 0.",
+      "divider_style": "4px wide textured dark bar (same bg-texture technique); used as section dividers in footer"
+    },
+    "elevation": {
+      "shadow_style": "No CSS box-shadow. Shadows are simulated via a sibling div (.border-shadow) offset 4px down-right, filled with the same bg-texture + dark color — creating an analog/hand-made depth effect",
+      "levels": {
+        "low": "4px textured dark offset (border-shadow div technique)",
+        "medium": "4px textured dark border + 4px offset shadow div",
+        "high": "Sticky sidebar with z-index:3, no shadow — z-stacking is the elevation signal"
+      },
+      "depth_cues": "Layering via z-index (z-index-2, z-index-6 utility classes). Background textures create perceived surface depth. No blur shadows."
+    },
+    "iconography": {
+      "style": "Custom hand-drawn SVG arrows — thick filled paths, slightly irregular, calligraphic. No icon library.",
+      "stroke_weight": "filled paths, no stroke",
+      "size_scale": ["18x18px", "24x18px", "33x33px", "38x32px"],
+      "preferred_set": "Custom SVG arrows (slanted, directional), inline in HTML. Arrow/chevron used as primary CTA indicator. Social icons embedded as SVG paths."
+    },
+    "motion": {
+      "easing": "ease-in-out",
+      "duration_scale": {
+        "micro": "0.1s (underline hover expand)",
+        "normal": "0.2s (links, nav, images, borders)",
+        "macro": "0s (logo swap — intentionally instant)"
+      },
+      "entrance_pattern": "No JS entrance animations detected — scroll behavior via jQuery addClass/removeClass for sticky nav",
+      "exit_pattern": "Reverse of hover state (width 0 on underline, color revert)",
+      "philosophy": "Restraint — transitions serve functional feedback only (hover underline expand, color shifts). No decorative motion, no scroll-triggered reveals. The static composition carries all visual weight."
+    },
+    "components": {
+      "button_style": "Oval shape (border-radius: 90px/70px), width 70px, height 52px, rotated -8deg, bg-texture fill on dark background, SVG arrow icon inside rotated +8deg to correct for parent rotation. Hover: background shifts to gold (#c79851), icon turns dark.",
+      "input_style": "Not present on homepage — contact via email link only",
+      "card_style": "Flat rectangular blocks with no radius; bordered by 4px textured dark border + sibling shadow div offset 4px. Inner content has its own parchment bg-texture fill. Cards feel like hand-mounted paper panels.",
+      "navigation_pattern": "Fixed-position dark-textured nav (140px tall desktop). Brand logo is a large SVG positioned absolutely below the nav bar, overlapping the hero. On scroll past 210px: collapses to 'header-small' (56px, logo repositions left). Nav links: Tratto-Medio small-caps, brush-stroke PNG underline animates width on hover/active.",
+      "modal_style": "Not detected",
+      "list_style": "No bullet lists — service items presented as typographic blocks with custom SVG arrows as read-more indicators",
+      "component_notes": "Badge components (.badge-small, .badge-small-rounded) use complex clip-path polygon (starburst/seal shape) for the gold badge background — purely CSS, no images. Coming-soon tags: pill shape (#c7462a background), font-variant: small-caps."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["nostalgic", "artisanal", "proud", "warm", "authoritative", "Italian"],
+      "visual_metaphor": "A 19th-century hand-painted shop sign from a Turin bottega — ink on parchment, gold leaf on glass, worn textures that signal mastery through age",
+      "era_influence": "Late 19th / early 20th century Italian vernacular signage and typography; Modernismo letterforms; traditional insegnista craft",
+      "genre": "artisan-craftsman, heritage brand, typographic showcase",
+      "personality_traits": ["proud craftsman", "unhurried expert", "locally-rooted", "typographically obsessive", "warm but serious"],
+      "adjectives": ["warm", "textured", "handcrafted", "calligraphic", "golden", "ink-stained", "parchment", "vintage", "Italian", "confident"]
+    },
+    "visual_language": {
+      "complexity": "medium-high — multiple custom fonts, texture layers on every surface, clip-path shapes, dual-font pairings per heading block",
+      "ornamentation": "high — gold accents, calligraphic h4 captions, skewed transforms, starburst badge shapes, brush-stroke underlines, paper texture on all surfaces",
+      "whitespace_usage": "Used structurally between sections, not as a design statement. Within sections the space is filled with layered typographic and textural elements.",
+      "visual_weight_distribution": "Top-heavy (hero has the brand statement + large logo); balanced columns in services; footer anchors with strong dark-background CTA block",
+      "focal_strategy": "Typography as the primary focal element — the h2 at 80px/TUBO WEB dominates each section. Gold h4 subheadings act as entry points that draw the eye before the main heading.",
+      "contrast_level": "high — #141826 on #f0eadd is near-maximum contrast; gold on dark also high; system relies on contrast for legibility more than spacing",
+      "texture_usage": "Pervasive — bg-texture.png tiled on every surface (body, nav, cards, borders, buttons, badges). Text uses background-clip: text with texture images to simulate ink grain on paper. This is the defining visual signature."
+    },
+    "composition": {
+      "hierarchy_method": "Size + font family + color: large TUBO WEB display → gold Vernacolare subhead → dark Tratto-Medio body. Three distinct voices per section.",
+      "balance_type": "Asymmetric — hero layout is offset (text right, bottega card left), services use 3+6+3 col split, sections alternate alignment. Intentional imbalance creates dynamism.",
+      "flow_direction": "Top-down with left-right alternation per section; diagonal tension from skew/rotate transforms",
+      "grouping_strategy": "Each section is a self-contained typographic unit with its own color identity (light sections alternate with dark banner/footer sections). Proximity groups heading + sub-heading + body as a single typographic voice.",
+      "negative_space_role": "Functional separator between sections; not used for minimalist effect. The textured parchment background fills all apparent 'empty' space with visual grain."
+    },
+    "imagery": {
+      "photo_treatment": "Full-bleed illustration/photo panels used as section backgrounds (.illo-bear, .illo-bucket, .illo-owl etc.) — background-image divs, not <img> tags. Instagram gallery images are cropped squares.",
+      "illustration_style": "Custom hand-drawn illustrations (bear, owl, bucket) in a vintage Italian commercial art style — not flat design, not photorealistic. Warm, characterful.",
+      "graphic_elements": "Custom SVG arrows, starburst badge clip-paths, brush-stroke PNG underlines, SVG logo with multiple states (default/hover/small)",
+      "pattern_usage": "bg-texture.png tiled at default size; @2x version at 1280x2256px for HiDPI. Applied to every surface — this is not decorative but structural.",
+      "image_shape": "Rectangular with hard edges (no rounding); some panels cropped by surrounding component borders"
+    },
+    "interaction_feel": {
+      "feedback_style": "Analog — hover states use color shifts and brush-stroke underline growth, feeling like ink spreading on paper rather than digital state change",
+      "hover_behavior": "Links: color opacity 0.7 + brush underline width 0→100%. CTA buttons: bg color shifts dark→gold, SVG icon color inverts. Logo: SVG swap to hover variant (instant). Nav boxes: title background shifts dark→gold.",
+      "transition_personality": "Smooth but not flashy — 0.2s ease-in-out on nearly everything. The underline grow (0.1s) is the fastest/sharpest interaction.",
+      "loading_style": "No loading states detected — static HTML site with jQuery",
+      "microinteraction_density": "medium — every interactive element has a defined hover state, but no complex multi-step microinteractions"
+    },
+    "brand_voice_in_ui": {
+      "tone": "Expert craftsman speaking directly to a client — warm but not casual, proud but not boastful. Italian artisan confidence.",
+      "formality": "Semi-formal — uses first person ('Il Letterista esegue...'), imperative CTAs ('Chiama subito!', 'Scopri i servizi'), lowercase nav labels",
+      "cta_style": "Short, direct, energetic imperative: 'Chiama subito!', 'Preventivi Veloci e Gratuiti', 'Scopri i servizi'. CTAs feel like a craftsman opening the shop door for you.",
+      "empty_state_approach": "Not applicable — static content site",
+      "error_tone": "Not applicable — no forms on homepage"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "medium — heavily textured but achieved via CSS and PNG images, not JavaScript effects",
+      "performance_tier": "lightweight — no WebGL, no Canvas, no particle systems; texture tiles are small PNGs, all effects are CSS transitions",
+      "fallback_strategy": "Graceful degradation: @media queries for retina images; no-js class on <html> (Modernizr pattern); all visual identity is CSS-based and works without JS",
+      "primary_technology": "CSS (background-clip:text, clip-path, transforms, transitions) + PNG texture tiles + custom web fonts + jQuery for scroll/nav behavior"
+    },
+    "background_effects": {
+      "type": "tiled paper texture",
+      "description": "bg-texture.png tiled via background:repeat on every surface — body, nav, cards, buttons, badges, borders. Creates a consistent aged-paper grain across the entire UI. @2x version at 1280×2256px for HiDPI screens.",
+      "technology": "CSS background-image: url(bg-texture.png) repeat",
+      "css_fallback": "Use CSS SVG noise to simulate paper grain when texture image is unavailable. Apply to body and all card/surface elements. The grain is essential — a flat #f0eadd background kills the entire aesthetic.",
+      "css_fallback_snippet": "background-color:#f0eadd;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E\")",
+      "params": {
+        "color_palette": ["#f0eadd", "#141826", "#c79851", "#c7462a"],
+        "speed": "static",
+        "density": "full-coverage tile",
+        "opacity": "100%",
+        "blend_mode": "normal — texture is the actual surface, not a blend overlay"
+      }
+    },
+    "particle_systems": {
+      "enabled": false
+    },
+    "3d_elements": {
+      "enabled": false
+    },
+    "shader_effects": {
+      "enabled": false
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": false
+      },
+      "scroll_triggered_animations": {
+        "enabled": true,
+        "description": "jQuery scroll listener collapses nav from 140px to 56px ('header-small') after 210px scroll. Logo repositions from centered-below-nav to top-left. CTA boxes hide/show. No GSAP or IntersectionObserver — pure jQuery scroll."
+      },
+      "scroll_morphing": {
+        "enabled": false
+      }
+    },
+    "text_effects": {
+      "type": "paper-texture ink clip",
+      "description": "All text uses background:url(text-paper-[color]@2x.png) repeat + background-clip:text + -webkit-text-fill-color:transparent. This clips a high-resolution paper texture into the text shape, simulating the look of paint or ink on a textured surface. Each color has its own texture variant (dark, gold, red, light, grey, etc.).",
+      "technology": "CSS background-clip: text + -webkit-text-fill-color: transparent",
+      "css_fallback": "Use the same SVG noise technique clipped into display text to simulate ink grain. Apply to h1/h2/h3 only — body text stays solid color for readability.",
+      "css_fallback_snippet": "background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23141826'/%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E\"); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;",
+      "params": {
+        "split_strategy": "whole text block (not per-character)",
+        "animation_per_unit": "none — static texture clip",
+        "stagger": "none",
+        "effect_style": "ink-on-paper simulation via texture masking"
+      }
+    },
+    "cursor_effects": {
+      "enabled": true,
+      "description": "Custom cursor on all <a> elements: cursor:url(cursor_active.svg) 10 10, pointer — with PNG fallback and webkit-image-set for 1x/2x. The cursor is a custom hand-drawn pointer SVG replacing the default pointer cursor on all links."
+    },
+    "image_effects": {
+      "type": "hover illustration swap + hover overlay",
+      "description": "Logo element swaps to a different SVG on hover (background-image swap, instant transition). Illustration sections (.img-work) have hover state that changes fake-border color to gold (#c79851) and shifts shadow position. Body preloads hover image variants via body::after content hack.",
+      "technology": "CSS background-image swap on :hover, CSS transition on border/shadow divs",
+      "params": {
+        "filter_pipeline": ["none — no CSS filters used"],
+        "hover_transform": "border color shift to gold + shadow offset reset to 0,0",
+        "reveal_animation": "CSS transition 0.2s ease-in-out on border-shadow position",
+        "distortion_type": "none"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": false
+    },
+    "canvas_drawings": {
+      "enabled": false
+    },
+    "svg_animations": {
+      "enabled": true,
+      "description": "SVG arrows inside CTA buttons and service links are styled with CSS transitions (fill color changes on hover). SVG logo has separate files for default/hover/small states — swapped via CSS background-image :hover. No SMIL or JS-driven SVG animation.",
+      "technology": "CSS transition on SVG fill + background-image swap"
+    },
+    "composite_notes": "The defining visual technique is the ubiquitous paper texture system: the same bg-texture.png tile is applied to every surface (body bg, card fills, border elements, button backgrounds, badges) AND a separate set of text-paper-[color]@2x.png textures are clipped into all text elements via background-clip:text. This creates total visual consistency — the entire UI feels like it was painted on the same sheet of aged paper. No other site in this category uses this technique this pervasively. Secondary signature: skew/rotate transforms on headings (matrix(1,-0.12,0,0.99,0,0) and rotate(-6.75deg)) give the type an organic, hand-lettered placement. The starburst/seal badge shape is achieved entirely via CSS clip-path polygon with 64 points — no images."
+  },
+  "reproduction_essentials": {
+    "priority_order": "If you can only do 3 things to make this look right, do these in order: (1) paper texture on background, (2) display font + small-caps body, (3) gold script subheadings. Without #1 it looks like a generic cream site. Without #2 it looks like any serif site. Without #3 there's no artisan warmth.",
+    "must_have_css": [
+      "body { background-color:#f0eadd; background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E\"); }",
+      "h1,h2,h3 { font-family:'Dela Gothic One',sans-serif; text-transform:uppercase; letter-spacing:0.04em; }",
+      "h4,.subheading { font-family:'Caveat',cursive; color:#c79851; font-size:1.4em; }",
+      "p,li,a { font-family:'Playfair Display',serif; font-style:italic; font-variant:small-caps; text-transform:lowercase; letter-spacing:0.05em; }",
+      ".card,.surface { background-color:#f0eadd; border:3px solid #141826; box-shadow:4px 4px 0 #141826; }",
+      "::selection { background:#c79851; color:#141826; }"
+    ],
+    "nice_to_have_css": [
+      "h1,h2 { background:url(\"data:image/svg+xml,...noise...\"); -webkit-background-clip:text; -webkit-text-fill-color:transparent; } /* ink grain on display text */",
+      ".heading-tilted { transform:rotate(-3deg); } /* organic hand-placed feel */",
+      ".badge { clip-path:polygon(50% 0%,61% 7%,75% 3%,79% 17%,93% 21%,88% 35%,97% 47%,86% 55%,90% 69%,77% 72%,75% 86%,62% 81%,50% 91%,38% 81%,25% 86%,23% 72%,10% 69%,14% 55%,3% 47%,12% 35%,7% 21%,21% 17%,25% 3%,39% 7%); background:#c79851; } /* starburst seal */",
+      ".btn-cta { border-radius:90px/70px; transform:rotate(-8deg); background:#141826; color:#f0eadd; } .btn-cta:hover { background:#c79851; color:#141826; }"
+    ],
+    "google_fonts_link": "<link href='https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Playfair+Display:ital@1&family=Caveat:wght@600&display=swap' rel='stylesheet'>"
+  }
+}

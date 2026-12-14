@@ -1,0 +1,376 @@
+{
+  "meta": {
+    "name": "纸感动态 · Paper Kinetic",
+    "description": "Dark, editorial-grade creative portfolio with deep motion culture. Two-canvas WebGL image distortion, Locomotive Scroll parallax, GSAP-driven text reveals, and a paper-texture overlay define the aesthetic. Ink-dark background flips to warm bone/beige on case study pages. Typography is large-scale editorial — Canopee (display, uppercase), Domaine Display (condensed serif), Editorial New (light editorial). Everything moves: horizontal sliding panels, marquee footers, SVG doodle-on-hover, and a Butter.js scroll smoother create a continuous kinetic surface.",
+    "source_references": [
+      "https://www.niccolomiranda.com/",
+      "https://cdn.prod.website-files.com/5f2429f172d117fcee10e819/css/miranda-paper-portfolio.webflow.1c78bb630.min.css"
+    ],
+    "source_snapshots": [],
+    "categories": ["portfolio"],
+    "created_at": "2026-04-04"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "dual-mode — near-black on homepage, warm parchment on case studies",
+      "primary": {
+        "hex": "#1D1D1B",
+        "role": "page background (index), body text, borders, nav lines — near-black charcoal"
+      },
+      "secondary": {
+        "hex": "#CDC6BE",
+        "role": "warm bone/parchment — card backgrounds, CTA circles, case-study backgrounds, light-mode text on dark fields"
+      },
+      "accent": {
+        "hex": "#C03F13",
+        "role": "brand alert/new badge — rust orange, used sparingly for 'new' tags"
+      },
+      "neutral": {
+        "scale": [
+          "#1D1D1B",
+          "#222222",
+          "#69645F",
+          "#BEB5AB",
+          "#CDC6BE",
+          "#D3CBC2",
+          "#E2DEDB",
+          "#ECE9E6",
+          "#FFFFFF"
+        ],
+        "usage": "Monochromatic warm-neutral ramp from near-black to white; scrollbar thumb at #69645F; image placeholder at #E2DEDB; elevated surfaces at #D3CBC2"
+      },
+      "semantic": {
+        "success": "#69645F",
+        "warning": "#C03F13",
+        "error": "#C03F13",
+        "info": "#1D1D1B"
+      },
+      "surface": {
+        "background": "#1D1D1B",
+        "card": "#CDC6BE",
+        "elevated": "#D3CBC2"
+      },
+      "contrast_strategy": "High contrast: off-white parchment text on near-black, or near-black text on parchment. No mid-grey text — always full contrast or semi-transparent rgba(29,29,27,0.5). Paper texture overlaid with mix-blend-mode: multiply for organic depth."
+    },
+    "typography": {
+      "type_scale": {
+        "display": {
+          "size": "24–26.4vw",
+          "weight": "400",
+          "line_height": "17–22vw",
+          "tracking": "-0.045em"
+        },
+        "heading_1": {
+          "size": "13–14.7vw",
+          "weight": "400",
+          "line_height": "9–10vw",
+          "tracking": "-0.04em"
+        },
+        "heading_2": {
+          "size": "7–8.5vw",
+          "weight": "400",
+          "line_height": "5–6.6vw",
+          "tracking": "-0.03em"
+        },
+        "heading_3": {
+          "size": "5–6vw",
+          "weight": "300",
+          "line_height": "4–5vw",
+          "tracking": "-0.03em"
+        },
+        "body": {
+          "size": "2vw",
+          "weight": "300",
+          "line_height": "2.5vw",
+          "tracking": "0"
+        },
+        "body_small": {
+          "size": "1.5–1.9vh",
+          "weight": "300",
+          "line_height": "1.5–1.7vh",
+          "tracking": "-0.01em"
+        },
+        "caption": {
+          "size": "1.3–1.5vw",
+          "weight": "300",
+          "line_height": "1.4–1.5vw",
+          "tracking": "0"
+        },
+        "overline": {
+          "size": "1.2–1.5vw",
+          "weight": "400",
+          "line_height": "1.5vw",
+          "tracking": "0"
+        }
+      },
+      "font_families": {
+        "heading": "Canopee (custom woff2) — organic, hand-drawn serif display; used uppercase for CTAs and marquee; all caps geometric personality",
+        "body": "Editorial New (custom woff2, weight 300/500) — contemporary editorial serif with high contrast strokes; primary for body copy and editorial headings",
+        "mono": "Domaine Display Condensed (custom woff2, weight 400/500) — condensed serif with classical proportions; used for large-scale heading pairs with Editorial New"
+      },
+      "font_style_notes": "All three fonts are custom-loaded woff2 via Webflow CDN — no system font fallback visible in UX. Germgoth also declared in CSS (blackletter/gothic, rare use). Type is sized in vw exclusively on desktop for fluid scaling. Negative letter-spacing is standard: -0.03em to -0.05em on all display sizes. Font smoothing: antialiased + subpixel-antialiased for crisp dark-background rendering."
+    },
+    "spacing": {
+      "base_unit": "1vw (fluid, viewport-relative)",
+      "scale": [
+        "0.5vw",
+        "1vw",
+        "1.5vw",
+        "2vw",
+        "2.5vw",
+        "3vw",
+        "4vw",
+        "5vw",
+        "6vw",
+        "8vw",
+        "10vw"
+      ],
+      "content_density": "Medium-high. Large whitespace between sections (5–8vw gap) but content areas are dense with overlapping grid items, mixed typographic scales, and tight leading.",
+      "section_rhythm": "Sections separated by 4–8vw vertical gaps. Grid column gap: 3vw. No fixed pixel margins — fully fluid. Padding on containers: 2vw sides at desktop, 4vw on mobile."
+    },
+    "layout": {
+      "grid_system": "CSS Grid with named areas (Webflow). Homepage uses a 3-column named grid (.h-grid) with 7 row areas: Area-4, Area-2/3, Area, Area-5/6, Area-11, Area-9/10, Area-8. Case studies use sidebar layout with fixed left nav at 14vh width.",
+      "max_content_width": "100vw (full bleed) with internal padding 2vw desktop",
+      "columns": "3 columns with grid-template-areas named layout",
+      "gutter": "3vw column gap, 4vw row gap",
+      "breakpoints": {
+        "desktop": "992px+",
+        "tablet_landscape": "768px–991px",
+        "tablet_portrait": "480px–767px",
+        "mobile": "0–479px"
+      },
+      "alignment_tendency": "Left-aligned body copy, centered display type in hero, right-aligned nav block. Mixed float + flexbox + grid. Images bleed to edges of their grid cells."
+    },
+    "shape": {
+      "border_radius": {
+        "small": "0.2–0.3vw (subtle rounding on small elements)",
+        "medium": "0.6–0.8vw (gallery buttons, small cards)",
+        "large": "1–1.5vw (primary cards, award blocks)",
+        "pill": "50% (CTA circles — fully circular large CTAs)"
+      },
+      "border_usage": "1px solid #1D1D1B on containers, 1px solid rgba(29,29,27,0.4–0.5) for semi-transparent borders. 2.5px solid #000 on award/feature cards for heavier framing. Dashed SVG borders used as decorative card outlines (SVG background-image technique).",
+      "divider_style": "Thin 1px solid lines at rgba(29,29,27,0.5). Marquee section has top+bottom 1px borders. No horizontal rule elements — structure is defined by grid and spacing."
+    },
+    "elevation": {
+      "shadow_style": "Soft directional drop shadows simulating paper layering — skewed/offset (not symmetric) to evoke physicality",
+      "levels": {
+        "low": "0 -3px 6px rgba(29,29,27,0.2) — subtle upward shadow on stacked cards",
+        "medium": "-4px 4px 6px rgba(29,29,27,0.2) — directional left-bottom shadow",
+        "high": "-5px 3px 6px rgba(29,29,27,0.2) — stronger directional on elevated panels"
+      },
+      "depth_cues": "Paper texture overlay (mix-blend-mode: multiply) creates organic depth. WebGL canvas layers (below-canvas + above-canvas) sandwich page content for distortion effects. Shadows are asymmetric to evoke collaged paper aesthetic."
+    },
+    "iconography": {
+      "style": "SVG-based doodle/illustration style. Hand-drawn SVG paths for decorative underlines and hover reveals (stroke-dashoffset animation). No icon library — custom SVGs per element.",
+      "stroke_weight": "Variable — stroke-width 2.5px for dashed borders, thin stroke for doodle-hover paths",
+      "size_scale": [
+        "4vw (small nav icons)",
+        "6vw (stamp decorative elements)",
+        "10vw (large section icons)",
+        "27vw (large decorative stamp)"
+      ],
+      "preferred_set": "Custom SVG illustrations — no third-party icon set used"
+    },
+    "motion": {
+      "easing": "Primary: cubic-bezier(0.785, 0.135, 0.15, 0.86) — strong ease-in-out-circ for snappy doodle reveals. Secondary: cubic-bezier(0.65, 0, 0.35, 1) — smooth ease-in-out-quart for transforms. Also cubic-bezier(0.645, 0.045, 0.355, 1) for menu/nav transitions.",
+      "duration_scale": {
+        "micro": "0.1–0.3s (color/letter-spacing hovers)",
+        "normal": "0.4–0.6s (transforms, SVG stroke draws, panel slides)",
+        "macro": "0.8–1s (page transitions opacity fade, GSAP scroll animations)"
+      },
+      "entrance_pattern": "opacity 0 → 1 with translate3d(0, 25vw, 0) rotateZ(720deg) scale(0.4) → identity (GSAP scroll-triggered). Text splits by line/word with staggered Y-axis reveals. Panels slide in horizontally.",
+      "exit_pattern": "Opacity fade out over 1s ease-out on page navigation (body:not(.index,.work-case) #app transition).",
+      "philosophy": "Motion IS the product — every element earns its position through animation. Locomotive Scroll (v4.1.3) provides momentum-based smooth scrolling with perspective(2000px) for parallax depth. GSAP (v3.7.1) handles timeline-based reveals. Webflow IX2 handles state-machine animations (hover, scroll). High microinteraction density — nothing is static."
+    },
+    "components": {
+      "button_style": "Circular CTA buttons (border-radius: 50%, background #D3CBC2, border 1px solid rgba(29,29,27,0.5)). Smaller pill buttons (border-radius 0.6vw, background #CDC6BE, 1px solid #1D1D1B). Button text: Canopee font, uppercase, 1.3–7vw depending on context.",
+      "input_style": "Standard Webflow form inputs — not visually prominent; site is portfolio-first with minimal form UI.",
+      "card_style": "Award blocks: #CDC6BE background, 2.5px solid #000 border, 0.8vw border-radius, directional box-shadow. Offset/stacked presentation with translate transforms. Project thumbnails: overflow hidden containers with WebGL image distortion on hover.",
+      "navigation_pattern": "Fixed top nav on homepage (position: fixed, dark). Vertical sidebar nav on case studies (14vh width, fixed left, #CDC6BE background, border-right). Hamburger menu: two animated lines (div elements, not SVG) that expand to full-screen overlay with massive typographic links.",
+      "modal_style": "Full-screen menu overlay with giant Canopee type links, semi-transparent background, and social links.",
+      "list_style": "Project grids use CSS Grid with named areas. Work list uses flex rows with hover-triggered image previews. No bulleted lists.",
+      "component_notes": "Marquee footer: animated ticker with Canopee font on scroll loop. Doodle-hover: SVG stroke-dashoffset animation (0 → 1100) on headline hover, 600ms cubic-bezier. Paper texture: .paper-background with mix-blend-mode: multiply, pointer-events: none overlay on all sections. Two canvas elements (below-canvas, above-canvas) sandwich content for WebGL distortion."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": [
+        "cinematic",
+        "editorial",
+        "tactile",
+        "kinetic",
+        "raw",
+        "cerebral"
+      ],
+      "visual_metaphor": "A physical portfolio of paper — dark background like a photographer's display board, warm parchment cards like mounted prints. Everything feels handmade but precisely engineered.",
+      "era_influence": "2020s avant-garde web + 1990s editorial magazine culture. Swiss typography meets motion graphics studio.",
+      "genre": "Award-winning creative portfolio / motion-heavy design & development showcase",
+      "personality_traits": [
+        "confident",
+        "meticulous",
+        "performative",
+        "craft-obsessed",
+        "internationally-minded"
+      ],
+      "adjectives": [
+        "dark",
+        "editorial",
+        "paper-textured",
+        "kinetic",
+        "large-type",
+        "high-craft",
+        "immersive",
+        "analog-digital hybrid"
+      ]
+    },
+    "visual_language": {
+      "complexity": "High — multiple animation layers, dual canvas system, paper texture overlay, complex grid layouts, mixed typographic scales all coexist",
+      "ornamentation": "Purposeful — SVG doodle underlines, paper texture, rotating stamp elements, decorative dashed borders. Every ornament serves a tactile/craft narrative.",
+      "whitespace_usage": "Generous between sections, tight within. Large vw-based gaps create breathing room around massive type; card interiors are densely packed.",
+      "visual_weight_distribution": "Top-heavy with massive display type anchoring sections. Lightweight body copy and captions create strong hierarchy. Dark background absorbs weight.",
+      "focal_strategy": "Scale — display type at 14–26vw commands instant attention. Then image, then caption hierarchy. Eye enters top-left, follows typographic river.",
+      "contrast_level": "Very high — near-black on warm white creates maximum legibility contrast. Reinforced by size differential (26vw headline vs 2vw body).",
+      "texture_usage": "Paper texture is fundamental — `.paper-background` with mix-blend-mode: multiply overlays every section, giving the digital surface an organic, physical quality. Feels like letterpress on paper."
+    },
+    "composition": {
+      "hierarchy_method": "Scale-dominant — typographic scale creates all hierarchy. Font size alone distinguishes display (26vw), heading (8–14vw), subheading (5–6vw), body (2vw), caption (1.3vw). Weight used minimally (300 vs 400 vs 500).",
+      "balance_type": "Asymmetric — intentionally unbalanced grid zones create dynamism. Large image blocks against small text blocks. Horizontal offsets for visual tension.",
+      "flow_direction": "Primarily vertical scroll, but with horizontal sliding panels (Butter.js slidable elements) and horizontal marquee ticker in footer.",
+      "grouping_strategy": "CSS Grid named areas create spatial groupings. Projects grouped by bordered cells. Awards use overlapping stacked card pattern with offset transforms.",
+      "negative_space_role": "Strategic contrast tool — dark negative space between light parchment cards creates depth and focus. Not minimalist; negative space is dark and weighted."
+    },
+    "imagery": {
+      "photo_treatment": "Images rendered through WebGL canvas with distortion shaders (data-gl-image). Opacity 0 on actual img elements — only GL canvas visible. Hover triggers distortion morphing. Photography: portraits and project mockups with warm, desaturated tones matching the parchment palette.",
+      "illustration_style": "Custom SVG doodle illustrations — hand-drawn stroke aesthetic, decorative underlines and section headers. Small stamp/logo SVGs for accent elements.",
+      "graphic_elements": "Rotating star/asterisk stamp elements. Large typographic crops used as graphic shapes. SVG-drawn decorative borders.",
+      "pattern_usage": "Paper texture as continuous background pattern. Dashed SVG border pattern as inline graphic. Grid overlay (hidden, developer tool).",
+      "image_shape": "Contained in rectangular grid cells or overflow-hidden containers. Some images have custom aspect ratios per grid area. No image masking/clip-path."
+    },
+    "interaction_feel": {
+      "feedback_style": "Immediate and physical — WebGL distortion on hover, SVG draw-on animations, letter-spacing expansion, color inversion. Feedback feels analog, like touching paper.",
+      "hover_behavior": "Images distort via WebGL shader. Text elements expand letter-spacing (0.3s ease-in-out). SVG stroke paths draw themselves (600ms cubic-bezier). Nav lines animate. Color inversions on project items (data-color attribute drives body background swap).",
+      "transition_personality": "Elastic with authority — strong ease-in-out curves that accelerate and decelerate with physicality. Not bouncy, not linear — confident and precise.",
+      "loading_style": "Page opacity fade-in (transition: opacity 1s ease-out). Elements enter with Y-axis translate + rotation + scale GSAP timeline triggered by Locomotive Scroll intersection.",
+      "microinteraction_density": "Very high — cursor likely custom-styled (custom JS), every link has hover state, scroll has kinetic momentum, images have WebGL distortion, headlines have SVG doodles, marquee loops continuously."
+    },
+    "brand_voice_in_ui": {
+      "tone": "Precise and understated — confident without explaining itself. The work speaks; the UI amplifies.",
+      "formality": "Professional creative — not corporate, not casual. Sophisticated vocabulary in navigation and project titles.",
+      "cta_style": "Circular pill buttons with Canopee uppercase type. No arrow icons — the shape (circle) implies completeness. CTAs like 'View Work', project titles as navigation.",
+      "empty_state_approach": "N/A — portfolio; no empty states designed",
+      "error_tone": "404 page uses same design language — large .head._404 type at 40vw, maintains aesthetic consistency"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "Extreme — among the most effect-heavy portfolio sites. Two WebGL canvases, smooth scroll, GSAP timelines, SVG animations, paper texture, and marquee all run simultaneously.",
+      "performance_tier": "High-end desktop only — GPU-dependent WebGL, no-scroll-chaining, scrollbar hidden, user-select disabled on desktop. Mobile gets simplified experience.",
+      "fallback_strategy": "Opacity transition on #app element when not .index or .work-case class. Images have actual img tags (opacity: 0) under WebGL canvas — fallback exists but is invisible by default.",
+      "primary_technology": "WebGL (custom two-canvas system: #below-canvas and #above-canvas), GSAP 3.7.1, Locomotive Scroll 4.1.3, Butter.js (data-butter-container), Webflow IX2"
+    },
+    "background_effects": {
+      "type": "paper-texture-overlay",
+      "description": "Physical paper texture rendered as a full-page overlay element (.paper-background) using mix-blend-mode: multiply. Creates an organic, printed-on-paper feel over all content. Separate paper-background instances for nav and main content sections.",
+      "technology": "CSS mix-blend-mode: multiply on positioned div overlay",
+      "params": {
+        "color_palette": ["#CDC6BE", "#1D1D1B"],
+        "speed": "static overlay, no animation",
+        "density": "full-page coverage",
+        "opacity": "blend-mode driven (multiply)",
+        "blend_mode": "multiply"
+      }
+    },
+    "particle_systems": {
+      "enabled": false
+    },
+    "3d_elements": {
+      "enabled": true,
+      "description": "Two WebGL canvas elements (#below-canvas and #above-canvas) sandwich the page content. Implemented via custom WebGL (data-gl-image attribute on image containers). Images rendered exclusively through GL canvases — actual img elements have opacity: 0. Suspected OGL or custom WebGL for image distortion/displacement shaders. data-butter-container used for smooth scroll integration.",
+      "technology": "Custom WebGL via canvas API (OGL or raw WebGL suspected), integrated with Locomotive Scroll via data-scroll-container perspective(2000px)",
+      "framework": "Custom WebGL — not Three.js (no THREE reference found), likely OGL or vanilla WebGL",
+      "use_cases": ["Image distortion on hover", "Parallax depth layers below and above content"]
+    },
+    "shader_effects": {
+      "enabled": true,
+      "description": "WebGL image distortion/displacement effect on all project thumbnails (data-gl-image containers). Images morph/distort on hover and scroll. Two canvas layers (below and above) create depth compositing. The .gl-canvas.below element is rotated 180deg — likely renders from opposite direction for visual layering.",
+      "technology": "Custom WebGL fragment shaders on canvas, integrated via data-gl-image attributes",
+      "params": {
+        "distortion_type": "Image displacement/warp on hover",
+        "canvas_layers": 2,
+        "integration": "Locomotive Scroll + GSAP timeline"
+      }
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": true,
+        "description": "Locomotive Scroll v4.1.3 with perspective(2000px) on data-scroll-container provides deep parallax. data-scroll-sticky elements maintain position during scroll. Horizontal sliding panels controlled by Butter.js (data-butter-slidable, data-butter-container) for horizontal page sections.",
+        "technology": "Locomotive Scroll 4.1.3 + CSS perspective(2000px) on [data-scroll-container]",
+        "intensity": "Strong — perspective creates noticeable depth separation between layers"
+      },
+      "scroll_triggered_animations": {
+        "enabled": true,
+        "description": "GSAP scroll-triggered reveals: elements enter with translate3d(0, 25vw, 0) scale(0.4, 0.4, 1) rotateZ(720deg) → identity. Webflow IX2 handles additional scroll-triggered transforms. Text split animations trigger on Locomotive Scroll intersection.",
+        "technology": "GSAP 3.7.1 + Webflow IX2 + Locomotive Scroll intersection observers"
+      },
+      "scroll_morphing": {
+        "enabled": true,
+        "description": "Background color of body morphs between #1D1D1B (dark/index) and #CDC6BE (light/work-case) based on page section — controlled via data-color attributes and JavaScript color interpolation as user scrolls through project list.",
+        "technology": "JavaScript CSS variable manipulation, data-color='#1D1D1B' and data-color='#CDC6BE' on project items"
+      }
+    },
+    "text_effects": {
+      "type": "split-text-reveal + SVG doodle-on-hover",
+      "description": "Two text animation systems: (1) GSAP SplitText or equivalent splits headlines by line/word for staggered scroll-triggered Y-axis reveals. (2) SVG stroke-dashoffset animation on .doodle-hover paths — draws decorative underline/doodle on headline hover over 600ms.",
+      "technology": "GSAP (scroll-triggered split text) + CSS stroke-dashoffset transitions + Webflow IX2",
+      "params": {
+        "split_strategy": "line and word level (inferred from large display typography treatment)",
+        "animation_per_unit": "translateY from off-screen + opacity 0→1",
+        "stagger": "0.05–0.1s between words/lines",
+        "effect_style": "Clean upward reveal with eased cubic-bezier"
+      }
+    },
+    "cursor_effects": {
+      "enabled": true,
+      "description": "Custom cursor strongly implied by: (1) cursor: pointer on interactive elements but no system cursor visible in screenshots, (2) high-end portfolio convention, (3) Butter.js integration which commonly pairs with magnetic cursor effects. Exact implementation in custom JS (not visible in HTML/CSS source).",
+      "technology": "Custom JavaScript cursor follower (inferred)",
+      "params": {
+        "style": "Custom follower cursor — likely magnetic/trailing",
+        "blend_mode": "Unknown — possible mix-blend-mode: difference for color inversion"
+      }
+    },
+    "image_effects": {
+      "type": "webgl-distortion-and-reveal",
+      "description": "All project/portrait images rendered exclusively through WebGL canvas (data-gl-image wrapper, actual img has opacity: 0). Hover triggers shader-based distortion/warp. Images likely use a displacement map shader for fluid morphing. Reveal animation on scroll entry via GSAP timeline coordinated with Locomotive Scroll.",
+      "technology": "Custom WebGL fragment shaders via canvas API, GSAP for timeline coordination",
+      "params": {
+        "filter_pipeline": ["WebGL displacement shader", "Canvas composite"],
+        "hover_transform": "Shader-based image warp/distortion",
+        "reveal_animation": "GSAP scroll-triggered opacity + transform reveal",
+        "distortion_type": "Fluid displacement/warp (likely noise-based)"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": false
+    },
+    "canvas_drawings": {
+      "enabled": true,
+      "description": "Two dedicated full-page canvas elements: #below-canvas (gl-canvas.below, rotated 180deg) and #above-canvas (gl-canvas). Both positioned absolutely at top:0, left:0, 100vw × 100vh, pointer-events: none. These sandwich the page content for WebGL compositing — below-canvas likely for background effects, above-canvas for foreground image distortions.",
+      "technology": "HTML5 Canvas API with custom WebGL context",
+      "canvas_count": 2,
+      "positioning": "Absolute positioned, full viewport, pointer-events: none, z-index: layer below/above content"
+    },
+    "svg_animations": {
+      "enabled": true,
+      "description": "SVG doodle-hover animations on headlines: stroke-dashoffset from 1100 → 0 on .head-wrap:hover, creating a path-drawing effect over 600ms cubic-bezier(0.785, 0.135, 0.15, 0.86). Fill: none, stroke: #96B59F (sage green, the only chromatic color in the otherwise achromatic palette). Also: decorative stamp/star SVGs that rotate, and the Webflow-logo SVG used for branding.",
+      "technology": "CSS stroke-dashoffset transition on SVG paths",
+      "params": {
+        "stroke_color": "#96B59F",
+        "dasharray": "1100",
+        "duration": "600ms",
+        "easing": "cubic-bezier(0.785, 0.135, 0.15, 0.86)",
+        "trigger": "parent .head-wrap:hover"
+      }
+    },
+    "composite_notes": "The most distinctive effect is the dual-canvas WebGL system that layers visual distortion below and above the DOM content simultaneously — creating an immersive, fluid surface. Combined with Locomotive Scroll's 2000px perspective, paper texture multiply overlay, scroll-triggered GSAP text reveals, and horizontal Butter.js panels, the site operates as a continuous kinetic installation rather than a traditional page layout. Background color morph on scroll (dark ↔ parchment) is a key identity gesture tied to content context. SVG sage-green (#96B59F) doodle stroke is the single chromatic color in an otherwise strictly warm-neutral palette — it functions as a secret accent revealed only on interaction."
+  }
+}

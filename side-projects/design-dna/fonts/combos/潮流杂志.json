@@ -1,0 +1,31 @@
+{
+  "id": "trendy-magazine",
+  "name": "潮流杂志",
+  "description": "得意黑标题 + Space Grotesk 正文，适合潮牌、科技媒体、产品发布页",
+  "dark": true,
+  "headingFont": "'SmileySans', sans-serif",
+  "bodyFont": "'Space Grotesk', sans-serif",
+  "css": "heading: 'SmileySans'; body: 'Space Grotesk', 'Noto Sans SC';",
+  "fontFace": [
+    {
+      "family": "SmileySans",
+      "weight": 400,
+      "file": "SmileySans-Oblique.ttf"
+    },
+    {
+      "family": "Space Grotesk",
+      "weight": "300 700",
+      "file": "SpaceGrotesk-Variable.ttf"
+    }
+  ],
+  "requiredFiles": [
+    "SmileySans-Oblique.ttf",
+    "SpaceGrotesk-Variable.ttf"
+  ],
+  "usedFonts": ["smiley-sans", "space-grotesk"],
+  "sample": {
+    "heading": "未来已来",
+    "subtitle": "THE FUTURE IS NOW — VOL.07",
+    "body": "当技术足够成熟，它就会消失在日常里。\nWhen technology matures, it disappears into the everyday.\n\n我们不再谈论 AI，我们只是用它工作。"
+  }
+}

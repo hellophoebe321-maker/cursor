@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic Rush — Tag Placement Variants</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #F5F5F5;
+    font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    padding: 32px 24px;
+    min-height: 100vh;
+  }
+
+  h1 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #999;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .variants-grid {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .variant-col {
+    width: 375px;
+    flex-shrink: 0;
+  }
+
+  .variant-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 8px;
+    padding-left: 2px;
+  }
+
+  .variant-desc {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.5;
+    margin-bottom: 14px;
+    padding-left: 2px;
+  }
+
+  /* ——— Base Card ——— */
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  .card-header {
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid #F0F0F0;
+  }
+
+  .topic-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .topic-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1A1A1A;
+    line-height: 1.3;
+    flex: 1;
+  }
+
+  .topic-age {
+    font-size: 13px;
+    color: #BBBBBB;
+    font-weight: 400;
+    white-space: nowrap;
+    margin-top: 1px;
+  }
+
+  .star-btn {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    color: #CCC;
+    cursor: pointer;
+    margin-top: 1px;
+  }
+
+  .ai-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .ai-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border: 1px solid #C4B5FD;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #7C3AED;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .ai-chip-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border: 1px solid #C4B5FD;
+    border-radius: 8px;
+    background: #FAF7FF;
+    cursor: pointer;
+    flex: 1;
+  }
+
+  .ai-chip-arrow .ai-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #7C3AED;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .ai-chip-arrow .ai-text {
+    font-size: 12px;
+    color: #555;
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ai-chip-arrow .ai-caret {
+    color: #7C3AED;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .ai-summary {
+    font-size: 12px;
+    color: #666;
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .hype-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hype-bar-wrap {
+    flex: 1;
+    height: 5px;
+    background: #EFEFEF;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .hype-bar-fill {
+    height: 100%;
+    width: 28%;
+    background: linear-gradient(90deg, #00C076, #00E096);
+    border-radius: 3px;
+  }
+
+  .hype-amount {
+    font-size: 14px;
+    font-weight: 600;
+    color: #00C076;
+    white-space: nowrap;
+  }
+
+  /* ——— Tags ——— */
+  .tags-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px 2px 4px;
+    background: #F5F5F5;
+    border: 1px solid #E8E8E8;
+    border-radius: 20px;
+    font-size: 11px;
+    color: #555;
+    font-weight: 500;
+  }
+
+  .tag-avatar {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .tag-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tag-avatar-placeholder {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #F0B90B;
+    font-size: 9px;
+    font-weight: 700;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: serif;
+  }
+
+  .tag.kol { color: #B45309; background: #FFFBEB; border-color: #FDE68A; }
+
+  /* Variant B — dot-separated inline */
+  .tags-inline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .tag-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #999;
+  }
+
+  .tag-inline .dot {
+    margin: 0 5px;
+    color: #CCC;
+  }
+
+  .tag-inline-kol {
+    font-size: 11px;
+    color: #B45309;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  /* Variant C — header badge chips */
+  .tag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 6px;
+    background: rgba(240,185,11,0.1);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #B45309;
+    letter-spacing: 0.01em;
+  }
+
+  .tag-badge.neutral {
+    background: #F3F4F6;
+    color: #6B7280;
+  }
+
+  /* ——— Token List ——— */
+  .token-list {
+    padding: 0 16px;
+  }
+
+  .token-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #F5F5F5;
+  }
+
+  .token-item:last-child { border-bottom: none; }
+
+  .token-avatar-wrap {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .token-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    overflow: hidden;
+  }
+
+  .token-avatar.brown { background: linear-gradient(135deg, #d4a76a, #a0825a); }
+  .token-avatar.purple { background: linear-gradient(135deg, #7b6fbf, #5b4ea0); }
+
+  .chain-badge {
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 14px;
+    height: 14px;
+    background: #F0B90B;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+    font-size: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-weight: 800;
+  }
+
+  .token-info { flex: 1; min-width: 0; }
+
+  .token-name-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+
+  .token-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1A1A1A;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-width: 140px;
+  }
+
+  .token-age {
+    font-size: 11px;
+    color: #BBBBBB;
+    white-space: nowrap;
+  }
+
+  .token-icon {
+    font-size: 13px;
+  }
+
+  .token-stats {
+    font-size: 11px;
+    color: #999;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .token-stats .up { color: #00C076; font-weight: 500; }
+  .token-stats .blue { color: #3B82F6; font-weight: 500; }
+
+  .trade-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 13px;
+    background: #F0B90B;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .more-row {
+    text-align: center;
+    padding: 8px 0 12px;
+    font-size: 12px;
+    color: #BBBBBB;
+    cursor: pointer;
+  }
+
+  /* ——— Number badge ——— */
+  .num-badge {
+    position: absolute;
+    left: -12px;
+    top: 12px;
+    width: 18px;
+    height: 18px;
+    background: #F0B90B;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 800;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-wrap { position: relative; }
+
+  /* Annotation */
+  .annotation {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #fff;
+    border-radius: 10px;
+    border-left: 3px solid #7C3AED;
+    font-size: 11px;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  .annotation strong { color: #333; }
+
+  .rec-badge {
+    display: inline-block;
+    padding: 1px 7px;
+    background: #DCFCE7;
+    color: #15803D;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Topic Rush · Tag Placement — 3 Variants</h1>
+
+<div class="variants-grid">
+
+  <!-- ===== VARIANT A ===== -->
+  <div class="variant-col">
+    <div class="variant-label">方案 A — 标签紧贴标题，作为元数据副行</div>
+    <div class="variant-desc">标签跟在标题下方，字号更小，视觉权重降低。卡片保持两段结构：话题头部 + Token 列表。</div>
+
+    <div class="card-wrap">
+      <div class="num-badge">1</div>
+      <div class="card">
+        <div class="card-header">
+          <!-- Title Row -->
+          <div class="topic-title-row">
+            <div>
+              <div class="topic-title"># Galbot unveils autonomo…</div>
+              <!-- Tags immediately after title -->
+              <div class="tags-row" style="margin-top: 5px;">
+                <span class="tag kol">
+                  <span class="tag-avatar-placeholder">C</span>
+                  CZ
+                </span>
+                <span class="tag">Culture</span>
+                <span class="tag">Binance Theme</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:6px;margin-top:2px;">
+              <span class="topic-age">10s</span>
+              <svg class="star-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+
+          <!-- AI Row -->
+          <div class="ai-row">
+            <span class="ai-chip">✦ AI</span>
+            <span class="ai-summary">Marc Andreessen 🇺🇸 shared a quote from Yud…</span>
+          </div>
+
+          <!-- Hype Bar -->
+          <div class="hype-row">
+            <div class="hype-bar-wrap"><div class="hype-bar-fill"></div></div>
+            <span class="hype-amount">$61.66K</span>
+          </div>
+        </div>
+
+        <!-- Token List -->
+        <div class="token-list">
+          <div class="token-item">
+            <div class="token-avatar-wrap">
+              <div class="token-avatar brown">🐎</div>
+              <div class="chain-badge">B</div>
+            </div>
+            <div class="token-info">
+              <div class="token-name-row">
+                <span class="token-name">我真的踏马…</span>
+                <span class="token-age">20d</span>
+                <span class="token-icon">💊</span>
+                <span class="token-icon">🩸⚠️</span>
+              </div>
+              <div class="token-stats">
+                <span>MC $9K</span>
+                <span class="up">+1183.66%</span>
+                <span>H 32.9K</span>
+                <span>In <span class="up">$992.66K</span></span>
+              </div>
+            </div>
+            <div class="trade-btn">⚡ Trade</div>
+          </div>
+
+          <div class="token-item">
+            <div class="token-avatar-wrap">
+              <div class="token-avatar purple">👓</div>
+              <div class="chain-badge">B</div>
+            </div>
+            <div class="token-info">
+              <div class="token-name-row">
+                <span class="token-name">众里寻她千百…</span>
+                <span class="token-age">20d</span>
+                <span class="token-icon">🩸⚠️</span>
+              </div>
+              <div class="token-stats">
+                <span>MC <span class="blue">$32.69K</span></span>
+                <span class="up">+13.66%</span>
+                <span>H 9K</span>
+                <span>In <span class="up">$2.66K</span></span>
+              </div>
+            </div>
+            <div class="trade-btn">⚡ Trade</div>
+          </div>
+
+          <div class="more-row">3 More</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotation">
+      <strong>逻辑</strong>：标签 = "这个话题属于谁/什么类型"，天然是标题的从属信息，放在标题正下方语义最顺。整张卡片结构简洁：话题头 → Token 列表，没有多余分割。
+    </div>
+  </div>
+
+
+  <!-- ===== VARIANT B ===== -->
+  <div class="variant-col">
+    <div class="variant-label">方案 B — 标签融入 AI 摘要行，文字+分隔符</div>
+    <div class="variant-desc">标签以极轻量的纯文字形式放在 AI 摘要行的末端，用分隔符区隔，不增加视觉层次。</div>
+
+    <div class="card-wrap">
+      <div class="num-badge">2</div>
+      <div class="card">
+        <div class="card-header">
+          <!-- Title Row -->
+          <div class="topic-title-row">
+            <div class="topic-title"># Galbot unveils autonomo…</div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
+              <span class="topic-age">10s</span>
+              <svg class="star-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+
+          <!-- Tags row: dot-separated, very light -->
+          <div class="tags-inline" style="margin-bottom: 7px;">
+            <span class="tag-inline-kol">
+              <span style="width:14px;height:14px;border-radius:50%;background:#F0B90B;font-size:8px;font-weight:700;color:#000;display:inline-flex;align-items:center;justify-content:center;">C</span>
+              CZ
+            </span>
+            <span class="tag-inline"><span class="dot">·</span></span>
+            <span class="tag-inline" style="color:#999;">Culture</span>
+            <span class="tag-inline"><span class="dot">·</span></span>
+            <span class="tag-inline" style="color:#999;">Binance Theme</span>
+          </div>
+
+          <!-- AI Row -->
+          <div class="ai-row">
+            <span class="ai-chip">✦ AI</span>
+            <span class="ai-summary">Marc Andreessen 🇺🇸 shared a quote from Yud…</span>
+          </div>
+
+          <!-- Hype Bar -->
+          <div class="hype-row">
+            <div class="hype-bar-wrap"><div class="hype-bar-fill"></div></div>
+            <span class="hype-amount">$61.66K</span>
+          </div>
+        </div>
+
+        <!-- Token List -->
+        <div class="token-list">
+          <div class="token-item">
+            <div class="token-avatar-wrap">
+              <div class="token-avatar brown">🐎</div>
+              <div class="chain-badge">B</div>
+            </div>
+            <div class="token-info">
+              <div class="token-name-row">
+                <span class="token-name">我真的踏马…</span>
+                <span class="token-age">20d</span>
+                <span class="token-icon">💊</span>
+                <span class="token-icon">🩸⚠️</span>
+              </div>
+              <div class="token-stats">
+                <span>MC $9K</span>
+                <span class="up">+1183.66%</span>
+                <span>H 32.9K</span>
+                <span>In <span class="up">$992.66K</span></span>
+              </div>
+            </div>
+            <div class="trade-btn">⚡ Trade</div>
+          </div>
+
+          <div class="token-item">
+            <div class="token-avatar-wrap">
+              <div class="token-avatar purple">👓</div>
+              <div class="chain-badge">B</div>
+            </div>
+            <div class="token-info">
+              <div class="token-name-row">
+                <span class="token-name">众里寻她千百…</span>
+                <span class="token-age">20d</span>
+                <span class="token-icon">🩸⚠️</span>
+              </div>
+              <div class="token-stats">
+                <span>MC <span class="blue">$32.69K</span></span>
+                <span class="up">+13.66%</span>
+                <span>H 9K</span>
+                <span>In <span class="up">$2.66K</span></span>
+              </div>
+            </div>
+            <div class="trade-btn">⚡ Trade</div>
+          </div>
+
+          <div class="more-row">3 More</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotation">
+      <strong>逻辑</strong>：标签的视觉噪音降到最低——用纯文字 + 分隔符而非 chip，读者眼睛扫过去不会停留，但信息在。适合标签数量多时（3个+）不抢主体注意力的场景。
+    </div>
+  </div>
+
+
+  <!-- ===== VARIANT C ===== -->
+  <div class="variant-col">
+    <div class="variant-label">方案 C — 标签内嵌 AI 摘要气泡，作为上下文线索</div>
+    <div class="variant-desc">AI 摘要框升级为可展开行，标签以小 badge 形式放在 AI 行内。整个 AI 区域作为"为什么此话题值得关注"的信息聚合区。</div>
+
+    <div class="card-wrap">
+      <div class="num-badge">3</div>
+      <div class="card">
+        <div class="card-header">
+          <!-- Title Row -->
+          <div class="topic-title-row">
+            <div class="topic-title"># Galbot unveils autonomo…</div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
+              <span class="topic-age">10s</span>
+              <svg class="star-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+
+          <!-- AI expandable row with tags inside -->
+          <div style="margin-bottom: 8px;">
+            <div class="ai-chip-arrow">
+              <span class="ai-label">✦ AI</span>
+              <span class="ai-text">Marc Andreessen 🇺🇸 shared a quote from Yud…</span>
+              <span class="ai-caret">›</span>
+            </div>
+            <!-- Tags below AI chip, left-aligned, compact -->
+            <div class="tags-row" style="margin-top: 6px; padding-left: 2px;">
+              <span class="tag kol" style="font-size:10px;padding:1px 6px 1px 3px;">
+                <span style="width:14px;height:14px;border-radius:50%;background:#F0B90B;font-size:8px;font-weight:700;color:#000;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">C</span>
+                CZ
+              </span>
+              <span class="tag" style="font-size:10px;padding:1px 7px;">Culture</span>
+              <span class="tag" style="font-size:10px;padding:1px 7px;">Binance Theme</span>
+            </div>
+          </div>
+
+          <!-- Hype Bar -->
+          <div class="hype-row">
+            <div class="hype-bar-wrap"><div class="hype-bar-fill"></div></div>
+            <span class="hype-amount">$61.66K</span>
+          </div>
+        </div>
+
+        <!-- Token List -->
+        <div class="token-list">
+          <div class="token-item">
+            <div class="token-avatar-wrap">
+              <div class="token-avatar brown">🐎</div>
+              <div class="chain-badge">B</div>
+            </div>
+            <div class="token-info">
+              <div class="token-name-row">
+                <span class="token-name">我真的踏马…</span>
+                <span class="token-age">20d</span>
+                <span class="token-icon">💊</span>
+                <span class="token-icon">🩸⚠️</span>
+              </div>
+              <div class="token-stats">
+                <span>MC $9K</span>
+                <span class="up">+1183.66%</span>
+                <span>H 32.9K</span>
+                <span>In <span class="up">$992.66K</span></span>
+              </div>
+            </div>
+            <div class="trade-btn">⚡ Trade</div>
+          </div>
+
+          <div class="token-item">
+            <div class="token-avatar-wrap">
+              <div class="token-avatar purple">👓</div>
+              <div class="chain-badge">B</div>
+            </div>
+            <div class="token-info">
+              <div class="token-name-row">
+                <span class="token-name">众里寻她千百…</span>
+                <span class="token-age">20d</span>
+                <span class="token-icon">🩸⚠️</span>
+              </div>
+              <div class="token-stats">
+                <span>MC <span class="blue">$32.69K</span></span>
+                <span class="up">+13.66%</span>
+                <span>H 9K</span>
+                <span>In <span class="up">$2.66K</span></span>
+              </div>
+            </div>
+            <div class="trade-btn">⚡ Trade</div>
+          </div>
+
+          <div class="more-row">3 More ∨</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotation">
+      <strong>逻辑</strong>：将 AI 摘要 + 标签合并成"话题信号区"，两者都在回答"为什么这个话题值得看"。AI 行加箭头暗示可展开，标签跟随其下自然成为补充说明。信息密度高但不乱。
+    </div>
+  </div>
+
+</div>
+
+<!-- Bottom note -->
+<div style="margin-top:36px;padding:14px 16px;background:#fff;border-radius:10px;max-width:1240px;font-size:12px;color:#888;line-height:1.7;">
+  <strong style="color:#333;">选型建议</strong>：若标签优先级低（辅助过滤用），选 <strong>B</strong>（最轻量，不打扰主流程）；若标签需要被用户主动感知（点击进入话题类目），选 <strong>A</strong>（可点击性最清晰）；若 AI 分析区未来会扩展更多内容，选 <strong>C</strong>（扩展性最好，但头部信息量最大）。
+</div>
+
+</body>
+</html>

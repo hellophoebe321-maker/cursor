@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "name": "浪漫植物编辑 · Romantic Botanical",
+    "description": "Warm editorial style with a poetic, feminine sensibility. Combines classical Didot italic serif headings with geometric Futura light body text on a parchment-cream background. Accented with terracotta oranges and dusty apricot — evoking handcrafted paper goods, botanical prints, and artisan stationery. Unhurried, tactile, nostalgic.",
+    "source_references": ["https://www.ateliertinika.com/about"],
+    "source_snapshots": [],
+    "categories": ["editorial", "portfolio"],
+    "created_at": "2026-04-04"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "warm-analog",
+      "primary": {
+        "hex": "#FA4619",
+        "role": "Primary CTA buttons (subscribe, scroll arrows), high-emphasis actions"
+      },
+      "secondary": {
+        "hex": "#DB816D",
+        "role": "Section panel backgrounds, mid-emphasis surfaces, card fills"
+      },
+      "accent": {
+        "hex": "#F4A364",
+        "role": "Free-shipping announcement bar, secondary highlights, warm tint overlays"
+      },
+      "neutral": {
+        "scale": [
+          "#FAFAFA",
+          "#F3EBDE",
+          "#DB9A76",
+          "#717070",
+          "#6E6A6A",
+          "#212121",
+          "#1C1C1C"
+        ],
+        "usage": "Cream parchment (#F3EBDE) is the dominant page background. Mid-grays (#717070, #6E6A6A) for body copy. Near-black (#212121, #1C1C1C) for headings and borders."
+      },
+      "semantic": {
+        "success": "#FA4619",
+        "warning": "#F4A364",
+        "error": "#FA4619",
+        "info": "#DB9A76"
+      },
+      "surface": {
+        "background": "#F3EBDE",
+        "card": "#F3EBDE",
+        "elevated": "#FAFAFA"
+      },
+      "contrast_strategy": "Warm light background with dark near-black text for readability. Terracotta accents pop against the parchment. Italic serif headings in dark charcoal (#212121) provide clear hierarchy. No high-contrast dark mode."
+    },
+    "typography": {
+      "type_scale": {
+        "display": {
+          "size": "56px",
+          "weight": "400",
+          "line_height": "1.1em",
+          "tracking": "normal"
+        },
+        "heading_1": {
+          "size": "56px",
+          "weight": "400",
+          "line_height": "61.6px",
+          "tracking": "normal"
+        },
+        "heading_2": {
+          "size": "43px",
+          "weight": "400",
+          "line_height": "47.3px",
+          "tracking": "normal"
+        },
+        "heading_3": {
+          "size": "35px",
+          "weight": "400",
+          "line_height": "38.5px",
+          "tracking": "normal"
+        },
+        "body": {
+          "size": "16px",
+          "weight": "300",
+          "line_height": "24px",
+          "tracking": "normal"
+        },
+        "body_small": {
+          "size": "14px",
+          "weight": "300",
+          "line_height": "1.4em",
+          "tracking": "normal"
+        },
+        "caption": {
+          "size": "12px",
+          "weight": "400",
+          "line_height": "1.4em",
+          "tracking": "normal"
+        },
+        "overline": {
+          "size": "11px",
+          "weight": "400",
+          "line_height": "normal",
+          "tracking": "normal"
+        }
+      },
+      "font_families": {
+        "heading": "didot-w01-italic, Georgia, serif",
+        "body": "futura-lt-w01-light, Futura, 'Century Gothic', sans-serif",
+        "mono": "'Courier New', Courier, monospace"
+      },
+      "font_style_notes": "Headings always use Didot italic — the italicized serif is central to the romantic, editorial identity. Body text uses Futura Light (geometric, modern, clean) as a deliberate contrast pairing. Nav labels use Lulo Clean Bold (a stencil-style all-caps sans) for boutique character. Footer labels use Poppins Bold. The Didot/Futura pairing is a classic editorial combination (fashion magazine heritage). No bold headings — weight contrast comes from size and style, not weight."
+    },
+    "spacing": {
+      "base_unit": "8px",
+      "scale": ["4px", "8px", "16px", "24px", "32px", "48px", "64px", "96px", "128px"],
+      "content_density": "low — generous whitespace between sections, content breathes",
+      "section_rhythm": "Large vertical sections separated by 80–130px of breathing room. Alternating image-left/text-right layouts. No tight packing."
+    },
+    "layout": {
+      "grid_system": "Wix absolute/flex hybrid — full-width sections with centered content columns",
+      "max_content_width": "1440px",
+      "columns": "12-column Wix grid, used loosely with wide image panels and constrained text blocks",
+      "gutter": "24px",
+      "breakpoints": {
+        "mobile": "320px",
+        "tablet": "768px",
+        "desktop": "1024px",
+        "wide": "1440px"
+      },
+      "alignment_tendency": "centered — text blocks and headings are center-aligned or left-aligned within centered containers"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "0px",
+        "medium": "0px",
+        "large": "0px",
+        "pill": "0px"
+      },
+      "border_usage": "Minimal — thin 1px solid borders (#1C1C1C) used on outlined CTA links (e.g. 'Contact Atelier Tinika'). No rounded corners anywhere — sharp edges reinforce the artisanal, hand-pressed paper aesthetic.",
+      "divider_style": "No visible dividers — sections separate via background color changes and whitespace"
+    },
+    "elevation": {
+      "shadow_style": "none",
+      "levels": {
+        "low": "none",
+        "medium": "none",
+        "high": "none"
+      },
+      "depth_cues": "Depth is created entirely through overlapping image layers, background color section banding, and typography scale — no box-shadows or blur effects"
+    },
+    "iconography": {
+      "style": "minimal outline / photographic — social icons are circular photographic badges (Instagram, Pinterest black circle icons); scroll arrows are simple geometric SVG chevrons",
+      "stroke_weight": "1px",
+      "size_scale": ["16px", "24px", "36px"],
+      "preferred_set": "Custom minimal — no icon library, uses brand-specific social circles and simple directional arrows"
+    },
+    "motion": {
+      "easing": "ease (CSS default 'all' transition on interactive elements)",
+      "duration_scale": {
+        "micro": "150ms",
+        "normal": "300ms",
+        "macro": "600ms"
+      },
+      "entrance_pattern": "Wix scroll-triggered fade/slide-in animations on section content (standard Wix reveal animations)",
+      "exit_pattern": "fade out",
+      "philosophy": "Subtle and unhurried — motion reinforces the slow, contemplative brand feel. No aggressive or flashy animations. Transitions set to 'all' on links/buttons suggesting smooth hover color transitions."
+    },
+    "components": {
+      "button_style": "Two variants: (1) Filled terracotta — background #FA4619, no border-radius, square corners, uppercase or mixed-case label, Futura Light font. (2) Outlined dark — transparent background, 1px solid #1C1C1C border, square corners, mixed-case label. Both are flat with no shadow.",
+      "input_style": "Minimal underline input — transparent background, 1px solid bottom border (#A0A09F), no border-radius, Futura Light 15px, left-padded with icon space",
+      "card_style": "Full-bleed image tiles with no border/shadow. Product cards are clean image + title + price below, no card container styling.",
+      "navigation_pattern": "Horizontal top nav — Lulo Clean Bold caps labels, transparent background, links spaced evenly. Sticky positioning not observed. Social icons float top-left. Cart icon top-right.",
+      "modal_style": "Not observed — standard Wix overlay assumed",
+      "list_style": "No styled lists — content presented as prose paragraphs",
+      "component_notes": "Newsletter section in footer uses stacked text input fields (first name, last name, email) with underline-only borders and a filled terracotta 'subscribe' button. Press logos section uses a grid of greyscale brand logos."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["romantic", "nostalgic", "artisanal", "poetic", "feminine", "warm", "handcrafted"],
+      "visual_metaphor": "A well-loved sketchbook or botanical journal — cream pages, pressed flowers, delicate ink illustrations",
+      "era_influence": "Early 20th century botanical illustration meets 1990s fashion editorial minimalism",
+      "genre": "artisan-boutique / romantic editorial",
+      "personality_traits": ["gentle", "authentic", "timeless", "thoughtful", "intimate"],
+      "adjectives": ["soft", "warm", "poetic", "feminine", "nostalgic", "refined", "unhurried", "tactile"]
+    },
+    "visual_language": {
+      "complexity": "low-medium — clean layouts with rich imagery, restrained decorative elements",
+      "ornamentation": "minimal — no patterns, borders, or flourishes; the painted illustrations themselves are the ornamentation",
+      "whitespace_usage": "generous — sections breathe, text never crowded, ample margin between elements",
+      "visual_weight_distribution": "top-heavy per section — large hero images anchor each block, text below",
+      "focal_strategy": "photography-led — large full-bleed or half-width painted artwork/product photos carry visual interest; typography is secondary",
+      "contrast_level": "low-medium — warm tone-on-tone palette with limited high-contrast moments",
+      "texture_usage": "implied through photography (paper textures, painted brushstrokes visible in product images) rather than CSS effects"
+    },
+    "composition": {
+      "hierarchy_method": "Scale + typeface — large Didot italic headings dominate, Futura Light body text recedes; color hierarchy secondary",
+      "balance_type": "asymmetric — alternating image-left/text-right section layouts with occasional full-bleed image panels",
+      "flow_direction": "top-to-bottom narrative scroll — each section tells the next chapter of the brand story",
+      "grouping_strategy": "thematic blocks — each section is a self-contained story beat (welcome, our story, values, founder, collection, wholesale, press)",
+      "negative_space_role": "essential — breathing room is a deliberate design choice signaling premium, unhurried quality"
+    },
+    "imagery": {
+      "photo_treatment": "natural, warm-toned photography — no filters, slight warmth bias matching the parchment palette; product shots on neutral/cream backgrounds",
+      "illustration_style": "hand-painted watercolor/gouache botanical and figurative illustrations — soft brushstrokes, feminine subjects (flowers, fashion figures, animals)",
+      "graphic_elements": "minimal — press logo grid in greyscale; circular social media badges",
+      "pattern_usage": "none — surface patterns absent; all visual texture comes from painted artwork",
+      "image_shape": "rectangular, mostly square or landscape aspect ratios; no image clipping or shaped masks"
+    },
+    "interaction_feel": {
+      "feedback_style": "subtle — hover color transitions on links, no dramatic state changes",
+      "hover_behavior": "link color transition (likely terracotta to darker shade); image overlays not observed",
+      "transition_personality": "soft and unhurried — 'all' CSS transition with ease timing",
+      "loading_style": "Wix standard lazy-load — no custom skeleton or loading animation",
+      "microinteraction_density": "low — interactions are functional only, no decorative microinteractions"
+    },
+    "brand_voice_in_ui": {
+      "tone": "poetic and personal — first-person founder narrative, lyrical descriptions ('quiet storytelling', 'gentle poetry of everyday life')",
+      "formality": "semi-formal — warm and personal but not casual; artisan boutique register",
+      "cta_style": "action-forward but soft — 'Shop Now', 'Contact Atelier Tinika', 'subscribe' — no aggressive urgency language",
+      "empty_state_approach": "not observed",
+      "error_tone": "not observed"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "minimal",
+      "performance_tier": "standard",
+      "fallback_strategy": "graceful degradation via Wix defaults — static content fully readable without effects",
+      "primary_technology": "Wix built-in scroll animations (CSS transitions + Wix reveal framework)"
+    },
+    "background_effects": {
+      "type": "solid-color-sections",
+      "description": "Page uses alternating solid background color bands across sections — cream (#F3EBDE), terracotta panels (#DB816D), apricot strip (#F4A364), near-white (#FAFAFA). No gradients, no animated backgrounds.",
+      "technology": "CSS background-color on Wix section containers",
+      "params": {
+        "color_palette": ["#F3EBDE", "#DB816D", "#F4A364", "#FAFAFA", "#FA4619"],
+        "speed": "static",
+        "density": "n/a",
+        "opacity": "1",
+        "blend_mode": "normal"
+      }
+    },
+    "particle_systems": {
+      "enabled": false
+    },
+    "3d_elements": {
+      "enabled": false
+    },
+    "shader_effects": {
+      "enabled": false
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": false
+      },
+      "scroll_triggered_animations": {
+        "enabled": true,
+        "description": "Wix standard scroll-reveal animations — content fades/slides in as sections enter viewport",
+        "technology": "Wix built-in reveal animations (CSS animation + IntersectionObserver)",
+        "params": {
+          "trigger": "element enters viewport",
+          "animation_type": "fade-up or fade-in",
+          "duration": "600ms",
+          "stagger": "none observed"
+        }
+      },
+      "scroll_morphing": {
+        "enabled": false
+      }
+    },
+    "text_effects": {
+      "type": "none",
+      "description": "Text renders statically with no special effects — no split, no gradient text, no animated typing",
+      "technology": "CSS only",
+      "params": {
+        "split_strategy": "none",
+        "animation_per_unit": "none",
+        "stagger": "none",
+        "effect_style": "none"
+      }
+    },
+    "cursor_effects": {
+      "enabled": false
+    },
+    "image_effects": {
+      "type": "none",
+      "description": "Images display without filters or hover distortions. Product gallery uses standard Wix slider with prev/next arrow navigation. No parallax, no tilt, no reveal effects on images.",
+      "technology": "Wix image component defaults",
+      "params": {
+        "filter_pipeline": [],
+        "hover_transform": "none",
+        "reveal_animation": "none",
+        "distortion_type": "none"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": false
+    },
+    "canvas_drawings": {
+      "enabled": false
+    },
+    "svg_animations": {
+      "enabled": false
+    },
+    "composite_notes": "This is a deliberately effects-free design. The brand relies entirely on photography, hand-painted illustration quality, and warm color palette to create atmosphere. No JavaScript animation libraries detected. No canvas, WebGL, or custom shader usage. The Wix platform handles basic scroll-reveal only. The aesthetic intention is artisanal stillness — motion would undermine the handcrafted, unhurried brand identity."
+  }
+}

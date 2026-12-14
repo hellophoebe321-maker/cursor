@@ -11,3 +11,26 @@ venv/
 .env
 notified.json
 monitor.pid
+
+# 签名证书 / 密钥（不纳入版本管理）
+.signing/
+*.p12
+*.pem
+
+# 超过 GitHub 100MB 限制的运行日志
+side-projects/trading/A9-monitor/alerts/price/monitor.log
+
+# 含明文 token，已从仓库排除（文件保留在本地）
+work/binance/clawbot-skills/jira-creator.md
+work/binance/clawbot-skills/confluence-search.md
+work/binance/prd/trenches-kb-rules.md
+_system/scripts/setup-macmini.sh
+.claude/settings.local.json
+
+# 嵌套的独立 git 仓库，不纳入本仓库
+side-projects/opennews-mcp/
+side-projects/opentwitter-mcp/
+side-projects/tingjian/
+side-projects/trading/A9-monitor/
+side-projects/trading/trader-profiler/wei-analysis/data/
+side-projects/typefree-private/

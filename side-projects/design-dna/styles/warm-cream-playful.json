@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "name": "暖奶油趣味 · Warm Cream Playful",
+    "description": "Warm cream base + dark charcoal frame, bold golden-yellow & purple accents, hand-drawn illustrations, generous spacing, rounded friendly components — educational dashboard aesthetic with personality.",
+    "source_references": ["Filko language learning dashboard (Dribbble screenshot)"],
+    "source_snapshots": [],
+    "categories": ["landing-page"],
+    "created_at": "2026-04-04"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "warm neutral base with vivid dual-accent",
+      "primary": { "hex": "#E8A820", "role": "Primary CTA buttons, upgrade banners, highlight cards, progress indicators" },
+      "secondary": { "hex": "#9B7EC8", "role": "Feature cards (purple modules), schedule tags, secondary accent" },
+      "accent": { "hex": "#E85D5D", "role": "Notification dots, group/personal tags, live status indicators" },
+      "neutral": {
+        "scale": ["#2D2B30", "#3A3840", "#6B6968", "#9E9C9A", "#C8C4BE", "#EAE5DC", "#F3EEE5", "#F9F5EE"],
+        "usage": "Dark charcoal for outer frame/sidebar → medium grays for secondary text → warm cream tones for content surfaces"
+      },
+      "semantic": {
+        "success": "#4CAF82",
+        "warning": "#E8A820",
+        "error": "#E85D5D",
+        "info": "#5B8DEF"
+      },
+      "surface": {
+        "background": "#2D2B30",
+        "card": "#F3EEE5",
+        "elevated": "#F9F5EE"
+      },
+      "contrast_strategy": "Warm cream content area nested inside dark charcoal frame — the dark border creates premium feel and frames the warm interior. Text is near-black on cream for comfortable reading. Vivid accents (yellow, purple) pop against the muted base."
+    },
+    "typography": {
+      "type_scale": {
+        "display": { "size": "48px", "weight": "700", "line_height": "1.1", "tracking": "-0.02em" },
+        "heading_1": { "size": "36px", "weight": "700", "line_height": "1.15", "tracking": "-0.01em" },
+        "heading_2": { "size": "24px", "weight": "700", "line_height": "1.25", "tracking": "0" },
+        "heading_3": { "size": "18px", "weight": "600", "line_height": "1.3", "tracking": "0" },
+        "body": { "size": "15px", "weight": "400", "line_height": "1.5", "tracking": "0" },
+        "body_small": { "size": "13px", "weight": "400", "line_height": "1.5", "tracking": "0" },
+        "caption": { "size": "12px", "weight": "500", "line_height": "1.4", "tracking": "0.02em" },
+        "overline": { "size": "11px", "weight": "600", "line_height": "1.4", "tracking": "0.05em" }
+      },
+      "font_families": {
+        "heading": "'DM Serif Display', Georgia, serif",
+        "body": "'DM Sans', 'Inter', -apple-system, sans-serif",
+        "mono": "'JetBrains Mono', 'SF Mono', monospace"
+      },
+      "font_style_notes": "Serif display font for headings creates warmth and editorial authority. Clean geometric sans-serif for body ensures readability in data-dense areas. The serif/sans pairing is central to the personality — swapping either font collapses the style. Module numbers (01, 02, 03) use the body sans at bold weight for a clean counter effect."
+    },
+    "spacing": {
+      "base_unit": "8px",
+      "scale": ["4px", "8px", "12px", "16px", "24px", "32px", "48px", "64px", "80px"],
+      "content_density": "moderate — generous padding within cards (24-32px) but information-dense list sections",
+      "section_rhythm": "Hero banner at top (generous 32px internal padding), content sections below with 24px gaps between cards"
+    },
+    "layout": {
+      "grid_system": "Fixed sidebar + fluid main content with right sidebar panel",
+      "max_content_width": "1280px",
+      "columns": "Sidebar (240px fixed) + Main content (fluid ~65%) + Right panel (~300px)",
+      "gutter": "24px",
+      "breakpoints": { "desktop": "1280px", "tablet": "768px" },
+      "alignment_tendency": "Left-aligned sidebar nav, left-aligned content headings, card grids within main area"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "8px",
+        "medium": "16px",
+        "large": "24px",
+        "pill": "9999px"
+      },
+      "border_usage": "Minimal borders — separation achieved through background color contrast (dark frame vs cream cards) and spacing. Thin 1px borders on some card dividers in warm gray (#E0DBD2).",
+      "divider_style": "Subtle 1px warm gray lines within list sections; major sections separated by spacing alone"
+    },
+    "elevation": {
+      "shadow_style": "Very subtle warm-toned shadows — almost imperceptible",
+      "levels": {
+        "low": "0 1px 3px rgba(45,43,48,0.06)",
+        "medium": "0 4px 12px rgba(45,43,48,0.08)",
+        "high": "0 8px 24px rgba(45,43,48,0.12)"
+      },
+      "depth_cues": "Depth comes from the dark charcoal frame containing the lighter cream content — a spatial nesting metaphor rather than shadow-based elevation. Cards feel inset into the warm surface."
+    },
+    "iconography": {
+      "style": "Outlined line icons with rounded caps, friendly and approachable",
+      "stroke_weight": "1.5px",
+      "size_scale": ["16px", "20px", "24px", "32px"],
+      "preferred_set": "Lucide or Phosphor (rounded variant) — matching the soft, friendly aesthetic"
+    },
+    "motion": {
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "duration_scale": {
+        "micro": "150ms",
+        "normal": "250ms",
+        "macro": "400ms"
+      },
+      "entrance_pattern": "Gentle fade-in with slight upward translate (8-12px)",
+      "exit_pattern": "Fade out, slight scale down",
+      "philosophy": "Smooth and inviting — motion should feel warm and encouraging, never jarring. Transitions are relaxed (not snappy) to match the friendly educational tone. Illustrations may have subtle idle animations."
+    },
+    "components": {
+      "button_style": "Primary: golden yellow (#E8A820) fill with dark text, medium radius (12px), arrow icon suffix (↗). Secondary: outlined on cream with dark text. CTA buttons are bold and chunky (48px height) to invite action.",
+      "input_style": "Search bar with warm cream background, rounded (12px), subtle border, left-aligned search icon in muted gray. Generous internal padding (12px 16px).",
+      "card_style": "Warm cream (#F3EEE5) background, 16-24px radius, generous 24-32px padding. Hero card spans full width with illustrated scene. Module cards use vivid background colors (yellow, purple) with white/dark text overlay.",
+      "navigation_pattern": "Left sidebar on dark charcoal background — logo at top, vertical icon+label nav items with active state indicator (filled icon, possibly dot marker). Clean, minimal, well-spaced (48px row height).",
+      "modal_style": "Centered overlay on semi-transparent dark backdrop, card-style surface with 24px radius",
+      "list_style": "Vertical list with icon + title + description rows, separated by thin warm-gray dividers. Icons are colored squares with rounded corners (8px) containing outlined icons.",
+      "component_notes": "The decorative golden arc/swirl line in the background of the dark sidebar adds a signature organic flourish. Illustrated characters (hand-drawn style with yellow/purple clothing) appear in hero cards and add personality. Schedule cards use small colored dot + label tags (Group/Personal/Event) as category indicators."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["warm", "inviting", "encouraging", "playful-yet-structured"],
+      "visual_metaphor": "A well-organized desk in a cozy study — warm wooden tones, illustrated notebooks, colorful bookmarks marking progress",
+      "era_influence": "2024-2026 product design trend: warm neutrals replacing cold whites, serif headings for personality, illustration-forward interfaces (Duolingo, Notion, Linear influence)",
+      "genre": "Educational dashboard / EdTech product design",
+      "personality_traits": ["friendly", "approachable", "motivating", "organized", "premium-casual"],
+      "adjectives": ["warm", "creamy", "illustrated", "bold-accented", "generous", "rounded", "cozy"]
+    },
+    "visual_language": {
+      "complexity": "moderate — layered surfaces (dark frame → cream cards → colored accents) with illustrated elements add visual richness without clutter",
+      "ornamentation": "intentional — hand-drawn illustrations, decorative arc/swirl lines, colored module cards serve both decorative and functional roles",
+      "whitespace_usage": "generous — comfortable padding throughout, content breathes within cards, sidebar items well-spaced",
+      "visual_weight_distribution": "top-heavy hero banner with bold typography and illustration draws eye first, then grid content below, with right sidebar as secondary scanning area",
+      "focal_strategy": "Bold serif heading ('You've completed 5 modules this week') + vivid colored module cards create primary focal zone in hero. Golden yellow CTA is the clear action target.",
+      "contrast_level": "high between frame and content (dark vs cream), moderate within content area (cream vs slightly lighter cards)",
+      "texture_usage": "subtle — warm cream has a slight paper-like quality; illustrations provide hand-crafted texture"
+    },
+    "composition": {
+      "hierarchy_method": "Scale + color + typography style — large serif headings dominate, vivid color cards are secondary, small sans-serif body is tertiary",
+      "balance_type": "Asymmetric three-column layout — sidebar (narrow/dark), main (wide/light), right panel (narrow/light)",
+      "flow_direction": "Top-to-bottom primary scan in main area; hero → module list → progress. Right panel is a parallel secondary flow (schedule).",
+      "grouping_strategy": "Card-based enclosure — each functional area is a distinct card with generous padding. Dark frame unifies all cards into a single workspace.",
+      "negative_space_role": "Cream-colored negative space creates breathing room and warmth. The dark frame acts as a mat/border that makes the cream content feel precious and contained."
+    },
+    "imagery": {
+      "photo_treatment": "Circular avatar crops with subtle borders for user profiles",
+      "illustration_style": "Hand-drawn editorial illustration — flat color fills (yellow, purple, cream), simple line work, playful human characters with exaggerated proportions. Geometric props (globes, buildings, shopping bags). Style is contemporary editorial, not childish.",
+      "graphic_elements": "Decorative golden arc/swirl line in sidebar, progress bars, colored number badges (01, 02, 03), status dots",
+      "pattern_usage": "minimal — clean surfaces dominate",
+      "image_shape": "Rectangular with generous radius for module cards; circular for avatars; illustrated scenes fill card areas organically"
+    },
+    "interaction_feel": {
+      "feedback_style": "Gentle — hover states with subtle background warmth shift or slight shadow increase",
+      "hover_behavior": "Cards: slight shadow lift or background lightening. Buttons: subtle color darkening. Nav items: active indicator transition.",
+      "transition_personality": "Relaxed and warm — nothing is abrupt. Easing curves favor ease-out for a settling, comfortable feel.",
+      "loading_style": "Skeleton screens with warm cream placeholder blocks, or progress bar animation",
+      "microinteraction_density": "moderate — progress celebrations, completion checkmarks, XP counter updates. Enough to feel encouraging without being distracting."
+    },
+    "brand_voice_in_ui": {
+      "tone": "Friendly and encouraging — 'Salut, Emily!', 'You've completed 5 modules this week'",
+      "formality": "casual-warm — uses first name, conversational phrasing, exclamation marks that feel genuine not forced",
+      "cta_style": "Action + arrow icon — 'View Progress ↗', 'Upgrade Now ↗', 'See all'. Warm yellow fill makes CTAs inviting not urgent.",
+      "empty_state_approach": "Illustrated scene with encouraging message and single action button",
+      "error_tone": "Supportive — explain what happened and offer clear next step, never blame the user"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "minimal — design relies on color, typography, and illustration for visual impact",
+      "performance_tier": "lightweight — CSS-only effects",
+      "fallback_strategy": "Graceful — all visual identity works without JS animations",
+      "primary_technology": "CSS transitions"
+    },
+    "background_effects": {
+      "type": "solid warm surface with decorative SVG line",
+      "description": "Dark charcoal (#2D2B30) outer frame with a single golden arc/swirl SVG decorative line. Inner content area is flat warm cream (#F3EEE5). No gradients, no patterns.",
+      "technology": "CSS + inline SVG",
+      "params": {
+        "color_palette": ["#2D2B30", "#F3EEE5", "#E8A820"],
+        "speed": "static",
+        "density": "single decorative element",
+        "opacity": "0.6-0.8 for the golden arc line",
+        "blend_mode": "normal"
+      }
+    },
+    "particle_systems": { "enabled": false },
+    "3d_elements": { "enabled": false },
+    "shader_effects": { "enabled": false },
+    "scroll_effects": {
+      "parallax": { "enabled": false, "layers": "n/a", "depth_range": "n/a", "speed_curve": "n/a" },
+      "scroll_triggered_animations": {
+        "enabled": true,
+        "trigger_points": "Card sections fade in on scroll into viewport",
+        "animation_type": "Gentle fade-in + translateY(12px) entrance",
+        "scrub_behavior": "none — fire-once entrance"
+      },
+      "scroll_morphing": { "enabled": false, "description": "n/a" }
+    },
+    "text_effects": {
+      "type": "none",
+      "description": "Static text rendering — the serif/sans typography pairing provides all the personality needed",
+      "technology": "CSS",
+      "params": {
+        "split_strategy": "n/a",
+        "animation_per_unit": "n/a",
+        "stagger": "n/a",
+        "effect_style": "n/a"
+      }
+    },
+    "cursor_effects": { "enabled": false },
+    "image_effects": {
+      "type": "none",
+      "description": "Illustrations are static inline assets — no hover distortion or reveal animations",
+      "technology": "CSS",
+      "params": {
+        "filter_pipeline": [],
+        "hover_transform": "none",
+        "reveal_animation": "none",
+        "distortion_type": "none"
+      }
+    },
+    "glassmorphism_neumorphism": { "enabled": false },
+    "canvas_drawings": { "enabled": false },
+    "svg_animations": {
+      "enabled": true,
+      "type": "decorative idle animation (potential)",
+      "description": "The golden arc/swirl line in the sidebar may have a subtle draw-on or pulse animation. Illustration elements could have gentle idle bobbing.",
+      "params": {
+        "animation_method": "CSS animation or SMIL",
+        "path_morphing": "none",
+        "stroke_animation": "potential stroke-dashoffset draw-on for the arc",
+        "filter_effects": "none"
+      }
+    },
+    "composite_notes": "This design achieves its warmth and personality entirely through static design choices: the warm cream palette, serif typography, hand-drawn illustrations, and vivid accent colors. Motion is restrained and secondary — it enhances the experience but is not the star. The golden decorative line is the only purely ornamental visual element. The dark frame surrounding the content is the single most impactful spatial effect — it transforms a flat dashboard into something that feels curated and premium."
+  }
+}

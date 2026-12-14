@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>DCA 策略顾问</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #181A20;
+  color: #EAECEF;
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  min-height: 100vh;
+  padding: 24px;
+}
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+}
+h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #EAECEF;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+}
+.card {
+  background: #1E2026;
+  border: 1px solid #2B2F36;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #848E9C;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 16px;
+}
+
+/* Input row */
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.input-group label {
+  font-size: 12px;
+  color: #848E9C;
+}
+.symbol-select-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #2B2F36;
+  border: 1px solid #3C4350;
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: #EAECEF;
+  font-size: 14px;
+  font-family: inherit;
+  width: 200px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  text-align: left;
+}
+.symbol-select-btn:hover,
+.symbol-select-btn.open { border-color: #F0B90B; }
+.symbol-select-btn .placeholder { color: #4B5563; }
+
+.seg-group {
+  display: flex;
+  gap: 0;
+  border: 1px solid #3C4350;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.seg-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 14px;
+  color: #848E9C;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+  border-right: 1px solid #3C4350;
+}
+.seg-btn:last-child { border-right: none; }
+.seg-btn.active {
+  background: #F0B90B;
+  color: #181A20;
+  font-weight: 600;
+}
+.seg-btn:hover:not(.active) { background: #2B2F36; color: #EAECEF; }
+
+.analyze-btn {
+  background: #F0B90B;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 24px;
+  color: #181A20;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.15s;
+  margin-top: 18px;
+  align-self: flex-end;
+}
+.analyze-btn:hover { opacity: 0.85; }
+.analyze-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Metrics row */
+.metrics-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.metric-label { font-size: 12px; color: #848E9C; }
+.metric-value {
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.metric-sub { font-size: 11px; color: #4B5563; }
+.vol-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.vol-high { background: rgba(246,70,93,0.15); color: #F6465D; }
+.vol-low  { background: rgba(14,203,129,0.15); color: #0ECB81; }
+
+.divider {
+  width: 1px;
+  background: #2B2F36;
+  align-self: stretch;
+}
+
+/* Scenario columns */
+.scenarios {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.scenario-card {
+  background: #1E2026;
+  border: 1px solid #2B2F36;
+  border-radius: 8px;
+  padding: 16px;
+}
+.scenario-card.highlight { border-color: #F0B90B; }
+.scenario-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.scenario-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #EAECEF;
+}
+.scenario-sub {
+  font-size: 11px;
+  color: #848E9C;
+  margin-top: 2px;
+}
+.strategy-badge {
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.badge-s1 { background: rgba(14,203,129,0.15); color: #0ECB81; }
+.badge-s2 { background: rgba(240,185,11,0.15); color: #F0B90B; }
+.badge-no { background: rgba(132,142,156,0.1); color: #848E9C; }
+
+.param-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4px;
+}
+.param-table tr { border-bottom: 1px solid #2B2F36; }
+.param-table tr:last-child { border-bottom: none; }
+.param-table td {
+  padding: 6px 0;
+  font-size: 13px;
+}
+.param-table td:first-child {
+  color: #848E9C;
+  width: 55%;
+}
+.param-table td:last-child {
+  color: #EAECEF;
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.param-highlight td:last-child { color: #F0B90B; }
+.param-hint { font-size: 11px; color: #F0B90B; opacity: 0.85; }
+.note {
+  margin-top: 12px;
+  padding: 8px 10px;
+  background: #262B35;
+  border-radius: 5px;
+  font-size: 12px;
+  color: #848E9C;
+  line-height: 1.5;
+}
+.note b { color: #EAECEF; }
+
+.no-dca {
+  text-align: center;
+  padding: 32px 0;
+  color: #4B5563;
+}
+.no-dca .icon { font-size: 28px; margin-bottom: 8px; }
+.no-dca .text { font-size: 13px; }
+.no-dca .reason { font-size: 12px; color: #3C4350; margin-top: 6px; }
+
+.hidden { display: none; }
+.loading {
+  text-align: center;
+  padding: 24px;
+  color: #848E9C;
+  font-size: 13px;
+}
+.error-msg {
+  color: #F6465D;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.rec-label {
+  font-size: 11px;
+  color: #848E9C;
+  margin-bottom: 4px;
+}
+.rec-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.rec-s1 { background: rgba(14,203,129,0.1); color: #0ECB81; border: 1px solid rgba(14,203,129,0.3); }
+.rec-s2 { background: rgba(240,185,11,0.1); color: #F0B90B; border: 1px solid rgba(240,185,11,0.3); }
+
+/* Header bar */
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #2B2F36;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.header-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #EAECEF;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.header-controls .symbol-select-btn {
+  width: 160px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.header-controls .seg-btn {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.header-controls .analyze-btn {
+  margin-top: 0;
+  padding: 7px 18px;
+  font-size: 13px;
+}
+
+/* Symbol dropdown */
+.symbol-wrapper { position: relative; }
+.symbol-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 240px;
+  background: #1E2026;
+  border: 1px solid #3C4350;
+  border-radius: 6px;
+  z-index: 100;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.55);
+}
+.symbol-search-wrap {
+  padding: 8px;
+  border-bottom: 1px solid #2B2F36;
+}
+.symbol-search {
+  width: 100%;
+  background: #2B2F36;
+  border: 1px solid #3C4350;
+  border-radius: 4px;
+  padding: 6px 10px;
+  color: #EAECEF;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.symbol-search:focus { border-color: #F0B90B; }
+.symbol-list { max-height: 220px; overflow-y: auto; }
+.symbol-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #EAECEF;
+  border-bottom: 1px solid #2B2F36;
+}
+.symbol-opt:last-child { border-bottom: none; }
+.symbol-opt:hover, .symbol-opt.active { background: #2B2F36; }
+.symbol-opt .opt-tag { font-size: 11px; color: #848E9C; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Header bar: title + controls in one row -->
+<div class="header-bar">
+  <span class="header-title">DCA 策略顾问</span>
+  <div class="header-controls">
+    <div class="symbol-wrapper" id="symbolWrapper">
+      <button class="symbol-select-btn" id="symbolSelectBtn">
+        <span id="symbolDisplay" class="placeholder">选择代币</span>
+        <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="#848E9C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="symbol-dropdown hidden" id="symbolDropdown">
+        <div class="symbol-search-wrap">
+          <input class="symbol-search" id="symbolSearch" placeholder="搜索代币..." autocomplete="off" />
+        </div>
+        <div class="symbol-list" id="symbolList"></div>
+      </div>
+    </div>
+    <div class="seg-group" id="dirGroup">
+      <button class="seg-btn active" data-val="long" style="color:#181A20">做多</button>
+      <button class="seg-btn" data-val="short" style="color:#F6465D">做空</button>
+    </div>
+    <div class="seg-group" id="periodGroup">
+      <button class="seg-btn" data-val="4h">4h</button>
+      <button class="seg-btn" data-val="24h">24h</button>
+      <button class="seg-btn" data-val="7d">7天</button>
+      <button class="seg-btn active" data-val="14d">14天</button>
+      <button class="seg-btn" data-val="30d">30天</button>
+    </div>
+    <button class="analyze-btn" id="analyzeBtn">分析</button>
+  </div>
+</div>
+<div id="errorMsg" class="error-msg hidden"></div>
+
+<!-- Results -->
+<div id="results" class="hidden">
+
+  <!-- Historical metrics -->
+  <div class="card" id="metricsCard" style="padding:12px 20px;">
+    <div class="card-title" style="margin-bottom:10px;">历史波动数据</div>
+    <div class="metrics-row" id="metricsRow"></div>
+  </div>
+
+  <!-- Scenarios -->
+  <div class="card-title" style="margin-bottom:12px; padding-left:2px;">情景推演</div>
+  <div class="scenarios" id="scenarioGrid"></div>
+
+</div>
+
+<div id="loadingEl" class="loading hidden">正在拉取 Binance 数据...</div>
+
+<script>
+// ── Segment buttons ─────────────────────────────────────────
+const PERIODS = {
+  '4h':  { interval: '4h', limit: 42, scale: 6,  rangeLabel: '4h 均波幅', rangeDesc: '近 42 根 4h 线' },
+  '24h': { interval: '1h', limit: 24, scale: 24, rangeLabel: '1h 均波幅', rangeDesc: '近 24 根 1h 线' },
+  '7d':  { interval: '1d', limit: 7,  scale: 1,  rangeLabel: '日均波幅',  rangeDesc: '近 7 天均值' },
+  '14d': { interval: '1d', limit: 14, scale: 1,  rangeLabel: '日均波幅',  rangeDesc: '近 14 天均值' },
+  '30d': { interval: '1d', limit: 30, scale: 1,  rangeLabel: '日均波幅',  rangeDesc: '近 30 天均值' },
+};
+
+let period = '14d';
+let direction = 'long';
+
+document.getElementById('periodGroup').addEventListener('click', e => {
+  const btn = e.target.closest('.seg-btn');
+  if (!btn) return;
+  document.querySelectorAll('#periodGroup .seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  period = btn.dataset.val;
+});
+
+document.getElementById('dirGroup').addEventListener('click', e => {
+  const btn = e.target.closest('.seg-btn');
+  if (!btn) return;
+  document.querySelectorAll('#dirGroup .seg-btn').forEach(b => {
+    b.classList.remove('active');
+    b.style.color = b.dataset.val === 'long' ? '#0ECB81' : '#F6465D';
+  });
+  btn.classList.add('active');
+  btn.style.color = '#181A20'; // active 状态用深色文字
+  direction = btn.dataset.val;
+});
+
+// ── Symbol dropdown ──────────────────────────────────────────
+const COMMON = [
+  { sym: 'BTCUSDT',   tag: '主流' },
+  { sym: 'ETHUSDT',   tag: '主流' },
+  { sym: 'BNBUSDT',   tag: '主流' },
+  { sym: 'SOLUSDT',   tag: '主流' },
+  { sym: 'XRPUSDT',   tag: '主流' },
+  { sym: 'DOGEUSDT',  tag: 'Meme' },
+  { sym: 'ADAUSDT',   tag: '主流' },
+  { sym: 'AVAXUSDT',  tag: '主流' },
+  { sym: 'LINKUSDT',  tag: '主流' },
+  { sym: 'DOTUSDT',   tag: '主流' },
+  { sym: 'PEPEUSDT',  tag: 'Meme' },
+  { sym: 'WIFUSDT',   tag: 'Meme' },
+  { sym: 'BONKUSDT',  tag: 'Meme' },
+  { sym: 'SHIBUSDT',  tag: 'Meme' },
+  { sym: 'FLOKIUSDT', tag: 'Meme' },
+  { sym: 'BLUAIUSDT', tag: 'AI'   },
+  { sym: 'UNIUSDT',   tag: 'DeFi' },
+  { sym: 'MATICUSDT', tag: 'L2'   },
+];
+
+let selectedSymbol = '';
+
+const symbolSelectBtn = document.getElementById('symbolSelectBtn');
+const symbolDisplay   = document.getElementById('symbolDisplay');
+const symbolDropdown  = document.getElementById('symbolDropdown');
+const symbolSearch    = document.getElementById('symbolSearch');
+const symbolList      = document.getElementById('symbolList');
+
+function renderSymbolList(q) {
+  const filtered = q
+    ? COMMON.filter(o => o.sym.includes(q.toUpperCase()))
+    : COMMON;
+  if (!filtered.length) {
+    // Show the raw query as a manual-entry option
+    const raw = q.toUpperCase().replace(/[^A-Z0-9]/g, '') + (q.toUpperCase().endsWith('USDT') ? '' : 'USDT');
+    symbolList.innerHTML = `<div class="symbol-opt" data-sym="${raw}">
+      <span>${raw}</span><span class="opt-tag">手动输入</span></div>`;
+  } else {
+    symbolList.innerHTML = filtered.map(o =>
+      `<div class="symbol-opt${selectedSymbol === o.sym ? ' active' : ''}" data-sym="${o.sym}">
+        <span>${o.sym}</span><span class="opt-tag">${o.tag}</span>
+      </div>`
+    ).join('');
+  }
+}
+
+function openDropdown() {
+  symbolDropdown.classList.remove('hidden');
+  symbolSelectBtn.classList.add('open');
+  renderSymbolList('');
+  symbolSearch.value = '';
+  symbolSearch.focus();
+}
+function closeDropdown() {
+  symbolDropdown.classList.add('hidden');
+  symbolSelectBtn.classList.remove('open');
+}
+
+symbolSelectBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  symbolDropdown.classList.contains('hidden') ? openDropdown() : closeDropdown();
+});
+
+symbolSearch.addEventListener('input', () => {
+  renderSymbolList(symbolSearch.value.trim());
+});
+
+symbolList.addEventListener('click', e => {
+  const opt = e.target.closest('.symbol-opt');
+  if (!opt) return;
+  selectedSymbol = opt.dataset.sym;
+  symbolDisplay.textContent = selectedSymbol;
+  symbolDisplay.classList.remove('placeholder');
+  closeDropdown();
+});
+
+symbolSearch.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const first = symbolList.querySelector('.symbol-opt');
+    if (first) first.click();
+  }
+  if (e.key === 'Escape') closeDropdown();
+});
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('#symbolWrapper')) closeDropdown();
+});
+
+// ── Fetch Binance klines ─────────────────────────────────────
+async function fetchKlines(symbol, periodKey) {
+  const sym = symbol.toUpperCase().replace('/','').replace('-','');
+  const addUsdt = !sym.endsWith('USDT') && !sym.endsWith('BUSD') && !sym.endsWith('BTC');
+  const finalSym = addUsdt ? sym + 'USDT' : sym;
+  const { interval, limit } = PERIODS[periodKey];
+
+  // Try futures first
+  const urls = [
+    `https://fapi.binance.com/fapi/v1/klines?symbol=${finalSym}&interval=${interval}&limit=${limit}`,
+    `https://api.binance.com/api/v3/klines?symbol=${finalSym}&interval=${interval}&limit=${limit}`,
+  ];
+  for (const url of urls) {
+    try {
+      const r = await fetch(url);
+      if (!r.ok) continue;
+      const data = await r.json();
+      if (Array.isArray(data) && data.length > 0) return { data, symbol: finalSym };
+    } catch(e) {}
+  }
+  throw new Error(`找不到 ${finalSym}，请检查代币符号`);
+}
+
+// ── Calc metrics ─────────────────────────────────────────────
+function calcMetrics(klines) {
+  const n = klines.length;
+  let totalRange = 0, maxDD = 0, totalTR = 0;
+  let prevClose = parseFloat(klines[0][4]);
+
+  for (let i = 0; i < n; i++) {
+    const [, o, h, l, c] = klines[i].map((v, idx) => idx > 0 ? parseFloat(v) : v);
+    const range = (h - l) / c * 100;
+    totalRange += range;
+
+    // Max single-candle drawdown from open
+    const dd = (o - l) / o * 100;
+    if (dd > maxDD) maxDD = dd;
+
+    // True range
+    if (i > 0) {
+      const tr = Math.max(h - l, Math.abs(h - prevClose), Math.abs(l - prevClose));
+      totalTR += tr / c * 100;
+    }
+    prevClose = parseFloat(klines[i][4]);
+  }
+
+  const lastClose = parseFloat(klines[n-1][4]);
+  const avgRange = totalRange / n;
+  const atr = totalTR / (n - 1);
+
+  return {
+    avgRange: +avgRange.toFixed(2),
+    maxDD: +maxDD.toFixed(2),
+    atr: +atr.toFixed(2),
+    lastClose,
+    volatilityHigh: avgRange >= 10,
+    n,
+  };
+}
+
+// ── Parameter calibration ─────────────────────────────────────
+function round05(v) { return Math.round(v * 2) / 2; }
+
+function calibrate(metrics, forceHigh) {
+  const { avgRange, maxDD, volatilityHigh } = metrics;
+  const useS2 = forceHigh || volatilityHigh;
+
+  if (useS2) {
+    const pd  = Math.max(1.0, Math.min(4.0, round05(avgRange * 0.18)));
+    const sl  = Math.max(15,  Math.min(28,  round05(maxDD   * 1.35)));
+    const tp  = Math.max(1.0, Math.min(3.0, round05(pd * 0.8)));
+    return { strategy: 'S2', leverage: 5, pd, deviationMul: 1.5, tp, sl,
+             maxDCA: 5, base: 70, dcaBase: 40, amountMul: 1.5,
+             startCond: '触发价（等 3~5% 回调）' };
+  } else {
+    const pd  = Math.max(0.5, Math.min(2.5, round05(avgRange * 0.16)));
+    const sl  = Math.max(4,   Math.min(10,  round05(Math.max(maxDD * 1.1, avgRange * 0.6))));
+    const tp  = Math.max(0.5, Math.min(1.5, round05(pd * 0.55)));
+    return { strategy: 'S1', leverage: 5, pd, deviationMul: 1, tp, sl,
+             maxDCA: 3, base: 150, dcaBase: 100, amountMul: 1,
+             startCond: '可设触发价' };
+  }
+}
+
+function maxCapital(p) {
+  if (p.strategy === 'S1') return p.base + p.dcaBase * p.maxDCA;
+  // S2: geometric
+  let total = p.base;
+  for (let i = 0; i < p.maxDCA; i++) {
+    total += p.dcaBase * Math.pow(p.amountMul, i);
+  }
+  return Math.round(total);
+}
+
+// ── Price formatter ──────────────────────────────────────────
+function fmtPrice(v) {
+  if (v >= 1000) return v.toFixed(1);
+  if (v >= 100)  return v.toFixed(2);
+  if (v >= 10)   return v.toFixed(3);
+  if (v >= 1)    return v.toFixed(4);
+  if (v >= 0.1)  return v.toFixed(5);
+  if (v >= 0.01) return v.toFixed(6);
+  return v.toPrecision(4);
+}
+
+// ── Render helpers ────────────────────────────────────────────
+function paramRow(label, value, highlight = false) {
+  return `<tr${highlight ? ' class="param-highlight"':''}>
+    <td>${label}</td><td>${value}</td></tr>`;
+}
+
+function renderScenario(label, sub, p, note, isHighlighted, dir) {
+  if (!p) {
+    return `<div class="scenario-card">
+      <div class="scenario-header">
+        <div><div class="scenario-label">${label}</div><div class="scenario-sub">${sub}</div></div>
+        <span class="strategy-badge badge-no">不建议</span>
+      </div>
+      <div class="no-dca">
+        <div class="icon">⛔</div>
+        <div class="text">不使用 DCA Bot</div>
+        <div class="reason">无方向判断时 Martingale 结构无意义<br>考虑网格交易或手动挂单</div>
+      </div>
+    </div>`;
+  }
+
+  const badgeClass = p.strategy === 'S1' ? 'badge-s1' : 'badge-s2';
+  const cap = maxCapital(p);
+  const dirLabel = dir === 'long'
+    ? '<span style="color:#0ECB81;font-weight:600;">做多 Long</span>'
+    : '<span style="color:#F6465D;font-weight:600;">做空 Short</span>';
+
+  return `<div class="scenario-card${isHighlighted ? ' highlight' : ''}">
+    <div class="scenario-header">
+      <div>
+        <div class="scenario-label">${label}</div>
+        <div class="scenario-sub">${sub}</div>
+      </div>
+      <span class="strategy-badge ${badgeClass}">${p.strategy}</span>
+    </div>
+    <table class="param-table">
+      ${paramRow('方向', dirLabel)}
+      ${paramRow('价格偏差', `${p.pd}%`, true)}
+      ${paramRow('每轮止盈目标', `${p.tp}%`, true)}
+      ${paramRow('杠杆', `${p.leverage}x`)}
+      ${paramRow('初始订单保证金', `${p.base} U`)}
+      ${paramRow('加仓单保证金', `${p.dcaBase} U`)}
+      ${paramRow('最大DCA订单数量', `${p.maxDCA}`)}
+      ${paramRow('加仓单价差乘数', `${p.deviationMul}x`)}
+      ${paramRow('加仓金额乘数', `${p.amountMul}x`)}
+      ${paramRow('开始条件', p.startCond + (p.startHint ? `<br><span class="param-hint">${p.startHint}</span>` : ''))}
+      ${paramRow('止损', `${p.sl}%`, true)}
+      ${paramRow('最大资金占用', `${cap} U`)}
+    </table>
+    <div class="note">${note}</div>
+  </div>`;
+}
+
+// ── Main analyze ──────────────────────────────────────────────
+document.getElementById('analyzeBtn').addEventListener('click', analyze);
+
+async function analyze() {
+  const sym = selectedSymbol;
+  if (!sym) { showError('请先选择代币'); return; }
+
+  hideError();
+  document.getElementById('results').classList.add('hidden');
+  document.getElementById('loadingEl').classList.remove('hidden');
+  document.getElementById('analyzeBtn').disabled = true;
+
+  try {
+    const { data: klines, symbol: finalSym } = await fetchKlines(sym, period);
+    const m = calcMetrics(klines);
+    const cfg = PERIODS[period];
+
+    // Scale raw per-candle metrics to daily equivalent for calibration
+    const mScaled = {
+      ...m,
+      avgRange: +(m.avgRange * cfg.scale).toFixed(2),
+      atr:      +(m.atr      * cfg.scale).toFixed(2),
+      volatilityHigh: m.avgRange * cfg.scale >= 10,
+    };
+
+    // Render metrics (show raw per-candle values, label varies by timeframe)
+    document.getElementById('metricsRow').innerHTML = `
+      <div class="metric">
+        <div class="metric-label">${cfg.rangeLabel}</div>
+        <div class="metric-value" style="color:${mScaled.volatilityHigh ? '#F6465D' : '#0ECB81'}">${m.avgRange}%</div>
+        <div class="metric-sub">${cfg.scale === 1 ? `近 ${m.n} 天均值` : `近 ${m.n} 根 ${cfg.interval} K线`}</div>
+      </div>
+      <div class="divider"></div>
+      <div class="metric">
+        <div class="metric-label">最大单次回调</div>
+        <div class="metric-value" style="color:#F6465D">${m.maxDD}%</div>
+        <div class="metric-sub">单根 K 线最大跌幅</div>
+      </div>
+      <div class="divider"></div>
+      <div class="metric">
+        <div class="metric-label">ATR（%）</div>
+        <div class="metric-value">${m.atr}%</div>
+        <div class="metric-sub">真实波幅均值</div>
+      </div>
+      <div class="divider"></div>
+      <div class="metric">
+        <div class="metric-label">波动等级</div>
+        <div class="metric-value" style="font-size:14px;margin-top:4px;">
+          <span class="vol-badge ${mScaled.volatilityHigh ? 'vol-high' : 'vol-low'}">
+            ${mScaled.volatilityHigh ? '高波动' : '低波动'}
+          </span>
+        </div>
+        <div class="metric-sub">日线等效 ${mScaled.avgRange}%</div>
+      </div>
+      <div class="divider"></div>
+      <div class="metric">
+        <div class="metric-label">推荐策略</div>
+        <div style="margin-top:4px;">
+          <div class="rec-label">日线等效 ${mScaled.avgRange}%</div>
+          <span class="rec-tag ${mScaled.volatilityHigh ? 'rec-s2':'rec-s1'}">
+            ${mScaled.volatilityHigh ? 'S2 高波动单边' : 'S1 单边顺势'}
+          </span>
+        </div>
+      </div>
+    `;
+
+    // Calibrate for each scenario (use daily-scaled metrics)
+    const pSteady  = calibrate(mScaled, false);
+    const pVolatile = calibrate(mScaled, true);
+
+    // Attach trigger price hints based on current price & direction
+    const lc = m.lastClose;
+    if (direction === 'long') {
+      pSteady.startHint   = `建议 ≤ ${fmtPrice(lc * 0.985)} 入场（回调 ~1.5%）`;
+      pVolatile.startHint = `${fmtPrice(lc * 0.97)} ~ ${fmtPrice(lc * 0.95)}（回调 3~5%）`;
+    } else {
+      pSteady.startHint   = `建议 ≥ ${fmtPrice(lc * 1.015)} 入场（拉升 ~1.5%）`;
+      pVolatile.startHint = `${fmtPrice(lc * 1.03)} ~ ${fmtPrice(lc * 1.05)}（拉升 3~5%）`;
+    }
+
+    // Notes
+    const note1 = mScaled.volatilityHigh
+      ? `<b>注意：</b>该币波动偏高（日线等效 ${mScaled.avgRange}%），稳步单边参数保守，需严格 SL。趋势需非常确信才用 S1。`
+      : `波动低，S1 快速循环效果好。每轮 TP 后自动重开，适合单边趋势行情。`;
+
+    const note2 = `<b>PD 间距设 ${pVolatile.pd}%</b>，覆盖日线等效波幅 ${mScaled.avgRange}% 的首层。
+      最大加仓深度 ≈ ${(pVolatile.pd * 8).toFixed(1)}%，历史最大回调 ${m.maxDD}%，
+      <b>SL ${pVolatile.sl}%</b> 在最大回调之外有 ${(pVolatile.sl - m.maxDD).toFixed(1)}% 缓冲。`;
+
+    const isHighlighted1 = !mScaled.volatilityHigh;
+    const isHighlighted2 = mScaled.volatilityHigh;
+
+    const isLong = direction === 'long';
+    const subA = isLong ? '稳步上涨 — 方向明确，小幅回调' : '稳步下跌 — 方向明确，小幅反弹';
+    const subB = isLong ? '高波动上涨 — 大涨大跌但整体涨' : '高波动下跌 — 大涨大跌但整体跌';
+
+    document.getElementById('scenarioGrid').innerHTML =
+      renderScenario('情景 A', subA, pSteady, note1, isHighlighted1, direction) +
+      renderScenario('情景 B', subB, pVolatile, note2, isHighlighted2, direction);
+
+    document.getElementById('results').classList.remove('hidden');
+  } catch (e) {
+    showError(e.message);
+  } finally {
+    document.getElementById('loadingEl').classList.add('hidden');
+    document.getElementById('analyzeBtn').disabled = false;
+  }
+}
+
+function showError(msg) {
+  const el = document.getElementById('errorMsg');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+function hideError() {
+  document.getElementById('errorMsg').classList.add('hidden');
+}
+</script>
+</div><!-- /container -->
+</body>
+</html>

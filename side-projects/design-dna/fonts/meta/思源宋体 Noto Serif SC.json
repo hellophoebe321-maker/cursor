@@ -1,0 +1,22 @@
+{
+  "id": "noto-serif-sc",
+  "name": "Noto Serif SC",
+  "nameZh": "思源宋体",
+  "family": "'Noto Serif SC', serif",
+  "lang": "中文",
+  "style": "serif",
+  "license": "SIL Open Font License",
+  "source": "Google Fonts / github.com/googlefonts/noto-cjk",
+  "weights": [
+    { "label": "Light", "value": 300 },
+    { "label": "Regular", "value": 400 },
+    { "label": "Bold", "value": 700 }
+  ],
+  "sampleZh": "字体是无声的语言，排版是看不见的建筑。",
+  "sampleEn": "Typography is the craft of endowing human language with a durable visual form.",
+  "sampleMix": "好的宋体让人想到纸墨的质感 — the weight of ink on paper, the silence between characters.",
+  "description": "Google × Adobe 联合出品。端庄大气的宋体，正文排版标杆。多字重支持。",
+  "files": [
+    "NotoSerifSC-Variable.ttf"
+  ]
+}

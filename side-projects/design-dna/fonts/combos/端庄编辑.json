@@ -1,0 +1,31 @@
+{
+  "id": "editorial-elegant",
+  "name": "端庄编辑",
+  "description": "思源宋体 + Playfair Display，适合新闻媒体、文化专栏、出版物",
+  "dark": false,
+  "headingFont": "'Playfair Display', 'Noto Serif SC', serif",
+  "bodyFont": "'Noto Serif SC', 'Playfair Display', serif",
+  "css": "font-family: 'Noto Serif SC', 'Playfair Display', serif;",
+  "fontFace": [
+    {
+      "family": "Noto Serif SC",
+      "weight": "300 700",
+      "file": "NotoSerifSC-Variable.ttf"
+    },
+    {
+      "family": "Playfair Display",
+      "weight": "400 900",
+      "file": "PlayfairDisplay-Variable.ttf"
+    }
+  ],
+  "requiredFiles": [
+    "NotoSerifSC-Variable.ttf",
+    "PlayfairDisplay-Variable.ttf"
+  ],
+  "usedFonts": ["noto-serif-sc", "playfair-display"],
+  "sample": {
+    "heading": "The Art of Restraint",
+    "subtitle": "克制的艺术 — 设计中的减法哲学",
+    "body": "密斯·凡德罗说 \"Less is more\"，但这句话本身就是一个悖论 — 要做到「少」，需要比「多」更多的判断力。\n\nGreat typography, like great architecture, knows what to leave out."
+  }
+}

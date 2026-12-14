@@ -1,0 +1,21 @@
+{
+  "id": "space-grotesk",
+  "name": "Space Grotesk",
+  "nameZh": null,
+  "family": "'Space Grotesk', sans-serif",
+  "lang": "English",
+  "style": "geometric",
+  "license": "SIL Open Font License",
+  "source": "Google Fonts / github.com/nicholasjohnson/SpaceGrotesk",
+  "weights": [
+    { "label": "Light", "value": 300 },
+    { "label": "Regular", "value": 400 },
+    { "label": "Bold", "value": 700 }
+  ],
+  "sampleEn": "The quick brown fox jumps over the lazy dog. 0123456789",
+  "sampleLong": "A proportional sans-serif with a geometric skeleton — derived from Space Mono. Technical precision meets contemporary warmth.",
+  "description": "几何无衬线体，由 Space Mono 衍生。科技感强，适合产品 UI、开发者品牌。",
+  "files": [
+    "SpaceGrotesk-Variable.ttf"
+  ]
+}

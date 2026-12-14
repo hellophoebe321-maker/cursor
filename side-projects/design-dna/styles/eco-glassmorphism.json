@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "name": "森系毛玻璃 · Eco Glassmorphism",
+    "description": "Dark nature-photography base with frosted-glass overlay panels, neon lime-green accent, serif display headings, ALL-CAPS tracked overlines — premium sustainability/corporate aesthetic.",
+    "source_references": ["Nexterra corporate site screenshot"],
+    "source_snapshots": [],
+    "categories": ["corporate", "landing-page"],
+    "created_at": "2026-04-04"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "dark-nature with neon-green accent",
+      "primary": { "hex": "#A8E63E", "role": "Accent CTAs, active nav markers, timeline dots, highlighted cards, arrow buttons" },
+      "secondary": { "hex": "#1A2E22", "role": "Dark card backgrounds, footer, deep sections" },
+      "accent": { "hex": "#A8E63E", "role": "Same as primary — single vivid accent on dark" },
+      "neutral": {
+        "scale": ["#0D1A12", "#1A2E22", "#2A4030", "#4A6050", "#8A9A90", "#C0CCC5", "#E8EDE9", "#F5F7F5"],
+        "usage": "Deep forest darks for backgrounds and cards → muted sage greens for secondary text → near-white for body text on dark"
+      },
+      "semantic": {
+        "success": "#A8E63E",
+        "warning": "#E6C83E",
+        "error": "#E6503E",
+        "info": "#3EA8E6"
+      },
+      "surface": {
+        "background": "#0D1A12",
+        "card": "rgba(30, 50, 38, 0.6)",
+        "elevated": "rgba(255, 255, 255, 0.08)"
+      },
+      "contrast_strategy": "Light text on dark nature backgrounds. Glassmorphism panels create semi-transparent layering over photography. Neon green provides maximum pop against the dark forest palette. White and dark card variants alternate for visual rhythm in timelines."
+    },
+    "typography": {
+      "type_scale": {
+        "display": { "size": "64px", "weight": "400", "line_height": "1.1", "tracking": "-0.02em" },
+        "heading_1": { "size": "48px", "weight": "400", "line_height": "1.15", "tracking": "-0.01em" },
+        "heading_2": { "size": "32px", "weight": "400", "line_height": "1.25", "tracking": "0" },
+        "heading_3": { "size": "22px", "weight": "600", "line_height": "1.3", "tracking": "0" },
+        "body": { "size": "16px", "weight": "400", "line_height": "1.6", "tracking": "0" },
+        "body_small": { "size": "14px", "weight": "400", "line_height": "1.5", "tracking": "0" },
+        "caption": { "size": "12px", "weight": "500", "line_height": "1.4", "tracking": "0.15em" },
+        "overline": { "size": "12px", "weight": "500", "line_height": "1.4", "tracking": "0.2em" }
+      },
+      "font_families": {
+        "heading": "'DM Serif Display', 'Playfair Display', Georgia, serif",
+        "body": "'Inter', 'DM Sans', -apple-system, sans-serif",
+        "mono": "'JetBrains Mono', 'SF Mono', monospace"
+      },
+      "font_style_notes": "Large serif headings at normal weight create an elegant, editorial feel. ALL-CAPS overlines with very wide tracking (0.15-0.2em) are a signature pattern for section labels ('OUR GROWTH JOURNEY'). CTA buttons use ALL-CAPS tracked sans-serif. The serif/sans pairing signals premium corporate — authoritative yet modern."
+    },
+    "spacing": {
+      "base_unit": "8px",
+      "scale": ["4px", "8px", "16px", "24px", "32px", "48px", "64px", "96px", "128px"],
+      "content_density": "low — generous whitespace, content breathes within glass panels",
+      "section_rhythm": "Large vertical sections (96-128px gaps) with generous internal padding (48-64px) in glass panels"
+    },
+    "layout": {
+      "grid_system": "Full-bleed photography with centered content container, glass overlay panels",
+      "max_content_width": "1200px",
+      "columns": "3-column card grid for timeline milestones, flexible within glass panels",
+      "gutter": "24px",
+      "breakpoints": { "desktop": "1200px", "tablet": "768px", "mobile": "375px" },
+      "alignment_tendency": "Left-aligned overlines and headings within centered glass panels. Timeline cards in horizontal scroll."
+    },
+    "shape": {
+      "border_radius": {
+        "small": "6px",
+        "medium": "12px",
+        "large": "20px",
+        "pill": "9999px"
+      },
+      "border_usage": "Thin 1px borders on CTA buttons (white/green), glass panels have subtle semi-transparent borders (rgba white ~0.15). Timeline cards have 12px radius.",
+      "divider_style": "Thin horizontal lines with timeline dots — green (#A8E63E) dot markers on the timeline axis. Decorative dashed/dotted progress bar at bottom."
+    },
+    "elevation": {
+      "shadow_style": "Frosted-glass blur replaces traditional shadows",
+      "levels": {
+        "low": "backdrop-filter: blur(12px) + rgba(255,255,255,0.05) border",
+        "medium": "backdrop-filter: blur(20px) + rgba(255,255,255,0.08) border",
+        "high": "backdrop-filter: blur(30px) + 0 8px 32px rgba(0,0,0,0.3)"
+      },
+      "depth_cues": "Glassmorphism creates depth through blur layers over photography. Background image shows through panels at reduced clarity, establishing spatial relationship. Brighter/more opaque panels feel closer."
+    },
+    "iconography": {
+      "style": "Minimal line arrows and navigation icons",
+      "stroke_weight": "1.5px",
+      "size_scale": ["16px", "20px", "24px"],
+      "preferred_set": "Custom arrow icons (→, ←) with clean line weight, search icon"
+    },
+    "motion": {
+      "easing": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+      "duration_scale": {
+        "micro": "200ms",
+        "normal": "400ms",
+        "macro": "600ms"
+      },
+      "entrance_pattern": "Fade-in with slight upward translate, staggered for card sequences",
+      "exit_pattern": "Fade-out with slight downward translate",
+      "philosophy": "Smooth and cinematic — motion should feel like a slow, confident reveal. Longer durations (400-600ms) match the premium corporate tone. Timeline cards may slide/scroll horizontally."
+    },
+    "components": {
+      "button_style": "Primary: outlined with 1px border, ALL-CAPS tracked text, arrow icon (→) — 'REQUEST A CONSULTATION'. Pill-shaped green buttons for navigation arrows. No filled primary buttons — the outline style keeps things elegant on dark backgrounds.",
+      "input_style": "Not visible in screenshot — likely follows outlined style on dark surface with green focus border",
+      "card_style": "Three variants: (1) White/cream card with dark text for historical content, (2) Lime green card with dark text for highlighted era, (3) Dark card with light text for recent era. All 12px radius, generous 24-32px padding.",
+      "navigation_pattern": "Horizontal top nav overlaying hero photography — white text links, active item in green with decorative '+' markers. Logo left, nav center, CTA right. Nav likely becomes transparent/solid on scroll.",
+      "modal_style": "Likely glass-panel overlay matching the frosted aesthetic",
+      "list_style": "Timeline horizontal scroll with dot markers on axis line, cards below each dot. Arrow navigation (← →) at bottom left.",
+      "component_notes": "The '+' decorative markers on the active nav item ('+ Products +') are a unique brand touch. The dotted/dashed progress indicator at the bottom shows scroll position within the timeline. Glass panels with varying opacity levels create a sophisticated layering system over the nature photography."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["premium", "sustainable", "grounded", "forward-looking", "trustworthy"],
+      "visual_metaphor": "Looking through a high-end observation window at nature — glass panels frame the natural world, technology serves sustainability",
+      "era_influence": "2024-2026 corporate sustainability trend: glassmorphism + nature photography + neon-organic accents (Apple, Tesla energy, modern ESG reports)",
+      "genre": "Premium corporate / sustainability / cleantech",
+      "personality_traits": ["authoritative", "eco-conscious", "modern", "transparent", "sophisticated"],
+      "adjectives": ["frosted", "verdant", "luminous", "layered", "cinematic", "grounded", "premium"]
+    },
+    "visual_language": {
+      "complexity": "medium-high — layered glass panels over photography with mixed card styles creates visual richness",
+      "ornamentation": "restrained — decorative '+' markers on nav, timeline dots, and dotted progress bar are the only ornamental elements",
+      "whitespace_usage": "generous — large section spacing, airy card padding, content feels uncrowded within glass panels",
+      "visual_weight_distribution": "full-bleed hero photography dominates top, then glass panel creates contained content zone below",
+      "focal_strategy": "Large serif heading within glass panel draws eye. Lime-green accent card in timeline creates highlight point. CTA in top-right uses border + caps for quiet authority.",
+      "contrast_level": "high — white/green text on dark nature backgrounds, neon green against forest tones",
+      "texture_usage": "rich — nature photography provides organic texture, glass blur creates soft atmospheric texture, green accent adds energy"
+    },
+    "composition": {
+      "hierarchy_method": "Scale + opacity + color — large serif heading dominates, glass panel creates spatial hierarchy, green accent marks importance",
+      "balance_type": "Full-bleed background with centered overlaid content — symmetrical container, asymmetric content within",
+      "flow_direction": "Top-to-bottom hero → glass panel section, then horizontal timeline scroll within panel",
+      "grouping_strategy": "Glass panels group related content into spatial zones overlaid on the photography. Cards within panels group timeline entries.",
+      "negative_space_role": "Photography serves as rich negative space — the nature imagery is both background and content, reinforcing the sustainability message"
+    },
+    "imagery": {
+      "photo_treatment": "Full-bleed aerial/landscape photography — nature scenes (forests, roads through greenery). Slightly desaturated to harmonize with UI overlays. No crops or masks.",
+      "illustration_style": "No illustrations — photography-only approach reinforces corporate credibility",
+      "graphic_elements": "Timeline dots (green circles with inner dot), horizontal axis lines, dotted progress indicators, '+' decorative markers",
+      "pattern_usage": "Dotted/dashed line patterns for progress indicators and timeline axes",
+      "image_shape": "Full-bleed rectangular photography, no border radius on hero images"
+    },
+    "interaction_feel": {
+      "feedback_style": "Smooth and deliberate — hover states transition slowly (300-400ms) to maintain premium feel",
+      "hover_behavior": "Cards: subtle glass-panel brightness increase or border glow. Nav: text color shift to green. CTA: border + text color transition.",
+      "transition_personality": "Cinematic — slow, confident, never hurried. Matches the scale of sustainability messaging.",
+      "loading_style": "Likely fade-in sequences with staggered reveals for timeline cards",
+      "microinteraction_density": "low — interactions are meaningful, not decorative. Timeline scroll and card hovers are the primary interactions."
+    },
+    "brand_voice_in_ui": {
+      "tone": "Authoritative and mission-driven — 'Milestones of Impact', 'Our Growth Journey'",
+      "formality": "formal-corporate — capitalized section labels, complete sentences, institutional language",
+      "cta_style": "ALL-CAPS tracked sans-serif with arrow — 'REQUEST A CONSULTATION →'. Positioned as an invitation, not a push.",
+      "empty_state_approach": "Unlikely to have visible empty states — content-rich corporate site",
+      "error_tone": "Professional and reassuring — likely redirect-based error handling"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "medium — glassmorphism is a significant visual effect, but used structurally",
+      "performance_tier": "medium — backdrop-filter blur has GPU cost but no heavy JS effects",
+      "fallback_strategy": "Glass panels fall back to semi-transparent solid color on older browsers",
+      "primary_technology": "CSS backdrop-filter + CSS transitions"
+    },
+    "background_effects": {
+      "type": "full-bleed photography with glass overlay",
+      "description": "Aerial nature photography fills the viewport. Glass panels (backdrop-filter: blur) overlay the photography, creating frosted zones for content. The photography is both decoration and narrative content.",
+      "technology": "CSS background-image + backdrop-filter",
+      "params": {
+        "color_palette": ["#0D1A12", "#1A2E22", "#A8E63E", "#FFFFFF"],
+        "speed": "static (photography, no animation)",
+        "density": "full-coverage bleed",
+        "opacity": "glass panels ~0.6-0.8 opacity with blur",
+        "blend_mode": "normal, with backdrop-filter: blur(20px)"
+      }
+    },
+    "particle_systems": { "enabled": false },
+    "3d_elements": { "enabled": false },
+    "shader_effects": { "enabled": false },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": true,
+        "layers": "Background photography scrolls slower than foreground glass panels",
+        "depth_range": "subtle — 10-20% speed differential",
+        "speed_curve": "linear"
+      },
+      "scroll_triggered_animations": {
+        "enabled": true,
+        "trigger_points": "Glass panels and timeline cards fade in on scroll",
+        "animation_type": "Fade + translateY entrance, staggered for card sequences",
+        "scrub_behavior": "none — fire-once with stagger delay"
+      },
+      "scroll_morphing": { "enabled": false, "description": "n/a" }
+    },
+    "text_effects": {
+      "type": "none",
+      "description": "Static serif headings — the typography is impactful enough without animation",
+      "technology": "CSS",
+      "params": {
+        "split_strategy": "n/a",
+        "animation_per_unit": "n/a",
+        "stagger": "n/a",
+        "effect_style": "n/a"
+      }
+    },
+    "cursor_effects": { "enabled": false },
+    "image_effects": {
+      "type": "none on UI elements — photography may have subtle zoom on scroll",
+      "description": "Background photography may scale slightly (1.0 → 1.05) during scroll to add depth",
+      "technology": "CSS transform: scale() with scroll-linked transition",
+      "params": {
+        "filter_pipeline": [],
+        "hover_transform": "none",
+        "reveal_animation": "subtle scale (1.0 → 1.05)",
+        "distortion_type": "none"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": true,
+      "style": "glassmorphism — frosted panels over nature photography",
+      "params": {
+        "blur_radius": "20px (main panels), 12px (lighter overlays)",
+        "transparency": "background-color: rgba(30, 50, 38, 0.6)",
+        "border_treatment": "1px solid rgba(255, 255, 255, 0.1)",
+        "shadow_type": "subtle dark shadow beneath panels: 0 4px 24px rgba(0,0,0,0.2)",
+        "light_source_angle": "n/a — uniform frosting"
+      }
+    },
+    "canvas_drawings": { "enabled": false },
+    "svg_animations": { "enabled": false },
+    "composite_notes": "The glassmorphism is not decorative — it's the primary structural device. Every content zone exists as a frosted panel overlaying nature photography, creating a literal 'looking through glass at nature' metaphor that reinforces the sustainability brand. The neon lime-green accent against the dark forest palette creates an 'organic technology' tension that defines the brand's identity: nature-forward but modern."
+  }
+}

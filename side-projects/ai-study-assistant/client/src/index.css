@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: oklch(0.975 0.005 240);
+  --color-foreground: oklch(0.18 0.01 240);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.18 0.01 240);
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: oklch(0.18 0.01 240);
+  --color-primary: oklch(0.58 0.12 240);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-secondary: oklch(0.92 0.03 240);
+  --color-secondary-foreground: oklch(0.3 0.02 240);
+  --color-muted: oklch(0.94 0.01 240);
+  --color-muted-foreground: oklch(0.5 0.02 240);
+  --color-accent: oklch(0.88 0.06 340);
+  --color-accent-foreground: oklch(0.25 0.05 340);
+  --color-destructive: oklch(0.577 0.245 27.325);
+  --color-border: oklch(0.88 0.01 240);
+  --color-input: oklch(0.88 0.01 240);
+  --color-ring: oklch(0.58 0.12 240);
+  --color-chart-1: oklch(0.58 0.12 240);
+  --color-chart-2: oklch(0.72 0.1 180);
+  --color-chart-3: oklch(0.65 0.1 340);
+  --color-chart-4: oklch(0.78 0.08 80);
+  --color-chart-5: oklch(0.62 0.1 300);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --font-sans: "Noto Sans SC", "Inter", sans-serif;
+
+  /* Custom brand colors */
+  --color-powder-blue: oklch(0.82 0.08 230);
+  --color-rose-pink: oklch(0.88 0.06 350);
+  --color-soft-mint: oklch(0.88 0.06 170);
+  --color-warm-sand: oklch(0.93 0.03 80);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom utility classes */
+.text-gradient-blue {
+  background: linear-gradient(135deg, oklch(0.55 0.15 240), oklch(0.65 0.12 200));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-rose {
+  background: linear-gradient(135deg, oklch(0.6 0.12 340), oklch(0.7 0.1 300));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-hover {
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px oklch(0.58 0.12 240 / 0.12);
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, oklch(0.58 0.12 240), oklch(0.72 0.1 200));
+  border-radius: 999px;
+  transition: width 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Geometric decorations */
+.geo-circle {
+  border-radius: 50%;
+  background: linear-gradient(135deg, oklch(0.82 0.08 230 / 0.4), oklch(0.88 0.06 350 / 0.3));
+}
+.geo-rect {
+  border-radius: 12px;
+  background: linear-gradient(135deg, oklch(0.88 0.06 350 / 0.35), oklch(0.82 0.08 230 / 0.25));
+}
+
+/* Prose styles for content */
+.prose-custom {
+  line-height: 1.8;
+  color: oklch(0.25 0.01 240);
+}
+.prose-custom p {
+  margin-bottom: 1rem;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: oklch(0.75 0.03 240); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: oklch(0.6 0.06 240); }

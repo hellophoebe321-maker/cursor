@@ -1,0 +1,389 @@
+{
+  "meta": {
+    "name": "暖调编辑工作室 · Warm Editorial Studio",
+    "description": "Warm cream-toned creative studio site — editorial serif display, signature scalloped border frames, horizontal scroll, custom cursor, organic shapes, purpose-driven brand voice",
+    "source_references": ["https://hellogoodness.co/", "Readymag-based horizontal scroll site"],
+    "source_snapshots": [
+      {
+        "url": "https://hellogoodness.co/",
+        "saved_path": ".design-dna/snapshots/warm-editorial-studio-full.png",
+        "saved_at": "2026-04-09",
+        "method": "full_screenshot"
+      },
+      {
+        "url": "https://hellogoodness.co/whyus/",
+        "saved_path": ".design-dna/snapshots/warm-editorial-studio-whyus.png",
+        "saved_at": "2026-04-09",
+        "method": "full_screenshot"
+      }
+    ],
+    "categories": ["portfolio", "creative"],
+    "created_at": "2026-04-09"
+  },
+  "design_guidelines": {
+    "users": {
+      "who": "Brand founders, marketing leads, and creative directors at purpose-driven companies seeking a design partner",
+      "context": "Evaluating a creative studio — browsing portfolio, assessing taste and values alignment, deciding whether to reach out. Often comparing 3-5 agencies.",
+      "primary_job": "Assess creative quality, values fit, and service scope within 60 seconds, then decide to make contact",
+      "emotional_state": "Curious but discerning. Looking for confidence and warmth — a studio that feels like a peer, not a vendor"
+    },
+    "brand_personality": {
+      "three_words": "Warm. Thoughtful. Bold.",
+      "voice": "Conversational and sincere — speaks plainly without being casual. Confident without being pretentious. Uses 'we' naturally. Avoids jargon and filler.",
+      "emotional_goal": "Visitor should feel they've found a studio that genuinely cares about their mission and has the taste to execute it beautifully"
+    },
+    "design_principles": [
+      "Warmth signals trust — cream backgrounds, organic shapes, and serif typography create an approachable premium feel that avoids cold-corporate sterility",
+      "Typography is the hero — custom display fonts carry the brand identity more than any imagery; let type breathe and dominate",
+      "Horizontal flow creates narrative — the scroll direction itself becomes a storytelling device, guiding visitors through a curated sequence",
+      "Scalloped frames as signature element — the hero uses a scalloped/cloud-edge border (continuous semicircle arcs) as its primary container, creating a viewport-scale 'stamp frame' that is playful, organic, and instantly recognizable. This motif should extend to cards, sections, and featured content containers.",
+      "Organic over geometric — scalloped edges, flower icons, and soft forms reinforce the 'goodness' brand over rigid grids. The tension between sharp editorial typography and soft organic containers is the core visual drama.",
+      "Restraint with personality — limited color palette but distinctive accents (neon green, burgundy, orange) used sparingly for energy"
+    ],
+    "anti_references": [
+      "Cold minimalism with pure white backgrounds and thin sans-serif — too sterile for a values-driven brand",
+      "Overly trendy agency sites with aggressive animations and dark themes — prioritize substance over spectacle",
+      "Dense portfolio grids with no breathing room — this brand needs space to let words land"
+    ],
+    "do_dont": {
+      "do": [
+        "Use cream/warm whites as primary backgrounds — never pure white",
+        "Lead with typography and copywriting — the words sell the brand",
+        "Use scalloped borders (continuous semicircle arcs) as the signature container shape — for hero sections, feature cards, image frames, and any content that needs visual emphasis",
+        "Use organic shapes (clouds, flowers, scalloped edges) as visual motifs — the scalloped frame is the #1 brand-identifying element",
+        "Keep navigation large and readable — oversized type in nav signals confidence",
+        "Use aggressive negative letter-spacing on display text for editorial feel",
+        "Mix serif display (Feature Deck) with clean sans (Dazzed) for contrast"
+      ],
+      "dont": [
+        "Use pure black (#000) — always warm near-black (#0F0F02)",
+        "Rely on stock photography — illustration and typography carry the identity",
+        "Use standard web cursors — custom cursor reinforces craft",
+        "Add gratuitous animation — movement should serve narrative flow, not decoration",
+        "Use heavy gradients or glassmorphism — the aesthetic is warm paper, not digital",
+        "Use straight-edge rectangles for hero/feature containers — always prefer scalloped or organic edges for key content areas"
+      ]
+    }
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "warm neutral with selective accents",
+      "primary": { "hex": "#0F0F02", "role": "Primary text, headings, logo — warm near-black" },
+      "secondary": { "hex": "#F8F5ED", "role": "Primary background surface — warm cream" },
+      "accent": { "hex": "#D2FE78", "role": "Neon accent for links and highlights — energetic contrast" },
+      "neutral": {
+        "scale": ["#0F0F02", "#4E4E4E", "#848484", "#F3F3E4", "#F8F5ED", "#FFFFFF"],
+        "usage": "Dark-to-light scale for text hierarchy; mid-grays for secondary text and hover states"
+      },
+      "feature_fill": { "hex": "#A3C4F3", "role": "Scalloped frame fill — soft periwinkle blue for hero containers and featured content areas. The most visually prominent color after cream background." },
+      "semantic": {
+        "success": "#1D9970",
+        "warning": "#FF6D19",
+        "error": "#892F42",
+        "info": "#A3C4F3"
+      },
+      "surface": {
+        "background": "#F8F5ED",
+        "card": "#FFFFFF",
+        "elevated": "#F3F3E4"
+      },
+      "contrast_strategy": "Near-black on warm cream creates a high-contrast but soft reading experience — the warm undertones in both colors prevent harshness"
+    },
+    "typography": {
+      "type_scale": {
+        "display": { "size": "50-65px", "weight": "300", "line_height": "1.05", "tracking": "-12 to -18px" },
+        "heading_1": { "size": "40-60px", "weight": "300", "line_height": "1.1", "tracking": "-1.8px" },
+        "heading_2": { "size": "27px", "weight": "500", "line_height": "1.3", "tracking": "-0.5px" },
+        "heading_3": { "size": "24px", "weight": "500", "line_height": "1.3", "tracking": "-0.4px" },
+        "body": { "size": "17-18px", "weight": "500", "line_height": "1.5", "tracking": "-0.2px" },
+        "body_small": { "size": "15-16px", "weight": "500", "line_height": "1.5", "tracking": "-0.2px" },
+        "caption": { "size": "12px", "weight": "500", "line_height": "1.4", "tracking": "0" },
+        "overline": { "size": "11px", "weight": "600", "line_height": "1.3", "tracking": "2.2px" }
+      },
+      "font_families": {
+        "heading": "Feature Deck (custom serif, light weight — elegant, editorial display face)",
+        "body": "Dazzed (custom geometric sans — clean, modern, medium weight default)",
+        "mono": "Inter (system fallback for UI/form elements)"
+      },
+      "font_style_notes": "Aggressive negative letter-spacing on display sizes creates a contemporary editorial feel. Overline uses uppercase + wide tracking for labels. The serif/sans pairing (Feature Deck + Dazzed) is the core brand differentiator — Feature Deck's thin strokes feel literary, Dazzed's geometry feels modern."
+    },
+    "spacing": {
+      "base_unit": "10px",
+      "scale": ["10px", "13px", "15px", "20px", "30px", "40px"],
+      "content_density": "Generous — lots of whitespace between sections, text allowed to breathe",
+      "section_rhythm": "Large gaps between conceptual sections; horizontal scroll pages use full-viewport panels as natural dividers"
+    },
+    "layout": {
+      "grid_system": "Horizontal scroll viewport-based panels (Readymag)",
+      "max_content_width": "1025px (design canvas within 3600px horizontal scroll)",
+      "columns": "Free-form positioning within viewport-sized panels",
+      "gutter": "20-40px content padding",
+      "breakpoints": {
+        "desktop": "1025px canvas width",
+        "mobile": "~375px with 30-40% type scale reduction"
+      },
+      "alignment_tendency": "Center-dominant for hero content, left-aligned for body text and lists"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "4px",
+        "medium": "8px",
+        "large": "16px",
+        "pill": "200px",
+        "scalloped": "SVG-based continuous semicircle arc edge — the signature shape"
+      },
+      "border_usage": "Minimal on standard elements (1px #0F0F02 on pill inputs). Hero and feature containers use scalloped SVG borders instead of CSS borders.",
+      "divider_style": "Scalloped/cloud-edge shapes as section frames and dividers — never straight lines for major content boundaries",
+      "scalloped_frame": {
+        "description": "Signature design element — a container with edges made of continuous semicircular arcs (scallop pattern), creating an organic 'postage stamp' or 'cloud border' effect. Used at viewport scale for hero sections.",
+        "construction": "SVG path with repeated arc commands (A/a) creating uniform semicircles along all four edges, with smooth corner transitions. Each scallop ~30-40px diameter.",
+        "fill": "#A3C4F3 (soft periwinkle blue) — gentle contrast against #F8F5ED cream background",
+        "stroke": "none — the scallop edge IS the border, no additional stroke needed",
+        "sizing": "Near-full-viewport for hero usage; can scale down proportionally for cards (scallop size reduces to ~16-20px) or badges (8-12px)",
+        "variants": [
+          "Hero frame: full-viewport scalloped container with centered display text, fill #A3C4F3",
+          "Card frame: medium scalloped container for featured content, fill white or tinted",
+          "Badge/tag: small scalloped chip for labels or categories, fill accent colors",
+          "Section divider: scalloped edge as top/bottom border of a section (one-sided)"
+        ],
+        "design_tension": "The scalloped edge is deliberately soft and playful, contrasting with the sharp, tightly-tracked editorial serif typography inside it — this tension between container and content is the core visual identity",
+        "brand_coherence": "The semicircular arcs echo the flower/daisy logo petals, creating a unified organic shape language across brand mark and UI containers",
+        "implementation_notes": "Use SVG clip-path or inline SVG path. CSS radial-gradient mask as fallback. For responsive scaling, parameterize scallop count based on container dimensions. Ensure scallops remain uniform — no stretching."
+      }
+    },
+    "elevation": {
+      "shadow_style": "Essentially flat — no box shadows used",
+      "levels": {
+        "low": "none",
+        "medium": "none",
+        "high": "none"
+      },
+      "depth_cues": "Depth created through color layering (cream on white, tinted overlays) and organic shape overlaps rather than shadows"
+    },
+    "iconography": {
+      "style": "Custom brand icons — flower/daisy motif as logo mark, minimal iconography otherwise",
+      "stroke_weight": "Solid fill (flower icon), not outlined",
+      "size_scale": ["16px", "24px", "48px"],
+      "preferred_set": "Custom brand symbols — no icon library. Social icons only for Instagram/Pinterest."
+    },
+    "motion": {
+      "easing": "ease-out for entrances, ease-in-out for transitions",
+      "duration_scale": {
+        "micro": "150ms",
+        "normal": "300ms",
+        "macro": "600ms"
+      },
+      "entrance_pattern": "Scroll-triggered fade-in, subtle slide-up",
+      "exit_pattern": "Fade-out on horizontal scroll navigation",
+      "philosophy": "Motion serves narrative — horizontal scroll is the primary motion mechanic. Individual animations are subtle and secondary. Never flashy."
+    },
+    "components": {
+      "button_style": "Pill-shaped outlined (1px border, transparent fill) — inverts on hover (dark fill, white text). Text in Dazzed medium.",
+      "input_style": "Pill-shaped outlined inputs matching button style — 1px border, generous horizontal padding, placeholder text in body weight",
+      "card_style": "Two tiers: (1) featured cards use scalloped-frame containers with soft fill colors — the organic edge signals importance; (2) standard content blocks are borderless on cream, hierarchy through typography alone",
+      "navigation_pattern": "Fixed top bar — logo left, nav links center-right at oversized type (24-27px Dazzed). Mobile: hamburger → full-screen overlay with large typographic links (32px).",
+      "modal_style": "Full-screen overlay menus rather than traditional modals — cream background with oversized typography",
+      "list_style": "Numbered lists with bold numbers, clean sans-serif items, generous line spacing",
+      "component_notes": "Newsletter signup as horizontal form (email + subscribe button) in footer. CTAs use conversational copy ('let's talk', 'let's do it'). Forms submit to Google Sheets."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["warm", "editorial", "purposeful", "sincere", "confident"],
+      "visual_metaphor": "A hand-cut postage stamp from an indie magazine — the scalloped edge frames precious content the way a stamp frames a tiny world, signaling 'this is worth your attention'",
+      "era_influence": "Contemporary editorial (2020s indie studio) with hints of 1970s warm print advertising",
+      "genre": "Creative studio portfolio — editorial warmth meets modern web craft",
+      "personality_traits": ["thoughtful", "bold", "approachable", "principled", "craft-conscious"],
+      "adjectives": ["warm", "editorial", "organic", "confident", "sincere", "premium", "human"]
+    },
+    "visual_language": {
+      "complexity": "Low-medium — few elements per viewport, each given generous space",
+      "ornamentation": "Selective but bold — the scalloped border frame is the signature ornamental device, used at hero scale; flower icon as secondary motif. Beyond these two, minimal ornamentation.",
+      "whitespace_usage": "Generous and intentional — whitespace is a primary design element, creates breathing room and premium feel",
+      "visual_weight_distribution": "Center-heavy for hero moments, shifts left-aligned for information sections",
+      "focal_strategy": "Typography as focal point — large display text commands attention first, organic shapes create visual interest second",
+      "contrast_level": "High tonal contrast (near-black on cream) with low chromatic contrast (warm neutrals dominate)",
+      "texture_usage": "Subtle — cream background implies paper texture without actual texture; cloud shapes add visual softness"
+    },
+    "composition": {
+      "hierarchy_method": "Scale contrast — display text 5-6x larger than body, weight contrast between light serif headers and medium sans body",
+      "balance_type": "Asymmetric but harmonious — centered hero text balanced by off-center organic shapes",
+      "flow_direction": "Horizontal (unique) — viewport panels read left-to-right like a book or storyboard",
+      "grouping_strategy": "Viewport-as-group — each horizontal scroll panel is a self-contained scene",
+      "negative_space_role": "Primary compositional tool — space around text and shapes defines the reading experience more than the content itself"
+    },
+    "imagery": {
+      "photo_treatment": "Minimal photography — brand relies on typography and shape rather than photos",
+      "illustration_style": "Scalloped border frames as primary decorative illustration — continuous semicircle arcs forming organic 'stamp frame' containers. Soft, friendly, hand-crafted feeling.",
+      "graphic_elements": "Scalloped frame containers (hero-level), flower/daisy logo mark, pill-shaped buttons/inputs. The scalloped frame + flower icon share a unified organic curve language.",
+      "pattern_usage": "No repeating patterns — each organic shape is unique and contextual",
+      "image_shape": "Organic edges (cloud shapes) preferred over rectangular frames"
+    },
+    "interaction_feel": {
+      "feedback_style": "Subtle and refined — underlines appear on hover, color inversions on buttons",
+      "hover_behavior": "Link underlines emerge on hover; buttons invert fill; color-coded link variants shift tone",
+      "transition_personality": "Gentle and unhurried — smooth transitions that feel considered, not snappy",
+      "loading_style": "Progressive content reveal through horizontal scroll — content appears as you navigate",
+      "microinteraction_density": "Low — interactions are meaningful when present, not pervasive"
+    },
+    "brand_voice_in_ui": {
+      "tone": "Conversational and sincere — 'let's talk', 'good thoughts in your inbox', 'we work with good people doing work that counts'",
+      "formality": "Casually professional — lowercase navigation, first-person plural, no corporate stiffness",
+      "cta_style": "Warm invitations rather than commands — 'let's talk', 'let's do it', 'let's get to work'",
+      "empty_state_approach": "Would use encouraging, warm copy with organic illustrations",
+      "error_tone": "Would be gentle and helpful — 'hmm, something went sideways' rather than 'Error 404'"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "Low — effects serve the brand narrative, never compete with content",
+      "performance_tier": "Lightweight — CSS transitions, custom cursor images, scroll-triggered reveals",
+      "fallback_strategy": "Graceful degradation to standard cursor and static layout",
+      "primary_technology": "CSS + Readymag horizontal scroll engine"
+    },
+    "background_effects": {
+      "type": "Gradient overlay",
+      "description": "Soft warm-to-pink gradient on 'Why Us' page hero — cream transitioning to warm rose, creating depth without distraction",
+      "technology": "CSS linear-gradient",
+      "params": {
+        "color_palette": ["#F8F5ED", "#F5E1D8", "#F0D4CC"],
+        "speed": "static",
+        "density": "subtle",
+        "opacity": "1.0",
+        "blend_mode": "normal"
+      }
+    },
+    "particle_systems": {
+      "enabled": false,
+      "type": "",
+      "description": "",
+      "technology": "",
+      "params": {
+        "count": "",
+        "shape": "",
+        "size_range": "",
+        "movement_pattern": "",
+        "color_behavior": "",
+        "interaction": "",
+        "spawn_area": ""
+      }
+    },
+    "3d_elements": {
+      "enabled": false,
+      "type": "",
+      "description": "",
+      "technology": "",
+      "params": {
+        "renderer": "",
+        "lighting": "",
+        "camera": "",
+        "materials": "",
+        "geometry": "",
+        "post_processing": [],
+        "interaction_model": ""
+      }
+    },
+    "shader_effects": {
+      "enabled": false,
+      "type": "",
+      "description": "",
+      "technology": "",
+      "params": {
+        "uniforms": {},
+        "vertex_manipulation": "",
+        "fragment_output": "",
+        "noise_type": "",
+        "distortion": ""
+      }
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": false,
+        "layers": "",
+        "depth_range": "",
+        "speed_curve": ""
+      },
+      "scroll_triggered_animations": {
+        "enabled": true,
+        "trigger_points": "Viewport panel boundaries during horizontal scroll",
+        "animation_type": "Fade-in and subtle position shifts as panels come into view",
+        "scrub_behavior": "Non-scrubbed — triggered at threshold, plays once"
+      },
+      "scroll_morphing": {
+        "enabled": false,
+        "description": ""
+      }
+    },
+    "text_effects": {
+      "type": "None significant",
+      "description": "Text enters statically or with simple fade — no split-text or character animations. The typography itself is the effect via extreme negative tracking.",
+      "technology": "CSS",
+      "params": {
+        "split_strategy": "none",
+        "animation_per_unit": "none",
+        "stagger": "none",
+        "effect_style": "Static display — impact comes from typographic choices, not animation"
+      }
+    },
+    "cursor_effects": {
+      "enabled": true,
+      "type": "Custom image cursor",
+      "description": "100x100px custom cursor image replacing default pointer — a bespoke brand mark (likely a small flower or dot motif). Separate hover-state cursor image for interactive elements. Lambda-based dynamic cursor behavior.",
+      "params": {
+        "shape": "Custom image (100x100px)",
+        "size": "100px",
+        "blend_mode": "normal",
+        "trail": "none",
+        "interaction_zone": "Full page; hover variant on interactive elements"
+      }
+    },
+    "image_effects": {
+      "type": "Minimal",
+      "description": "Images are CDN-served at multiple resolutions (1x/2x/3x). No filter effects or distortions.",
+      "technology": "Static image serving via rmcdn.net",
+      "params": {
+        "filter_pipeline": [],
+        "hover_transform": "none",
+        "reveal_animation": "Fade-in with scroll",
+        "distortion_type": "none"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": false,
+      "style": "",
+      "params": {
+        "blur_radius": "",
+        "transparency": "",
+        "border_treatment": "",
+        "shadow_type": "",
+        "light_source_angle": ""
+      }
+    },
+    "canvas_drawings": {
+      "enabled": false,
+      "type": "",
+      "description": "",
+      "technology": "",
+      "params": {
+        "draw_method": "",
+        "animation_loop": "",
+        "color_scheme": "",
+        "responsiveness": "",
+        "interaction": ""
+      }
+    },
+    "svg_animations": {
+      "enabled": false,
+      "type": "",
+      "description": "",
+      "technology": "",
+      "params": {
+        "animation_method": "",
+        "path_morphing": "",
+        "stroke_animation": "",
+        "filter_effects": ""
+      }
+    },
+    "composite_notes": "This is a deliberately low-effects site. The 'effect' is the design itself — the scalloped border frame is the hero visual element, doing the heavy lifting that animations do on other sites. Warm colors, editorial typography, and horizontal scroll complete the atmosphere without technical wizardry. The scalloped frame + custom cursor + horizontal scroll form a trio of distinctive interactions, all restrained and brand-coherent."
+  }
+}

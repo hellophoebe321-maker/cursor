@@ -1,0 +1,29 @@
+{
+  "id": "lxgw-wenkai",
+  "name": "LXGW WenKai",
+  "nameZh": "霞鹜文楷",
+  "family": "'LXGW WenKai', serif",
+  "familyMono": "'LXGW WenKai Mono', serif",
+  "lang": "中文",
+  "style": "literary / typewriter",
+  "license": "SIL Open Font License",
+  "source": "github.com/lxgw/LxgwWenKai",
+  "weights": [
+    { "label": "Light", "value": 300 },
+    { "label": "Regular", "value": 400 },
+    { "label": "Medium", "value": 500 }
+  ],
+  "hasMono": true,
+  "sampleZh": "落霞与孤鹜齐飞，秋水共长天一色。",
+  "sampleEn": "The quick brown fox jumps over the lazy dog.",
+  "sampleMix": "一个人的气质里，藏着读过的书、走过的路 — and the fonts they choose.",
+  "monoSampleZh": "天地玄黄，宇宙洪荒。",
+  "monoSampleEn": "func main() { fmt.Println(\"hello\") }",
+  "description": "最受欢迎的开源中文楷书体。温润文艺，适合长文阅读。等宽变体（Mono）适合代码和打字机风格。",
+  "files": [
+    "LXGWWenKai-Regular.ttf",
+    "LXGWWenKaiMono-Regular.ttf",
+    "LXGWWenKaiMono-Light.ttf",
+    "LXGWWenKaiMono-Medium.ttf"
+  ]
+}

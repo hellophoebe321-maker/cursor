@@ -1,0 +1,367 @@
+{
+  "meta": {
+    "name": "解构工作室先锋 · Deconstructed Studio Avant-Garde",
+    "description": "Tomorrow Happens is a Brisbane-based creative studio whose homepage is a full-screen interactive display cabinet — pure white + black, two custom typefaces (grotesque + editorial serif), vertical scrolling work ticker powered by requestAnimationFrame, GSAP + ScrollTrigger animations, custom difference-blend cursor text, accordion navigation, and video-on-hover project previews. Zero chrome, zero decoration — the work IS the interface.",
+    "source_references": ["https://tomorrow-happens.studio/?ref=godly"],
+    "source_snapshots": [
+      {
+        "url": "https://tomorrow-happens.studio/",
+        "saved_path": ".design-dna/snapshots/tomorrow-happens-full.png",
+        "saved_at": "2026-04-04",
+        "method": "full_screenshot"
+      }
+    ],
+    "categories": ["portfolio"],
+    "created_at": "2026-04-04"
+  },
+  "design_guidelines": {
+    "users": {
+      "who": "Design directors, brand managers, cultural organisations, and agencies evaluating a premium web development/design partner. Secondary: peers in the creative industry (other studios, designers, developers) and award-site curators.",
+      "context": "Arriving from Awwwards, CSSDA, Godly or referral — already receptive to experimental work. They want to feel the studio's craft before reading a single word. They're assessing taste, technical ability, and whether this studio will push them creatively.",
+      "primary_job": "Quickly form a confident impression of the studio's quality and range — and find the right contact or project entry point to start a conversation.",
+      "emotional_state": "Curious, slightly reverential of craft, aesthetically discerning. They'll pause on work they recognise, lean in on hover, and feel satisfaction when interactions respond precisely to their input."
+    },
+    "brand_personality": {
+      "three_words": "Precise. Alive. Inevitable.",
+      "voice": "Understated and direct. No superlatives, no mission-statement bloat. Names appear, years appear, work speaks. The studio's confidence comes from not needing to explain itself.",
+      "emotional_goal": "The visitor should feel they've encountered something genuinely considered — not just 'nice design', but a point of view executed with rigorous clarity. The site should feel like tomorrow has already happened."
+    },
+    "design_principles": [
+      "The work is the content — avoid any framing that competes with the work itself. Navigation exists to expose content, not to express brand.",
+      "Restraint as expression — every element earns its place. No decorative rules, no background patterns, no gradient washes. White, black, and motion.",
+      "Typography carries the personality — the two typefaces (ABC Diatype grotesque + Reckless Neue editorial serif) do all the expressive heavy lifting. They are not interchangeable.",
+      "Motion reveals, never performs — animations serve orientation (where things are, where they came from) not spectacle. GSAP easing is deliberate: ease-out on arrival, ease-in on exit.",
+      "Interaction is the detail — hover states, cursor text transforms, scroll-drive ticker speed, accordion reveal heights — these micro-decisions communicate a studio that obsesses over execution."
+    ],
+    "anti_references": [
+      "Agency sites with hero animations that loop indefinitely without user trigger — performative, not purposeful",
+      "Portfolio sites that lead with case study thumbnails on a grid — reduces work to catalogue, destroys hierarchy",
+      "Dark mode creative sites — the pure white palette is a deliberate anti-move against the dark-studio cliché",
+      "Sites that use custom cursor just as a circle dot follower with no semantic content"
+    ],
+    "do_dont": {
+      "do": [
+        "Use pure white (#FFFFFF) background — no off-whites, no tints",
+        "Use ABC Diatype for all UI text, navigation, metadata",
+        "Use Reckless Neue exclusively for the scrolling work titles",
+        "Use border-width 0.25px for all dividers — hair-thin, barely there",
+        "Animate with GSAP — ease-out for entrances, ease-in for exits, cubic-bezier precision",
+        "Use mix-blend-mode: difference for the custom cursor text",
+        "Use will-change: transform only on elements with active animations (home-scroller li items)",
+        "Use backdrop-filter: blur(1.5rem) for the panel shadow/overlay — not solid fill",
+        "Use video for work previews — looping, muted, autoplay",
+        "Keep accordion panels collapsed by default — the expansion IS the interaction"
+      ],
+      "dont": [
+        "Never add background colors to sections — all sections are transparent over white",
+        "Never use more than 2 font families",
+        "Never use colour as decoration — only text-color (black/white) and opacity for hierarchy",
+        "Never add box-shadow to cards or containers",
+        "Never use rounded corners — all elements are sharp (border-radius: 0)",
+        "Never use padding on typographic elements — spacing is pure margin/gap",
+        "Never animate opacity alone — always pair with transform",
+        "Never use the custom cursor without semantic content (Close / → / ←)",
+        "Never use Tailwind utilities for layout above 768px — the desktop layout is custom position:fixed CSS"
+      ]
+    }
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "monochromatic — pure black and white with opacity steps",
+      "primary": { "hex": "#000000", "role": "All text, borders, interactive elements" },
+      "secondary": { "hex": "rgba(0,0,0,0.608)", "role": "Secondary text, nav labels, metadata, credits" },
+      "accent": { "hex": "rgba(0,0,0,0.875)", "role": "Primary text — near-black, softer than pure black" },
+      "neutral": {
+        "scale": ["#FFFFFF", "rgba(255,255,255,0.85)", "#E3E3E3", "rgba(0,0,0,0.25)", "rgba(0,0,0,0.5)", "rgba(0,0,0,0.608)", "rgba(0,0,0,0.875)", "#000000"],
+        "usage": "All UI colour is derived from black/white at various opacities. #E3E3E3 is the single muted surface (dc__sub image preview panel). 0.5 opacity black for borders, 0.25 opacity for inactive/dimmed states."
+      },
+      "semantic": {
+        "success": "not used",
+        "warning": "not used",
+        "error": "not used",
+        "info": "not used"
+      },
+      "surface": {
+        "background": "#FFFFFF",
+        "card": "transparent (rgba(0,0,0,0) — no card surfaces, content sits directly on white)",
+        "elevated": "#E3E3E3 (work preview image panel at opacity 0.9, positioned fixed)"
+      },
+      "contrast_strategy": "Pure luminance contrast — black text on white. No colour-encoded hierarchy, only opacity (0.25 inactive, 0.608 secondary, 0.875 primary). Hover states use opacity transitions (inactive items go to 0.25 when sibling is hovered)."
+    },
+    "typography": {
+      "type_scale": {
+        "display": { "size": "2.7vw (desktop) / 2rem (mobile)", "weight": "200", "line_height": "1", "tracking": "normal" },
+        "heading_1": { "size": "4rem", "weight": "500", "line_height": "1", "tracking": "normal" },
+        "heading_2": { "size": "1.4rem", "weight": "400", "line_height": "1.2", "tracking": "normal" },
+        "heading_3": { "size": "1.3rem", "weight": "400", "line_height": "1.2", "tracking": "normal" },
+        "body": { "size": "1.3–1.4rem (rem = min(0.59524vw, 10px))", "weight": "400–500", "line_height": "1.2", "tracking": "normal" },
+        "body_small": { "size": "1rem", "weight": "400", "line_height": "1.2", "tracking": "normal" },
+        "caption": { "size": "1rem", "weight": "400", "line_height": "1.2", "tracking": "normal" },
+        "overline": { "size": "1.3rem", "weight": "400", "line_height": "1", "tracking": "normal" }
+      },
+      "font_families": {
+        "heading": "Reckless Neue (weight: 200, serif editorial — used exclusively for the vertically scrolling home ticker)",
+        "body": "ABC Diatype (weight: 400/500, grotesque sans — all navigation, metadata, body, labels)",
+        "mono": "ui-monospace, SFMono-Regular, Menlo (system fallback only, not actively used in UI)"
+      },
+      "font_style_notes": "Font sizing uses a root-relative rem unit that scales with viewport: `font-size: min(0.59524vw, 10px)` on desktop, `2.66667vw` on mobile. This means 1rem ≈ 5.95px–10px depending on viewport. All sizes are expressed as multiples of this unit. ABC Diatype is loaded via @font-face with woff/woff2. Reckless Neue weight 200 only. Both use font-display: swap. The juxtaposition of a crisp grotesque (Diatype) with an ultra-light editorial serif (Reckless Neue 200) is the core typographic identity of the site."
+    },
+    "spacing": {
+      "base_unit": "rem (= min(0.59524vw, 10px) — fluid, caps at 10px)",
+      "scale": ["0.25rem", "0.5rem", "1rem", "1.4rem", "2rem", "3.2rem", "7rem", "14rem", "28.5rem"],
+      "content_density": "sparse — generous whitespace on desktop (7rem / ~70px padding on all sides). The content area is intentionally open.",
+      "section_rhythm": "No scroll sections — the desktop layout is a single fixed-position viewport composition. Left column: fixed nav. Right column: expanding content panels. The home-scroller list is fixed full-height and scrolls via JS transform."
+    },
+    "layout": {
+      "grid_system": "Custom fixed-position layout — no CSS grid for desktop. Nav is position:fixed left:7rem. Content area is margin-left:28.5rem. The work preview panel is position:fixed right:7rem. Mobile uses a bottom-sheet expander (MBS) pattern.",
+      "max_content_width": "~75rem for work index list, 35rem for studio panel, 45rem for preview panel",
+      "columns": "No standard column grid — bespoke horizontal zones: 7rem left margin / 22.5rem nav / 6rem gap / content area / preview panel",
+      "gutter": "6rem between nav and content, 7rem from edges",
+      "breakpoints": { "mobile": "max-width: 767px", "desktop": "min-width: 768px", "landscape-mobile": "max-width: 767px, orientation: landscape" },
+      "alignment_tendency": "left-aligned content, right-aligned year column in work index. The Reckless Neue ticker aligns to left:45% on desktop (center-right zone)."
+    },
+    "shape": {
+      "border_radius": {
+        "small": "0 (no rounded corners anywhere)",
+        "medium": "0",
+        "large": "0",
+        "pill": "0 (even buttons are sharp-cornered)"
+      },
+      "border_usage": "Hair-thin: border-width: 0.25px, rgba(0,0,0,0.5). Used as list dividers (border-top only). No box borders around panels or cards.",
+      "divider_style": "0.25px solid rgba(0,0,0,0.5) — border-top-width only, no full-perimeter borders"
+    },
+    "elevation": {
+      "shadow_style": "No box-shadow anywhere. Depth is created through opacity (the preview panel fades in at opacity 0.9) and backdrop-filter blur.",
+      "levels": {
+        "low": "not used",
+        "medium": "backdrop-filter: blur(1.5rem) + background: rgba(255,255,255,0.8) for the overlay shadow panel (dc-shadow)",
+        "high": "not used"
+      },
+      "depth_cues": "The only depth cue is the backdrop-blur frosted overlay that appears when a work preview panel is active. Everything else is flat."
+    },
+    "iconography": {
+      "style": "No icons — purely typographic. Navigation affordances use text characters: '+' for accordion expand, '→' and '←' for next/previous in the custom cursor, '↗' for external links.",
+      "stroke_weight": "not applicable",
+      "size_scale": ["1rem", "1.3rem"],
+      "preferred_set": "Unicode characters only — no icon library used"
+    },
+    "motion": {
+      "easing": "cubic-bezier(0.215, 0.61, 0.355, 1) for link underline transitions; cubic-bezier(0.95, 0.05, 0.795, 0.035) for home-scroller inactive state; cubic-bezier(0.19, 1, 0.22, 1) for active/hover states. GSAP handles ScrollTrigger animations.",
+      "duration_scale": {
+        "micro": "0.15s (link underlines, opacity transitions)",
+        "normal": "0.2s–0.5s (accordion expand, panel fade, cursor appear)",
+        "macro": "continuous (home-scroller ticker runs via requestAnimationFrame loop)"
+      },
+      "entrance_pattern": "Opacity 0 → 1 on page load for .page-inner__content. Accordion panels expand from height: 0, opacity: 0. Preview panel fades in at opacity: 0 → 0.9.",
+      "exit_pattern": "Accordion panels collapse back to height: 0, opacity: 0. Preview panel fades out. Page transitions: page-inner__content opacity fades on navigation (GSAP handles routing transitions).",
+      "philosophy": "Motion is purely functional — it orients the user in space. The single ambient motion element (home-scroller ticker) runs continuously but at a slow speed (items spaced ~45px apart, moving at steady frame rate). No spring physics, no bounce. Precision over expressiveness."
+    },
+    "components": {
+      "button_style": "Not a traditional button component — navigation uses <button data-button> elements that are typeset identically to body copy with a border-top divider. No background, no border-box, no padding y-axis. The CTA pattern is a text-underline animation (line shrinks from right to zero on hover, reveals from left on un-hover).",
+      "input_style": "No form inputs in the primary UI. Contact information is exposed as text via accordion.",
+      "card_style": "No card component. Work items are list items (li) in a tabular grid layout. The preview 'card' is a fixed-position image/video container (45rem × 45rem, background #E3E3E3).",
+      "navigation_pattern": "Desktop: Three accordion buttons in a fixed left column. Each expands to reveal content in the adjacent right panel. Contact panel aligns to bottom (align-self: flex-end). Mobile: Bottom sheet (MBS) with three tab buttons, expands upward with max-height: 70vh and overflow-y: scroll.",
+      "modal_style": "No modals. The dc-shadow backdrop-blur overlay acts as a soft focus state when the preview panel is active.",
+      "list_style": "Work index is a <ul> with <li> items in a 16-column CSS grid per row: index (1col) / title (7col) / credits (5col) / URL (1col) / year (2col). On hover: all siblings dim to opacity 0.25, hovered item stays at 1. Credits and URL hidden until hover.",
+      "component_notes": "Flickity is used for the studio gallery image carousel (inside the Studio accordion panel). The home-scroller is a bespoke JS component using requestAnimationFrame and inline style transform:translateY() for continuous vertical scrolling of work titles."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["austere", "contemplative", "quietly confident", "gallery-like", "inevitable"],
+      "visual_metaphor": "An archive or museum display cabinet — the work is mounted and lit, the container disappears. The studio presents itself as a curator, not a performer.",
+      "era_influence": "Late Swiss International Style (1970s–80s) grid discipline merged with early-2000s interactive experimental web. References feel like Emigre magazine typography meets 2024 GSAP.",
+      "genre": "Deconstructed portfolio — anti-portfolio portfolio. The site refuses the standard agency site grammar (hero / services / work / contact) and invents its own spatial logic.",
+      "personality_traits": ["precise", "restrained", "literate", "technically unimpeachable", "quietly radical"],
+      "adjectives": ["stark", "typographic", "spatial", "cool", "crafted", "inevitable", "archival"]
+    },
+    "visual_language": {
+      "complexity": "low component count, high conceptual complexity — the layout logic requires multiple reads to fully understand",
+      "ornamentation": "zero — no decorative elements, patterns, illustrations, gradients, or icons beyond unicode characters",
+      "whitespace_usage": "dominant — white is the primary visual element. 7rem padding on all sides creates an explicit breathing room. The absence of content IS the content.",
+      "visual_weight_distribution": "top-left heavy (nav) balanced by the large right-side preview panel when active. At rest, weight is in the scrolling ticker at center-right.",
+      "focal_strategy": "The continuously scrolling Reckless Neue ticker creates a persistent focal anchor at center-screen. Navigation draws attention when hovered via the dimming of sibling buttons. Preview panel appears as a hard-edged rectangle in the far right — not fighting for attention, just being there.",
+      "contrast_level": "extreme — pure #FFFFFF background with #000000 (or very near-black) text. The only grey is the preview panel (#E3E3E3 at 0.9 opacity).",
+      "texture_usage": "none — completely flat. No noise, grain, paper texture, or gradient overlay."
+    },
+    "composition": {
+      "hierarchy_method": "spatial positioning over visual weight — the most important element (work index) occupies the most screen real estate via the scrolling ticker. Typography size differences are subtle (2rem vs 1.4rem), relying on position more than scale.",
+      "balance_type": "asymmetric and intentionally unresolved — the left nav column is narrow and sparse, the right content zone is open and large. This tension is the design.",
+      "flow_direction": "left-to-right (nav → content) on desktop; bottom-to-top (MBS) on mobile. The ticker scrolls upward (positive Y offset = items below viewport, negative = above, creating upward scroll illusion).",
+      "grouping_strategy": "accordion reveal — all information is grouped and hidden, revealed only on explicit user interaction. Nothing is pre-exposed except the three nav button labels and the scrolling work titles.",
+      "negative_space_role": "structural and expressive — the white space between nav and content communicates the studio's confidence and maturity. It says 'we don't need to fill this.'"
+    },
+    "imagery": {
+      "photo_treatment": "all project imagery is full-bleed within the fixed 45rem preview container. object-fit: cover. No frames, no borders, no captions. Images display at opacity 0 until the relevant work item is hovered.",
+      "illustration_style": "none",
+      "graphic_elements": "none — typography is the only graphic element",
+      "pattern_usage": "none",
+      "image_shape": "square (45rem × 45rem container, fixed aspect ratio)"
+    },
+    "interaction_feel": {
+      "feedback_style": "immediate and precise — hover states respond at 0.15–0.2s with cubic-bezier easing. The sibling dimming pattern (all items → 0.25 opacity on any sibling hover) is instant and decisive.",
+      "hover_behavior": "multi-layer: (1) work list item hover dims all siblings to 0.25 opacity, reveals credits + URL, triggers preview image/video; (2) nav buttons dim inactive buttons to 0.25; (3) link underline reverse-wipes (line shrinks from right to 0 on hover-in, grows from left to 100% on hover-out) — unexpected direction creates a premium feel.",
+      "transition_personality": "tightly controlled deceleration — cubic-bezier(0.19, 1, 0.22, 1) for the 'snap open' feel on hover. Micro-interactions feel like physical objects settling into place, not digital effects.",
+      "loading_style": "opacity: 0 on .page-inner__content initially, transitioning to opacity: 1 after JS initialisation. No loading spinner — the site simply appears.",
+      "microinteraction_density": "medium — focused on the work index hover system and the accordion expand/collapse. Every other surface is static."
+    },
+    "brand_voice_in_ui": {
+      "tone": "laconic and confident. The only real body copy is the studio description: 'Tomorrow Happens is a web development/design studio that embraces the union of tomorrow's uncertain nature and inevitability.' Everything else is nouns: names, years, roles, URLs.",
+      "formality": "professional but without corporate register — the studio roster lists first names only in some contexts. The contact section is just email/phone text in an accordion.",
+      "cta_style": "not a CTA site — there are no call-to-action buttons. Navigation is purely exploratory. The only actionable links are 'Live ↗' on individual work items (external) and contact details as text.",
+      "empty_state_approach": "the default state IS effectively empty — the collapsed accordion shows only 3 button labels. This is intentional: the emptiness invites exploration.",
+      "error_tone": "not applicable — no interactive forms or dynamic data states"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "medium-high — technically sophisticated but visually restrained. The effects are felt (smooth motion, precise hover, custom cursor) more than seen.",
+      "performance_tier": "high — 72 video elements (looping project preview clips), GSAP ScrollTrigger, requestAnimationFrame ticker. The site is intentionally heavy in video payloads but lean on render complexity (no WebGL, no canvas).",
+      "fallback_strategy": "mobile layout bypasses all desktop effects — the fixed layout, preview panel, and dc-cursor are display:none on mobile. MBS (mobile bottom sheet) provides full content access without any animation dependency.",
+      "primary_technology": "GSAP 3 (with ScrollTrigger plugin) + vanilla JS requestAnimationFrame + Flickity 3.0.0 carousel"
+    },
+    "background_effects": {
+      "type": "none — pure flat white",
+      "description": "The background is #FFFFFF with no texture, gradient, or effect. The only background-effect is the dc-shadow overlay: backdrop-filter:blur(1.5rem) + background:rgba(255,255,255,0.8) that appears when a work preview panel is active, creating a frosted-glass focus state over the rest of the page.",
+      "technology": "CSS backdrop-filter",
+      "params": {
+        "color_palette": ["rgba(255,255,255,0.8)"],
+        "speed": "0.2s transition",
+        "density": "full viewport coverage",
+        "opacity": "1 when active (0 at rest)",
+        "blend_mode": "normal"
+      }
+    },
+    "particle_systems": {
+      "enabled": false,
+      "type": "none",
+      "description": "No particle systems",
+      "technology": "none",
+      "params": {
+        "count": "0",
+        "shape": "none",
+        "size_range": "none",
+        "movement_pattern": "none",
+        "color_behavior": "none",
+        "interaction": "none",
+        "spawn_area": "none"
+      }
+    },
+    "3d_elements": {
+      "enabled": false,
+      "type": "none",
+      "description": "No WebGL, Three.js, or CSS 3D transforms. Despite the studio listing 'WebGL' as a technology, the homepage itself does not use WebGL.",
+      "technology": "none",
+      "params": {
+        "renderer": "none",
+        "lighting": "none",
+        "camera": "none",
+        "materials": "none",
+        "geometry": "none",
+        "post_processing": [],
+        "interaction_model": "none"
+      }
+    },
+    "shader_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "No shaders or GLSL on this page",
+      "technology": "none",
+      "params": {
+        "uniforms": {},
+        "vertex_manipulation": "none",
+        "fragment_output": "none",
+        "noise_type": "none",
+        "distortion": "none"
+      }
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": false,
+        "layers": "none",
+        "depth_range": "none",
+        "speed_curve": "none"
+      },
+      "scroll_triggered_animations": {
+        "enabled": true,
+        "trigger_points": "GSAP ScrollTrigger.create used for element entrance animations. Exact trigger points are in the main.js bundle but affect the desktop work index and studio panel reveals.",
+        "animation_type": "opacity + translateY entrance — elements fade in and slide up into position when scrolled into view",
+        "scrub_behavior": "not scrubbed — triggered animations play once on enter, not continuously tied to scroll position"
+      },
+      "scroll_morphing": {
+        "enabled": false,
+        "description": "No scroll-morphing effects"
+      }
+    },
+    "text_effects": {
+      "type": "continuous vertical ticker + GSAP entrance reveals",
+      "description": "The hero text effect is the home-scroller: a vertically-scrolling list of Reckless Neue project titles rendered via continuous requestAnimationFrame loop. Each <li> has will-change:transform and inline style transform:translateY(Xpx) updated every frame. Items wrap cyclically (items leaving the top teleport to the bottom). On desktop this runs full-viewport-height at 2.7vw font-size. Additional entrance text animations are handled by GSAP on page load (the h2 subtitle below the ticker translates from transform:translateY(9.6px) to 0 on load).",
+      "technology": "vanilla JS requestAnimationFrame for ticker; GSAP for entrance animations",
+      "params": {
+        "split_strategy": "none — text is not split into characters or words. Entire title strings move as units.",
+        "animation_per_unit": "each list item translates independently on the Y axis",
+        "stagger": "implicit from position offset — items are stacked at 45px intervals, creating natural visual stagger",
+        "effect_style": "smooth linear scroll with momentum — no easing on the ticker itself, pure linear at constant velocity. Transitions to 0.25 opacity with cubic-bezier ease when the scroller enters 'inactive' state."
+      }
+    },
+    "cursor_effects": {
+      "enabled": true,
+      "type": "semantic text cursor with mix-blend-mode:difference",
+      "description": "The dc-cursor element is a fixed <div> that follows the mouse via JS transform:translate(-50%,-50%). It contains three child text nodes: 'Close', '→', '←' — only one is visible at a time (active class toggled). The cursor is white text with mix-blend-mode:difference, creating an inversion effect over any background it hovers over. Cursor appears when entering the work preview panel area (dc__sub), shows '←'/'→' for prev/next navigation zones, shows 'Close' in the center. The system cursor is hidden (cursor:none on body) when the preview panel is active.",
+      "params": {
+        "shape": "text label (no shape — pure text content)",
+        "size": "font-size: 1.3–1.4rem, white-space:nowrap",
+        "blend_mode": "mix-blend-mode: difference",
+        "trail": "none",
+        "interaction_zone": "dc__sub panel (the 45rem work preview area, right side of desktop layout)"
+      }
+    },
+    "image_effects": {
+      "type": "opacity reveal on hover + video autoplay",
+      "description": "Work preview images and videos are positioned absolute within the .dc__sub panel (figure element). Images start at opacity:0 and transition to opacity:1 (0.15s) when the corresponding work item is hovered. Multiple images/videos can be in the panel but only the .active one has opacity:1. Video elements have opacity:1 always (they override the image). 72 video elements are loaded across all work items — looping, muted, autoplay. This creates instant video playback on hover with no loading delay.",
+      "technology": "CSS opacity transition + HTML5 video (autoplay muted loop)",
+      "params": {
+        "filter_pipeline": ["opacity transition 0.15s"],
+        "hover_transform": "opacity: 0 → 1 (no scale or translate)",
+        "reveal_animation": "cross-fade between active items (outgoing fades to 0 while incoming fades to 1)",
+        "distortion_type": "none"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": true,
+      "style": "minimal glassmorphism — single frosted glass overlay, not a pervasive UI pattern",
+      "params": {
+        "blur_radius": "blur(1.5rem)",
+        "transparency": "rgba(255,255,255,0.8)",
+        "border_treatment": "none",
+        "shadow_type": "none",
+        "light_source_angle": "not applicable"
+      }
+    },
+    "canvas_drawings": {
+      "enabled": false,
+      "type": "none",
+      "description": "No canvas element on homepage (canvases: 0 confirmed via DOM inspection)",
+      "technology": "none",
+      "params": {
+        "draw_method": "none",
+        "animation_loop": "none",
+        "color_scheme": "none",
+        "responsiveness": "none",
+        "interaction": "none"
+      }
+    },
+    "svg_animations": {
+      "enabled": false,
+      "type": "none",
+      "description": "No SVG animations. SVGs are used for favicon/meta only. The UI uses zero SVG icons.",
+      "params": {
+        "animation_method": "none",
+        "path_morphing": "none",
+        "stroke_animation": "none",
+        "filter_effects": "none"
+      }
+    },
+    "composite_notes": "The signature effect of tomorrow-happens.studio is the perpetual vertical Reckless Neue ticker — a full-viewport-height list of project titles in an ultra-light editorial serif, continuously scrolling upward at a measured pace. It acts as both a work index and a living poster, communicating the studio's output volume and typographic sensibility simultaneously. The second defining effect is the custom difference-blend cursor with semantic text content ('Close', '→', '←'), which transforms the pointer into a navigation instrument inside the preview panel. The combination of these two effects — the ambient ticker and the precise cursor text — creates a site that feels like a hand-made instrument: analogue in feel, digital in execution. All other effects (backdrop-blur, opacity reveals, link underline wipes, accordion expansions) are supporting infrastructure that reinforces this core identity without competing with it."
+  }
+}

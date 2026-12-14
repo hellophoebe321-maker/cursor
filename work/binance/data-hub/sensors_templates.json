@@ -1,0 +1,2932 @@
+{
+  "31001": {
+    "approx": false,
+    "sampling_factor": 64,
+    "by_fields": [],
+    "measures": [
+      {
+        "events": [
+          "pageView"
+        ],
+        "expression": "uniqcount(event.pageView)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Topic Rush 渗透率 penetration",
+        "subjectIdIsUserId": false,
+        "editName": "Topic Rush 渗透率 penetration",
+        "expression_filters": [
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/trenches/topic-rush"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "unique",
+        "name": "访问UV",
+        "editName": "访问UV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/trenches/topic-rush"
+              ],
+              "$$searchValue": "page",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "general",
+        "name": "访问PV",
+        "editName": "访问PV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/trenches/topic-rush"
+              ],
+              "$$searchValue": "page",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "average",
+        "name": "人均访问次数 Visits per user",
+        "editName": "人均访问次数 Visits per user",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/trenches/topic-rush"
+              ],
+              "$$searchValue": "page",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "events": [
+          "webClick"
+        ],
+        "expression": "uniqcount(event.webClick)|%d",
+        "format": "%d",
+        "expression_denominator_without_group": false,
+        "name": "Quick Buy",
+        "subjectIdIsUserId": false,
+        "editName": "Quick Buy",
+        "expression_filters": [
+          {
+            "$$render_index": 0,
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_click_dex_quickbuy_social_rush"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "events": [
+          "webClick",
+          "pageView"
+        ],
+        "expression": "uniqcount(event.webClick)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Quick Buy %",
+        "subjectIdIsUserId": false,
+        "editName": "Quick Buy %",
+        "expression_filters": [
+          {
+            "$$render_index": 0,
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_click_dex_quickbuy_social_rush"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/trenches/topic-rush"
+                ],
+                "$$searchValue": "page",
+                "$$render_index": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "events": [
+          "webClick"
+        ],
+        "expression": "uniqcount(event.webClick)|%d",
+        "format": "%d",
+        "expression_denominator_without_group": false,
+        "name": "Strategy Buy",
+        "subjectIdIsUserId": false,
+        "editName": "Strategy Buy",
+        "expression_filters": [
+          {
+            "$$render_index": 0,
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_click_dex_strategy_quickbuy_social_rush"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event_name": "webClick",
+        "aggregator": "unique",
+        "name": "点击Filter Click",
+        "editName": "点击Filter Click",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_click_dex_filter_social_rush"
+              ],
+              "$$searchValue": "自定义",
+              "$$render_index": 1
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "webClick",
+        "aggregator": "unique",
+        "name": "点击代币详情 Token detail click",
+        "editName": "点击代币详情 Token detail click",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_click_dex_token_card_social_rush"
+              ],
+              "$$searchValue": "自定义",
+              "$$render_index": 1
+            }
+          ]
+        }
+      },
+      {
+        "events": [
+          "webClick",
+          "pageView"
+        ],
+        "expression": "uniqcount(event.webClick)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "点击代币详情 Token detail click% ",
+        "subjectIdIsUserId": false,
+        "editName": "点击代币详情 Token detail click% ",
+        "expression_filters": [
+          {
+            "$$render_index": 0,
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_click_dex_token_card_social_rush"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/trenches/topic-rush"
+                ],
+                "$$searchValue": "page",
+                "$$render_index": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "from_date": "__FROM__",
+    "to_date": "__TO__",
+    "unit": "day",
+    "detail_and_rollup": true,
+    "enable_detail_follow_rollup_by_values_rank": true,
+    "sub_task_type": "SEGMENTATION",
+    "time_zone_mode": "",
+    "server_time_zone": "",
+    "chartType": "line",
+    "bookmarkid": "31001",
+    "fromDash": "{\"id\":4452,\"type\":\"normal\"}"
+  },
+  "31580": {
+    "approx": true,
+    "sampling_factor": 16,
+    "by_fields": [],
+    "measures": [
+      {
+        "event_name": "df_mpviewscreen",
+        "aggregator": "unique",
+        "name": "Topic Rush MP 访问UV",
+        "editName": "Topic Rush MP 访问UV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.eventName",
+              "function": "equal",
+              "params": [
+                "app_screen_view_mpcwallet_topic_rush"
+              ],
+              "$$searchValue": "event",
+              "$$render_index": 1
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "df_mpviewscreen",
+        "aggregator": "general",
+        "name": "访问PV",
+        "editName": "访问PV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.eventName",
+              "function": "equal",
+              "params": [
+                "app_screen_view_mpcwallet_topic_rush"
+              ],
+              "$$searchValue": "event",
+              "$$render_index": 1
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "df_mpviewscreen",
+        "aggregator": "average",
+        "name": "人均访问次数 Visits per user",
+        "editName": "人均访问次数 Visits per user",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.eventName",
+              "function": "equal",
+              "params": [
+                "app_screen_view_mpcwallet_topic_rush"
+              ],
+              "$$searchValue": "event",
+              "$$render_index": 1
+            }
+          ]
+        }
+      },
+      {
+        "events": [
+          "df_mpclick"
+        ],
+        "expression": "count(event.df_mpclick)|%d",
+        "format": "%d",
+        "expression_denominator_without_group": false,
+        "name": "Quick Buy",
+        "subjectIdIsUserId": false,
+        "editName": "Quick Buy",
+        "expression_filters": [
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.eventName",
+                "function": "equal",
+                "params": [
+                  "app_click_mpcwallet_topic_rush_flashbuy_button"
+                ],
+                "$$searchValue": "event",
+                "$$render_index": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "events": [
+          "df_mpclick",
+          "df_mpviewscreen"
+        ],
+        "expression": "count(event.df_mpclick)/uniqcount(event.df_mpviewscreen)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Quick Buy %",
+        "subjectIdIsUserId": false,
+        "editName": "Quick Buy %",
+        "expression_filters": [
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.eventName",
+                "function": "equal",
+                "params": [
+                  "app_click_mpcwallet_topic_rush_flashbuy_button"
+                ],
+                "$$searchValue": "event",
+                "$$render_index": 0
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.eventName",
+                "function": "equal",
+                "params": [
+                  "app_screen_view_mpcwallet_topic_rush"
+                ],
+                "$$searchValue": "event",
+                "$$render_index": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event_name": "df_mpclick",
+        "aggregator": "unique",
+        "name": "点击Filter Click",
+        "editName": "点击Filter Click",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.eventName",
+              "function": "equal",
+              "params": [
+                "app_click_mpcwallet_topic_rush_filter"
+              ],
+              "$$searchValue": "even",
+              "$$render_index": 1
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "df_mpclick",
+        "aggregator": "unique",
+        "name": "点击Topic详情",
+        "editName": "点击Topic详情",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.eventName",
+              "function": "equal",
+              "params": [
+                "app_click_mpcwallet_topic_rush_topic_tip"
+              ],
+              "$$searchValue": "event",
+              "$$render_index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "from_date": "__FROM__",
+    "to_date": "__TO__",
+    "unit": "day",
+    "detail_and_rollup": true,
+    "enable_detail_follow_rollup_by_values_rank": true,
+    "sub_task_type": "SEGMENTATION",
+    "time_zone_mode": "",
+    "server_time_zone": "",
+    "chartType": "line",
+    "bookmarkid": "31580",
+    "fromDash": "{\"id\":4452,\"type\":\"normal\"}"
+  },
+  "31376": {
+    "approx": false,
+    "sampling_factor": 64,
+    "by_fields": [],
+    "measures": [
+      {
+        "events": [
+          "pageView"
+        ],
+        "expression": "uniqcount(event.pageView)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Meme 渗透率",
+        "subjectIdIsUserId": false,
+        "editName": "Meme 渗透率",
+        "expression_filters": [
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "contain",
+                "params": [
+                  "/trenches",
+                  "/meme-rush"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "unique",
+        "name": "访问UV",
+        "editName": "访问UV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "contain",
+              "params": [
+                "/meme-rush",
+                "/trenches"
+              ],
+              "$$searchValue": "page",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "general",
+        "name": "访问PV",
+        "editName": "访问PV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "contain",
+              "params": [
+                "/meme-rush",
+                "/trenches"
+              ],
+              "$$searchValue": "page",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "average",
+        "name": "人均访问次数",
+        "editName": "人均访问次数",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "contain",
+              "params": [
+                "/meme-rush",
+                "/trenches"
+              ],
+              "$$searchValue": "page",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "events": [
+          "webClick"
+        ],
+        "expression": "uniqcount(event.webClick)|%d",
+        "format": "%d",
+        "expression_denominator_without_group": false,
+        "name": "Token CTR",
+        "subjectIdIsUserId": false,
+        "editName": "Token CTR",
+        "expression_filters": [
+          {
+            "filters": [
+              {
+                "$$render_index": 0,
+                "conditions": [
+                  {
+                    "field": "event.$Anything.elementID",
+                    "function": "equal",
+                    "params": [
+                      "web_click_dex_discover_token_click"
+                    ],
+                    "$$searchValue": "element",
+                    "$$render_index": 0
+                  },
+                  {
+                    "field": "event.$Anything.pageName",
+                    "function": "contain",
+                    "params": [
+                      "/meme-rush",
+                      "/trenches"
+                    ],
+                    "$$searchValue": "pageName",
+                    "$$render_index": 2
+                  }
+                ],
+                "relation": "and"
+              },
+              {
+                "$$render_index": 1,
+                "conditions": [
+                  {
+                    "field": "event.$Anything.elementID",
+                    "function": "equal",
+                    "params": [
+                      "web_click_dex_quick_trade_button"
+                    ],
+                    "$$searchValue": "element",
+                    "$$render_index": 1
+                  },
+                  {
+                    "field": "event.$Anything.pageName",
+                    "function": "contain",
+                    "params": [
+                      "/meme-rush",
+                      "/trenches"
+                    ],
+                    "$$searchValue": "pageNa",
+                    "$$render_index": 2
+                  }
+                ],
+                "relation": "and"
+              }
+            ],
+            "relation": "or"
+          }
+        ]
+      },
+      {
+        "events": [
+          "webClick",
+          "pageView"
+        ],
+        "expression": "uniqcount(event.webClick)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Token CTR %",
+        "subjectIdIsUserId": false,
+        "editName": "Token CTR %",
+        "expression_filters": [
+          {
+            "filters": [
+              {
+                "$$render_index": 0,
+                "conditions": [
+                  {
+                    "field": "event.$Anything.elementID",
+                    "function": "equal",
+                    "params": [
+                      "web_click_dex_discover_token_click"
+                    ],
+                    "$$searchValue": "element",
+                    "$$render_index": 0
+                  },
+                  {
+                    "field": "event.$Anything.pageName",
+                    "function": "contain",
+                    "params": [
+                      "/meme-rush",
+                      "/trenches"
+                    ],
+                    "$$searchValue": "pageName",
+                    "$$render_index": 2
+                  }
+                ],
+                "relation": "and"
+              },
+              {
+                "$$render_index": 1,
+                "conditions": [
+                  {
+                    "field": "event.$Anything.elementID",
+                    "function": "equal",
+                    "params": [
+                      "web_click_dex_quick_trade_button"
+                    ],
+                    "$$searchValue": "element",
+                    "$$render_index": 1
+                  },
+                  {
+                    "field": "event.$Anything.pageName",
+                    "function": "contain",
+                    "params": [
+                      "/meme-rush",
+                      "/trenches"
+                    ],
+                    "$$searchValue": "pageNa",
+                    "$$render_index": 2
+                  }
+                ],
+                "relation": "and"
+              }
+            ],
+            "relation": "or"
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "contain",
+                "params": [
+                  "/meme-rush",
+                  "/trenches"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "events": [
+          "webClick",
+          "pageView"
+        ],
+        "expression": "uniqcount(event.webClick)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Token CTR(到Token详情页)",
+        "subjectIdIsUserId": false,
+        "editName": "Token CTR(到Token详情页)",
+        "expression_filters": [
+          {
+            "$$render_index": 0,
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_click_dex_discover_token_click"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "contain",
+                "params": [
+                  "/meme-rush",
+                  "/trenches"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 2
+              }
+            ],
+            "relation": "and"
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "contain",
+                "params": [
+                  "/meme-rush",
+                  "/trenches"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "from_date": "__FROM__",
+    "to_date": "__TO__",
+    "unit": "day",
+    "detail_and_rollup": true,
+    "enable_detail_follow_rollup_by_values_rank": true,
+    "sub_task_type": "SEGMENTATION",
+    "time_zone_mode": "",
+    "server_time_zone": "",
+    "bookmarkid": "31376",
+    "fromDash": "{\"id\":4452,\"type\":\"normal\"}"
+  },
+  "31982": {
+    "approx": false,
+    "sampling_factor": 64,
+    "by_fields": [],
+    "measures": [
+      {
+        "event_name": "df_mpviewscreen",
+        "aggregator": "unique",
+        "name": "UV",
+        "editName": "UV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.eventName",
+              "function": "equal",
+              "params": [
+                "app_screen_view_mpcwallet_page_rank_meme_pump"
+              ],
+              "$$searchValue": "event",
+              "$$render_index": 1
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "df_mpviewscreen",
+        "aggregator": "average",
+        "name": "Visits / User",
+        "editName": "Visits / User",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.eventName",
+              "function": "equal",
+              "params": [
+                "app_screen_view_mpcwallet_page_rank_meme_pump"
+              ],
+              "$$searchValue": "event",
+              "$$render_index": 1
+            }
+          ]
+        }
+      },
+      {
+        "events": [
+          "df_mpclick",
+          "df_mpviewscreen"
+        ],
+        "expression": "uniqcount(event.df_mpclick)/uniqcount(event.df_mpviewscreen)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "CTR (TDP / Trade)",
+        "subjectIdIsUserId": false,
+        "editName": "CTR (TDP / Trade)",
+        "expression_filters": [
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.eventName",
+                "function": "equal",
+                "params": [
+                  "app_click_mpcwallet_token_meme_pump",
+                  "app_click_mpcwallet_meme_rush_quickbuy_click",
+                  "app_click_mpcwallet_meme_rush_quickbuy_slide",
+                  "app_click_mpcwallet_meme_rush_ai_narrative_token_detail",
+                  "app_click_mpcwallet_meme_rush_flashbuy_button",
+                  "app_click_mpcwallet_meme_rush_ai_narrative_flashbuy"
+                ],
+                "$$searchValue": "event",
+                "$$render_index": 0
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.eventName",
+                "function": "equal",
+                "params": [
+                  "app_screen_view_mpcwallet_page_rank_meme_pump"
+                ],
+                "$$searchValue": "event",
+                "$$render_index": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event_name": "df_mpclick",
+        "aggregator": "average",
+        "name": "Clicks / User",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.eventName",
+              "function": "equal",
+              "params": [
+                "app_click_mpcwallet_token_meme_pump",
+                "app_click_mpcwallet_meme_rush_quickbuy_click",
+                "app_click_mpcwallet_meme_rush_quickbuy_slide",
+                "app_click_mpcwallet_meme_rush_flashbuy_button",
+                "app_click_mpcwallet_meme_rush_ai_narrative_flashbuy",
+                "app_click_mpcwallet_meme_rush_ai_narrative_token_detail"
+              ],
+              "$$searchValue": "event",
+              "$$render_index": 1
+            }
+          ]
+        },
+        "editName": "Clicks / User"
+      },
+      {
+        "events": [
+          "df_mpclick",
+          "df_mpviewscreen"
+        ],
+        "expression": "uniqcount(event.df_mpclick)/uniqcount(event.df_mpviewscreen)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Token CTR",
+        "subjectIdIsUserId": false,
+        "editName": "Token CTR",
+        "expression_filters": [
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.eventName",
+                "function": "equal",
+                "params": [
+                  "app_click_mpcwallet_token_meme_pump",
+                  "app_click_mpcwallet_meme_rush_ai_narrative_token_detail"
+                ],
+                "$$searchValue": "event",
+                "$$render_index": 0
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.eventName",
+                "function": "equal",
+                "params": [
+                  "app_screen_view_mpcwallet_page_rank_meme_pump"
+                ],
+                "$$searchValue": "event",
+                "$$render_index": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event_name": "df_mpclick",
+        "aggregator": "average",
+        "name": "Token Clicks / User",
+        "editName": "Token Clicks / User",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.eventName",
+              "function": "equal",
+              "params": [
+                "app_click_mpcwallet_token_meme_pump",
+                "app_click_mpcwallet_meme_rush_ai_narrative_token_detail"
+              ],
+              "$$searchValue": "event",
+              "$$render_index": 1
+            }
+          ]
+        }
+      },
+      {
+        "events": [
+          "df_mpclick",
+          "df_mpviewscreen"
+        ],
+        "expression": "uniqcount(event.df_mpclick)/uniqcount(event.df_mpviewscreen)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Trade CTR",
+        "subjectIdIsUserId": false,
+        "editName": "Trade CTR",
+        "expression_filters": [
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.eventName",
+                "function": "equal",
+                "params": [
+                  "app_click_mpcwallet_meme_rush_quickbuy_click",
+                  "app_click_mpcwallet_meme_rush_quickbuy_slide",
+                  "app_click_mpcwallet_meme_rush_ai_narrative_flashbuy",
+                  "app_click_mpcwallet_meme_rush_flashbuy_button"
+                ],
+                "$$searchValue": "event",
+                "$$render_index": 0
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.eventName",
+                "function": "equal",
+                "params": [
+                  "app_screen_view_mpcwallet_page_rank_meme_pump"
+                ],
+                "$$searchValue": "event",
+                "$$render_index": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event_name": "df_mpclick",
+        "aggregator": "average",
+        "name": "Trade Clicks / User",
+        "editName": "Trade Clicks / User",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.eventName",
+              "function": "equal",
+              "params": [
+                "app_click_mpcwallet_meme_rush_quickbuy_click",
+                "app_click_mpcwallet_meme_rush_quickbuy_slide",
+                "app_click_mpcwallet_meme_rush_flashbuy_button",
+                "app_click_mpcwallet_meme_rush_ai_narrative_flashbuy"
+              ],
+              "$$searchValue": "event",
+              "$$render_index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "from_date": "__FROM__",
+    "to_date": "__TO__",
+    "unit": "day",
+    "detail_and_rollup": true,
+    "enable_detail_follow_rollup_by_values_rank": true,
+    "sub_task_type": "SEGMENTATION",
+    "time_zone_mode": "",
+    "server_time_zone": "",
+    "chartType": "line",
+    "bookmarkid": "31982",
+    "fromDash": "{\"id\":4452,\"type\":\"normal\"}"
+  },
+  "32115": {
+    "approx": false,
+    "sampling_factor": 64,
+    "by_fields": [],
+    "measures": [
+      {
+        "event_name": "pageView",
+        "aggregator": "general",
+        "name": "信号区出现在视口内",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_topic_watchlist_signal_impression"
+              ],
+              "$$searchValue": "自定义",
+              "$$render_index": 1
+            }
+          ]
+        },
+        "editName": "信号区出现在视口内"
+      },
+      {
+        "event_name": "webClick",
+        "aggregator": "general",
+        "name": "用户点击信号区",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_click_dex_topic_watchlist_signal_click"
+              ],
+              "$$searchValue": "自定义",
+              "$$render_index": 1
+            }
+          ]
+        },
+        "editName": "用户点击信号区"
+      },
+      {
+        "event_name": "webClick",
+        "aggregator": "general",
+        "name": "弹窗内点击「交易」",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_click_dex_topic_banner_trade_click"
+              ],
+              "$$searchValue": "自定义",
+              "$$render_index": 1
+            }
+          ]
+        },
+        "editName": "弹窗内点击「交易」"
+      }
+    ],
+    "from_date": "__FROM__",
+    "to_date": "__TO__",
+    "unit": "day",
+    "detail_and_rollup": true,
+    "enable_detail_follow_rollup_by_values_rank": true,
+    "sub_task_type": "SEGMENTATION",
+    "time_zone_mode": "",
+    "server_time_zone": "",
+    "bookmarkid": "32115",
+    "fromDash": "{\"id\":4452,\"type\":\"normal\"}"
+  },
+  "30939": {
+    "approx": false,
+    "sampling_factor": 64,
+    "by_fields": [],
+    "measures": [
+      {
+        "events": [
+          "pageView"
+        ],
+        "expression": "uniqcount(event.pageView)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "整体 渗透率",
+        "subjectIdIsUserId": false,
+        "editName": "整体 渗透率",
+        "expression_filters": [
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/trending",
+                  "/markets/alpha",
+                  "/markets/social-hype",
+                  "/markets/smart-money",
+                  "/markets/tokenized-stocks"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "unique",
+        "name": "访问UV",
+        "editName": "访问UV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "contain",
+              "params": [
+                "/markets/alpha",
+                "/markets/trending",
+                "/markets/tokenized-stocks",
+                "/markets/smart-money",
+                "/markets/social-hype"
+              ],
+              "$$searchValue": "page",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "general",
+        "name": "访问PV",
+        "editName": "访问PV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "contain",
+              "params": [
+                "/markets/trending",
+                "/markets/alpha",
+                "/markets/smart-money",
+                "/markets/social-hype",
+                "/markets/tokenized-stocks"
+              ],
+              "$$searchValue": "page",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "average",
+        "name": "人均访问次数",
+        "editName": "人均访问次数",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "contain",
+              "params": [
+                "/markets/trending",
+                "/markets/smart-money",
+                "/markets/social-hype",
+                "/markets/tokenized-stocks"
+              ],
+              "$$searchValue": "page",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "events": [
+          "webClick",
+          "pageView"
+        ],
+        "expression": "uniqcount(event.webClick)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Token CTR",
+        "subjectIdIsUserId": false,
+        "editName": "Token CTR",
+        "expression_filters": [
+          {
+            "filters": [
+              {
+                "$$render_index": 0,
+                "conditions": [
+                  {
+                    "field": "event.$Anything.elementID",
+                    "function": "equal",
+                    "params": [
+                      "web_click_dex_discover_token_click"
+                    ],
+                    "$$searchValue": "element",
+                    "$$render_index": 0
+                  },
+                  {
+                    "field": "event.$Anything.pageName",
+                    "function": "contain",
+                    "params": [
+                      "/markets/trending",
+                      "/markets/alpha",
+                      "/markets/tokenized-stocks",
+                      "/markets/smart-money",
+                      "/markets/social-hype"
+                    ],
+                    "$$searchValue": "pageName",
+                    "$$render_index": 2
+                  }
+                ],
+                "relation": "and"
+              },
+              {
+                "$$render_index": 1,
+                "conditions": [
+                  {
+                    "field": "event.$Anything.elementID",
+                    "function": "equal",
+                    "params": [
+                      "web_click_dex_quick_trade_button"
+                    ],
+                    "$$searchValue": "element",
+                    "$$render_index": 1
+                  },
+                  {
+                    "field": "event.$Anything.pageName",
+                    "function": "contain",
+                    "params": [
+                      "/markets/trending",
+                      "/markets/alpha",
+                      "/markets/tokenized-stocks",
+                      "/markets/smart-money",
+                      "/markets/social-hype"
+                    ],
+                    "$$searchValue": "pageNa",
+                    "$$render_index": 2
+                  }
+                ],
+                "relation": "and"
+              }
+            ],
+            "relation": "or"
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "contain",
+                "params": [
+                  "/markets/trending",
+                  "/markets/alpha",
+                  "/markets/smart-money",
+                  "/markets/tokenized-stocks",
+                  "/markets/social-hype"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "events": [
+          "webClick",
+          "pageView"
+        ],
+        "expression": "uniqcount(event.webClick)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Token CTR(到Token详情页)",
+        "subjectIdIsUserId": false,
+        "editName": "Token CTR(到Token详情页)",
+        "expression_filters": [
+          {
+            "$$render_index": 0,
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_click_dex_discover_token_click"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "contain",
+                "params": [
+                  "/markets/trending",
+                  "/markets/alpha",
+                  "/markets/tokenized-stocks",
+                  "/markets/smart-money",
+                  "/markets/social-hype"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 2
+              }
+            ],
+            "relation": "and"
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "contain",
+                "params": [
+                  "/markets/trending",
+                  "/markets/alpha",
+                  "/markets/smart-money",
+                  "/markets/tokenized-stocks",
+                  "/markets/social-hype"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "from_date": "__FROM__",
+    "to_date": "__TO__",
+    "unit": "day",
+    "detail_and_rollup": true,
+    "enable_detail_follow_rollup_by_values_rank": true,
+    "sub_task_type": "SEGMENTATION",
+    "time_zone_mode": "",
+    "server_time_zone": "",
+    "bookmarkid": "30939",
+    "fromDash": "{\"id\":4328,\"type\":\"normal\"}"
+  },
+  "30882": {
+    "approx": false,
+    "sampling_factor": 64,
+    "by_fields": [],
+    "measures": [
+      {
+        "event_name": "webClick",
+        "aggregator": "general",
+        "name": "在Market页面下滑的PV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_click_dex_discover_scroll_bottom"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            }
+          ]
+        },
+        "editName": "在Market页面下滑的PV"
+      },
+      {
+        "event_name": "webClick",
+        "aggregator": "unique",
+        "name": "在Market页面下滑的UV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_click_dex_discover_scroll_bottom"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            }
+          ]
+        },
+        "editName": "在Market页面下滑的UV"
+      },
+      {
+        "event_name": "webClick",
+        "aggregator": "unique",
+        "name": "Market点击进入详情页",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_click_dex_discover_token_click"
+              ],
+              "$$searchValue": "自定义",
+              "$$render_index": 1
+            }
+          ]
+        },
+        "editName": "Market点击进入详情页"
+      },
+      {
+        "event_name": "webClick",
+        "aggregator": "unique",
+        "name": "Market查看token上的元素",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_click_dex_discover_token_element_hover"
+              ],
+              "$$searchValue": "自定义",
+              "$$render_index": 1
+            }
+          ]
+        },
+        "editName": "Market查看token上的元素"
+      },
+      {
+        "event_name": "webClick",
+        "aggregator": "unique",
+        "name": "在Market页面使用收藏功能",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_click_dex_watchlist_follow"
+              ],
+              "$$searchValue": "自定义",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/markets/trending"
+              ],
+              "$$searchValue": "pagename",
+              "$$render_index": 2
+            }
+          ]
+        },
+        "editName": "在Market页面使用收藏功能"
+      },
+      {
+        "event_name": "webClick",
+        "aggregator": "unique",
+        "name": "在Market页面使用时间切换控件",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_click_dex_discover_switch_time"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            }
+          ]
+        },
+        "editName": "在Market页面使用时间切换控件"
+      },
+      {
+        "event_name": "webClick",
+        "aggregator": "unique",
+        "name": "在Market页面切换排序方式",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_click_dex_discover_change_order"
+              ],
+              "$$searchValue": "自定义",
+              "$$render_index": 1
+            }
+          ]
+        },
+        "editName": "在Market页面切换排序方式"
+      },
+      {
+        "event_name": "webClick",
+        "aggregator": "unique",
+        "name": "使用筛选",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_click_dex_discover_global_filter_alpha_apply"
+              ],
+              "$$searchValue": "自定义",
+              "$$render_index": 1
+            }
+          ]
+        },
+        "editName": "使用筛选"
+      }
+    ],
+    "from_date": "__FROM__",
+    "to_date": "__TO__",
+    "unit": "day",
+    "detail_and_rollup": true,
+    "enable_detail_follow_rollup_by_values_rank": true,
+    "sub_task_type": "SEGMENTATION",
+    "time_zone_mode": "",
+    "server_time_zone": "",
+    "bookmarkid": "30882",
+    "fromDash": "{\"id\":4328,\"type\":\"normal\"}"
+  },
+  "31372": {
+    "approx": false,
+    "sampling_factor": 64,
+    "by_fields": [],
+    "measures": [
+      {
+        "events": [
+          "pageView"
+        ],
+        "expression": "uniqcount(event.pageView)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Trending  渗透率",
+        "subjectIdIsUserId": false,
+        "editName": "Trending  渗透率",
+        "expression_filters": [
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/trending"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "unique",
+        "name": "访问UV",
+        "editName": "访问UV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/markets/trending"
+              ],
+              "$$searchValue": "page",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "general",
+        "name": "访问PV",
+        "editName": "访问PV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/markets/trending"
+              ],
+              "$$searchValue": "page",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "general",
+        "name": "访问PV",
+        "editName": "访问PV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/markets/trending"
+              ],
+              "$$searchValue": "page",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "average",
+        "name": "人均访问次数",
+        "editName": "人均访问次数",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/markets/trending"
+              ],
+              "$$searchValue": "page",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "events": [
+          "webClick",
+          "pageView"
+        ],
+        "expression": "uniqcount(event.webClick)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Token CTR",
+        "subjectIdIsUserId": false,
+        "editName": "Token CTR",
+        "expression_filters": [
+          {
+            "filters": [
+              {
+                "$$render_index": 0,
+                "conditions": [
+                  {
+                    "field": "event.$Anything.elementID",
+                    "function": "equal",
+                    "params": [
+                      "web_click_dex_discover_token_click"
+                    ],
+                    "$$searchValue": "element",
+                    "$$render_index": 0
+                  },
+                  {
+                    "field": "event.$Anything.pageName",
+                    "function": "equal",
+                    "params": [
+                      "/markets/trending"
+                    ],
+                    "$$searchValue": "pageName",
+                    "$$render_index": 2
+                  }
+                ],
+                "relation": "and"
+              },
+              {
+                "$$render_index": 1,
+                "conditions": [
+                  {
+                    "field": "event.$Anything.elementID",
+                    "function": "equal",
+                    "params": [
+                      "web_click_dex_quick_trade_button"
+                    ],
+                    "$$searchValue": "element",
+                    "$$render_index": 1
+                  },
+                  {
+                    "field": "event.$Anything.pageName",
+                    "function": "equal",
+                    "params": [
+                      "/markets/trending"
+                    ],
+                    "$$searchValue": "pageNa",
+                    "$$render_index": 2
+                  }
+                ],
+                "relation": "and"
+              }
+            ],
+            "relation": "or"
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/trending"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "events": [
+          "webClick",
+          "pageView"
+        ],
+        "expression": "uniqcount(event.webClick)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Token CTR",
+        "subjectIdIsUserId": false,
+        "editName": "Token CTR",
+        "expression_filters": [
+          {
+            "filters": [
+              {
+                "$$render_index": 0,
+                "conditions": [
+                  {
+                    "field": "event.$Anything.elementID",
+                    "function": "equal",
+                    "params": [
+                      "web_click_dex_discover_token_click"
+                    ],
+                    "$$searchValue": "element",
+                    "$$render_index": 0
+                  },
+                  {
+                    "field": "event.$Anything.pageName",
+                    "function": "equal",
+                    "params": [
+                      "/markets/trending"
+                    ],
+                    "$$searchValue": "pageName",
+                    "$$render_index": 2
+                  }
+                ],
+                "relation": "and"
+              },
+              {
+                "$$render_index": 1,
+                "conditions": [
+                  {
+                    "field": "event.$Anything.elementID",
+                    "function": "equal",
+                    "params": [
+                      "web_click_dex_quick_trade_button"
+                    ],
+                    "$$searchValue": "element",
+                    "$$render_index": 1
+                  },
+                  {
+                    "field": "event.$Anything.pageName",
+                    "function": "equal",
+                    "params": [
+                      "/markets/trending"
+                    ],
+                    "$$searchValue": "pageNa",
+                    "$$render_index": 2
+                  }
+                ],
+                "relation": "and"
+              }
+            ],
+            "relation": "or"
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/trending"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "events": [
+          "webClick",
+          "pageView"
+        ],
+        "expression": "uniqcount(event.webClick)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Token CTR(到Token详情页)",
+        "subjectIdIsUserId": false,
+        "editName": "Token CTR(到Token详情页)",
+        "expression_filters": [
+          {
+            "$$render_index": 0,
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_click_dex_discover_token_click"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/trending"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 2
+              }
+            ],
+            "relation": "and"
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/trending"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "from_date": "__FROM__",
+    "to_date": "__TO__",
+    "unit": "day",
+    "detail_and_rollup": true,
+    "enable_detail_follow_rollup_by_values_rank": true,
+    "sub_task_type": "SEGMENTATION",
+    "time_zone_mode": "",
+    "server_time_zone": "",
+    "bookmarkid": "31372",
+    "fromDash": "{\"id\":4328,\"type\":\"normal\"}"
+  },
+  "30938": {
+    "approx": false,
+    "sampling_factor": 64,
+    "by_fields": [],
+    "measures": [
+      {
+        "events": [
+          "pageView"
+        ],
+        "expression": "uniqcount(event.pageView)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "渗透率",
+        "subjectIdIsUserId": false,
+        "editName": "渗透率",
+        "expression_filters": [
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/smart-money"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "unique",
+        "name": "访问UV",
+        "editName": "访问UV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/markets/smart-money"
+              ],
+              "$$searchValue": "pageName",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "general",
+        "name": "访问PV",
+        "editName": "访问PV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/markets/smart-money"
+              ],
+              "$$searchValue": "pageName",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "average",
+        "name": "人均访问次数",
+        "editName": "人均访问次数",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/markets/smart-money"
+              ],
+              "$$searchValue": "pageName",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "events": [
+          "webClick",
+          "pageView"
+        ],
+        "expression": "uniqcount(event.webClick)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "整体Token CTR",
+        "subjectIdIsUserId": false,
+        "editName": "整体Token CTR",
+        "expression_filters": [
+          {
+            "filters": [
+              {
+                "$$render_index": 0,
+                "conditions": [
+                  {
+                    "field": "event.$Anything.elementID",
+                    "function": "equal",
+                    "params": [
+                      "web_click_dex_quick_trade_button"
+                    ],
+                    "$$searchValue": "element",
+                    "$$render_index": 0
+                  },
+                  {
+                    "field": "event.$Anything.pageName",
+                    "function": "equal",
+                    "params": [
+                      "/markets/smart-money"
+                    ],
+                    "$$searchValue": "page",
+                    "$$render_index": 2
+                  }
+                ],
+                "relation": "and"
+              },
+              {
+                "$$render_index": 1,
+                "conditions": [
+                  {
+                    "field": "event.$Anything.elementID",
+                    "function": "equal",
+                    "params": [
+                      "web_click_dex_discover_token_click"
+                    ],
+                    "$$searchValue": "自定义",
+                    "$$render_index": 1
+                  },
+                  {
+                    "field": "event.$Anything.pageName",
+                    "function": "equal",
+                    "params": [
+                      "/markets/smart-money"
+                    ],
+                    "$$searchValue": "pageName",
+                    "$$render_index": 2
+                  }
+                ],
+                "relation": "and"
+              }
+            ],
+            "relation": "or"
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/smart-money"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "events": [
+          "webClick",
+          "pageView"
+        ],
+        "expression": "uniqcount(event.webClick)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Quickbuy/Flashbuy CTR（触发购买）",
+        "subjectIdIsUserId": false,
+        "editName": "Quickbuy/Flashbuy CTR（触发购买）",
+        "expression_filters": [
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_click_dex_quick_trade_button"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/smart-money"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/smart-money"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "from_date": "__FROM__",
+    "to_date": "__TO__",
+    "unit": "day",
+    "detail_and_rollup": true,
+    "enable_detail_follow_rollup_by_values_rank": true,
+    "sub_task_type": "SEGMENTATION",
+    "time_zone_mode": "",
+    "server_time_zone": "",
+    "bookmarkid": "30938",
+    "fromDash": "{\"id\":4328,\"type\":\"normal\"}"
+  },
+  "30940": {
+    "approx": false,
+    "sampling_factor": 64,
+    "by_fields": [],
+    "measures": [
+      {
+        "events": [
+          "pageView"
+        ],
+        "expression": "uniqcount(event.pageView)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Social Hype渗透率",
+        "subjectIdIsUserId": false,
+        "editName": "Social Hype渗透率",
+        "expression_filters": [
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/social-hype"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "unique",
+        "name": "访问UV",
+        "editName": "访问UV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/markets/social-hype"
+              ],
+              "$$searchValue": "pageName",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "general",
+        "name": "访问PV",
+        "editName": "访问PV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/markets/social-hype"
+              ],
+              "$$searchValue": "pageName",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "average",
+        "name": "人均访问次数",
+        "editName": "人均访问次数",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/markets/social-hype"
+              ],
+              "$$searchValue": "pageName",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "events": [
+          "webClick",
+          "pageView"
+        ],
+        "expression": "uniqcount(event.webClick)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Quickbuy/Flashbuy CTR（触发购买）",
+        "subjectIdIsUserId": false,
+        "editName": "Quickbuy/Flashbuy CTR（触发购买）",
+        "expression_filters": [
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_click_dex_quick_trade_button"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/social-hype"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/social-hype"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "from_date": "__FROM__",
+    "to_date": "__TO__",
+    "unit": "day",
+    "detail_and_rollup": true,
+    "enable_detail_follow_rollup_by_values_rank": true,
+    "sub_task_type": "SEGMENTATION",
+    "time_zone_mode": "",
+    "server_time_zone": "",
+    "bookmarkid": "30940",
+    "fromDash": "{\"id\":4328,\"type\":\"normal\"}"
+  },
+  "31002": {
+    "approx": false,
+    "sampling_factor": 64,
+    "by_fields": [],
+    "measures": [
+      {
+        "events": [
+          "pageView"
+        ],
+        "expression": "uniqcount(event.pageView)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Alpha 渗透率",
+        "subjectIdIsUserId": false,
+        "editName": "Alpha 渗透率",
+        "expression_filters": [
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/alpha"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "unique",
+        "name": "访问UV",
+        "editName": "访问UV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/markets/alpha"
+              ],
+              "$$searchValue": "page",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "general",
+        "name": "访问PV",
+        "editName": "访问PV",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/markets/alpha"
+              ],
+              "$$searchValue": "page",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "event_name": "pageView",
+        "aggregator": "average",
+        "name": "人均访问次数",
+        "editName": "人均访问次数",
+        "filter": {
+          "conditions": [
+            {
+              "field": "event.$Anything.elementID",
+              "function": "equal",
+              "params": [
+                "web_screen_view_dex_page_view"
+              ],
+              "$$searchValue": "element",
+              "$$render_index": 1
+            },
+            {
+              "field": "event.$Anything.pageName",
+              "function": "equal",
+              "params": [
+                "/markets/alpha"
+              ],
+              "$$searchValue": "page",
+              "$$render_index": 2
+            }
+          ]
+        }
+      },
+      {
+        "events": [
+          "webClick",
+          "pageView"
+        ],
+        "expression": "uniqcount(event.webClick)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Token CTR",
+        "subjectIdIsUserId": false,
+        "editName": "Token CTR",
+        "expression_filters": [
+          {
+            "filters": [
+              {
+                "$$render_index": 0,
+                "conditions": [
+                  {
+                    "field": "event.$Anything.elementID",
+                    "function": "equal",
+                    "params": [
+                      "web_click_dex_discover_token_click"
+                    ],
+                    "$$searchValue": "element",
+                    "$$render_index": 0
+                  },
+                  {
+                    "field": "event.$Anything.pageName",
+                    "function": "equal",
+                    "params": [
+                      "/markets/alpha"
+                    ],
+                    "$$searchValue": "pageName",
+                    "$$render_index": 2
+                  }
+                ],
+                "relation": "and"
+              },
+              {
+                "$$render_index": 1,
+                "conditions": [
+                  {
+                    "field": "event.$Anything.elementID",
+                    "function": "equal",
+                    "params": [
+                      "web_click_dex_quick_trade_button"
+                    ],
+                    "$$searchValue": "element",
+                    "$$render_index": 1
+                  },
+                  {
+                    "field": "event.$Anything.pageName",
+                    "function": "equal",
+                    "params": [
+                      "/markets/alpha"
+                    ],
+                    "$$searchValue": "pageNa",
+                    "$$render_index": 2
+                  }
+                ],
+                "relation": "and"
+              }
+            ],
+            "relation": "or"
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/alpha"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "events": [
+          "webClick",
+          "pageView"
+        ],
+        "expression": "uniqcount(event.webClick)/uniqcount(event.pageView)|%2p",
+        "format": "%2p",
+        "expression_denominator_without_group": false,
+        "name": "Token CTR(到Token详情页)",
+        "subjectIdIsUserId": false,
+        "editName": "Token CTR(到Token详情页)",
+        "expression_filters": [
+          {
+            "$$render_index": 0,
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_click_dex_discover_token_click"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/alpha"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 2
+              }
+            ],
+            "relation": "and"
+          },
+          {
+            "conditions": [
+              {
+                "field": "event.$Anything.elementID",
+                "function": "equal",
+                "params": [
+                  "web_screen_view_dex_page_view"
+                ],
+                "$$searchValue": "element",
+                "$$render_index": 0
+              },
+              {
+                "field": "event.$Anything.pageName",
+                "function": "equal",
+                "params": [
+                  "/markets/alpha"
+                ],
+                "$$searchValue": "pageName",
+                "$$render_index": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "from_date": "__FROM__",
+    "to_date": "__TO__",
+    "unit": "day",
+    "detail_and_rollup": true,
+    "enable_detail_follow_rollup_by_values_rank": true,
+    "sub_task_type": "SEGMENTATION",
+    "time_zone_mode": "",
+    "server_time_zone": "",
+    "bookmarkid": "31002",
+    "fromDash": "{\"id\":4328,\"type\":\"normal\"}"
+  }
+}

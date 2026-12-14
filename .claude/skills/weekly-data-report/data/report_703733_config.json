@@ -1,0 +1,712 @@
+{
+  "ctime": "2026-01-26 14:50",
+  "dashboardId": 47304,
+  "dataSetId": 25100,
+  "dataSetIdList": [
+    25100
+  ],
+  "dataSetRoleList": [],
+  "descr": "",
+  "dimMetConfig": {
+    "dimMetMap": {
+      "25100": [
+        2055486,
+        2055554,
+        2055510,
+        2055491,
+        2055489,
+        2163854,
+        2163855,
+        2055499,
+        2160261
+      ]
+    }
+  },
+  "displayType": "double_axis",
+  "downloadConf": {
+    "dashboard": {
+      "enable": true,
+      "maxLine": 1000000
+    }
+  },
+  "extResources": [],
+  "id": 703733,
+  "metricsThemeId": 0,
+  "mtime": "2026-02-02 19:32",
+  "name": "Swap Source Breakdown",
+  "ownerEmailPrefix": "lawrence.z@binance.com",
+  "reqJson": {
+    "dataSourceId": 73,
+    "metaData": {
+      "appId": 1
+    },
+    "schema": {
+      "annotation": {
+        "hash": "d751713988987e9331980363e24189ce"
+      },
+      "cache": {
+        "cacheVersion": "V1",
+        "enable": true,
+        "expire": null
+      },
+      "colors": [],
+      "columns": [],
+      "details": [],
+      "dimensions": [
+        {
+          "aggrConf": {},
+          "dimMetId": 2055486,
+          "fillDate": false,
+          "format": {},
+          "highlight": false,
+          "id": "dynamic260130154700032",
+          "index": 0,
+          "isGeoField": false,
+          "isMetric": false,
+          "location": "dimensions",
+          "originId": "2055486",
+          "pillType": "dynamic",
+          "roleType": 0,
+          "type": "string",
+          "uniqueId": 260130154700032,
+          "unremovable": false
+        },
+        {
+          "aggrConf": {},
+          "dimMetId": 2055554,
+          "fillDate": false,
+          "format": {
+            "contentType": "link"
+          },
+          "highlight": false,
+          "id": "dynamic260126104350058",
+          "index": 1,
+          "isGeoField": false,
+          "isMetric": false,
+          "location": "dimensions",
+          "originId": "2055554",
+          "pillType": "dynamic",
+          "roleType": 0,
+          "type": "string",
+          "uniqueId": 260126104350058,
+          "unremovable": false
+        }
+      ],
+      "display": {
+        "conf": {
+          "axisDimension": [
+            {
+              "dataZoom": false,
+              "domain": true,
+              "grid": false,
+              "gridColor": "#DADCDD",
+              "gridLineStyle": "dashed",
+              "gridWidth": 1,
+              "labelColor": "#6F6F6F",
+              "labelRotate": 0,
+              "labelSize": 12,
+              "labelVerticalArrangement": false,
+              "lineColor": "#989999",
+              "titleColor": "#363839",
+              "titleDeafult": "",
+              "titleEnable": false,
+              "titleSize": 12,
+              "titleText": "",
+              "visible": true
+            }
+          ],
+          "axisMeasure": [
+            {
+              "dataZoom": false,
+              "domainDoubleAxisSync": false,
+              "domainMax": null,
+              "domainMin": null,
+              "domainType": "nice",
+              "grid": true,
+              "gridColor": "#DADCDD",
+              "gridLineStyle": "dashed",
+              "gridWidth": 1,
+              "labelColor": "#6F6F6F",
+              "labelRotate": 0,
+              "labelSize": 12,
+              "lineColor": "rgba(255, 255, 255, 0)",
+              "numFormat": {
+                "auto": true,
+                "kSep": true,
+                "precision": 2,
+                "precisionType": "significantDecimal",
+                "type": "digit",
+                "unit": null
+              },
+              "ratioType": "linear",
+              "reverse": false,
+              "titleColor": "#363839",
+              "titleDeafult": "",
+              "titleEnable": false,
+              "titleSize": 12,
+              "titleText": "",
+              "visible": true
+            },
+            {
+              "dataZoom": false,
+              "domainDoubleAxisSync": false,
+              "domainMax": null,
+              "domainMin": null,
+              "domainType": "nice",
+              "grid": true,
+              "gridColor": "#DADCDD",
+              "gridLineStyle": "dashed",
+              "gridWidth": 1,
+              "labelColor": "#6F6F6F",
+              "labelRotate": 0,
+              "labelSize": 12,
+              "lineColor": "rgba(255, 255, 255, 0)",
+              "numFormat": {
+                "auto": true,
+                "kSep": true,
+                "precision": 2,
+                "precisionType": "significantDecimal",
+                "type": "digit",
+                "unit": null
+              },
+              "ratioType": "linear",
+              "reverse": false,
+              "titleColor": "#363839",
+              "titleDeafult": "",
+              "titleEnable": false,
+              "titleSize": 12,
+              "titleText": "",
+              "visible": true
+            }
+          ],
+          "barStyle": {
+            "barWidth": "auto",
+            "cornerRadius": 0
+          },
+          "color": {
+            "colorScheme": "scheme7",
+            "colors": []
+          },
+          "displayMode": "adaptive",
+          "dualAxis": {
+            "main": "column",
+            "sub": "line"
+          },
+          "label": {
+            "allowOverlap": false,
+            "allowSqueeze": true,
+            "allowWrappedDisplay": false,
+            "effectiveRange": "table",
+            "labelColor": "auto",
+            "labelContent": [
+              "measure"
+            ],
+            "labelLayoutType": "default",
+            "labelMode": "single",
+            "labelPos": "auto",
+            "labelSize": 12,
+            "labelType": "all",
+            "labelWeight": "normal",
+            "maxMinByLegend": false,
+            "percentFormat": null,
+            "visible": false
+          },
+          "legend": {
+            "labelStyle": {
+              "color": "#6F6F6F",
+              "fontSize": 12
+            },
+            "legendAlign": "head",
+            "legendPos": "right",
+            "lines": 1,
+            "visible": true
+          },
+          "lineStyle": {
+            "lineStyle": "solid",
+            "lineWidth": 3,
+            "smooth": false,
+            "symbol": "circle",
+            "symbolSize": 4
+          },
+          "measureParallel": true,
+          "pivot": {
+            "colTitleEnable": true,
+            "rowTitleEnable": true,
+            "titleColor": "#333333",
+            "titleSize": 12
+          },
+          "specialValue": {
+            "dimensions": "null",
+            "measures": "bracketTxt"
+          },
+          "tooltip": {
+            "disableCombined": false,
+            "sort": "none",
+            "tooltipContent": [
+              "dimension",
+              "measure"
+            ],
+            "tooltipCustom": null,
+            "tooltipTrigger": "auto",
+            "visible": true
+          },
+          "version": 33
+        },
+        "enableAdvisor": true,
+        "queryType": "double_axis",
+        "type": "double_axis"
+      },
+      "drill": [],
+      "dynamicPillsMap": {
+        "dynamic260126104350058": {
+          "canEmpty": false,
+          "displayType": "singleDropDownList",
+          "pillList": [
+            {
+              "aggrConf": {},
+              "dimMetId": 2055554,
+              "format": {
+                "contentType": "link"
+              },
+              "highlight": false,
+              "id": "2055554",
+              "index": 0,
+              "isMetric": false,
+              "location": "dynamic_dim",
+              "notJoinQuery": false,
+              "originId": "2055554",
+              "roleType": 0,
+              "uniqueId": 260126104350068,
+              "unremovable": false
+            },
+            {
+              "aggrConf": {},
+              "dimMetId": 2163854,
+              "format": {
+                "contentType": "link"
+              },
+              "highlight": false,
+              "id": "2163854",
+              "index": 0,
+              "isMetric": false,
+              "location": "dynamic_dim",
+              "notJoinQuery": false,
+              "originId": "2163854",
+              "roleType": 0,
+              "uniqueId": 260126104350066,
+              "unremovable": false
+            },
+            {
+              "aggrConf": {},
+              "dimMetId": 2163855,
+              "format": {
+                "contentType": "link"
+              },
+              "highlight": false,
+              "id": "2163855",
+              "index": 0,
+              "isMetric": false,
+              "location": "dynamic_dim",
+              "notJoinQuery": false,
+              "originId": "2163855",
+              "roleType": 0,
+              "uniqueId": 260126104350067,
+              "unremovable": false
+            },
+            {
+              "aggrConf": {},
+              "dimMetId": 2160261,
+              "format": {
+                "contentType": "link"
+              },
+              "highlight": false,
+              "id": "2160261",
+              "index": 0,
+              "isMetric": false,
+              "location": "dynamic_dim",
+              "notJoinQuery": false,
+              "originId": "2160261",
+              "roleType": 0,
+              "uniqueId": 260126104350069,
+              "unremovable": false
+            },
+            {
+              "aggrConf": {},
+              "dimMetId": 2055499,
+              "format": {
+                "contentType": "link"
+              },
+              "highlight": false,
+              "id": "2055499",
+              "index": 0,
+              "isMetric": false,
+              "location": "dynamic_dim",
+              "notJoinQuery": false,
+              "originId": "2055499",
+              "roleType": 0,
+              "uniqueId": 260126104350111,
+              "unremovable": false
+            }
+          ],
+          "roleType": 0,
+          "selectedPillIdList": [
+            "2055554"
+          ]
+        },
+        "dynamic260130154700032": {
+          "canEmpty": false,
+          "displayType": "singleDropDownList",
+          "pillList": [
+            {
+              "aggrConf": {},
+              "dimMetId": 2055486,
+              "format": {},
+              "highlight": false,
+              "id": "2055486",
+              "index": 0,
+              "isMetric": false,
+              "location": "dynamic_dim",
+              "notJoinQuery": false,
+              "originId": "2055486",
+              "roleType": 0,
+              "uniqueId": 260130154700040,
+              "unremovable": false
+            },
+            {
+              "aggrConf": {
+                "timeGranularityNum": 5,
+                "timeGranularityType": 9
+              },
+              "dimMetId": 2055486,
+              "format": {
+                "timeFormat": {
+                  "type": 1
+                }
+              },
+              "highlight": false,
+              "id": "time_9_5_2055486",
+              "index": 0,
+              "isMetric": false,
+              "location": "dynamic_dim",
+              "notJoinQuery": false,
+              "originId": "2055486",
+              "roleType": 0,
+              "uniqueId": 260130154700041,
+              "unremovable": false
+            }
+          ],
+          "roleType": 0,
+          "selectedPillIdList": [
+            "2055486"
+          ]
+        }
+      },
+      "extensions": {
+        "data": {},
+        "list": [],
+        "protocolVersion": 1
+      },
+      "measures": [
+        {
+          "aggrConf": {
+            "exprAggr": "sum("
+          },
+          "dimMetId": 2055510,
+          "format": {
+            "dataTypeName": "float",
+            "numFormat": {
+              "auto": true,
+              "kSep": true,
+              "precision": 4,
+              "precisionType": "significantDecimal",
+              "type": "digit",
+              "unit": null
+            }
+          },
+          "id": "sum_2055510",
+          "index": 0,
+          "isGeoField": false,
+          "isMetric": false,
+          "location": "measures",
+          "originId": "2055510",
+          "roleType": 1,
+          "type": "string",
+          "uniqueId": 260126104350032
+        }
+      ],
+      "measuresGroups": [],
+      "parameters": [],
+      "periodCompare": [],
+      "realMetricTableRouteConfig": {
+        "isRealMetricQuery": false
+      },
+      "referenceLine": [],
+      "reportFilterConfig": {
+        "layoutSize": "Normal",
+        "structType": "LeftRight"
+      },
+      "rows": [],
+      "sizes": [],
+      "subMeasures": [
+        {
+          "aggrConf": {
+            "exprAggr": "count(distinct "
+          },
+          "dimMetId": 2055491,
+          "format": {
+            "contentType": "link"
+          },
+          "id": "countdistinct_2055491",
+          "index": 0,
+          "isGeoField": false,
+          "isMetric": false,
+          "location": "subMeasures",
+          "originId": "2055491",
+          "roleType": 1,
+          "sourceType": "aggr",
+          "type": "string",
+          "uniqueId": 260126104331065
+        },
+        {
+          "aggrConf": {
+            "exprAggr": "count("
+          },
+          "dimMetId": 2055489,
+          "format": {
+            "contentType": "link"
+          },
+          "id": "count_2055489",
+          "index": 1,
+          "isGeoField": false,
+          "isMetric": false,
+          "location": "subMeasures",
+          "originId": "2055489",
+          "roleType": 1,
+          "type": "string",
+          "uniqueId": 260130154700052
+        }
+      ],
+      "tableCalculation": {
+        "rules": []
+      },
+      "tooltips": [],
+      "whereList": [
+        {
+          "aggrConf": {},
+          "dataSetId": 25100,
+          "dataTypeName": "date",
+          "dimMetId": 2055486,
+          "filter": {
+            "op": "lastSync",
+            "option": {
+              "dateMode": "relative",
+              "isDefaultPartitionField": true,
+              "isReportFilter": true,
+              "isWhereInAggr": true
+            },
+            "val": [
+              12
+            ],
+            "valOption": {
+              "anchorOffset": 0,
+              "customWeekAnchor": 5,
+              "datetimeUnit": "customWeek",
+              "hourSharp": true,
+              "until": "yesterday"
+            }
+          },
+          "format": {
+            "displayName": "p_date"
+          },
+          "highlight": false,
+          "id": "2055486",
+          "index": 0,
+          "location": "whereList",
+          "name": "p_date",
+          "originId": "2055486",
+          "preRelation": "and",
+          "roleType": 0,
+          "showEditComponent": false,
+          "undraggable": false,
+          "uniqueId": 260126104350009,
+          "unremovable": true
+        },
+        {
+          "aggrConf": {
+            "exprAggr": "sum("
+          },
+          "dataSetId": 25100,
+          "dimMetId": 2055510,
+          "filter": {
+            "op": "<=",
+            "option": {
+              "isReportFilter": false,
+              "isWhereInAggr": true
+            },
+            "val": [
+              "10000000"
+            ],
+            "valOption": {}
+          },
+          "format": {
+            "dataTypeName": "float",
+            "numFormat": {
+              "auto": true,
+              "kSep": true,
+              "precision": 4,
+              "precisionType": "significantDecimal",
+              "type": "digit",
+              "unit": null
+            }
+          },
+          "id": "sum_2055510",
+          "index": 1,
+          "isMetric": false,
+          "location": "whereList",
+          "name": "trade_amt_usdt",
+          "originId": "2055510",
+          "preRelation": "and",
+          "roleType": 1,
+          "showEditComponent": false,
+          "uniqueId": 260126104350045
+        },
+        {
+          "aggrConf": {},
+          "dataSetId": 25100,
+          "dimMetId": 2055554,
+          "filter": {
+            "op": "in",
+            "option": {
+              "displayType": "multiDropDownList",
+              "filterPattern": "Accurate",
+              "isReportFilter": true,
+              "isWhereInAggr": true
+            },
+            "val": [],
+            "valOption": {}
+          },
+          "format": {
+            "contentType": "link",
+            "displayName": "source"
+          },
+          "id": "2055554",
+          "index": 2,
+          "isMetric": false,
+          "isRequired": false,
+          "location": "whereList",
+          "name": "source",
+          "originId": "2055554",
+          "preRelation": "and",
+          "roleType": 0,
+          "showEditComponent": false,
+          "uniqueId": 260126104350078
+        },
+        {
+          "aggrConf": {},
+          "dataSetId": 25100,
+          "dimMetId": 2163854,
+          "filter": {
+            "op": "in",
+            "option": {
+              "displayType": "multiDropDownList",
+              "filterPattern": "Accurate",
+              "isReportFilter": true,
+              "isWhereInAggr": true
+            },
+            "val": [],
+            "valOption": {}
+          },
+          "format": {
+            "contentType": "link",
+            "displayName": "source_1"
+          },
+          "id": "2163854",
+          "index": 3,
+          "isMetric": false,
+          "isRequired": false,
+          "location": "whereList",
+          "name": "source_1",
+          "originId": "2163854",
+          "preRelation": "and",
+          "roleType": 0,
+          "showEditComponent": false,
+          "uniqueId": 260126104350091
+        },
+        {
+          "aggrConf": {},
+          "dataSetId": 25100,
+          "dimMetId": 2163855,
+          "filter": {
+            "op": "in",
+            "option": {
+              "displayType": "multiDropDownList",
+              "filterPattern": "Accurate",
+              "isReportFilter": true,
+              "isWhereInAggr": true
+            },
+            "val": [],
+            "valOption": {}
+          },
+          "format": {
+            "contentType": "link",
+            "displayName": "source_2"
+          },
+          "id": "2163855",
+          "index": 4,
+          "isMetric": false,
+          "isRequired": false,
+          "location": "whereList",
+          "name": "source_2",
+          "originId": "2163855",
+          "preRelation": "and",
+          "roleType": 0,
+          "showEditComponent": false,
+          "uniqueId": 260126104350100
+        },
+        {
+          "aggrConf": {},
+          "dataSetId": 25100,
+          "dimMetId": 2055499,
+          "filter": {
+            "op": "in",
+            "option": {
+              "displayType": "multiDropDownList",
+              "filterPattern": "Accurate",
+              "isReportFilter": true,
+              "isWhereInAggr": true
+            },
+            "val": [],
+            "valOption": {}
+          },
+          "format": {
+            "contentType": "link",
+            "displayName": "from_network"
+          },
+          "id": "2055499",
+          "index": 5,
+          "isMetric": false,
+          "isRequired": false,
+          "location": "whereList",
+          "name": "from_network",
+          "originId": "2055499",
+          "preRelation": "and",
+          "roleType": 0,
+          "showEditComponent": false,
+          "uniqueId": 260126104350116
+        }
+      ],
+      "whiteList": [
+        2055554,
+        2163854,
+        2163855,
+        2160261,
+        2055499,
+        2055486
+      ]
+    },
+    "version": 4
+  },
+  "status": 0,
+  "type": 0,
+  "statusCode": "resolved"
+}

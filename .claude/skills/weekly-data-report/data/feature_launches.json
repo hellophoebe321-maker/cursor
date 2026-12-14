@@ -1,0 +1,23 @@
+{
+  "launches": [
+    {
+      "_comment": "示例条目，week 填周标签，module 填 markets/topic_rush/all，block 填关联的数据块名（可选）",
+      "week": "00-00~00-00",
+      "module": "markets",
+      "name": "示例功能",
+      "block": "trending"
+    },
+    {
+      "week": "03-20~03-26",
+      "module": "topic_rush",
+      "name": "Flash Buy SAS 签名全量上线",
+      "block": "mp_flash_trade"
+    },
+    {
+      "week": "04-10~04-16",
+      "module": "topic_rush",
+      "name": "Web Signal 信号区功能上线",
+      "block": "web_signal"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "opennews": {
+      "command": "uv",
+      "args": ["--directory", "/Users/phoebe/Desktop/Cursor/side-projects/opennews-mcp", "run", "opennews-mcp"],
+      "env": {
+        "OPENNEWS_TOKEN": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiQjdDc2ZpODZjNWt2OE1iVWo5TnhtVThWMkdpOTJvVll2UzZqdkF1Z1hHZWkiLCJub25jZSI6IiIsImp0aSI6IjIzYjUwNWEzLTc1YTgtNGNiNy1hMjAzLWQxYjllNjZjNjNiMiJ9.jVSkKPsJNZ1Kt9fUInkvVE5HqFdEjMde9BHCI0756jw"
+      }
+    },
+    "opentwitter": {
+      "command": "uv",
+      "args": ["--directory", "/Users/phoebe/Desktop/Cursor/side-projects/opentwitter-mcp", "run", "twitter-mcp"],
+      "env": {
+        "TWITTER_TOKEN": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiQjdDc2ZpODZjNWt2OE1iVWo5TnhtVThWMkdpOTJvVll2UzZqdkF1Z1hHZWkiLCJub25jZSI6IiIsImp0aSI6IjIzYjUwNWEzLTc1YTgtNGNiNy1hMjAzLWQxYjllNjZjNjNiMiJ9.jVSkKPsJNZ1Kt9fUInkvVE5HqFdEjMde9BHCI0756jw"
+      }
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "name": "瑞士编辑简历 · Swiss Editorial Resume",
+    "description": "Swiss-editorial: oversized condensed serif name display, pure white base, single yellow accent, ALL-CAPS tracked section headers, two-column layout with data visualizations — clean, confident, typographic-first.",
+    "source_references": ["Jodie Romero CV/resume template screenshot"],
+    "source_snapshots": [],
+    "categories": ["portfolio", "editorial"],
+    "created_at": "2026-04-04"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "monochrome with single warm accent",
+      "primary": { "hex": "#EBC94A", "role": "CTA button fill — the only color in the entire design" },
+      "secondary": { "hex": "#1A1A1A", "role": "Primary text, headings, section headers, chart fills" },
+      "accent": { "hex": "#EBC94A", "role": "Same as primary — single-accent minimalism" },
+      "neutral": {
+        "scale": ["#1A1A1A", "#333333", "#666666", "#999999", "#CCCCCC", "#E5E5E5", "#F5F5F5", "#FFFFFF"],
+        "usage": "Near-black for headings and body → medium grays for secondary text and chart elements → light gray for subtle backgrounds and grid lines → white for page base"
+      },
+      "semantic": {
+        "success": "#4CAF50",
+        "warning": "#EBC94A",
+        "error": "#E53935",
+        "info": "#2196F3"
+      },
+      "surface": {
+        "background": "#FFFFFF",
+        "card": "#FFFFFF",
+        "elevated": "#F5F5F5"
+      },
+      "contrast_strategy": "Maximum simplicity — near-black on pure white for all text. The single yellow CTA is the only chromatic element, creating an unmistakable focal point. Data visualizations use grayscale fill with the same black."
+    },
+    "typography": {
+      "type_scale": {
+        "display": { "size": "96px", "weight": "900", "line_height": "0.95", "tracking": "-0.03em" },
+        "heading_1": { "size": "72px", "weight": "900", "line_height": "0.95", "tracking": "-0.02em" },
+        "heading_2": { "size": "24px", "weight": "700", "line_height": "1.2", "tracking": "0" },
+        "heading_3": { "size": "16px", "weight": "700", "line_height": "1.3", "tracking": "0.1em" },
+        "body": { "size": "14px", "weight": "400", "line_height": "1.6", "tracking": "0" },
+        "body_small": { "size": "12px", "weight": "400", "line_height": "1.5", "tracking": "0" },
+        "caption": { "size": "11px", "weight": "500", "line_height": "1.4", "tracking": "0.05em" },
+        "overline": { "size": "10px", "weight": "600", "line_height": "1.4", "tracking": "0.12em" }
+      },
+      "font_families": {
+        "heading": "'Playfair Display', 'DM Serif Display', Georgia, serif",
+        "body": "'Inter', 'Helvetica Neue', Arial, sans-serif",
+        "mono": "'SF Mono', 'Menlo', monospace"
+      },
+      "font_style_notes": "The name display is the defining element — oversized (96px+), extra-bold/black weight, condensed serif, near-zero line-height creating a stacked typographic block. Section headers ('OBJECTIVE', 'EXPERIENCE', 'INTEREST') use bold serif in ALL-CAPS. Subtitles use small ALL-CAPS sans-serif with wide tracking. The extreme scale contrast between name (96px) and body (14px) creates dramatic hierarchy. Italic used for dates ('January 2015 - Present')."
+    },
+    "spacing": {
+      "base_unit": "8px",
+      "scale": ["4px", "8px", "12px", "16px", "24px", "32px", "48px", "64px"],
+      "content_density": "moderate — generous margins around sections, dense within body text paragraphs",
+      "section_rhythm": "Sections separated by 48-64px vertical space with thin horizontal rule dividers"
+    },
+    "layout": {
+      "grid_system": "Two-column asymmetric — wide content left (~60%), narrow data sidebar right (~35%)",
+      "max_content_width": "800px (A4/Letter ratio)",
+      "columns": "2-column: text-heavy left column, data-visualization right column",
+      "gutter": "48px between columns",
+      "breakpoints": { "print": "210mm (A4)", "screen": "800px" },
+      "alignment_tendency": "Left-aligned text throughout. Right column uses centered charts. Hero name block is left-aligned with dramatic negative space to the right."
+    },
+    "shape": {
+      "border_radius": {
+        "small": "4px",
+        "medium": "8px",
+        "large": "24px",
+        "pill": "9999px"
+      },
+      "border_usage": "Minimal — thin horizontal rules (1px #E5E5E5) separate sections. CTA button has large radius (~24px). No card borders.",
+      "divider_style": "Short thin horizontal dashes (—) between experience entries; full-width thin lines between major sections"
+    },
+    "elevation": {
+      "shadow_style": "None — completely flat design",
+      "levels": {
+        "low": "none",
+        "medium": "none",
+        "high": "none"
+      },
+      "depth_cues": "Zero elevation — depth comes entirely from typographic scale and spatial hierarchy"
+    },
+    "iconography": {
+      "style": "Not applicable — this design uses no icons",
+      "stroke_weight": "n/a",
+      "size_scale": [],
+      "preferred_set": "None — typography and data viz replace iconographic communication"
+    },
+    "motion": {
+      "easing": "n/a",
+      "duration_scale": {
+        "micro": "0ms",
+        "normal": "0ms",
+        "macro": "0ms"
+      },
+      "entrance_pattern": "None — static document",
+      "exit_pattern": "None",
+      "philosophy": "Zero motion — this is a print-first design translated to screen. Every pixel earns its place through typography and layout, not animation."
+    },
+    "components": {
+      "button_style": "Single CTA: yellow (#EBC94A) filled pill with dark text — 'Contact Me'. Large radius, generous horizontal padding. The only colored element on the page.",
+      "input_style": "Not applicable — this is a document/portfolio template",
+      "card_style": "No cards — content flows directly on the white page surface",
+      "navigation_pattern": "No navigation — single-page document format",
+      "modal_style": "Not applicable",
+      "list_style": "Experience entries: company name in ALL-CAPS bold sans, date in italic, description in regular body text. Interest list: simple repeated text rows, no bullets or icons.",
+      "component_notes": "Data visualizations are key components: (1) Horizontal bar chart for Languages with percentage scale, (2) Donut/ring chart for Skills breakdown, (3) Line chart for Experience trajectory with rotated x-axis labels. All charts use grayscale fills matching the monochrome palette. The portrait photo uses a subtle desaturated treatment, placed in the hero zone next to the oversized name."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["confident", "professional", "bold", "clean", "typographic"],
+      "visual_metaphor": "A magazine feature spread — oversized display typography, editorial layout with asymmetric columns, data as visual storytelling",
+      "era_influence": "Swiss International Style meets contemporary editorial design — grid discipline, typographic hierarchy, minimal color, data visualization as art",
+      "genre": "Editorial resume / portfolio template / print-digital hybrid",
+      "personality_traits": ["self-assured", "minimal", "precise", "design-literate", "unfussy"],
+      "adjectives": ["bold", "typographic", "monochrome", "clean", "editorial", "stark", "confident"]
+    },
+    "visual_language": {
+      "complexity": "low — extreme restraint in elements; impact comes from scale contrast",
+      "ornamentation": "zero — no decorative elements whatsoever",
+      "whitespace_usage": "strategic — large empty areas around the name block and between sections create breathing room and emphasize the typography",
+      "visual_weight_distribution": "top-heavy — the oversized name block dominates the top-left, creating a clear entry point",
+      "focal_strategy": "Typographic scale — the 96px name is impossible to miss. The single yellow CTA is the secondary focal point. Data visualizations draw the eye in the right column.",
+      "contrast_level": "extreme in scale (96px vs 14px), moderate in color (black/white/yellow)",
+      "texture_usage": "none — pure flat surfaces, no gradients, patterns, or textures"
+    },
+    "composition": {
+      "hierarchy_method": "Scale dominance — the name is 7x larger than body text. Section headers use ALL-CAPS bold serif at 24px as secondary level. Body text is quiet and readable.",
+      "balance_type": "Asymmetric — heavy left column (text) balanced by lighter right column (data viz). Top-heavy hero balanced by dense content below.",
+      "flow_direction": "Top-to-bottom reading order: name → photo → objective → experience → data sidebar scanned in parallel",
+      "grouping_strategy": "Section-based with horizontal rules as clear boundaries. Right column data visualizations form a separate but parallel information stream.",
+      "negative_space_role": "Critical — the white space around and within the name block is what makes it feel editorial rather than cluttered. Space is the luxury signal."
+    },
+    "imagery": {
+      "photo_treatment": "Single portrait photo, slightly desaturated, placed in the hero zone. Natural crop, no border or frame.",
+      "illustration_style": "None — data visualizations serve as the graphic elements",
+      "graphic_elements": "Bar charts, donut charts, line charts — all in monochrome grayscale",
+      "pattern_usage": "none",
+      "image_shape": "Rectangular portrait photo, no border radius"
+    },
+    "interaction_feel": {
+      "feedback_style": "Minimal — print-first design with very limited interactivity",
+      "hover_behavior": "CTA button may darken on hover; links may underline",
+      "transition_personality": "Static — designed for reading, not interacting",
+      "loading_style": "Instant — lightweight text-and-SVG content",
+      "microinteraction_density": "near-zero — this is a document, not an app"
+    },
+    "brand_voice_in_ui": {
+      "tone": "Confident and concise — lets the work speak through data and credentials",
+      "formality": "professional-formal — ALL-CAPS section labels, structured entries, institutional formatting",
+      "cta_style": "Single warm invitation — 'Contact Me' in friendly yellow pill, the only soft element in an otherwise stark design",
+      "empty_state_approach": "Not applicable — content-complete template",
+      "error_tone": "Not applicable"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "none — pure static design",
+      "performance_tier": "minimal — text + SVG charts only",
+      "fallback_strategy": "Already at baseline — nothing to fall back from",
+      "primary_technology": "HTML + CSS (print-ready)"
+    },
+    "background_effects": {
+      "type": "solid white",
+      "description": "Pure white background with subtle light gray (#F5F5F5) header zone behind the name and photo",
+      "technology": "CSS background-color",
+      "params": {
+        "color_palette": ["#FFFFFF", "#F5F5F5"],
+        "speed": "static",
+        "density": "n/a",
+        "opacity": "1",
+        "blend_mode": "normal"
+      }
+    },
+    "particle_systems": { "enabled": false },
+    "3d_elements": { "enabled": false },
+    "shader_effects": { "enabled": false },
+    "scroll_effects": {
+      "parallax": { "enabled": false, "layers": "n/a", "depth_range": "n/a", "speed_curve": "n/a" },
+      "scroll_triggered_animations": { "enabled": false, "trigger_points": "n/a", "animation_type": "n/a", "scrub_behavior": "n/a" },
+      "scroll_morphing": { "enabled": false, "description": "n/a" }
+    },
+    "text_effects": {
+      "type": "none",
+      "description": "Static typography — the extreme scale contrast IS the effect",
+      "technology": "CSS",
+      "params": { "split_strategy": "n/a", "animation_per_unit": "n/a", "stagger": "n/a", "effect_style": "n/a" }
+    },
+    "cursor_effects": { "enabled": false },
+    "image_effects": {
+      "type": "subtle desaturation on portrait",
+      "description": "Portrait photo may be slightly desaturated to maintain the monochrome feel",
+      "technology": "CSS filter: saturate(0.85)",
+      "params": { "filter_pipeline": ["saturate(0.85)"], "hover_transform": "none", "reveal_animation": "none", "distortion_type": "none" }
+    },
+    "glassmorphism_neumorphism": { "enabled": false },
+    "canvas_drawings": { "enabled": false },
+    "svg_animations": { "enabled": false },
+    "composite_notes": "This design proves that zero visual effects can be the most powerful statement. All visual impact comes from typographic scale (96px name vs 14px body = 7:1 ratio), strategic whitespace, and the single yellow accent. It's anti-effect design — a deliberate rejection of animation, gradients, shadows, and decoration. The charts are the closest thing to 'graphics' and they communicate data, not decoration."
+  }
+}

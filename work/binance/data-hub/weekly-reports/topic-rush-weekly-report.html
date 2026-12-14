@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topic Rush Weekly Report</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #181A20; color: #EAECEF;
+  font-family: -apple-system,'PingFang SC','Helvetica Neue',sans-serif; padding: 24px;
+  transition: background .2s, color .2s;
+}
+body h1 { color: #F0B90B; }
+body .subtitle { color: #848E9C; }
+body thead th { background: #2B2F36; color: #848E9C; }
+body tbody td { border-bottom: 1px solid #2B2F36; }
+body tbody td:first-child { color: #EAECEF; }
+body tbody tr:nth-child(even) td { background: #1E2026; }
+body tbody tr:nth-child(odd) td { background: transparent; }
+body .toggle-summary-btn { background: #2B2F36; border: 1px solid #4B5563; color: #848E9C; }
+body .insights-content { background: #1E2026; border: 1px solid #2B2F36; }
+body .sub-section-header td { background: #22262E !important; color: #848E9C; }
+body .summary { color: #848E9C; }
+
+body.light {
+  background: #F5F6FA; color: #1E2026;
+}
+body.light h1 { color: #B8860B; }
+body.light .subtitle { color: #6B7280; }
+body.light .block-title { color: #B8860B; }
+body.light thead th { background: #E8EAED; color: #6B7280; }
+body.light tbody td { border-bottom: 1px solid #E5E7EB; }
+body.light tbody td:first-child { color: #1E2026; }
+body.light tbody tr:nth-child(even) td { background: #FFFFFF; }
+body.light tbody tr:nth-child(odd) td { background: #F9FAFB; }
+body.light .badge-up { background: rgba(5,150,105,0.1); color: #059669; }
+body.light .badge-down { background: rgba(220,38,38,0.1); color: #DC2626; }
+body.light .badge-flat { background: rgba(107,114,128,0.1); color: #6B7280; }
+body.light .summary { color: #6B7280; }
+body.light .insights-toggle { border-color: #B8860B; color: #B8860B; }
+body.light .insights-content { background: #FFFFFF; border: 1px solid #E5E7EB; color: #374151; }
+body.light .insights-h { color: #B8860B; }
+body.light .toggle-summary-btn { background: #FFFFFF; border: 1px solid #D1D5DB; color: #6B7280; }
+body.light .theme-btn { background: #FFFFFF; border: 1px solid #D1D5DB; color: #6B7280; }
+body.light .sub-section-header td { background: #EEF0F3 !important; color: #6B7280; }
+body.light .week-btn { background: #FFFFFF; border-color: #D1D5DB; color: #6B7280; }
+body.light .week-btn.active { background: #B8860B; border-color: #B8860B; color: #FFF; }
+
+h1 { font-size: 20px; margin-bottom: 4px; }
+.subtitle { font-size: 13px; margin-bottom: 28px; }
+.block-title { color: #F0B90B; font-size: 14px; font-weight: 600; margin-top: 36px; margin-bottom: 12px; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 12px; }
+thead th { padding: 7px 10px; text-align: right; font-weight: 500; white-space: nowrap; }
+thead th:first-child { text-align: left; min-width: 160px; }
+tbody td { padding: 7px 10px; text-align: right; vertical-align: middle; }
+tbody td:first-child { text-align: left; }
+.badge-up { background: rgba(14,203,129,0.15); color: #0ECB81; border-radius: 3px; padding: 1px 5px; font-size: 11px; white-space: nowrap; }
+.badge-down { background: rgba(246,70,93,0.15); color: #F6465D; border-radius: 3px; padding: 1px 5px; font-size: 11px; white-space: nowrap; }
+.badge-flat { background: rgba(132,142,156,0.12); color: #848E9C; border-radius: 3px; padding: 1px 5px; font-size: 11px; white-space: nowrap; }
+.summary { font-size: 12px; padding: 8px 0 0 0; margin-bottom: 8px; }
+.insights-toggle { background: transparent; border: 1px solid #F0B90B; color: #F0B90B; padding: 7px 16px; border-radius: 6px; cursor: pointer; font-size: 12px; margin-top: 36px; }
+.insights-content { display: none; margin-top: 16px; padding: 20px; border-radius: 8px; line-height: 1.7; font-size: 13px; }
+.insights-content.visible { display: block; }
+.insights-h { color: #F0B90B; font-size: 12px; font-weight: 600; margin-top: 16px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.insights-h:first-child { margin-top: 0; }
+.toggle-summary-btn { position: fixed; top: 20px; right: 110px; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 11px; z-index: 999; }
+.theme-btn { position: fixed; top: 20px; right: 24px; background: #2B2F36; border: 1px solid #4B5563; color: #848E9C; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 11px; z-index: 999; }
+.section-sep { height: 1px; margin: 4px 0 12px 0; }
+.sub-section-header td { font-size: 11px; font-weight: 600; text-align: left !important; padding: 5px 10px; text-transform: uppercase; letter-spacing: 0.4px; }
+.summary { display: block; }
+.summary-text { display: block; line-height: 1.6; }
+.copy-btn { display: inline-block; margin-top: 6px; background: transparent; border: 1px solid rgba(132,142,156,0.3); color: #848E9C; padding: 2px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; white-space: nowrap; transition: border-color .15s, color .15s; }
+.copy-btn:hover { border-color: #F0B90B; color: #F0B90B; }
+.copy-btn.copied { border-color: #0ECB81 !important; color: #0ECB81 !important; }
+body.light .copy-btn { border-color: rgba(107,114,128,0.25); color: #9CA3AF; }
+body.light .copy-btn:hover { border-color: #B8860B; color: #B8860B; }
+
+/* Week selector */
+.week-selector { margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 6px; }
+.week-btn { background: #2B2F36; border: 1px solid #4B5563; color: #848E9C; padding: 5px 12px; border-radius: 5px; cursor: pointer; font-size: 11px; transition: all .15s; }
+.week-btn:hover { border-color: #F0B90B; color: #F0B90B; }
+.week-btn.active { background: #F0B90B; border-color: #F0B90B; color: #181A20; font-weight: 600; }
+</style>
+</head>
+<body class="light">
+<button class="toggle-summary-btn" onclick="toggleSummaries()">隐藏总结</button>
+<button class="theme-btn" onclick="toggleTheme()">🌙 夜间</button>
+<h1>Topic Rush Weekly Report</h1>
+<p class="subtitle" id="subtitle"></p>
+<div class="week-selector"><button class="week-btn" data-week="01-23~01-29" onclick="renderTR('01-23~01-29')">01-23~01-29</button><button class="week-btn" data-week="01-30~02-05" onclick="renderTR('01-30~02-05')">01-30~02-05</button><button class="week-btn" data-week="02-06~02-12" onclick="renderTR('02-06~02-12')">02-06~02-12</button><button class="week-btn" data-week="02-13~02-19" onclick="renderTR('02-13~02-19')">02-13~02-19</button><button class="week-btn" data-week="02-20~02-26" onclick="renderTR('02-20~02-26')">02-20~02-26</button><button class="week-btn" data-week="02-27~03-05" onclick="renderTR('02-27~03-05')">02-27~03-05</button><button class="week-btn" data-week="03-06~03-12" onclick="renderTR('03-06~03-12')">03-06~03-12</button><button class="week-btn" data-week="03-13~03-19" onclick="renderTR('03-13~03-19')">03-13~03-19</button><button class="week-btn" data-week="03-20~03-26" onclick="renderTR('03-20~03-26')">03-20~03-26</button><button class="week-btn" data-week="03-27~04-02" onclick="renderTR('03-27~04-02')">03-27~04-02</button><button class="week-btn" data-week="04-03~04-09" onclick="renderTR('04-03~04-09')">04-03~04-09</button><button class="week-btn" data-week="04-10~04-16" onclick="renderTR('04-10~04-16')">04-10~04-16</button></div>
+<div id="report-content"></div>
+<script>
+const HISTORY = {"weeks": [{"label": "01-23~01-29", "start": "2026-01-23", "end": "2026-01-29", "web_behavior": {"penetration_rate": "8.69%", "uv": 5278, "pv": 15366, "visits_per_user": 2.91, "quick_buy": 237, "quick_buy_pct": "4.44%", "strategy_buy": 326, "filter_click": 479, "token_detail_click": 1066, "token_detail_click_pct": "19.95%"}, "web_trade": {"total_trade_usdt": 24708.0, "trade_user": 89, "trades": 674, "avg_trading_amount": 277.62, "avg_txns": 8.0}, "mp_behavior": null, "mp_flash_trade": null}, {"label": "01-30~02-05", "start": "2026-01-30", "end": "2026-02-05", "web_behavior": {"penetration_rate": "4.81%", "uv": 3671, "pv": 10106, "visits_per_user": 2.75, "quick_buy": 123, "quick_buy_pct": "3.30%", "strategy_buy": 183, "filter_click": 193, "token_detail_click": 429, "token_detail_click_pct": "11.51%"}, "web_trade": {"total_trade_usdt": 6057.0, "trade_user": 33, "trades": 479, "avg_trading_amount": 183.55, "avg_txns": 15.0}, "mp_behavior": null, "mp_flash_trade": null}, {"label": "02-06~02-12", "start": "2026-02-06", "end": "2026-02-12", "web_behavior": {"penetration_rate": "3.67%", "uv": 2355, "pv": 5816, "visits_per_user": 2.47, "quick_buy": 86, "quick_buy_pct": "3.59%", "strategy_buy": 147, "filter_click": 142, "token_detail_click": 373, "token_detail_click_pct": "15.55%"}, "web_trade": {"total_trade_usdt": 3621.26, "trade_user": 26, "trades": 239, "avg_trading_amount": 139.28, "avg_txns": 9.0}, "mp_behavior": null, "mp_flash_trade": null, "mp_normal_trade": {"total_trade_usdt": 15851.77, "trade_user": 92, "trades": 267, "avg_trading_amount": 172.3, "avg_txns": 2.9}}, {"label": "02-13~02-19", "start": "2026-02-13", "end": "2026-02-19", "web_behavior": {"penetration_rate": "3.30%", "uv": 1833, "pv": 4546, "visits_per_user": 2.48, "quick_buy": 59, "quick_buy_pct": "3.16%", "strategy_buy": 111, "filter_click": 119, "token_detail_click": 327, "token_detail_click_pct": "17.51%"}, "web_trade": {"total_trade_usdt": 3023.04, "trade_user": 18, "trades": 216, "avg_trading_amount": 167.95, "avg_txns": 12.0}, "mp_behavior": {"uv": 13772, "pv": 158728, "visits_per_user": 11.53, "quick_buy": 6596, "quick_buy_pct": "47.89%", "filter_click": 1356, "topic_detail_click": 3396}, "mp_flash_trade": {"total_trade_usdt": 17174.0, "trade_user": 237, "trades": 581, "avg_trading_amount": 72.46, "avg_txns": 2.0}, "mp_normal_trade": {"total_trade_usdt": 42595.92, "trade_user": 379, "trades": 1896, "avg_trading_amount": 112.39, "avg_txns": 5.0}}, {"label": "02-20~02-26", "start": "2026-02-20", "end": "2026-02-26", "web_behavior": {"penetration_rate": "2.68%", "uv": 1627, "pv": 4025, "visits_per_user": 2.47, "quick_buy": 49, "quick_buy_pct": "2.96%", "strategy_buy": 93, "filter_click": 112, "token_detail_click": 226, "token_detail_click_pct": "13.67%"}, "web_trade": {"total_trade_usdt": 8072.0, "trade_user": 20, "trades": 885, "avg_trading_amount": 403.6, "avg_txns": 44.0}, "mp_behavior": {"uv": 13828, "pv": 145872, "visits_per_user": 10.55, "quick_buy": 5760, "quick_buy_pct": "41.65%", "filter_click": 1480, "topic_detail_click": 2904}, "mp_flash_trade": {"total_trade_usdt": 9358.0, "trade_user": 188, "trades": 483, "avg_trading_amount": 49.78, "avg_txns": 3.0}, "mp_normal_trade": {"total_trade_usdt": 42706.1, "trade_user": 320, "trades": 1796, "avg_trading_amount": 133.46, "avg_txns": 5.61}}, {"label": "02-27~03-05", "start": "2026-02-27", "end": "2026-03-05", "web_behavior": {"penetration_rate": "3.15%", "uv": 2174, "pv": 5828, "visits_per_user": 2.68, "quick_buy": 78, "quick_buy_pct": "3.56%", "strategy_buy": 98, "filter_click": 128, "token_detail_click": 265, "token_detail_click_pct": "12.11%"}, "web_trade": {"total_trade_usdt": 6749.75, "trade_user": 23, "trades": 522, "avg_trading_amount": 293.47, "avg_txns": 22.7}, "mp_behavior": {"uv": 14484, "pv": 108384, "visits_per_user": 7.48, "quick_buy": 4892, "quick_buy_pct": "33.78%", "filter_click": 1272, "topic_detail_click": 2996}, "mp_flash_trade": {"total_trade_usdt": 7198.95, "trade_user": 165, "trades": 426, "avg_trading_amount": 43.63, "avg_txns": 2.58}, "mp_normal_trade": {"total_trade_usdt": 39827.49, "trade_user": 294, "trades": 1615, "avg_trading_amount": 135.47, "avg_txns": 5.49}}, {"label": "03-06~03-12", "start": "2026-03-06", "end": "2026-03-12", "web_behavior": {"penetration_rate": "2.66%", "uv": 1942, "pv": 6678, "visits_per_user": 3.44, "quick_buy": 91, "quick_buy_pct": "4.64%", "strategy_buy": 32, "filter_click": 160, "token_detail_click": 279, "token_detail_click_pct": "14.21%"}, "web_trade": {"total_trade_usdt": 17289.3, "trade_user": 22, "trades": 234, "avg_trading_amount": 785.88, "avg_txns": 10.64}, "mp_behavior": {"uv": 16060, "pv": 146520, "visits_per_user": 9.12, "quick_buy": 5840, "quick_buy_pct": "36.36%", "filter_click": 1524, "topic_detail_click": 3220}, "mp_flash_trade": {"total_trade_usdt": 8535.56, "trade_user": 209, "trades": 543, "avg_trading_amount": 40.84, "avg_txns": 2.6}, "mp_normal_trade": {"total_trade_usdt": 45095.65, "trade_user": 357, "trades": 2096, "avg_trading_amount": 126.32, "avg_txns": 5.87}}, {"label": "03-13~03-19", "start": "2026-03-13", "end": "2026-03-19", "web_behavior": {"penetration_rate": "2.70%", "uv": 2041, "pv": 6530, "visits_per_user": 3.2, "quick_buy": 83, "quick_buy_pct": "4.04%", "strategy_buy": 23, "filter_click": 171, "token_detail_click": 315, "token_detail_click_pct": "15.31%"}, "web_trade": {"total_trade_usdt": 19307.73, "trade_user": 18, "trades": 167, "avg_trading_amount": 1072.65, "avg_txns": 9.28}, "mp_behavior": {"uv": 16316, "pv": 162136, "visits_per_user": 9.94, "quick_buy": 6912, "quick_buy_pct": "42.36%", "filter_click": 1500, "topic_detail_click": 2964}, "mp_flash_trade": {"total_trade_usdt": 10886.22, "trade_user": 215, "trades": 611, "avg_trading_amount": 50.63, "avg_txns": 2.84}, "mp_normal_trade": {"total_trade_usdt": 68950.37, "trade_user": 411, "trades": 2864, "avg_trading_amount": 167.76, "avg_txns": 6.97}}, {"label": "03-20~03-26", "start": "2026-03-20", "end": "2026-03-26", "web_behavior": {"penetration_rate": "2.76%", "uv": 1715, "pv": 5453, "visits_per_user": 3.18, "quick_buy": 61, "quick_buy_pct": "3.53%", "strategy_buy": 27, "filter_click": 144, "token_detail_click": 249, "token_detail_click_pct": "14.42%"}, "web_trade": {"total_trade_usdt": 2591.64, "trade_user": 25, "trades": 182, "avg_trading_amount": 103.67, "avg_txns": 7.28}, "mp_behavior": {"uv": 13604, "pv": 152240, "visits_per_user": 11.19, "quick_buy": 6224, "quick_buy_pct": "45.75%", "filter_click": 1580, "topic_detail_click": 2844}, "mp_flash_trade": {"total_trade_usdt": 2929.73, "trade_user": 69, "trades": 175, "avg_trading_amount": 42.46, "avg_txns": 2.54}, "mp_normal_trade": {"total_trade_usdt": 70145.53, "trade_user": 369, "trades": 2717, "avg_trading_amount": 190.09, "avg_txns": 7.36}, "meme_rush": {"web": {"uv": 4775, "visits_per_user": 26.36, "token_ctr": "29.53%", "trade_ctr": "3.87%", "ctr_tdp_trade": "29.8%", "clicks_per_user": 48.69, "token_clicks_per_user": 47.08, "trade_clicks_per_user": 15.69}, "mp": {"uv": 53747, "visits_per_user": 4.53, "token_ctr": "22.45%", "trade_ctr": "12.94%", "ctr_tdp_trade": "29.05%", "clicks_per_user": 23.36, "token_clicks_per_user": 28.71, "trade_clicks_per_user": 2.63}}}, {"label": "03-27~04-02", "start": "2026-03-27", "end": "2026-04-02", "web_behavior": {"penetration_rate": "3.39%", "uv": 1881, "pv": 5453, "visits_per_user": 2.9, "quick_buy": 102, "quick_buy_pct": "5.37%", "strategy_buy": 26, "filter_click": 293, "token_detail_click": 272, "token_detail_click_pct": "14.32%"}, "web_trade": {"total_trade_usdt": 7112.85, "trade_user": 32, "trades": 525, "avg_trading_amount": 222.28, "avg_txns": 16.41}, "mp_behavior": {"uv": 17096, "pv": 153160, "visits_per_user": 8.96, "quick_buy": 6272, "quick_buy_pct": "36.69%", "filter_click": 1796, "topic_detail_click": 2864}, "mp_flash_trade": {"total_trade_usdt": 5096.12, "trade_user": 81, "trades": 507, "avg_trading_amount": 62.92, "avg_txns": 6.26}, "mp_normal_trade": {"total_trade_usdt": 75225.98, "trade_user": 375, "trades": 2945, "avg_trading_amount": 200.6, "avg_txns": 7.85}, "meme_rush": {"web": {"uv": 4355, "visits_per_user": 24.44, "token_ctr": "29.99%", "trade_ctr": "4.32%", "ctr_tdp_trade": "30.26%", "clicks_per_user": 51.73, "token_clicks_per_user": 49.8, "trade_clicks_per_user": 16.69}, "mp": {"uv": 53063, "visits_per_user": 4.65, "token_ctr": "21.65%", "trade_ctr": "12.84%", "ctr_tdp_trade": "28.38%", "clicks_per_user": 26.45, "token_clicks_per_user": 33.2, "trade_clicks_per_user": 2.48}}}, {"label": "04-03~04-09", "start": "2026-04-03", "end": "2026-04-09", "web_behavior": {"penetration_rate": "2.09%", "uv": 1384, "pv": 5091, "visits_per_user": 3.68, "quick_buy": 74, "quick_buy_pct": "5.27%", "strategy_buy": 12, "filter_click": 97, "token_detail_click": 191, "token_detail_click_pct": "13.61%"}, "web_trade": {"total_trade_usdt": 772.48, "trade_user": 15, "trades": 51, "avg_trading_amount": 51.5, "avg_txns": 3.4}, "mp_behavior": {"uv": 17420, "pv": 164240, "visits_per_user": 9.43, "quick_buy": 8304, "quick_buy_pct": "47.67%", "filter_click": 1840, "topic_detail_click": 2996}, "mp_flash_trade": {"total_trade_usdt": 300223.76, "trade_user": 169, "trades": 645, "avg_trading_amount": 1776.47, "avg_txns": 3.82}, "mp_normal_trade": {"total_trade_usdt": 36950.33, "trade_user": 374, "trades": 2348, "avg_trading_amount": 98.8, "avg_txns": 6.28}, "meme_rush": {"web": {"uv": 4749, "visits_per_user": 20.92, "token_ctr": "4.91%", "trade_ctr": null}, "mp": {"uv": 61740, "visits_per_user": 4.03, "token_ctr": "21.0%", "trade_ctr": "13.51%", "ctr_tdp_trade": "28.41%", "clicks_per_user": 20.29, "token_clicks_per_user": 25.81, "trade_clicks_per_user": 2.53}}}, {"label": "04-10~04-16", "start": "2026-04-10", "end": "2026-04-16", "web_behavior": {"penetration_rate": "2.46%", "uv": 1828, "pv": 7413, "visits_per_user": 4.06, "quick_buy": 169, "quick_buy_pct": "9.18%", "strategy_buy": 23, "filter_click": 106, "token_detail_click": 445, "token_detail_click_pct": "24.17%"}, "web_trade": {"total_trade_usdt": 7591.17, "trade_user": 22, "trades": 272, "avg_trading_amount": 345.05, "avg_txns": 12.36}, "mp_behavior": {"uv": 24900, "pv": 203104, "visits_per_user": 8.16, "quick_buy": 10684, "quick_buy_pct": "42.91%", "filter_click": 1972, "topic_detail_click": 3828}, "mp_flash_trade": {"total_trade_usdt": 74166.34, "trade_user": 17, "trades": 25, "avg_trading_amount": 4362.73, "avg_txns": 1.47}, "mp_normal_trade": {"total_trade_usdt": 63147.41, "trade_user": 450, "trades": 2866, "avg_trading_amount": 140.33, "avg_txns": 6.37}, "web_signal": {"signal_viewport": 219146, "signal_click": 3796, "signal_trade_click": 9, "signal_click_rate": "1.73%", "signal_trade_rate": "0.24%"}, "web_funnel_cr": {"click_events": 2294, "click_users": 288, "swap_users": 4, "swap_addresses": 4, "swap_txns": 35, "swap_volume": 216.29, "swap_cr": "1.39%"}, "meme_rush": {"web": {"uv": 5875, "visits_per_user": 21.4, "penetration": "7.89%", "token_ctr": "5.19%", "trade_ctr": "—"}, "mp": {"uv": 75603, "visits_per_user": 3.55, "token_ctr": "21.48%", "trade_ctr": "13.53%"}}}]};
+
+// ── Utilities ──
+function pctFloat(s) {
+  if (s == null) return null;
+  return parseFloat(String(s).replace('%',''));
+}
+function wow(nv, ov) {
+  if (nv == null || ov == null || ov === 0) return null;
+  return (nv - ov) / Math.abs(ov) * 100;
+}
+function fmtNum(v, isPct, dec) {
+  if (v == null) return '—';
+  if (isPct) return v.toFixed(dec != null ? dec : 2) + '%';
+  if (typeof v === 'number') {
+    if (Math.abs(v) >= 1000) return v.toLocaleString('en-US', {maximumFractionDigits: 0});
+    if (Math.abs(v) >= 100) return v.toFixed(1);
+    return v.toFixed(2);
+  }
+  return String(v);
+}
+function badge(wv) {
+  if (wv == null) return '<span class="badge-flat">—</span>';
+  if (wv > 1) return '<span class="badge-up">▲ ' + wv.toFixed(1) + '%</span>';
+  if (wv < -1) return '<span class="badge-down">▼ ' + Math.abs(wv).toFixed(1) + '%</span>';
+  return '<span class="badge-flat">— ' + wv.toFixed(1) + '%</span>';
+}
+
+function svgTrend(values, weeks, color) {
+  const valid = values.map((v,i) => v != null ? [i,v] : null).filter(x=>x);
+  if (valid.length < 2) return '<svg width="80" height="24"></svg>';
+  const w=80, h=24, pad=3;
+  const minV = Math.min(...valid.map(p=>p[1]));
+  const maxV = Math.max(...valid.map(p=>p[1]));
+  const norm = v => maxV===minV ? h/2 : pad + (h-2*pad)*(1-(v-minV)/(maxV-minV));
+  const n = values.length;
+  const xi = i => n>1 ? (i/(n-1))*w : w/2;
+  const pts = valid.map(([i,v]) => xi(i).toFixed(1)+','+norm(v).toFixed(1)).join(' ');
+  let circles = '';
+  valid.forEach(([i,v]) => {
+    const tip = weeks[i] + ': ' + fmtNum(v);
+    circles += '<circle cx="'+xi(i).toFixed(1)+'" cy="'+norm(v).toFixed(1)+'" r="2" fill="'+color+'"><title>'+tip+'</title></circle>';
+  });
+  return '<svg width="'+w+'" height="'+h+'" style="overflow:visible"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.5" stroke-linejoin="round"/>'+circles+'</svg>';
+}
+
+function tableRow(label, values, weeks, isPct) {
+  const nums = values.map(v => {
+    if (v == null) return null;
+    if (typeof v === 'string' && v.endsWith('%')) return pctFloat(v);
+    return parseFloat(v);
+  });
+  let cells = '';
+  values.forEach((v, i) => {
+    if (v == null) { cells += '<td>—</td>'; return; }
+    if (isPct || (typeof v === 'string' && String(v).endsWith('%'))) {
+      cells += '<td>' + v + '</td>';
+    } else {
+      cells += '<td>' + fmtNum(typeof v === 'string' ? parseFloat(v) : v) + '</td>';
+    }
+  });
+  const validNums = nums.map((n,i) => n != null ? [i,n] : null).filter(x=>x);
+  let wowCell = '<td>—</td>';
+  if (validNums.length >= 2) {
+    const nv = validNums[validNums.length-1][1];
+    const ov = validNums[validNums.length-2][1];
+    wowCell = '<td>' + badge(wow(nv, ov)) + '</td>';
+  }
+  let trendColor = '#0ECB81';
+  if (validNums.length >= 2 && validNums[validNums.length-1][1] < validNums[validNums.length-2][1])
+    trendColor = '#F6465D';
+  const chart = svgTrend(nums, weeks, trendColor);
+  return '<tr><td>'+label+'</td>'+cells+wowCell+'<td style="padding:4px 8px">'+chart+'</td></tr>';
+}
+
+function makeThead(weeks) {
+  const cols = weeks.map(w => '<th style="font-size:11px">'+w+'</th>').join('');
+  return '<thead><tr><th>指标</th>'+cols+'<th>WoW</th><th>趋势</th></tr></thead>';
+}
+
+function comparisonRow(label, trVal, mrVal) {
+  function ratioBadge(tv, mv) {
+    if (mv === 0 || mv == null) return '—';
+    const r = tv / mv;
+    if (r > 1) return '<span style="color:#0ECB81;font-size:11px">'+r.toFixed(1)+'x</span>';
+    if (r < 1) { const inv = mv/tv; return '<span style="color:#F6465D;font-size:11px">1/'+inv.toFixed(1)+'x</span>'; }
+    return '<span style="color:#848E9C;font-size:11px">1.0x</span>';
+  }
+  const tvNum = typeof trVal === 'string' ? pctFloat(trVal) : trVal;
+  const mvNum = typeof mrVal === 'string' ? pctFloat(mrVal) : mrVal;
+  const tvFmt = trVal == null ? '—' : (typeof trVal === 'number' ? fmtNum(trVal) : trVal);
+  const mvFmt = mrVal == null ? '—' : (typeof mrVal === 'number' ? fmtNum(mrVal) : mrVal);
+  return '<tr><td>'+label+'</td><td>'+tvFmt+'</td><td>'+mvFmt+'</td><td>'+ratioBadge(tvNum, mvNum)+'</td></tr>';
+}
+
+// ── Theme & UI toggles ──
+function toggleSummaries() {
+  const btn = document.querySelector('.toggle-summary-btn');
+  const summaries = document.querySelectorAll('.summary');
+  const hidden = btn.textContent === '隐藏总结';
+  summaries.forEach(s => { s.style.display = hidden ? 'none' : 'block'; });
+  btn.textContent = hidden ? '显示总结' : '隐藏总结';
+}
+function toggleInsights() {
+  const c = document.querySelector('.insights-content');
+  c.classList.toggle('visible');
+}
+function copySummary(btn) {
+  const text = btn.previousElementSibling.textContent.trim();
+  const done = () => { btn.textContent = '✓ 已复制'; btn.classList.add('copied'); setTimeout(() => { btn.textContent = '📋 复制'; btn.classList.remove('copied'); }, 2000); };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+  else fallback(text, done);
+}
+function fallback(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta); done();
+}
+
+// ── Summary & Director View Helpers ──
+function summaryHtml(text) {
+  return '<div class="summary"><span class="summary-text">' + text + '</span><button class="copy-btn" onclick="copySummary(this)">📋 复制</button></div>';
+}
+
+function wowPct(cur, prev) {
+  if (cur == null || prev == null || prev === 0) return null;
+  return (cur - prev) / Math.abs(prev) * 100;
+}
+
+function pv(s) { return pctFloat(s); }
+
+function genBlockSummary(curBlock, prevBlock, keys, opts) {
+  if (!curBlock) return '';
+  opts = opts || {};
+  const changes = [];
+  keys.forEach(k => {
+    const cv = typeof curBlock[k.key] === 'string' ? pv(curBlock[k.key]) : curBlock[k.key];
+    const pVal = prevBlock ? (typeof prevBlock[k.key] === 'string' ? pv(prevBlock[k.key]) : prevBlock[k.key]) : null;
+    const w = wowPct(cv, pVal);
+    if (w != null) changes.push({name: k.label, wow: w, cur: cv, prev: pVal});
+  });
+  if (changes.length === 0) return summaryHtml('数据不足，无法生成总结。');
+
+  const big = changes.filter(c => Math.abs(c.wow) >= 15);
+  const up = changes.filter(c => c.wow > 3);
+  const down = changes.filter(c => c.wow < -3);
+
+  let text = '';
+  if (big.length === 0 && up.length === 0 && down.length === 0) {
+    text = '各项指标与上周基本持平，趋势平稳。';
+  } else if (up.length > 0 && down.length > 0) {
+    const upNames = up.map(c=>c.name).slice(0,3).join('、');
+    const downNames = down.map(c=>c.name).slice(0,3).join('、');
+    text = upNames + ' 走强，' + downNames + ' 走弱，整体走势分化。';
+  } else if (down.length > 0 && up.length === 0) {
+    text = '整体回落，' + down.map(c=>c.name).slice(0,3).join('、') + ' 均有下降。';
+  } else if (up.length > 0 && down.length === 0) {
+    text = '整体走强，' + up.map(c=>c.name).slice(0,3).join('、') + ' 均有上升。';
+  }
+
+  // Check divergence: UV up but CTR down, or vice versa
+  if (opts.checkDivergence) {
+    const uvChange = changes.find(c => c.name === 'UV' || c.name === '访问 UV');
+    const ctrChange = changes.find(c => c.name.includes('CTR') || c.name.includes('Quick Buy %'));
+    if (uvChange && ctrChange && uvChange.wow > 3 && ctrChange.wow < -3) {
+      text += ' UV 涨但转化率降——新增用户转化意图偏低。';
+    } else if (uvChange && ctrChange && uvChange.wow < -3 && ctrChange.wow > 3) {
+      text += ' UV 降但转化率升——留存用户质量走好。';
+    }
+  }
+
+  return summaryHtml(text);
+}
+
+function directorViewHtml(allWeeks, idx, module) {
+  const cur = allWeeks[idx];
+  const prev = idx > 0 ? allWeeks[idx-1] : null;
+  const prevPrev = idx > 1 ? allWeeks[idx-2] : null;
+
+  let q1Data = [];
+  let q2Items = [];
+  let q3Items = [];
+
+  if (module === 'markets') {
+    const co = cur.overall, po = prev ? prev.overall : null;
+    const uvW = wowPct(co.uv, po ? po.uv : null);
+    const pvW = wowPct(co.pv, po ? po.pv : null);
+    const ctrW = wowPct(pv(co.token_ctr), po ? pv(po.token_ctr) : null);
+    const peneW = wowPct(pv(co.penetration_rate), po ? pv(po.penetration_rate) : null);
+
+    // Q1: overall judgement
+    let tone = '平稳';
+    if (uvW != null) {
+      if (uvW > 5 && ctrW > 3) tone = '全面走强';
+      else if (uvW > 5 && ctrW < -3) tone = '流量涨但转化走弱，量升质降';
+      else if (uvW < -5 && ctrW > 3) tone = '缩量但转化走好，质升量降';
+      else if (uvW < -5 && ctrW < -3) tone = '量价齐跌，整体走弱';
+      else if (uvW < -5) tone = '缩量回调';
+      else if (uvW > 5) tone = '流量回升';
+    }
+    let q1Text = '本周整体' + tone + '。';
+    if (uvW != null) q1Data.push('UV ' + (uvW>0?'+':'') + uvW.toFixed(1) + '%（' + (po?po.uv:'—') + ' → ' + co.uv + '）');
+    if (ctrW != null) q1Data.push('Token CTR ' + (ctrW>0?'+':'') + ctrW.toFixed(1) + '%');
+    if (peneW != null) q1Data.push('渗透率 ' + (peneW>0?'+':'') + peneW.toFixed(1) + '%');
+
+    // Q2: things to watch
+    // Check 4+ week continuous trends
+    if (idx >= 3) {
+      ['uv','pv'].forEach(k => {
+        let streak = 0, dir = 0;
+        for (let i = idx; i >= 1 && i >= idx-6; i--) {
+          const c = allWeeks[i].overall[k], p = allWeeks[i-1].overall[k];
+          if (c > p) { if (dir <= 0) { dir = 1; streak = 1; } else streak++; }
+          else if (c < p) { if (dir >= 0) { dir = -1; streak = 1; } else streak++; }
+          else break;
+        }
+        if (streak >= 4) q2Items.push(k.toUpperCase() + ' 已连续 ' + streak + ' 周' + (dir>0?'上升':'下降') + '（' + allWeeks[idx].overall[k] + '）');
+      });
+    }
+    // UV-CTR divergence
+    if (uvW != null && ctrW != null && ((uvW > 10 && ctrW < -10) || (uvW < -10 && ctrW > 10))) {
+      q2Items.push('流量与转化背离：UV ' + (uvW>0?'+':'') + uvW.toFixed(1) + '% vs Token CTR ' + (ctrW>0?'+':'') + ctrW.toFixed(1) + '%');
+    }
+
+    // Q3: data anomalies
+    if (pv(co.penetration_rate) > 100) q3Items.push('渗透率 ' + co.penetration_rate + ' 超过 100%，需排查');
+    if (ctrW != null && Math.abs(ctrW) > 50) q3Items.push('Token CTR 单周波动 ' + ctrW.toFixed(1) + '%，幅度异常');
+    if (uvW != null && Math.abs(uvW) > 50) q3Items.push('UV 单周波动 ' + uvW.toFixed(1) + '%，幅度异常');
+    // Check identical values
+    if (po && co.uv === po.uv && co.pv === po.pv) q3Items.push('UV 和 PV 与上周完全一致，可能数据采集异常');
+
+  } else {
+    // Topic Rush
+    const cw = cur.web_behavior || {}, pw = prev ? prev.web_behavior || {} : {};
+    const cm = cur.mp_behavior || {}, pm = prev ? prev.mp_behavior || {} : {};
+
+    const webUvW = wowPct(cw.uv, pw.uv);
+    const mpUvW = wowPct(cm.uv, pm.uv);
+    const webQbW = wowPct(pv(cw.quick_buy_pct), pv(pw.quick_buy_pct));
+    const mpQbW = wowPct(pv(cm.quick_buy_pct), pv(pm.quick_buy_pct));
+
+    // Web trade
+    const cwt = cur.web_trade || {}, pwt = prev ? prev.web_trade || {} : {};
+    const webTradeW = wowPct(cwt.total_trade_usdt, pwt.total_trade_usdt);
+
+    // MP trade totals
+    const cFlash = cur.mp_flash_trade || {}, cNormal = cur.mp_normal_trade || {};
+    const pFlash = prev ? prev.mp_flash_trade || {} : {}, pNormal = prev ? prev.mp_normal_trade || {} : {};
+    const curMpTotal = (cFlash.total_trade_usdt||0) + (cNormal.total_trade_usdt||0);
+    const prevMpTotal = (pFlash.total_trade_usdt||0) + (pNormal.total_trade_usdt||0);
+    const mpTradeW = wowPct(curMpTotal, prevMpTotal);
+
+    let tone = '平稳';
+    const allUp = (webUvW > 3 || webUvW == null) && mpUvW > 3;
+    const allDown = (webUvW < -3 || webUvW == null) && mpUvW < -3;
+    const webDown = webUvW != null && webUvW < -5;
+    const mpUp = mpUvW != null && mpUvW > 5;
+    if (allUp) tone = '双端走强';
+    else if (allDown) tone = '双端回落';
+    else if (webDown && mpUp) tone = 'Web 缩量、MP 走强，分化明显';
+    else if (mpUvW != null && mpUvW > 3) tone = 'MP 端走强';
+    else if (mpUvW != null && mpUvW < -3) tone = 'MP 端回落';
+
+    let q1Text = '本周整体' + tone + '。';
+    if (webUvW != null) q1Data.push('Web UV ' + (webUvW>0?'+':'') + webUvW.toFixed(1) + '%（' + pw.uv + ' → ' + cw.uv + '）');
+    if (mpUvW != null) q1Data.push('MP UV ' + (mpUvW>0?'+':'') + mpUvW.toFixed(1) + '%（' + pm.uv + ' → ' + cm.uv + '）');
+    if (webTradeW != null) q1Data.push('Web 交易 ' + (webTradeW>0?'+':'') + webTradeW.toFixed(1) + '%');
+    if (mpTradeW != null) q1Data.push('MP 交易 ' + (mpTradeW>0?'+':'') + mpTradeW.toFixed(1) + '%');
+
+    // Q2
+    if (webUvW != null && mpUvW != null && ((webUvW > 10 && mpUvW < -10) || (webUvW < -10 && mpUvW > 10))) {
+      q2Items.push('Web 与 MP 走势背离：Web UV ' + (webUvW>0?'+':'') + webUvW.toFixed(1) + '% vs MP UV ' + (mpUvW>0?'+':'') + mpUvW.toFixed(1) + '%');
+    }
+    // Flash swap anomaly
+    const flashW = wowPct(cFlash.total_trade_usdt, pFlash.total_trade_usdt);
+    if (cFlash.total_trade_usdt === 0 && pFlash.total_trade_usdt > 0) {
+      q2Items.push('Flash Swap 本周归零，需确认是否下线或数据缺失');
+    } else if (flashW != null && Math.abs(flashW) > 200) {
+      q2Items.push('Flash Swap 交易额波动 ' + flashW.toFixed(0) + '%（' + Math.round(pFlash.total_trade_usdt) + ' → ' + Math.round(cFlash.total_trade_usdt) + ' USDT），幅度极大');
+    }
+    // MR comparison shift
+    if (cur.meme_rush && prev && prev.meme_rush) {
+      const curMrMpUv = cur.meme_rush.mp ? cur.meme_rush.mp.uv : 0;
+      const prevMrMpUv = prev.meme_rush.mp ? prev.meme_rush.mp.uv : 0;
+      const ratio = cm.uv && curMrMpUv ? (cm.uv / curMrMpUv) : null;
+      const prevRatio = pm.uv && prevMrMpUv ? (pm.uv / prevMrMpUv) : null;
+      if (ratio != null && prevRatio != null && Math.abs(ratio - prevRatio) > 0.05) {
+        q2Items.push('TR/MR UV 比值变动（' + prevRatio.toFixed(2) + ' → ' + ratio.toFixed(2) + '），格局在调整');
+      }
+    }
+
+    // Q3
+    if (webTradeW != null && Math.abs(webTradeW) > 80) q3Items.push('Web 交易额单周波动 ' + webTradeW.toFixed(1) + '%，幅度异常（' + Math.round(pwt.total_trade_usdt) + ' → ' + Math.round(cwt.total_trade_usdt) + ' USDT）');
+    if (pv(cw.penetration_rate) > 100) q3Items.push('Web 渗透率 ' + cw.penetration_rate + ' 超过 100%');
+    if (prev && cw.uv === pw.uv && cw.pv === pw.pv) q3Items.push('Web UV 和 PV 与上周完全一致，可能数据异常');
+  }
+
+  // Build HTML
+  let dvHtml = '<div style="margin-top:36px; border:1px solid #F0B90B; border-radius:10px; padding:24px;">';
+  dvHtml += '<div style="color:#F0B90B; font-size:14px; font-weight:700; margin-bottom:16px;">Product Director View</div>';
+
+  // Q1 always show
+  dvHtml += '<div style="margin-bottom:16px;"><div style="font-weight:600; margin-bottom:4px;">Q: 这周整体怎么样？</div>';
+  dvHtml += '<div>' + (module === 'markets' ? ('本周整体' + (function(){
+    const co = cur.overall, po = prev ? prev.overall : null;
+    const uvW = wowPct(co.uv, po ? po.uv : null);
+    const ctrW = wowPct(pv(co.token_ctr), po ? pv(po.token_ctr) : null);
+    if (uvW == null) return '数据不足。';
+    if (uvW > 5 && ctrW > 3) return '全面走强。';
+    if (uvW > 5 && ctrW < -3) return '流量涨但转化走弱——量升质降。';
+    if (uvW < -5 && ctrW > 3) return '缩量但转化走好——质升量降。';
+    if (uvW < -5 && ctrW < -3) return '量价齐跌，整体走弱。';
+    if (uvW < -5) return '缩量回调。';
+    if (uvW > 5) return '流量回升。';
+    return '平稳。';
+  })()) : (function(){
+    const cw = cur.web_behavior||{}, pw = prev?prev.web_behavior||{}:{};
+    const cm = cur.mp_behavior||{}, pm = prev?prev.mp_behavior||{}:{};
+    const webUvW = wowPct(cw.uv, pw.uv);
+    const mpUvW = wowPct(cm.uv, pm.uv);
+    if (webUvW==null && mpUvW==null) return '本周数据不足。';
+    const mpUp = mpUvW!=null && mpUvW > 3;
+    const mpDown = mpUvW!=null && mpUvW < -3;
+    const webDown = webUvW!=null && webUvW < -5;
+    const webUp = webUvW!=null && webUvW > 5;
+    if (webDown && mpUp) return '本周 Web 缩量、MP 走强，分化明显。';
+    if (webUp && mpUp) return '本周双端走强。';
+    if (webDown && mpDown) return '本周双端回落。';
+    if (mpUp) return '本周 MP 端走强。';
+    if (mpDown) return '本周 MP 端回落。';
+    return '本周整体平稳。';
+  })()) + '</div>';
+  if (q1Data.length) dvHtml += '<div style="color:#848E9C; font-size:11px; margin-top:4px;">' + q1Data.join(' · ') + '</div>';
+  dvHtml += '</div>';
+
+  // Q2 conditional
+  if (q2Items.length) {
+    dvHtml += '<div style="margin-bottom:16px;"><div style="font-weight:600; margin-bottom:4px;">Q: 有什么需要我关注的？</div>';
+    q2Items.forEach(item => { dvHtml += '<div style="margin-left:8px;">• ' + item + '</div>'; });
+    dvHtml += '</div>';
+  }
+
+  // Q3 conditional
+  if (q3Items.length) {
+    dvHtml += '<div style="margin-bottom:16px;"><div style="font-weight:600; margin-bottom:4px;">Q: 有没有数据需要排查的？</div>';
+    q3Items.forEach(item => { dvHtml += '<div style="margin-left:8px; color:#F6465D;">⚠ ' + item + '</div>'; });
+    dvHtml += '</div>';
+  }
+
+  // Weekly comparison
+  if (prev) {
+    dvHtml += '<div style="border-top:1px solid #2B2F36; padding-top:12px; margin-top:8px; color:#848E9C; font-size:12px;">';
+    dvHtml += '<strong>周度对比：</strong>';
+    if (module === 'markets') {
+      const co = cur.overall, po = prev.overall;
+      const uvW = wowPct(co.uv, po.uv);
+      dvHtml += uvW != null ? ('UV 从 ' + po.uv.toLocaleString() + ' 到 ' + co.uv.toLocaleString() + '（' + (uvW>0?'+':'') + uvW.toFixed(1) + '%），渗透率从 ' + po.penetration_rate + ' 到 ' + co.penetration_rate + '。') : '数据不足。';
+    } else {
+      const cm = cur.mp_behavior||{}, pm = prev.mp_behavior||{};
+      const mpW = wowPct(cm.uv, pm.uv);
+      dvHtml += mpW != null ? ('MP UV 从 ' + (pm.uv||0).toLocaleString() + ' 到 ' + (cm.uv||0).toLocaleString() + '（' + (mpW>0?'+':'') + mpW.toFixed(1) + '%）。') : '数据不足。';
+    }
+    dvHtml += '</div>';
+  }
+
+  // Copy all button
+  dvHtml += '<div style="margin-top:12px;"><button class="copy-btn" onclick="copyDirectorView(this)">📋 复制全部</button></div>';
+  dvHtml += '</div>';
+  return dvHtml;
+}
+
+function copyDirectorView(btn) {
+  const container = btn.closest('div[style*="border:1px solid #F0B90B"]');
+  const text = container.innerText.replace('📋 复制全部','').replace('✓ 已复制','').trim();
+  const done = () => { btn.textContent = '✓ 已复制'; btn.classList.add('copied'); setTimeout(() => { btn.textContent = '📋 复制全部'; btn.classList.remove('copied'); }, 2000); };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+  else fallback(text, done);
+}
+function toggleTheme() {
+  const body = document.body;
+  const btn = document.querySelector('.theme-btn');
+  const isLight = body.classList.toggle('light');
+  btn.textContent = isLight ? '🌙 夜间' : '☀️ 白天';
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+}
+(function() {
+  const saved = localStorage.getItem('theme');
+  const btn = document.querySelector('.theme-btn');
+  if (saved === 'dark') { document.body.classList.remove('light'); if (btn) btn.textContent = '☀️ 白天'; }
+  else { document.body.classList.add('light'); if (btn) btn.textContent = '🌙 夜间'; }
+})();
+
+
+function renderTR(selectedLabel) {
+  const allWeeks = HISTORY.weeks;
+  const idx = allWeeks.findIndex(w => w.label === selectedLabel);
+  if (idx < 0) return;
+  const start = Math.max(0, idx - 7);
+  const display = allWeeks.slice(start, idx + 1);
+  const wks = display.map(w => w.label);
+  const vals = (block, key) => display.map(w => (w[block] || {})[key] ?? null);
+  const thead = makeThead(wks);
+
+  const cur = allWeeks[idx];
+  const prev = idx > 0 ? allWeeks[idx-1] : null;
+
+  // Web Behavior
+  let html = '<div class="block-title">Topic Rush Web — 行为数据</div><table>' + thead + '<tbody>'
+    + tableRow('渗透率', vals('web_behavior','penetration_rate'), wks, true)
+    + tableRow('访问 UV', vals('web_behavior','uv'), wks)
+    + tableRow('访问 PV', vals('web_behavior','pv'), wks)
+    + tableRow('人均访问次数', vals('web_behavior','visits_per_user'), wks)
+    + tableRow('Quick Buy', vals('web_behavior','quick_buy'), wks)
+    + tableRow('Quick Buy %', vals('web_behavior','quick_buy_pct'), wks, true)
+    + tableRow('Strategy Buy', vals('web_behavior','strategy_buy'), wks)
+    + tableRow('Filter Click', vals('web_behavior','filter_click'), wks)
+    + tableRow('Token Detail Click', vals('web_behavior','token_detail_click'), wks)
+    + tableRow('Token Detail Click %', vals('web_behavior','token_detail_click_pct'), wks, true)
+    + '</tbody></table>'
+    + genBlockSummary(cur.web_behavior, prev ? prev.web_behavior : null,
+        [{key:'uv',label:'UV'},{key:'pv',label:'PV'},{key:'visits_per_user',label:'人均访问'},{key:'quick_buy_pct',label:'Quick Buy %'},{key:'token_detail_click_pct',label:'Token CTR'},{key:'penetration_rate',label:'渗透率'}],
+        {checkDivergence:true});
+
+  // Web Signal (only if current week has signal data)
+  if (cur.web_signal) {
+    html += '<div class="block-title">Topic Rush Web — Signal（新功能）</div><table>' + thead + '<tbody>'
+      + tableRow('信号区曝光', vals('web_signal','signal_viewport'), wks)
+      + tableRow('点击信号区', vals('web_signal','signal_click'), wks)
+      + tableRow('弹窗内点击交易', vals('web_signal','signal_trade_click'), wks)
+      + tableRow('信号区点击率', vals('web_signal','signal_click_rate'), wks, true)
+      + tableRow('交易转化率', vals('web_signal','signal_trade_rate'), wks, true)
+      + '</tbody></table>'
+      + genBlockSummary(cur.web_signal, prev ? prev.web_signal : null,
+          [{key:'signal_viewport',label:'曝光'},{key:'signal_click',label:'点击'},{key:'signal_trade_click',label:'交易点击'},{key:'signal_click_rate',label:'点击率'},{key:'signal_trade_rate',label:'转化率'}]);
+  }
+
+  // Web Trade
+  html += '<div class="block-title">Topic Rush Web — 交易数据</div><table>' + thead + '<tbody>'
+    + tableRow('交易金额 (USDT)', vals('web_trade','total_trade_usdt'), wks)
+    + tableRow('交易用户数', vals('web_trade','trade_user'), wks)
+    + tableRow('交易笔数', vals('web_trade','trades'), wks)
+    + tableRow('平均交易金额', vals('web_trade','avg_trading_amount'), wks)
+    + tableRow('平均交易笔数', vals('web_trade','avg_txns'), wks)
+    + '</tbody></table>'
+    + genBlockSummary(cur.web_trade, prev ? prev.web_trade : null,
+        [{key:'total_trade_usdt',label:'交易额'},{key:'trade_user',label:'交易用户'},{key:'trades',label:'交易笔数'},{key:'avg_trading_amount',label:'人均金额'}]);
+
+  // Web Funnel CR (only if current week has funnel data)
+  if (cur.web_funnel_cr) {
+    html += '<div class="block-title">Topic Rush Web — Token 详情页穿透</div><table>' + thead + '<tbody>'
+      + tableRow('点击事件数', vals('web_funnel_cr','click_events'), wks)
+      + tableRow('点击 UV', vals('web_funnel_cr','click_users'), wks)
+      + tableRow('转化用户数', vals('web_funnel_cr','swap_users'), wks)
+      + tableRow('交易笔数', vals('web_funnel_cr','swap_txns'), wks)
+      + tableRow('交易金额 (USDT)', vals('web_funnel_cr','swap_volume'), wks)
+      + tableRow('穿透转化率', vals('web_funnel_cr','swap_cr'), wks, true)
+      + '</tbody></table>'
+      + genBlockSummary(cur.web_funnel_cr, prev ? prev.web_funnel_cr : null,
+          [{key:'click_users',label:'点击UV'},{key:'swap_users',label:'转化用户'},{key:'swap_txns',label:'交易笔数'},{key:'swap_volume',label:'交易额'},{key:'swap_cr',label:'转化率'}]);
+  }
+
+  // MP Behavior
+  html += '<div class="block-title">Topic Rush MP — 行为数据</div><table>' + thead + '<tbody>'
+    + tableRow('访问 UV', vals('mp_behavior','uv'), wks)
+    + tableRow('访问 PV', vals('mp_behavior','pv'), wks)
+    + tableRow('人均访问次数', vals('mp_behavior','visits_per_user'), wks)
+    + tableRow('Quick Buy', vals('mp_behavior','quick_buy'), wks)
+    + tableRow('Quick Buy %', vals('mp_behavior','quick_buy_pct'), wks, true)
+    + tableRow('Filter Click', vals('mp_behavior','filter_click'), wks)
+    + tableRow('Topic Detail Click', vals('mp_behavior','topic_detail_click'), wks)
+    + '</tbody></table>'
+    + genBlockSummary(cur.mp_behavior, prev ? prev.mp_behavior : null,
+        [{key:'uv',label:'UV'},{key:'pv',label:'PV'},{key:'visits_per_user',label:'人均访问'},{key:'quick_buy_pct',label:'Quick Buy %'}],
+        {checkDivergence:true});
+
+  // MP Trade (total: flash + normal)
+  const mpTotalVals = (key) => display.map(w => {
+    const f = w.mp_flash_trade || {};
+    const n = w.mp_normal_trade || {};
+    const fv = f[key], nv = n[key];
+    if (fv == null && nv == null) return null;
+    return (fv || 0) + (nv || 0);
+  });
+  const mpAvgAmt = display.map(w => {
+    const f = w.mp_flash_trade || {};
+    const n = w.mp_normal_trade || {};
+    const t = (f.total_trade_usdt||0)+(n.total_trade_usdt||0);
+    const u = (f.trade_user||0)+(n.trade_user||0);
+    return u ? Math.round(t/u*100)/100 : null;
+  });
+  const mpAvgTxns = display.map(w => {
+    const f = w.mp_flash_trade || {};
+    const n = w.mp_normal_trade || {};
+    const t = (f.trades||0)+(n.trades||0);
+    const u = (f.trade_user||0)+(n.trade_user||0);
+    return u ? Math.round(t/u*100)/100 : null;
+  });
+
+  html += '<div class="block-title">Topic Rush MP — 交易数据（汇总）</div><table>' + thead + '<tbody>'
+    + tableRow('交易金额 (USDT)', mpTotalVals('total_trade_usdt'), wks)
+    + tableRow('交易用户数', mpTotalVals('trade_user'), wks)
+    + tableRow('交易笔数', mpTotalVals('trades'), wks)
+    + tableRow('平均交易金额', mpAvgAmt, wks)
+    + tableRow('平均交易笔数', mpAvgTxns, wks)
+    + '</tbody></table>'
+    + (function(){
+        const cf = cur.mp_flash_trade||{}, cn = cur.mp_normal_trade||{};
+        const pf = prev?(prev.mp_flash_trade||{}):{}, pn = prev?(prev.mp_normal_trade||{}):{};
+        const curT = (cf.total_trade_usdt||0)+(cn.total_trade_usdt||0);
+        const prevT = (pf.total_trade_usdt||0)+(pn.total_trade_usdt||0);
+        const curU = (cf.trade_user||0)+(cn.trade_user||0);
+        const prevU = (pf.trade_user||0)+(pn.trade_user||0);
+        return genBlockSummary({total:curT,users:curU}, prevT?{total:prevT,users:prevU}:null,
+          [{key:'total',label:'交易额'},{key:'users',label:'交易用户'}]);
+      })();
+
+  // MP Flash vs Normal
+  html += '<div class="block-title">Topic Rush MP — 分渠道交易</div><table>' + thead + '<tbody>'
+    + '<tr class="sub-section-header"><td colspan="100">Flash Swap（Quick Buy 路径）</td></tr>'
+    + tableRow('交易金额 (USDT)', vals('mp_flash_trade','total_trade_usdt'), wks)
+    + tableRow('交易用户数', vals('mp_flash_trade','trade_user'), wks)
+    + tableRow('交易笔数', vals('mp_flash_trade','trades'), wks)
+    + tableRow('平均交易金额', vals('mp_flash_trade','avg_trading_amount'), wks)
+    + tableRow('平均交易笔数', vals('mp_flash_trade','avg_txns'), wks)
+    + '<tr class="sub-section-header"><td colspan="100">Normal Swap</td></tr>'
+    + tableRow('交易金额 (USDT)', vals('mp_normal_trade','total_trade_usdt'), wks)
+    + tableRow('交易用户数', vals('mp_normal_trade','trade_user'), wks)
+    + tableRow('交易笔数', vals('mp_normal_trade','trades'), wks)
+    + tableRow('平均交易金额', vals('mp_normal_trade','avg_trading_amount'), wks)
+    + tableRow('平均交易笔数', vals('mp_normal_trade','avg_txns'), wks)
+    + '</tbody></table>'
+    + (function(){
+        const cf = cur.mp_flash_trade||{}, pf = prev?(prev.mp_flash_trade||{}):{};
+        const cn = cur.mp_normal_trade||{}, pn = prev?(prev.mp_normal_trade||{}):{};
+        let text = '';
+        const fW = wowPct(cf.total_trade_usdt, pf.total_trade_usdt);
+        const nW = wowPct(cn.total_trade_usdt, pn.total_trade_usdt);
+        if (cf.total_trade_usdt === 0 && pf.total_trade_usdt > 0) text = 'Flash Swap 本周归零，需确认数据。Normal Swap ';
+        else if (fW != null && Math.abs(fW) > 100) text = 'Flash Swap 波动极大。Normal Swap ';
+        else text = 'Flash Swap 平稳。Normal Swap ';
+        if (nW != null && nW > 5) text += '走强。';
+        else if (nW != null && nW < -5) text += '走弱。';
+        else text += '平稳。';
+        return summaryHtml(text);
+      })();
+
+  // ── TR vs MR Comparison (3 tables) ──
+  const mr = cur.meme_rush;
+  if (mr) {
+    const trWeb = cur.web_behavior || {};
+    const trMp = cur.mp_behavior || {};
+    const mrWeb = mr.web || {};
+    const mrMp = mr.mp || {};
+    const compThead = '<thead><tr><th style="text-align:left">指标</th><th>Topic Rush</th><th>Meme Rush</th><th>TR / MR</th></tr></thead>';
+
+    // Helpers
+    const trMpTokenCtr = trMp.uv ? (trMp.topic_detail_click / trMp.uv * 100).toFixed(2) + '%' : '—';
+    const trWebPene = pctFloat(trWeb.penetration_rate);
+    const totalWebBase = trWebPene ? trWeb.uv / (trWebPene/100) : 0;
+    const mrWebPene = totalWebBase ? (mrWeb.uv / totalWebBase * 100).toFixed(2) + '%' : '—';
+
+    // Web comparison
+    html += '<div class="block-title">Topic Rush vs Meme Rush — Web 端对比</div><table>' + compThead + '<tbody>'
+      + comparisonRow('渗透率', trWeb.penetration_rate, mrWebPene)
+      + comparisonRow('UV', trWeb.uv, mrWeb.uv)
+      + comparisonRow('Visits / User', trWeb.visits_per_user, mrWeb.visits_per_user)
+      + comparisonRow('Token CTR', trWeb.token_detail_click_pct, mrWeb.token_ctr)
+      + comparisonRow('Trade CTR', trWeb.quick_buy_pct, mrWeb.trade_ctr)
+      + '</tbody></table>';
+
+    // App comparison
+    html += '<div class="block-title">Topic Rush vs Meme Rush — App 端对比</div><table>' + compThead + '<tbody>'
+      + comparisonRow('UV', trMp.uv, mrMp.uv)
+      + comparisonRow('Visits / User', trMp.visits_per_user, mrMp.visits_per_user)
+      + comparisonRow('Token CTR', trMpTokenCtr, mrMp.token_ctr)
+      + comparisonRow('Trade CTR', trMp.quick_buy_pct, mrMp.trade_ctr)
+      + '</tbody></table>';
+
+    // Total comparison
+    const trTotalUv = (trWeb.uv||0) + (trMp.uv||0);
+    const mrTotalUv = (mrWeb.uv||0) + (mrMp.uv||0);
+    const trTotalPv = (trWeb.pv||0) + (trMp.pv||0);
+    const mrTotalPv = (mrWeb.uv||0) * (mrWeb.visits_per_user||0) + (mrMp.uv||0) * (mrMp.visits_per_user||0);
+    const trTotalVisits = trTotalUv ? (trTotalPv / trTotalUv).toFixed(2) : '—';
+    const mrTotalVisits = mrTotalUv ? (mrTotalPv / mrTotalUv).toFixed(2) : '—';
+
+    const trWebTokenClicks = trWeb.token_detail_click || 0;
+    const trMpTokenClicks = trMp.topic_detail_click || 0;
+    const trTotalTokenCtr = trTotalUv ? ((trWebTokenClicks+trMpTokenClicks)/trTotalUv*100).toFixed(2)+'%' : '—';
+    const mrWebTokenClicks = mrWeb.uv * pctFloat(mrWeb.token_ctr) / 100;
+    const mrMpTokenClicks = mrMp.uv * pctFloat(mrMp.token_ctr) / 100;
+    const mrTotalTokenCtr = mrTotalUv ? ((mrWebTokenClicks+mrMpTokenClicks)/mrTotalUv*100).toFixed(2)+'%' : '—';
+
+    const trWebTradeClicks = trWeb.quick_buy || 0;
+    const trMpTradeClicks = trMp.quick_buy || 0;
+    const trTotalTradeCtr = trTotalUv ? ((trWebTradeClicks+trMpTradeClicks)/trTotalUv*100).toFixed(2)+'%' : '—';
+    const mrWebTradeClicks = mrWeb.uv * pctFloat(mrWeb.trade_ctr) / 100;
+    const mrMpTradeClicks = mrMp.uv * pctFloat(mrMp.trade_ctr) / 100;
+    const mrTotalTradeCtr = mrTotalUv ? ((mrWebTradeClicks+mrMpTradeClicks)/mrTotalUv*100).toFixed(2)+'%' : '—';
+
+    html += '<div class="block-title">Topic Rush vs Meme Rush — 总计（Web + App）</div><table>' + compThead + '<tbody>'
+      + comparisonRow('总 UV', trTotalUv, mrTotalUv)
+      + comparisonRow('总 PV', Math.round(trTotalPv), Math.round(mrTotalPv))
+      + comparisonRow('人均访问', parseFloat(trTotalVisits), parseFloat(mrTotalVisits))
+      + comparisonRow('Token CTR', trTotalTokenCtr, mrTotalTokenCtr)
+      + comparisonRow('Trade CTR', trTotalTradeCtr, mrTotalTradeCtr)
+      + '</tbody></table>';
+  } else {
+    html += '<div class="block-title" style="color:#848E9C">Topic Rush vs Meme Rush 对比（本周无 Meme Rush 数据）</div>';
+  }
+
+  // Director View
+  html += directorViewHtml(allWeeks, idx, 'topic_rush');
+
+  document.getElementById('report-content').innerHTML = html;
+  document.querySelectorAll('.week-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.week === selectedLabel);
+  });
+  const w = allWeeks[idx];
+  document.getElementById('subtitle').textContent = '数据周期：' + w.start + ' ~ ' + w.end;
+}
+
+renderTR('04-10~04-16');
+</script>
+</body>
+</html>

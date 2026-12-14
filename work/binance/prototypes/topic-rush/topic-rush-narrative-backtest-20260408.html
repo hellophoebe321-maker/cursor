@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic Rush MP — 叙事回测「判断」层原型</title>
+<style>
+:root {
+  --bg: #181A20;
+  --card: #1E2026;
+  --border: #2B2F36;
+  --yellow: #F0B90B;
+  --green: #0ECB81;
+  --red: #F6465D;
+  --text: #EAECEF;
+  --text2: #848E9C;
+  --font: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); font-family: var(--font); color: var(--text); min-height: 100vh; font-size: 14px; }
+
+/* ───────────── PROTO NAVIGATOR ───────────── */
+.proto-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: #0B0E14; border-bottom: 1px solid #F0B90B44;
+  display: flex; align-items: center; gap: 6px; padding: 8px 20px; flex-wrap: wrap;
+}
+.proto-nav .label { color: var(--yellow); font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-right: 6px; }
+.proto-btn {
+  padding: 4px 12px; border-radius: 4px; font-size: 11px; cursor: pointer;
+  background: var(--card); border: 1px solid var(--border); color: var(--text2); transition: all .15s;
+}
+.proto-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+.proto-btn.active { background: var(--yellow); color: #000; font-weight: 700; border-color: var(--yellow); }
+
+/* ───────────── TOP NAV ───────────── */
+.top-nav {
+  position: sticky; top: 41px; z-index: 100;
+  background: var(--card); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; height: 56px; padding: 0 20px;
+}
+.nav-logo { display: flex; align-items: center; gap: 8px; margin-right: 32px; }
+.nav-logo .logo-icon {
+  width: 28px; height: 28px; background: var(--yellow);
+  clip-path: polygon(50% 0%,61%35%,98%35%,68%57%,79%91%,50%70%,21%91%,32%57%,2%35%,39%35%);
+}
+.nav-logo .logo-text { font-size: 15px; font-weight: 700; }
+.nav-links { display: flex; align-items: center; }
+.nav-link {
+  padding: 0 14px; height: 56px; display: flex; align-items: center; gap: 4px;
+  font-size: 13px; color: var(--text2); cursor: pointer; position: relative; transition: color .15s;
+}
+.nav-link:hover { color: var(--text); }
+.nav-link.active { color: var(--text); font-weight: 600; }
+.nav-link.active::after {
+  content: ''; position: absolute; bottom: 0; left: 14px; right: 14px;
+  height: 2px; background: var(--yellow); border-radius: 1px;
+}
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.btn-connect {
+  padding: 7px 16px; border-radius: 6px; background: var(--yellow); color: #000;
+  font-size: 13px; font-weight: 600; cursor: pointer; border: none;
+}
+
+/* ───────────── SUB TABS ───────────── */
+.sub-tabs-bar {
+  background: var(--card); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 24px;
+}
+.sub-tab {
+  padding: 12px 16px; font-size: 13px; color: var(--text2); cursor: pointer;
+  position: relative; transition: color .15s;
+}
+.sub-tab:hover { color: var(--text); }
+.sub-tab.active { color: var(--text); font-weight: 600; }
+.sub-tab.active::after {
+  content: ''; position: absolute; bottom: -1px; left: 8px; right: 8px;
+  height: 2px; background: var(--yellow); border-radius: 1px;
+}
+
+/* ───────────── FILTER BAR ───────────── */
+.filter-bar {
+  display: flex; align-items: center; gap: 6px; padding: 10px 24px;
+  border-bottom: 1px solid var(--border); background: var(--bg);
+}
+.time-btn {
+  padding: 4px 10px; border-radius: 4px; font-size: 12px; color: var(--text2);
+  background: transparent; border: 1px solid transparent; cursor: pointer;
+}
+.time-btn.active { background: #2B2F36; color: var(--text); }
+.filter-btn {
+  display: flex; align-items: center; gap: 4px; padding: 4px 10px;
+  border-radius: 4px; font-size: 12px; color: var(--text2);
+  background: transparent; border: 1px solid var(--border); cursor: pointer;
+}
+
+/* ───────────── TOPIC CARD ───────────── */
+.topic-list { padding: 8px 24px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.topic-list .topic-card { margin-bottom: 0; }
+.topic-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.topic-card:hover { border-color: #474D57; }
+
+/* 回测信号条 — 卡片顶部新增 */
+.backtest-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px;
+  background: rgba(14,203,129,0.06);
+  border-bottom: 1px solid rgba(14,203,129,0.1);
+  font-size: 12px; color: var(--text2);
+}
+.backtest-bar.hot {
+  background: rgba(240,185,11,0.08);
+  border-bottom: 1px solid rgba(240,185,11,0.15);
+}
+.backtest-bar.hot .bt-gain { color: var(--yellow); }
+.bt-gain {
+  font-size: 14px; font-weight: 800; color: var(--green);
+}
+.bt-label { color: var(--text2); font-size: 11px; }
+.bt-sample { font-size: 11px; color: var(--text2); opacity: 0.7; }
+.bt-fire { font-size: 13px; margin-right: 2px; }
+
+/* 卡片主体 */
+.card-body { padding: 12px 14px; }
+.card-header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
+}
+.card-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.card-title { font-size: 15px; font-weight: 700; color: var(--text); }
+.card-time { font-size: 11px; color: var(--text2); }
+
+/* 标签行 — 颜色按涨幅分级（同色系明暗） */
+.tags-row { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.tag-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 6px;
+  font-size: 11px; font-weight: 600;
+  border: 1px solid;
+}
+/* 涨幅分级 — < 50% / 50-200% / 200-500% / > 500% */
+.tag-tier-low {
+  background: rgba(240,185,11,0.04); border-color: rgba(240,185,11,0.1); color: #6d6234;
+}
+.tag-tier-mid {
+  background: rgba(240,185,11,0.08); border-color: rgba(240,185,11,0.18); color: #b89a2a;
+}
+.tag-tier-high {
+  background: rgba(240,185,11,0.14); border-color: rgba(240,185,11,0.28); color: #d4af2e;
+}
+.tag-tier-top {
+  background: rgba(240,185,11,0.2); border-color: rgba(240,185,11,0.4); color: var(--yellow); font-weight: 700;
+}
+.tag-gain { font-size: 10px; opacity: 0.8; }
+
+/* AI 摘要 */
+.card-summary {
+  font-size: 12px; color: var(--text2); line-height: 1.6; margin-bottom: 10px;
+}
+
+/* 代币行 */
+.token-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; background: var(--bg); border-radius: 6px; margin-bottom: 6px;
+}
+.token-logo {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: #000; flex-shrink: 0;
+}
+.token-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.token-mcap { font-size: 11px; color: var(--text2); }
+.token-change { font-size: 13px; font-weight: 700; margin-left: auto; }
+.token-change.g { color: var(--green); }
+.token-change.r { color: var(--red); }
+.dragon-badge {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px;
+  background: rgba(240,185,11,0.12); color: var(--yellow);
+}
+
+/* Buy 按钮 */
+.card-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
+.buy-btn {
+  padding: 8px 20px; border-radius: 8px; background: var(--yellow); color: #000;
+  font-size: 13px; font-weight: 800; border: none; cursor: pointer;
+}
+.buy-btn:hover { opacity: .85; }
+
+/* ───────────── 标注系统 ───────────── */
+.anno {
+  margin: 0 24px 10px; padding: 10px 14px;
+  background: rgba(0,188,212,0.06);
+  border-left: 3px solid #00bcd4;
+  border-radius: 0 8px 8px 0;
+  font-size: 11px; color: #6dd; line-height: 1.6;
+}
+.anno strong { color: var(--green); }
+.anno em { color: var(--yellow); font-style: normal; font-weight: 600; }
+
+/* ───────────── 对比展示 ───────────── */
+.compare-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 0 24px; margin-bottom: 20px;
+}
+.compare-col { flex: 1; }
+.compare-label {
+  text-align: center; padding: 8px; font-size: 12px; font-weight: 600;
+  color: var(--text2); letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border); margin-bottom: 10px;
+}
+.compare-label.new { color: var(--yellow); border-color: var(--yellow); }
+
+/* ───────────── PAGE ───────────── */
+.page-wrap { padding-top: 41px; }
+.section-title {
+  padding: 16px 24px 8px; font-size: 12px; font-weight: 700;
+  color: var(--text2); letter-spacing: 0.5px; text-transform: uppercase;
+}
+
+/* ───────────── LEGEND ───────────── */
+.legend {
+  margin: 0 24px 16px; padding: 14px 16px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+}
+.legend-title { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.legend-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.legend-row:last-child { margin-bottom: 0; }
+.legend-swatch {
+  width: 32px; padding: 3px 0; border-radius: 4px; text-align: center;
+  font-size: 10px; font-weight: 600;
+}
+.legend-desc { font-size: 11px; color: var(--text2); }
+</style>
+</head>
+<body>
+
+<!-- ===== PROTO NAV ===== -->
+<div class="proto-nav">
+  <span class="label">PROTO</span>
+  <div class="proto-btn active" onclick="showSection('overview')">Overview</div>
+  <div class="proto-btn" onclick="showSection('before-after')">Before / After</div>
+  <div class="proto-btn" onclick="showSection('tag-legend')">Tag 分级说明</div>
+  <div class="proto-btn" onclick="showSection('edge-cases')">边界 Case</div>
+</div>
+
+<!-- ===== TOP NAV ===== -->
+<div class="top-nav">
+  <div class="nav-logo">
+    <div class="logo-icon"></div>
+    <div><div class="logo-text">Binance Wallet</div></div>
+  </div>
+  <div class="nav-links">
+    <div class="nav-link">Markets</div>
+    <div class="nav-link">Tracker</div>
+    <div class="nav-link active">Trench</div>
+  </div>
+  <div class="nav-right">
+    <button class="btn-connect">Connect Wallet</button>
+  </div>
+</div>
+
+<!-- SUB TABS -->
+<div class="sub-tabs-bar">
+  <div class="sub-tab">Meme Rush</div>
+  <div class="sub-tab">Meme Rank</div>
+  <div class="sub-tab active">Topic Rush</div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="time-btn active">Rising</div>
+  <div class="time-btn">Viral</div>
+  <div style="flex:1"></div>
+  <div class="filter-btn">⇅ Sort</div>
+  <div class="filter-btn">☰ Filter</div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- ==================== SECTION: OVERVIEW ==================== -->
+  <div id="sec-overview">
+    <div class="section-title">Topic Rush — 叙事回测「判断」层</div>
+
+    <div class="anno">
+      <strong>新增</strong>：每张话题卡片顶部增加<em>「2h 平均涨幅」</em>回测信号条 +
+      标签颜色按历史涨幅分级（同色系明暗）。<br>
+      <strong>目标</strong>：帮用户快速判断「这个叙事值不值得买」→ 直接 FOMO 进场。<br>
+      <strong>交互</strong>：点击卡片直接跳转主力代币交易页（跳过话题详情页加载）。
+    </div>
+
+    <div class="topic-list">
+
+      <!-- ===== CARD 1: 高涨幅 (HOT) ===== -->
+      <div class="topic-card">
+        <div class="backtest-bar hot">
+          <span class="bt-fire">🔥</span>
+          <span class="bt-gain">2h 平均涨幅 +720%</span>
+          <span class="bt-label">标签组合历史</span>
+          <span class="bt-sample">· 近30天 18个话题</span>
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-icon" style="background:linear-gradient(135deg,#1565c0,#1976d2)">🇺🇸</div>
+            <div>
+              <div class="card-title">Trump Tariff Shock</div>
+              <div class="card-time">12 min ago · 8 tokens</div>
+            </div>
+          </div>
+          <div class="tags-row">
+            <span class="tag-chip tag-tier-top">CZ <span class="tag-gain">+860%</span></span>
+            <span class="tag-chip tag-tier-high">US Events <span class="tag-gain">+320%</span></span>
+            <span class="tag-chip tag-tier-mid">Celebrity <span class="tag-gain">+125%</span></span>
+          </div>
+          <div class="card-summary">
+            特朗普宣布新一轮关税政策，加密社区热议贸易战对 DeFi 的影响，多个政治 meme 代币同步异动
+          </div>
+          <div class="token-row">
+            <div class="token-logo" style="background:#F0B90B">T</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="dragon-badge">龙一</span>
+                <span class="token-name">$TRUMP</span>
+              </div>
+              <div class="token-mcap">MC $329.8K · 净流入 $18.2K</div>
+            </div>
+            <div class="token-change g">+15.6%</div>
+          </div>
+          <div class="token-row">
+            <div class="token-logo" style="background:#e74c3c">M</div>
+            <div>
+              <div class="token-name">$MAGA</div>
+              <div class="token-mcap">MC $184.6K · 净流入 $8.7K</div>
+            </div>
+            <div class="token-change g">+8.2%</div>
+          </div>
+          <div class="card-actions">
+            <button class="buy-btn">Flash Buy →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== CARD 2: 中等涨幅 ===== -->
+      <div class="topic-card">
+        <div class="backtest-bar">
+          <span class="bt-gain">2h 平均涨幅 +180%</span>
+          <span class="bt-label">标签组合历史</span>
+          <span class="bt-sample">· 近30天 9个话题</span>
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-icon" style="background:linear-gradient(135deg,#5e35b1,#7e57c2)">🤖</div>
+            <div>
+              <div class="card-title">AI Agent Infrastructure</div>
+              <div class="card-time">38 min ago · 6 tokens</div>
+            </div>
+          </div>
+          <div class="tags-row">
+            <span class="tag-chip tag-tier-high">AI Theme <span class="tag-gain">+280%</span></span>
+            <span class="tag-chip tag-tier-mid">Crypto Native <span class="tag-gain">+95%</span></span>
+          </div>
+          <div class="card-summary">
+            多个 AI Agent 基础设施项目宣布融资或代币计划，链上 AI 赛道资金持续流入
+          </div>
+          <div class="token-row">
+            <div class="token-logo" style="background:#7e57c2">G</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="dragon-badge">龙一</span>
+                <span class="token-name">$GOAT</span>
+              </div>
+              <div class="token-mcap">MC $501.2K · 净流入 $24.1K</div>
+            </div>
+            <div class="token-change g">+12.3%</div>
+          </div>
+          <div class="card-actions">
+            <button class="buy-btn">Flash Buy →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== CARD 3: 低涨幅 / 普通 ===== -->
+      <div class="topic-card">
+        <div class="backtest-bar">
+          <span class="bt-gain" style="color:var(--text2)">2h 平均涨幅 +35%</span>
+          <span class="bt-label">标签组合历史</span>
+          <span class="bt-sample">· 近30天 22个话题</span>
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-icon" style="background:linear-gradient(135deg,#c0392b,#e74c3c)">🐸</div>
+            <div>
+              <div class="card-title">Frog Season Again</div>
+              <div class="card-time">1h ago · 4 tokens</div>
+            </div>
+          </div>
+          <div class="tags-row">
+            <span class="tag-chip tag-tier-low">Culture <span class="tag-gain">+32%</span></span>
+            <span class="tag-chip tag-tier-low">Community <span class="tag-gain">+18%</span></span>
+          </div>
+          <div class="card-summary">
+            PEPE 系列资金小幅回流，但缺乏强叙事驱动，市场整体情绪偏弱
+          </div>
+          <div class="token-row">
+            <div class="token-logo" style="background:#27ae60">P</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="dragon-badge">龙一</span>
+                <span class="token-name">$PEPE</span>
+              </div>
+              <div class="token-mcap">MC $92.1K · 净流入 $3.2K</div>
+            </div>
+            <div class="token-change r">-3.2%</div>
+          </div>
+          <div class="card-actions">
+            <button class="buy-btn">Flash Buy →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== CARD 4: 样本不足 — 不显示回测 ===== -->
+      <div class="topic-card">
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-icon" style="background:linear-gradient(135deg,#00695c,#00897b)">🎵</div>
+            <div>
+              <div class="card-title">TikTok Viral Dance Token</div>
+              <div class="card-time">2h ago · 2 tokens</div>
+            </div>
+          </div>
+          <div class="tags-row">
+            <span class="tag-chip tag-tier-low">Tiktok</span>
+            <span class="tag-chip tag-tier-low" style="border-style:dashed;">Community</span>
+          </div>
+          <div class="card-summary" style="color:#5a6270;">
+            TikTok 新舞蹈挑战带动的 meme 代币，历史样本不足无法回测
+          </div>
+          <div class="token-row">
+            <div class="token-logo" style="background:#00897b">D</div>
+            <div>
+              <div class="token-name">$DANCE</div>
+              <div class="token-mcap">MC $42.3K · 净流入 $1.1K</div>
+            </div>
+            <div class="token-change g">+5.1%</div>
+          </div>
+          <div class="card-actions">
+            <button class="buy-btn" style="opacity:0.7">Flash Buy →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== SECTION: BEFORE / AFTER ==================== -->
+  <div id="sec-before-after" style="display:none;">
+    <div class="section-title">Before / After 对比</div>
+
+    <div class="compare-wrap">
+      <!-- BEFORE -->
+      <div class="compare-col">
+        <div class="compare-label">BEFORE — 现有卡片</div>
+        <div class="topic-card" style="opacity:0.7;">
+          <div class="card-body">
+            <div class="card-header">
+              <div class="card-icon" style="background:linear-gradient(135deg,#1565c0,#1976d2)">🇺🇸</div>
+              <div>
+                <div class="card-title">Trump Tariff Shock</div>
+                <div class="card-time">12 min ago · 8 tokens</div>
+              </div>
+            </div>
+            <div class="tags-row">
+              <span class="tag-chip" style="background:rgba(43,47,54,0.6);border-color:#2B2F36;color:var(--text2);">CZ</span>
+              <span class="tag-chip" style="background:rgba(43,47,54,0.6);border-color:#2B2F36;color:var(--text2);">US Events</span>
+              <span class="tag-chip" style="background:rgba(43,47,54,0.6);border-color:#2B2F36;color:var(--text2);">Celebrity</span>
+            </div>
+            <div class="card-summary">特朗普宣布新一轮关税政策，加密社区热议贸易战对 DeFi 的影响</div>
+            <div class="token-row">
+              <div class="token-logo" style="background:#F0B90B">T</div>
+              <div>
+                <div class="token-name">$TRUMP</div>
+                <div class="token-mcap">MC $329.8K</div>
+              </div>
+              <div class="token-change g">+15.6%</div>
+            </div>
+            <div class="card-actions">
+              <button class="buy-btn">Flash Buy →</button>
+            </div>
+          </div>
+        </div>
+        <div class="anno" style="margin:10px 0 0;">
+          用户看到卡片后只知道：<br>
+          ❌ 什么在热（发现）<br>
+          ❌ 不知道这类叙事历史上表现如何<br>
+          ❌ 决策依赖直觉
+        </div>
+      </div>
+
+      <!-- AFTER -->
+      <div class="compare-col">
+        <div class="compare-label new">AFTER — 新增判断层</div>
+        <div class="topic-card">
+          <div class="backtest-bar hot">
+            <span class="bt-fire">🔥</span>
+            <span class="bt-gain">2h 平均涨幅 +720%</span>
+            <span class="bt-label">标签组合历史</span>
+            <span class="bt-sample">· 近30天 18个话题</span>
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <div class="card-icon" style="background:linear-gradient(135deg,#1565c0,#1976d2)">🇺🇸</div>
+              <div>
+                <div class="card-title">Trump Tariff Shock</div>
+                <div class="card-time">12 min ago · 8 tokens</div>
+              </div>
+            </div>
+            <div class="tags-row">
+              <span class="tag-chip tag-tier-top">CZ <span class="tag-gain">+860%</span></span>
+              <span class="tag-chip tag-tier-high">US Events <span class="tag-gain">+320%</span></span>
+              <span class="tag-chip tag-tier-mid">Celebrity <span class="tag-gain">+125%</span></span>
+            </div>
+            <div class="card-summary">特朗普宣布新一轮关税政策，加密社区热议贸易战对 DeFi 的影响</div>
+            <div class="token-row">
+              <div class="token-logo" style="background:#F0B90B">T</div>
+              <div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="dragon-badge">龙一</span>
+                  <span class="token-name">$TRUMP</span>
+                </div>
+                <div class="token-mcap">MC $329.8K · 净流入 $18.2K</div>
+              </div>
+              <div class="token-change g">+15.6%</div>
+            </div>
+            <div class="card-actions">
+              <button class="buy-btn">Flash Buy →</button>
+            </div>
+          </div>
+        </div>
+        <div class="anno" style="margin:10px 0 0;">
+          用户看到卡片后知道：<br>
+          ✅ 这个标签组合历史平均涨幅 +720%<br>
+          ✅ 哪个标签更强（CZ +860% 黄色高亮）<br>
+          ✅ 有 18 个历史样本支撑<br>
+          → <em>FOMO → Flash Buy</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION: TAG LEGEND ==================== -->
+  <div id="sec-tag-legend" style="display:none;">
+    <div class="section-title">标签涨幅分级规则</div>
+
+    <div class="legend">
+      <div class="legend-title">单标签 — 2h 平均最大涨幅 → 同色系明暗</div>
+      <div class="legend-row">
+        <div class="legend-swatch tag-tier-low" style="display:inline-block">Tag</div>
+        <div class="legend-desc"><strong>&lt; 50%</strong> — 最暗，弱信号</div>
+      </div>
+      <div class="legend-row">
+        <div class="legend-swatch tag-tier-mid" style="display:inline-block">Tag</div>
+        <div class="legend-desc"><strong>50% - 200%</strong> — 中等，有一定历史表现</div>
+      </div>
+      <div class="legend-row">
+        <div class="legend-swatch tag-tier-high" style="display:inline-block">Tag</div>
+        <div class="legend-desc"><strong>200% - 500%</strong> — 较亮，历史表现强劲</div>
+      </div>
+      <div class="legend-row">
+        <div class="legend-swatch tag-tier-top" style="display:inline-block">Tag</div>
+        <div class="legend-desc"><strong>&gt; 500%</strong> — 最亮（品牌黄），5倍以上顶级信号</div>
+      </div>
+    </div>
+
+    <div class="legend" style="margin-top:10px;">
+      <div class="legend-title">组合标签 — 卡片顶部信号条</div>
+      <div class="legend-row">
+        <div class="legend-desc">• 组合涨幅 <strong>≥ 500%</strong> → HOT 样式（黄底 + 🔥 + 黄色数字）</div>
+      </div>
+      <div class="legend-row">
+        <div class="legend-desc">• 组合涨幅 <strong>&lt; 500%</strong> → 普通样式（绿底 + 绿色数字）</div>
+      </div>
+      <div class="legend-row">
+        <div class="legend-desc">• 样本 <strong>&lt; 3 个话题</strong> → 不显示信号条（避免误导）</div>
+      </div>
+    </div>
+
+    <div class="legend" style="margin-top:10px;">
+      <div class="legend-title">数据定义</div>
+      <div class="legend-row">
+        <div class="legend-desc">• <strong>2h 平均涨幅</strong> = 话题发布后 2 小时内，主力代币（netInflow 最高）达到的最大价格涨幅，取所有历史话题的平均值</div>
+      </div>
+      <div class="legend-row">
+        <div class="legend-desc">• <strong>近 N 天</strong> = 默认 30 天滚动窗口，可配置</div>
+      </div>
+      <div class="legend-row">
+        <div class="legend-desc">• <strong>样本量</strong> = 该标签（组合）在窗口期内产生的话题总数</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION: EDGE CASES ==================== -->
+  <div id="sec-edge-cases" style="display:none;">
+    <div class="section-title">边界 Case 处理</div>
+
+    <div class="anno">
+      <strong>Case 1</strong>：样本不足（&lt; 3个话题）→ 不显示回测信号条<br>
+      <strong>Case 2</strong>：标签组合从未出现过 → 退化为显示单标签中最高涨幅的那个<br>
+      <strong>Case 3</strong>：话题无标签（极少）→ 不显示信号条和标签颜色<br>
+      <strong>Case 4</strong>：涨幅为负 → 信号条显示红色数字，如「2h 平均涨幅 -12%」，给用户反向信号
+    </div>
+
+    <div class="topic-list">
+      <!-- CASE 4: 负涨幅 -->
+      <div class="topic-card">
+        <div class="backtest-bar" style="background:rgba(246,70,93,0.06);border-bottom-color:rgba(246,70,93,0.1);">
+          <span class="bt-gain" style="color:var(--red)">2h 平均涨幅 -12%</span>
+          <span class="bt-label">标签组合历史</span>
+          <span class="bt-sample">· 近30天 7个话题</span>
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-icon" style="background:linear-gradient(135deg,#37474f,#455a64)">📉</div>
+            <div>
+              <div class="card-title">Old Narrative Revival</div>
+              <div class="card-time">3h ago · 3 tokens</div>
+            </div>
+          </div>
+          <div class="tags-row">
+            <span class="tag-chip" style="background:rgba(246,70,93,0.08);border-color:rgba(246,70,93,0.2);color:var(--red);">Community <span class="tag-gain">-8%</span></span>
+            <span class="tag-chip tag-tier-low">Culture <span class="tag-gain">+5%</span></span>
+          </div>
+          <div class="card-summary" style="color:#5a6270;">
+            旧叙事回炒，历史数据显示该类组合平均为负收益，谨慎参与
+          </div>
+          <div class="token-row">
+            <div class="token-logo" style="background:#455a64">X</div>
+            <div>
+              <div class="token-name">$OLDMEME</div>
+              <div class="token-mcap">MC $28.1K · 净流入 -$2.3K</div>
+            </div>
+            <div class="token-change r">-8.4%</div>
+          </div>
+          <div class="card-actions">
+            <button class="buy-btn" style="opacity:0.5">Flash Buy →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASE 2: 组合无数据，退化为单标签 -->
+      <div class="topic-card">
+        <div class="backtest-bar">
+          <span class="bt-gain">2h 平均涨幅 +320%</span>
+          <span class="bt-label">单标签 US Events 历史</span>
+          <span class="bt-sample">· 组合无历史数据</span>
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-icon" style="background:linear-gradient(135deg,#0277bd,#0288d1)">🏛️</div>
+            <div>
+              <div class="card-title">Fed Rate Decision Meme</div>
+              <div class="card-time">25 min ago · 5 tokens</div>
+            </div>
+          </div>
+          <div class="tags-row">
+            <span class="tag-chip tag-tier-high">US Events <span class="tag-gain">+320%</span></span>
+            <span class="tag-chip tag-tier-low" style="border-style:dashed;">Project Driven <span class="tag-gain">NEW</span></span>
+          </div>
+          <div class="card-summary">
+            美联储利率决议引发的 meme 创作潮，Project Driven 标签首次出现无历史数据
+          </div>
+          <div class="token-row">
+            <div class="token-logo" style="background:#0288d1">F</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="dragon-badge">龙一</span>
+                <span class="token-name">$FED</span>
+              </div>
+              <div class="token-mcap">MC $156.7K · 净流入 $11.2K</div>
+            </div>
+            <div class="token-change g">+22.1%</div>
+          </div>
+          <div class="card-actions">
+            <button class="buy-btn">Flash Buy →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showSection(id) {
+  ['overview','before-after','tag-legend','edge-cases'].forEach(s => {
+    document.getElementById('sec-' + s).style.display = s === id ? 'block' : 'none';
+  });
+  document.querySelectorAll('.proto-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>

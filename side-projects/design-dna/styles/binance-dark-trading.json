@@ -1,0 +1,332 @@
+{
+  "meta": {
+    "name": "币安暗黑交易 · Binance Dark Trading",
+    "description": "Binance Wallet DEX dark trading UI — dense, information-rich, Binance-native",
+    "source_references": [".impeccable.md", "Binance Spot/Futures web UI", "docs/binance-design-system.html"],
+    "source_snapshots": [],
+    "categories": ["fintech", "dashboard"],
+    "created_at": "2026-04-04"
+  },
+  "design_guidelines": {
+    "users": {
+      "who": "Crypto traders using Binance Wallet DEX — experienced with exchange UIs, comfortable with dense information layouts, familiar with Binance's visual language",
+      "context": "Scanning for alpha — a trending token, a hot event, a price movement. Time pressure is real. They arrive with a question ('what's hot right now?') and need to go from discovery to trade in as few steps as possible.",
+      "primary_job": "Discover and act on hot trends quickly. Spot a trending token or prediction event, assess it fast, and execute a trade before the opportunity closes.",
+      "emotional_state": "Alert, opportunistic, slightly impatient. They trust the platform but won't tolerate friction."
+    },
+    "brand_personality": {
+      "three_words": "Fast. Clear. Trustworthy.",
+      "voice": "Confident and precise. No hedging, no filler. Every label, chip, and caption should communicate exactly what it means — nothing more.",
+      "emotional_goal": "The trader should feel like the interface is working for them — giving them the edge, not slowing them down. The UI should feel like a professional tool that respects their expertise."
+    },
+    "design_principles": [
+      "Speed over elegance — collapse distance between 'see trend' and 'place trade'. Reduce clicks, eliminate dead zones, surface actionable info first.",
+      "Color encodes meaning, not decoration — every color choice carries a specific signal. If a color isn't communicating data or state, remove it.",
+      "Density with hierarchy — pack information, but use size, weight, and color to establish unambiguous reading order.",
+      "Binance-native familiarity — follow Binance DS conventions so experienced users feel zero learning curve. Novelty only when solving a real problem.",
+      "Active, never sterile — use borders, chips, colored accents to give the UI energy and authority. An exchange tool should feel powerful and precise."
+    ],
+    "anti_references": [
+      "Overly minimal or sterile look — a stripped-down, content-sparse layout signals low confidence and obscures the product's depth",
+      "Calm and minimal aesthetic — the interface should feel alive, purposefully filled with signal, not whitespace"
+    ],
+    "do_dont": {
+      "do": [
+        "Use borders to define structure in dark mode",
+        "Use surface color differentiation for depth instead of shadows",
+        "Use yellow (#F0B90B) exclusively for primary actions and active states",
+        "Use green/red strictly for gain/loss — never decorative",
+        "Keep transitions functional (100-350ms), never bouncy",
+        "Use skeleton screens for loading states",
+        "Use short imperative CTAs: 'Trade', 'Buy', 'Swap', 'View All'",
+        "Rounded corner buttons only (never rectangular)",
+        "Date format: Month DD, YYYY (e.g. February 20, 2024)",
+        "Category tags use semantic chip colors (DeFi=blue, Meme=yellow, Layer2=purple, RWA=green, AI=red)"
+      ],
+      "dont": [
+        "Use decorative shadows in dark mode",
+        "Use color without data/state meaning",
+        "Add elaborate entrance animations — speed first",
+        "Use photography or illustrations — data-driven UI only",
+        "Use more than 1px border weight for standard elements",
+        "Add whitespace for 'breathing room' — density signals product depth",
+        "Use Yellow as main font color",
+        "Use gradient text or gradient buttons",
+        "Use IBM Plex Sans font",
+        "Place yellow logo on low-contrast backgrounds",
+        "Use multi-color logo variants"
+      ]
+    },
+    "brand": {
+      "core_palette": {
+        "binance_black": "#000000",
+        "binance_yellow": "#F0B90B",
+        "binance_white": "#FFFFFF",
+        "secondary": {
+          "light_yellow": "#FCEA9C",
+          "dark_yellow": "#EA9501",
+          "light_gray": "#E6E8EA",
+          "dark_gray": "#76808F"
+        }
+      },
+      "brand_fonts": {
+        "primary": "Gotham (Latin/Cyrillic)",
+        "secondary": "Noto Sans (CJK/Arabic/Thai/Hindi/Vietnamese + all others)",
+        "product_only": "Binance Nova (禁止用于营销)"
+      },
+      "logo": {
+        "lockups": ["Horizontal (primary, min 150px W)", "Vertical (secondary, min 100px W)", "Icon-only (tertiary, min 35px W, requires creative request)"],
+        "allowed_colors": ["Yellow on Black", "Yellow on White", "Black on Yellow"],
+        "clearance": "Half icon width on all sides (full icon width for initiatives)",
+        "languages": ["English", "Traditional Chinese"]
+      },
+      "photography": {
+        "tone": "Blue skies + yellow accents, vibrant, optimistic",
+        "people": "Expressive, energetic, positive, diverse (wide range of ethnicities)",
+        "keywords": "Modern, confident, human"
+      },
+      "iconography": {
+        "style": "Linear, concise, legible",
+        "grid": "24x24 px (can scale to 22px/20px)",
+        "functional": "Single colour, flexible",
+        "service": "Max 2 colours: Black/1000 (80%) + Yellow/200 (20%)"
+      },
+      "illustration": {
+        "style": "Futuristic, intelligent, sophisticated, refined",
+        "grid": "780x780 px",
+        "colours": "#F0B90B + #000000 only",
+        "stroke": "4px, rounded corners",
+        "notes": "Integrates outline + filled details. Optional glass texture for depth."
+      },
+      "personality": {
+        "sophisticated": "Elegant infographics, refined illustration, high-quality educational design",
+        "empowering": "Clean, assertive designs, strong typography, high contrast",
+        "optimistic": "Vibrant colour, uplifting imagery",
+        "inclusive": "Accessible design, diverse imagery across regions/backgrounds"
+      }
+    }
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "dark-monochrome-with-accent",
+      "primary": { "hex": "#F0B90B", "role": "Brand yellow — primary CTA, active states, tab underlines" },
+      "secondary": { "hex": "#1E2026", "role": "Card/panel surface" },
+      "accent": { "hex": "#F0B90B", "role": "Same as primary — single-accent brand" },
+      "neutral": {
+        "scale": ["#181A20", "#1E2026", "#22262E", "#2B2F36", "#474D57", "#848E9C", "#EAECEF"],
+        "usage": "bg → surface → surface-hover → border → active-surface → text-secondary → text-primary"
+      },
+      "semantic": {
+        "success": "#0ECB81",
+        "warning": "#F0B90B",
+        "error": "#F6465D",
+        "info": "#5BB8FF"
+      },
+      "extended": {
+        "yellow_hover": "#d4a309",
+        "yellow_alpha": "rgba(240,185,11,0.15)",
+        "surface_hover": "#22262E",
+        "blue": "#5BB8FF",
+        "purple": "#B39DDB",
+        "category_tags": {
+          "defi": { "bg": "rgba(91,184,255,0.12)", "text": "#5BB8FF", "border": "rgba(91,184,255,0.3)" },
+          "meme": { "bg": "rgba(240,185,11,0.12)", "text": "#F0B90B", "border": "rgba(240,185,11,0.3)" },
+          "layer2": { "bg": "rgba(179,157,219,0.12)", "text": "#B39DDB", "border": "rgba(179,157,219,0.3)" },
+          "rwa": { "bg": "rgba(14,203,129,0.12)", "text": "#0ECB81", "border": "rgba(14,203,129,0.3)" },
+          "ai": { "bg": "rgba(246,70,93,0.12)", "text": "#F6465D", "border": "rgba(246,70,93,0.3)" }
+        }
+      },
+      "surface": {
+        "background": "#181A20",
+        "card": "#1E2026",
+        "elevated": "#2B2F36"
+      },
+      "contrast_strategy": "Light text on dark surfaces; yellow accent on dark for max contrast"
+    },
+    "typography": {
+      "type_scale": {
+        "display": { "size": "24px", "weight": "700", "line_height": "1.2", "tracking": "0" },
+        "heading_1": { "size": "20px", "weight": "700", "line_height": "1.3", "tracking": "0" },
+        "heading_2": { "size": "17px", "weight": "700", "line_height": "1.4", "tracking": "0" },
+        "heading_3": { "size": "15px", "weight": "600", "line_height": "1.4", "tracking": "0" },
+        "body": { "size": "13px", "weight": "400", "line_height": "1.5", "tracking": "0" },
+        "body_small": { "size": "12px", "weight": "400", "line_height": "1.5", "tracking": "0" },
+        "caption": { "size": "11px", "weight": "400", "line_height": "1.4", "tracking": "0.02em" },
+        "overline": { "size": "10px", "weight": "500", "line_height": "1.4", "tracking": "0.05em" }
+      },
+      "font_families": {
+        "heading": "-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif",
+        "body": "-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif",
+        "mono": "'SF Mono', 'Menlo', 'Monaco', monospace"
+      },
+      "font_style_notes": "CJK-ready system font stack. No custom web fonts — matches native Binance feel."
+    },
+    "spacing": {
+      "base_unit": "4px",
+      "scale": ["4px", "8px", "12px", "16px", "24px", "32px", "48px"],
+      "content_density": "high — exchange-grade information density",
+      "section_rhythm": "14px internal card padding, 24px horizontal content padding"
+    },
+    "layout": {
+      "grid_system": "Fixed-width single column with card-based sections",
+      "max_content_width": "1440px",
+      "columns": "Varies by page — typically 2-3 column card layout",
+      "gutter": "12px",
+      "breakpoints": { "desktop": "1440px" },
+      "alignment_tendency": "Left-aligned text, center-aligned page container"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "4px",
+        "medium": "8px",
+        "large": "12px",
+        "pill": "9999px"
+      },
+      "border_usage": "1px solid #2B2F36 on cards and dividers — borders define structure",
+      "divider_style": "Solid thin borders (#2B2F36), not shadows"
+    },
+    "elevation": {
+      "shadow_style": "Minimal — borders over shadows in dark mode",
+      "levels": {
+        "low": "none",
+        "medium": "0 2px 8px rgba(0,0,0,0.3)",
+        "high": "0 4px 16px rgba(0,0,0,0.5)"
+      },
+      "depth_cues": "Surface color differentiation (#181A20 → #1E2026 → #2B2F36) instead of shadows"
+    },
+    "iconography": {
+      "style": "Line icons, consistent 1.5px stroke",
+      "stroke_weight": "1.5px",
+      "size_scale": ["16px", "20px", "24px"],
+      "preferred_set": "Binance DS icons or simple SVG line icons"
+    },
+    "motion": {
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "duration_scale": {
+        "micro": "100ms",
+        "normal": "200ms",
+        "macro": "350ms"
+      },
+      "entrance_pattern": "Fade in, no elaborate animations — speed first",
+      "exit_pattern": "Instant removal or quick fade",
+      "philosophy": "Functional transitions only. No decorative animation. Users are trading, not browsing."
+    },
+    "components": {
+      "button_style": "Primary: solid #F0B90B bg + #000 text, hover #d4a309. Secondary: #2B2F36 bg + #EAECEF text, hover #474D57. Ghost: transparent + 1px #2B2F36 border + #848E9C text, hover border→#EAECEF. Danger: transparent + 1px #F6465D border + #F6465D text, hover bg rgba(246,70,93,0.1). Sizes: sm(5px 14px/12px/4px-radius), default(8px 20px/13px/6px-radius), lg(12px 28px/15px/8px-radius). Disabled: opacity 0.4, cursor not-allowed.",
+      "chip_style": "Default: #2B2F36 bg + #848E9C text, hover #474D57. Active: rgba(240,185,11,0.15) bg + #F0B90B text + rgba(240,185,11,0.4) border. Blue: rgba(91,184,255,0.12). Green: rgba(14,203,129,0.12). Red: rgba(246,70,93,0.12). Purple: rgba(179,157,219,0.12). Size: 4px 10px padding, 4px radius, 12px font.",
+      "badge_style": "Yellow: #F0B90B bg + #000 text. Green: #0ECB81 bg + #000 text. Red: #F6465D bg + #fff text. Gray: #474D57 bg + #848E9C text. Size: 1px 5px padding, 3px radius, 10px/700 font.",
+      "input_style": "#1E2026 bg, 1px #2B2F36 border, 6px radius, 8px 12px padding, 13px font. Focus: border-color→#F0B90B. Placeholder: #848E9C.",
+      "toggle_style": "36x20px, 10px radius. Off: #2B2F36 bg. On: #F0B90B bg. Knob: 14px white circle, 3px offset, transition 0.2s.",
+      "card_style": "#1E2026 background, 8px radius, 1px #2B2F36 border, 16px padding. Left-accent variant: border-left 3px solid #F0B90B. Header: flex space-between, 14px/700 title, 12px #848E9C 'more' link (hover→#F0B90B).",
+      "navigation_pattern": "56px height, #1E2026 bg, 1px bottom border. Logo: star icon 28px (#F0B90B clip-path) + 15px/700 text. Nav items: 13px #848E9C, hover→#EAECEF, active→#EAECEF/600 + 2px #F0B90B bottom bar. Chain selector: 6px radius #2B2F36 bg, 14px dot, 12px text.",
+      "tabs_style": "1px bottom border. Items: 12px 16px padding, 13px #848E9C. Active: #EAECEF/600 + 2px #F0B90B bottom bar (inset -1px).",
+      "table_style": "Full-width, collapse. Header: 11px/600 #848E9C UPPERCASE, 0.5px letter-spacing, 8px 12px padding, 1px bottom border. Cell: 13px, 10px 12px padding, 1px bottom border. Row hover: rgba(255,255,255,0.03). Numbers: tabular-nums. Gain: #0ECB81. Loss: #F6465D. Token cell: flex + 24px circular logo + text.",
+      "modal_style": "Centered overlay on dark backdrop, card-style surface",
+      "list_style": "Dense rows with hover highlight (#474D57), no zebra striping",
+      "divider_style": "Horizontal: 1px #2B2F36, 16px vertical margin. Vertical: 1px #2B2F36, 8px horizontal margin.",
+      "component_notes": "All components follow Binance DS conventions — no novel patterns unless solving a real problem. Scrollbar: 6px width, transparent track, #2B2F36 thumb (3px radius, hover→#474D57). Toast: fixed bottom-right, #0ECB81 bg, 6px radius, 0.2s transition."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["professional", "confident", "high-performance"],
+      "visual_metaphor": "Trading terminal — command center for crypto opportunities",
+      "era_influence": "Contemporary fintech / exchange UI (2024-2026)",
+      "genre": "Financial data dashboard",
+      "personality_traits": ["fast", "clear", "trustworthy"],
+      "adjectives": ["dense", "dark", "precise", "authoritative", "alive"]
+    },
+    "visual_language": {
+      "complexity": "High information density with clear hierarchy",
+      "ornamentation": "Minimal — only functional decoration (colored chips, status indicators)",
+      "whitespace_usage": "Tight — whitespace is scarce; density signals product depth",
+      "visual_weight_distribution": "Top-heavy — key metrics and actions at top of cards",
+      "focal_strategy": "Yellow accent draws eye to primary action; gain/loss colors draw eye to data",
+      "contrast_level": "High — light text on dark bg, vivid gain/loss colors",
+      "texture_usage": "None — flat surfaces with border-defined structure"
+    },
+    "composition": {
+      "hierarchy_method": "Size + weight + color — largest/boldest/yellow = most important",
+      "balance_type": "Structured grid, asymmetric within cards",
+      "flow_direction": "Top-to-bottom scan, left-to-right within rows",
+      "grouping_strategy": "Card-based grouping with clear borders",
+      "negative_space_role": "Minimal — serves only as breathing room between dense sections"
+    },
+    "imagery": {
+      "photo_treatment": "Not applicable — data-driven UI, no photography",
+      "illustration_style": "Token logos and simple icons only",
+      "graphic_elements": "Colored chips, sparkline charts, progress bars",
+      "pattern_usage": "None",
+      "image_shape": "Circular for token avatars, rounded-rect for charts"
+    },
+    "interaction_feel": {
+      "feedback_style": "Instant — hover states respond immediately",
+      "hover_behavior": "Background highlight (#474D57) on rows; subtle brightness shift on buttons",
+      "transition_personality": "Snappy and functional, never bouncy or playful",
+      "loading_style": "Skeleton screens matching card layout",
+      "microinteraction_density": "Low — only essential feedback, no decorative interactions"
+    },
+    "brand_voice_in_ui": {
+      "tone": "Confident, precise, no filler",
+      "formality": "Professional but not corporate — direct like a trader",
+      "cta_style": "Short imperative: 'Trade', 'Buy', 'Swap', 'View All'",
+      "empty_state_approach": "Minimal message + single action button",
+      "error_tone": "Direct and helpful: state what went wrong, suggest fix"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "none",
+      "performance_tier": "lightweight",
+      "fallback_strategy": "N/A — no effects to fall back from",
+      "primary_technology": "CSS only"
+    },
+    "background_effects": {
+      "type": "solid",
+      "description": "Flat dark background, no gradients or patterns",
+      "technology": "CSS",
+      "params": {
+        "color_palette": ["#181A20"],
+        "speed": "N/A",
+        "density": "N/A",
+        "opacity": "1",
+        "blend_mode": "normal"
+      }
+    },
+    "particle_systems": { "enabled": false },
+    "3d_elements": { "enabled": false },
+    "shader_effects": { "enabled": false },
+    "scroll_effects": {
+      "parallax": { "enabled": false },
+      "scroll_triggered_animations": { "enabled": false },
+      "scroll_morphing": { "enabled": false }
+    },
+    "text_effects": {
+      "type": "none",
+      "description": "No text effects — static text rendering",
+      "technology": "CSS",
+      "params": {
+        "split_strategy": "N/A",
+        "animation_per_unit": "N/A",
+        "stagger": "N/A",
+        "effect_style": "N/A"
+      }
+    },
+    "cursor_effects": { "enabled": false },
+    "image_effects": {
+      "type": "none",
+      "description": "No image effects",
+      "technology": "CSS",
+      "params": {
+        "filter_pipeline": [],
+        "hover_transform": "N/A",
+        "reveal_animation": "N/A",
+        "distortion_type": "N/A"
+      }
+    },
+    "glassmorphism_neumorphism": { "enabled": false },
+    "canvas_drawings": { "enabled": false },
+    "svg_animations": { "enabled": false },
+    "composite_notes": "Zero visual effects — this is a trading tool, not a marketing page. Performance and clarity take absolute priority."
+  }
+}

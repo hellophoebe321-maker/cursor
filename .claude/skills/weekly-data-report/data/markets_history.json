@@ -1,0 +1,1012 @@
+{
+  "weeks": [
+    {
+      "label": "12-12~12-18",
+      "start": "2025-12-12",
+      "end": "2025-12-18",
+      "overall": {
+        "penetration_rate": "55.56%",
+        "uv": 24896,
+        "pv": 134113,
+        "visits_per_user": 5.39,
+        "token_ctr": "11.50%",
+        "token_ctr_detail": "9.84%"
+      },
+      "features": {
+        "scroll_pv": 48205,
+        "scroll_uv": 1637,
+        "click_detail": 2538,
+        "view_token_elements": 2859,
+        "use_favorite": 98,
+        "use_time_switch": 23,
+        "use_sort": 1057,
+        "use_filter": 36,
+        "filter_sort_ratio": "68.17%"
+      },
+      "trending": {
+        "penetration_rate": "55.56%",
+        "uv": 23009,
+        "pv": 91918,
+        "visits_per_user": 3.99,
+        "token_ctr": "9.67%",
+        "token_ctr_detail": "8.31%"
+      },
+      "smart_money": {
+        "penetration_rate": "8.19%",
+        "uv": 3393,
+        "pv": 16139,
+        "visits_per_user": 5.0,
+        "token_ctr": "12.56%",
+        "token_ctr_detail": "10.88%",
+        "quickbuy_ctr": "2.21%"
+      },
+      "social_hype": {
+        "penetration_rate": "5.39%",
+        "uv": 2231,
+        "pv": 4124,
+        "visits_per_user": 1.85,
+        "quickbuy_ctr": null
+      },
+      "alpha": {
+        "penetration_rate": "9.60%",
+        "uv": 3976,
+        "pv": 21932,
+        "visits_per_user": 6.0,
+        "token_ctr": "13.53%",
+        "token_ctr_detail": "12.53%"
+      }
+    },
+    {
+      "label": "12-19~12-25",
+      "start": "2025-12-19",
+      "end": "2025-12-25",
+      "overall": {
+        "penetration_rate": "50.46%",
+        "uv": 23812,
+        "pv": 126154,
+        "visits_per_user": 5.3,
+        "token_ctr": "10.65%",
+        "token_ctr_detail": "8.93%"
+      },
+      "features": {
+        "scroll_pv": 55885,
+        "scroll_uv": 1498,
+        "click_detail": 2189,
+        "view_token_elements": 2627,
+        "use_favorite": 65,
+        "use_time_switch": 19,
+        "use_sort": 924,
+        "use_filter": 18,
+        "filter_sort_ratio": "64.15%"
+      },
+      "trending": {
+        "penetration_rate": "50.46%",
+        "uv": 22314,
+        "pv": 87047,
+        "visits_per_user": 3.9,
+        "token_ctr": "8.68%",
+        "token_ctr_detail": "7.36%"
+      },
+      "smart_money": {
+        "penetration_rate": "7.33%",
+        "uv": 3243,
+        "pv": 14539,
+        "visits_per_user": 4.0,
+        "token_ctr": "12.00%",
+        "token_ctr_detail": "10.30%",
+        "quickbuy_ctr": "1.91%"
+      },
+      "social_hype": {
+        "penetration_rate": "4.63%",
+        "uv": 2047,
+        "pv": 3564,
+        "visits_per_user": 1.74,
+        "quickbuy_ctr": null
+      },
+      "alpha": {
+        "penetration_rate": "8.17%",
+        "uv": 3615,
+        "pv": 21004,
+        "visits_per_user": 6.0,
+        "token_ctr": "11.73%",
+        "token_ctr_detail": "10.48%"
+      }
+    },
+    {
+      "label": "12-26~01-01",
+      "start": "2025-12-26",
+      "end": "2026-01-01",
+      "overall": {
+        "penetration_rate": "56.58%",
+        "uv": 22148,
+        "pv": 125679,
+        "visits_per_user": 5.67,
+        "token_ctr": "11.21%",
+        "token_ctr_detail": "9.44%"
+      },
+      "features": {
+        "scroll_pv": 71024,
+        "scroll_uv": 1522,
+        "click_detail": 2151,
+        "view_token_elements": 2155,
+        "use_favorite": 24,
+        "use_time_switch": 20,
+        "use_sort": 953,
+        "use_filter": 19,
+        "filter_sort_ratio": "65.18%"
+      },
+      "trending": {
+        "penetration_rate": "57.04%",
+        "uv": 23839,
+        "pv": 96732,
+        "visits_per_user": 4.06,
+        "token_ctr": "9.24%",
+        "token_ctr_detail": "7.77%"
+      },
+      "smart_money": {
+        "penetration_rate": "8.37%",
+        "uv": 3137,
+        "pv": 14493,
+        "visits_per_user": 5.0,
+        "token_ctr": "12.34%",
+        "token_ctr_detail": "10.55%",
+        "quickbuy_ctr": "2.01%"
+      },
+      "social_hype": {
+        "penetration_rate": "5.16%",
+        "uv": 1932,
+        "pv": 3823,
+        "visits_per_user": 1.98,
+        "quickbuy_ctr": null
+      },
+      "alpha": {
+        "penetration_rate": "7.25%",
+        "uv": 3030,
+        "pv": 24125,
+        "visits_per_user": 8.0,
+        "token_ctr": "14.85%",
+        "token_ctr_detail": "13.37%"
+      }
+    },
+    {
+      "label": "01-02~01-08",
+      "start": "2026-01-02",
+      "end": "2026-01-08",
+      "overall": {
+        "penetration_rate": "58.73%",
+        "uv": 26920,
+        "pv": 152761,
+        "visits_per_user": 5.67,
+        "token_ctr": "12.08%",
+        "token_ctr_detail": "10.34%"
+      },
+      "features": {
+        "scroll_pv": 42959,
+        "scroll_uv": 1905,
+        "click_detail": 3055,
+        "view_token_elements": 3307,
+        "use_favorite": 63,
+        "use_time_switch": 33,
+        "use_sort": 1369,
+        "use_filter": 22,
+        "filter_sort_ratio": "74.75%"
+      },
+      "trending": {
+        "penetration_rate": "58.73%",
+        "uv": 26018,
+        "pv": 104513,
+        "visits_per_user": 4.02,
+        "token_ctr": "9.89%",
+        "token_ctr_detail": "8.47%"
+      },
+      "smart_money": {
+        "penetration_rate": "9.44%",
+        "uv": 4180,
+        "pv": 17856,
+        "visits_per_user": 5.0,
+        "token_ctr": "13.52%",
+        "token_ctr_detail": "11.75%",
+        "quickbuy_ctr": "2.11%"
+      },
+      "social_hype": {
+        "penetration_rate": "6.41%",
+        "uv": 2838,
+        "pv": 5278,
+        "visits_per_user": 1.86,
+        "quickbuy_ctr": null
+      },
+      "alpha": {
+        "penetration_rate": "7.00%",
+        "uv": 3101,
+        "pv": 25114,
+        "visits_per_user": 8.0,
+        "token_ctr": "15.64%",
+        "token_ctr_detail": "14.64%"
+      }
+    },
+    {
+      "label": "01-09~01-15",
+      "start": "2026-01-09",
+      "end": "2026-01-15",
+      "overall": {
+        "penetration_rate": "56.38%",
+        "uv": 31897,
+        "pv": 207860,
+        "visits_per_user": 6.52,
+        "token_ctr": "13.48%",
+        "token_ctr_detail": "11.97%"
+      },
+      "features": {
+        "scroll_pv": 42025,
+        "scroll_uv": 2216,
+        "click_detail": 3946,
+        "view_token_elements": 4143,
+        "use_favorite": 221,
+        "use_time_switch": 83,
+        "use_sort": 1603,
+        "use_filter": 43,
+        "filter_sort_ratio": "78.02%"
+      },
+      "trending": {
+        "penetration_rate": "54.39%",
+        "uv": 30723,
+        "pv": 134786,
+        "visits_per_user": 4.39,
+        "token_ctr": "10.90%",
+        "token_ctr_detail": "9.70%"
+      },
+      "smart_money": {
+        "penetration_rate": "9.52%",
+        "uv": 5378,
+        "pv": 34612,
+        "visits_per_user": 6.0,
+        "token_ctr": "18.54%",
+        "token_ctr_detail": "16.92%",
+        "quickbuy_ctr": "2.25%"
+      },
+      "social_hype": {
+        "penetration_rate": "6.55%",
+        "uv": 3699,
+        "pv": 7830,
+        "visits_per_user": 2.12,
+        "quickbuy_ctr": null
+      },
+      "alpha": {
+        "penetration_rate": "7.74%",
+        "uv": 4373,
+        "pv": 30632,
+        "visits_per_user": 7.0,
+        "token_ctr": "14.57%",
+        "token_ctr_detail": "13.72%"
+      }
+    },
+    {
+      "label": "01-16~01-22",
+      "start": "2026-01-16",
+      "end": "2026-01-22",
+      "overall": {
+        "penetration_rate": "50.20%",
+        "uv": 32007,
+        "pv": 217605,
+        "visits_per_user": 5.87,
+        "token_ctr": "11.17%",
+        "token_ctr_detail": "9.59%"
+      },
+      "features": {
+        "scroll_pv": 58343,
+        "scroll_uv": 2238,
+        "click_detail": 3198,
+        "view_token_elements": 3706,
+        "use_favorite": 375,
+        "use_time_switch": 50,
+        "use_sort": 1513,
+        "use_filter": 27,
+        "filter_sort_ratio": "71.05%"
+      },
+      "trending": {
+        "penetration_rate": "46.74%",
+        "uv": 29802,
+        "pv": 136368,
+        "visits_per_user": 4.58,
+        "token_ctr": "8.75%",
+        "token_ctr_detail": "7.80%"
+      },
+      "smart_money": {
+        "penetration_rate": "7.47%",
+        "uv": 4763,
+        "pv": 31040,
+        "visits_per_user": 7.0,
+        "token_ctr": "15.60%",
+        "token_ctr_detail": "14.44%",
+        "quickbuy_ctr": "1.91%"
+      },
+      "social_hype": {
+        "penetration_rate": "5.53%",
+        "uv": 3524,
+        "pv": 7381,
+        "visits_per_user": 2.09,
+        "quickbuy_ctr": null
+      },
+      "alpha": {
+        "penetration_rate": "6.02%",
+        "uv": 3841,
+        "pv": 33230,
+        "visits_per_user": 9.0,
+        "token_ctr": "15.36%",
+        "token_ctr_detail": "15.36%"
+      }
+    },
+    {
+      "label": "01-23~01-29",
+      "start": "2026-01-23",
+      "end": "2026-01-29",
+      "overall": {
+        "penetration_rate": "52.13%",
+        "uv": 31661,
+        "pv": 215986,
+        "visits_per_user": 5.87,
+        "token_ctr": "13.59%",
+        "token_ctr_detail": "11.80%"
+      },
+      "features": {
+        "scroll_pv": 53073,
+        "scroll_uv": 2616,
+        "click_detail": 3827,
+        "view_token_elements": 3661,
+        "use_favorite": 165,
+        "use_time_switch": 43,
+        "use_sort": 1688,
+        "use_filter": 31,
+        "filter_sort_ratio": "67.35%"
+      },
+      "trending": {
+        "penetration_rate": "49.08%",
+        "uv": 29809,
+        "pv": 138166,
+        "visits_per_user": 4.64,
+        "token_ctr": "9.63%",
+        "token_ctr_detail": "8.63%"
+      },
+      "smart_money": {
+        "penetration_rate": "7.61%",
+        "uv": 4624,
+        "pv": 29513,
+        "visits_per_user": 7.0,
+        "token_ctr": "14.66%",
+        "token_ctr_detail": "13.45%",
+        "quickbuy_ctr": "1.69%"
+      },
+      "social_hype": {
+        "penetration_rate": "5.63%",
+        "uv": 3420,
+        "pv": 7936,
+        "visits_per_user": 2.32,
+        "quickbuy_ctr": null
+      },
+      "alpha": {
+        "penetration_rate": "6.22%",
+        "uv": 3775,
+        "pv": 28857,
+        "visits_per_user": 8.0,
+        "token_ctr": "17.59%",
+        "token_ctr_detail": "16.72%"
+      }
+    },
+    {
+      "label": "01-30~02-05",
+      "start": "2026-01-30",
+      "end": "2026-02-05",
+      "overall": {
+        "penetration_rate": "43.53%",
+        "uv": 33252,
+        "pv": 192988,
+        "visits_per_user": 5.25,
+        "token_ctr": "12.77%",
+        "token_ctr_detail": "11.43%"
+      },
+      "features": {
+        "scroll_pv": 47497,
+        "scroll_uv": 2412,
+        "click_detail": 3864,
+        "view_token_elements": 3386,
+        "use_favorite": 174,
+        "use_time_switch": 21,
+        "use_sort": 1474,
+        "use_filter": 33,
+        "filter_sort_ratio": "63.35%"
+      },
+      "trending": {
+        "penetration_rate": "41.01%",
+        "uv": 31324,
+        "pv": 131936,
+        "visits_per_user": 4.21,
+        "token_ctr": "8.87%",
+        "token_ctr_detail": "7.92%"
+      },
+      "smart_money": {
+        "penetration_rate": "5.96%",
+        "uv": 4550,
+        "pv": 23171,
+        "visits_per_user": 5.0,
+        "token_ctr": "12.64%",
+        "token_ctr_detail": "11.25%",
+        "quickbuy_ctr": "1.78%"
+      },
+      "social_hype": {
+        "penetration_rate": "3.70%",
+        "uv": 2829,
+        "pv": 6276,
+        "visits_per_user": 2.22,
+        "quickbuy_ctr": null
+      },
+      "alpha": {
+        "penetration_rate": "4.43%",
+        "uv": 3385,
+        "pv": 22279,
+        "visits_per_user": 7.0,
+        "token_ctr": "14.30%",
+        "token_ctr_detail": "13.44%"
+      }
+    },
+    {
+      "label": "02-06~02-12",
+      "start": "2026-02-06",
+      "end": "2026-02-12",
+      "overall": {
+        "penetration_rate": "30.30%",
+        "uv": 75057,
+        "pv": 202038,
+        "visits_per_user": 2.82,
+        "token_ctr": "4.01%",
+        "token_ctr_detail": "3.43%"
+      },
+      "features": {
+        "scroll_pv": 33708,
+        "scroll_uv": 1881,
+        "click_detail": 2641,
+        "view_token_elements": 2505,
+        "use_favorite": 90,
+        "use_time_switch": 25,
+        "use_sort": 1029,
+        "use_filter": 23,
+        "filter_sort_ratio": "57.26%"
+      },
+      "trending": {
+        "penetration_rate": "36.98%",
+        "uv": 55170,
+        "pv": 148227,
+        "visits_per_user": 2.69,
+        "token_ctr": "3.70%",
+        "token_ctr_detail": "3.13%"
+      },
+      "smart_money": {
+        "penetration_rate": "9.04%",
+        "uv": 13483,
+        "pv": 21975,
+        "visits_per_user": 1.63,
+        "token_ctr": "3.62%",
+        "token_ctr_detail": "3.23%",
+        "quickbuy_ctr": "0.50%"
+      },
+      "social_hype": {
+        "penetration_rate": "1.49%",
+        "uv": 2229,
+        "pv": 4338,
+        "visits_per_user": 1.95,
+        "quickbuy_ctr": null
+      },
+      "alpha": {
+        "penetration_rate": "10.15%",
+        "uv": 15138,
+        "pv": 21847,
+        "visits_per_user": 1.44,
+        "token_ctr": "2.03%",
+        "token_ctr_detail": "1.86%"
+      }
+    },
+    {
+      "label": "02-13~02-19",
+      "start": "2026-02-13",
+      "end": "2026-02-19",
+      "overall": {
+        "penetration_rate": "37.02%",
+        "uv": 22486,
+        "pv": 162948,
+        "visits_per_user": 5.13,
+        "token_ctr": "9.76%",
+        "token_ctr_detail": "8.40%"
+      },
+      "features": {
+        "scroll_pv": 37695,
+        "scroll_uv": 1399,
+        "click_detail": 1920,
+        "view_token_elements": 1799,
+        "use_favorite": 83,
+        "use_time_switch": 20,
+        "use_sort": 797,
+        "use_filter": 14,
+        "filter_sort_ratio": "59.40%"
+      },
+      "trending": {
+        "penetration_rate": "36.10%",
+        "uv": 21928,
+        "pv": 93284,
+        "visits_per_user": 4.25,
+        "token_ctr": "6.80%",
+        "token_ctr_detail": "5.85%"
+      },
+      "smart_money": {
+        "penetration_rate": "4.11%",
+        "uv": 2494,
+        "pv": 14340,
+        "visits_per_user": 5.75,
+        "token_ctr": "12.27%",
+        "token_ctr_detail": "10.67%",
+        "quickbuy_ctr": "1.96%"
+      },
+      "social_hype": {
+        "penetration_rate": "2.65%",
+        "uv": 1610,
+        "pv": 2976,
+        "visits_per_user": 1.85,
+        "quickbuy_ctr": null
+      },
+      "alpha": {
+        "penetration_rate": "2.54%",
+        "uv": 1545,
+        "pv": 12615,
+        "visits_per_user": 8.17,
+        "token_ctr": "12.75%",
+        "token_ctr_detail": "11.84%"
+      }
+    },
+    {
+      "label": "02-20~02-26",
+      "start": "2026-02-20",
+      "end": "2026-02-26",
+      "overall": {
+        "penetration_rate": "41.23%",
+        "uv": 22928,
+        "pv": 162933,
+        "visits_per_user": 6.59,
+        "token_ctr": "8.83%",
+        "token_ctr_detail": "7.56%"
+      },
+      "features": {
+        "scroll_pv": 33677,
+        "scroll_uv": 1320,
+        "click_detail": 1836,
+        "view_token_elements": 1836,
+        "use_favorite": 59,
+        "use_time_switch": 14,
+        "use_sort": 792,
+        "use_filter": 16,
+        "filter_sort_ratio": "62.27%"
+      },
+      "trending": {
+        "penetration_rate": "40.30%",
+        "uv": 22409,
+        "pv": 128395,
+        "visits_per_user": 5.73,
+        "token_ctr": "6.00%",
+        "token_ctr_detail": "5.13%"
+      },
+      "smart_money": {
+        "penetration_rate": "4.75%",
+        "uv": 2640,
+        "pv": 15130,
+        "visits_per_user": 5.75,
+        "token_ctr": "14.43%",
+        "token_ctr_detail": "12.61%",
+        "quickbuy_ctr": "2.27%"
+      },
+      "social_hype": {
+        "penetration_rate": "3.06%",
+        "uv": 1699,
+        "pv": 2985,
+        "visits_per_user": 1.76,
+        "quickbuy_ctr": null
+      },
+      "alpha": {
+        "penetration_rate": "2.80%",
+        "uv": 1558,
+        "pv": 12833,
+        "visits_per_user": 8.24,
+        "token_ctr": "13.93%",
+        "token_ctr_detail": "12.71%"
+      }
+    },
+    {
+      "label": "02-27~03-05",
+      "start": "2026-02-27",
+      "end": "2026-03-05",
+      "overall": {
+        "penetration_rate": "37.45%",
+        "uv": 25805,
+        "pv": 128099,
+        "visits_per_user": 4.48,
+        "token_ctr": "10.3%",
+        "token_ctr_detail": "9.02%"
+      },
+      "features": {
+        "scroll_pv": 45870,
+        "scroll_uv": 1538,
+        "click_detail": 2394,
+        "view_token_elements": 2164,
+        "use_favorite": 73,
+        "use_time_switch": 15,
+        "use_sort": 844,
+        "use_filter": 20,
+        "filter_sort_ratio": "57.15%"
+      },
+      "trending": {
+        "penetration_rate": "36.52%",
+        "uv": 25167,
+        "pv": 90259,
+        "visits_per_user": 3.59,
+        "token_ctr": "7.37%",
+        "token_ctr_detail": "6.48%"
+      },
+      "smart_money": {
+        "penetration_rate": "4.25%",
+        "uv": 2929,
+        "pv": 16364,
+        "visits_per_user": 5.59,
+        "token_ctr": "12.67%",
+        "token_ctr_detail": null,
+        "quickbuy_ctr": "2.08%"
+      },
+      "social_hype": {
+        "penetration_rate": "2.63%",
+        "uv": 1812,
+        "pv": 3379,
+        "visits_per_user": 1.86,
+        "quickbuy_ctr": "2.15%"
+      },
+      "alpha": {
+        "penetration_rate": "2.96%",
+        "uv": 2038,
+        "pv": 13762,
+        "visits_per_user": 6.75,
+        "token_ctr": "14.23%",
+        "token_ctr_detail": "13.1%"
+      }
+    },
+    {
+      "label": "03-06~03-12",
+      "start": "2026-03-06",
+      "end": "2026-03-12",
+      "overall": {
+        "penetration_rate": "39.68%",
+        "uv": 28928,
+        "pv": 135181,
+        "visits_per_user": 4.23,
+        "token_ctr": "8.90%",
+        "token_ctr_detail": "7.84%"
+      },
+      "features": {
+        "scroll_pv": 34292,
+        "scroll_uv": 1539,
+        "click_detail": 2327,
+        "view_token_elements": 2171,
+        "use_favorite": 100,
+        "use_time_switch": 19,
+        "use_sort": 827,
+        "use_filter": 12,
+        "filter_sort_ratio": "55.75%"
+      },
+      "trending": {
+        "penetration_rate": "38.74%",
+        "uv": 28242,
+        "pv": 97008,
+        "visits_per_user": 3.43,
+        "token_ctr": "6.21%",
+        "token_ctr_detail": "5.40%"
+      },
+      "smart_money": {
+        "penetration_rate": "3.93%",
+        "uv": 2863,
+        "pv": 16321,
+        "visits_per_user": 5.7,
+        "token_ctr": "12.85%",
+        "token_ctr_detail": null,
+        "quickbuy_ctr": "1.82%"
+      },
+      "social_hype": {
+        "penetration_rate": "2.69%",
+        "uv": 1960,
+        "pv": 3643,
+        "visits_per_user": 1.86,
+        "quickbuy_ctr": "2.09%"
+      },
+      "alpha": {
+        "penetration_rate": "2.64%",
+        "uv": 1921,
+        "pv": 13724,
+        "visits_per_user": 7.14,
+        "token_ctr": "15.04%",
+        "token_ctr_detail": "14.21%"
+      }
+    },
+    {
+      "label": "03-13~03-19",
+      "start": "2026-03-13",
+      "end": "2026-03-19",
+      "overall": {
+        "penetration_rate": "40.26%",
+        "uv": 30427,
+        "pv": 135997,
+        "visits_per_user": 4.06,
+        "token_ctr": "7.85%",
+        "token_ctr_detail": "6.91%"
+      },
+      "features": {
+        "scroll_pv": 47189,
+        "scroll_uv": 1517,
+        "click_detail": 2175,
+        "view_token_elements": 2282,
+        "use_favorite": 97,
+        "use_time_switch": 23,
+        "use_sort": 845,
+        "use_filter": 9,
+        "filter_sort_ratio": "57.81%"
+      },
+      "trending": {
+        "penetration_rate": "39.58%",
+        "uv": 29915,
+        "pv": 99060,
+        "visits_per_user": 3.31,
+        "token_ctr": "5.64%",
+        "token_ctr_detail": "4.95%"
+      },
+      "smart_money": {
+        "penetration_rate": "3.78%",
+        "uv": 2856,
+        "pv": 16718,
+        "visits_per_user": 5.85,
+        "token_ctr": "14.25%",
+        "token_ctr_detail": null,
+        "quickbuy_ctr": "2.24%"
+      },
+      "social_hype": {
+        "penetration_rate": "2.41%",
+        "uv": 1821,
+        "pv": 3376,
+        "visits_per_user": 1.85,
+        "quickbuy_ctr": "1.98%"
+      },
+      "alpha": {
+        "penetration_rate": "2.49%",
+        "uv": 1881,
+        "pv": 13324,
+        "visits_per_user": 7.08,
+        "token_ctr": "12.97%",
+        "token_ctr_detail": "12.33%"
+      }
+    },
+    {
+      "label": "03-20~03-26",
+      "start": "2026-03-20",
+      "end": "2026-03-26",
+      "overall": {
+        "penetration_rate": "40.55%",
+        "uv": 25191,
+        "pv": 122928,
+        "visits_per_user": 4.4,
+        "token_ctr": "8.5%",
+        "token_ctr_detail": "7.49%"
+      },
+      "features": {
+        "scroll_pv": 43211,
+        "scroll_uv": 1358,
+        "click_detail": 1935,
+        "view_token_elements": 1965,
+        "use_favorite": 106,
+        "use_time_switch": 25,
+        "use_sort": 744,
+        "use_filter": 19,
+        "filter_sort_ratio": "58.03%"
+      },
+      "trending": {
+        "penetration_rate": "39.55%",
+        "uv": 24571,
+        "pv": 88271,
+        "visits_per_user": 3.59,
+        "token_ctr": "6.33%",
+        "token_ctr_detail": "5.51%"
+      },
+      "smart_money": {
+        "penetration_rate": "4.0%",
+        "uv": 2484,
+        "pv": 15370,
+        "visits_per_user": 6.19,
+        "token_ctr": "13.37%",
+        "token_ctr_detail": null,
+        "quickbuy_ctr": "1.33%"
+      },
+      "social_hype": {
+        "penetration_rate": "2.32%",
+        "uv": 1440,
+        "pv": 2845,
+        "visits_per_user": 1.98,
+        "quickbuy_ctr": "1.81%"
+      },
+      "alpha": {
+        "penetration_rate": "2.59%",
+        "uv": 1611,
+        "pv": 13164,
+        "visits_per_user": 8.17,
+        "token_ctr": "12.91%",
+        "token_ctr_detail": "12.1%"
+      }
+    },
+    {
+      "label": "03-27~04-02",
+      "start": "2026-03-27",
+      "end": "2026-04-02",
+      "overall": {
+        "penetration_rate": "38.52%",
+        "uv": 21397,
+        "pv": 108323,
+        "visits_per_user": 4.51,
+        "token_ctr": "10.1%",
+        "token_ctr_detail": "8.97%"
+      },
+      "features": {
+        "scroll_pv": 16092,
+        "scroll_uv": 1192,
+        "click_detail": 1968,
+        "view_token_elements": 1580,
+        "use_favorite": 82,
+        "use_time_switch": 24,
+        "use_sort": 761,
+        "use_filter": 11,
+        "filter_sort_ratio": "64.77%"
+      },
+      "trending": {
+        "penetration_rate": "37.04%",
+        "uv": 20577,
+        "pv": 75728,
+        "visits_per_user": 3.68,
+        "token_ctr": "7.73%",
+        "token_ctr_detail": "6.82%"
+      },
+      "smart_money": {
+        "penetration_rate": "4.08%",
+        "uv": 2268,
+        "pv": 13717,
+        "visits_per_user": 6.05,
+        "token_ctr": "11.9%",
+        "token_ctr_detail": null,
+        "quickbuy_ctr": "2.07%"
+      },
+      "social_hype": {
+        "penetration_rate": "2.36%",
+        "uv": 1310,
+        "pv": 2372,
+        "visits_per_user": 1.81,
+        "quickbuy_ctr": "2.06%"
+      },
+      "alpha": {
+        "penetration_rate": "2.9%",
+        "uv": 1610,
+        "pv": 13470,
+        "visits_per_user": 8.37,
+        "token_ctr": "13.79%",
+        "token_ctr_detail": "13.04%"
+      }
+    },
+    {
+      "label": "04-03~04-09",
+      "start": "2026-04-03",
+      "end": "2026-04-09",
+      "overall": {
+        "penetration_rate": "30.82%",
+        "uv": 20450,
+        "pv": 99264,
+        "visits_per_user": 4.31,
+        "token_ctr": "4.02%",
+        "token_ctr_detail": "2.33%"
+      },
+      "features": {
+        "scroll_pv": 10739,
+        "scroll_uv": 1141,
+        "click_detail": 497,
+        "view_token_elements": 1601,
+        "use_favorite": 95,
+        "use_time_switch": 17,
+        "use_sort": 722,
+        "use_filter": 10,
+        "filter_sort_ratio": "65.64%"
+      },
+      "trending": {
+        "penetration_rate": "29.76%",
+        "uv": 19745,
+        "pv": 69923,
+        "visits_per_user": 3.54,
+        "token_ctr": "2.33%",
+        "token_ctr_detail": "1.01%"
+      },
+      "smart_money": {
+        "penetration_rate": "3.36%",
+        "uv": 2232,
+        "pv": 12225,
+        "visits_per_user": 5.48,
+        "token_ctr": "3.45%",
+        "token_ctr_detail": null,
+        "quickbuy_ctr": "1.79%"
+      },
+      "social_hype": {
+        "penetration_rate": "1.93%",
+        "uv": 1280,
+        "pv": 2375,
+        "visits_per_user": 1.86,
+        "quickbuy_ctr": "1.95%"
+      },
+      "alpha": {
+        "penetration_rate": "2.20%",
+        "uv": 1459,
+        "pv": 12222,
+        "visits_per_user": 8.38,
+        "token_ctr": "3.77%",
+        "token_ctr_detail": "2.26%"
+      }
+    },
+    {
+      "label": "04-10~04-16",
+      "start": "2026-04-10",
+      "end": "2026-04-16",
+      "overall": {
+        "penetration_rate": "31.98%",
+        "uv": 23814,
+        "pv": 134029,
+        "visits_per_user": 5.15,
+        "token_ctr": "2.84%",
+        "token_ctr_detail": "1.27%"
+      },
+      "features": {
+        "scroll_pv": 15086,
+        "scroll_uv": 1505,
+        "click_detail": 304,
+        "view_token_elements": 2075,
+        "use_favorite": 94,
+        "use_time_switch": 20,
+        "use_sort": 938,
+        "use_filter": 30,
+        "filter_sort_ratio": "65.65%"
+      },
+      "trending": {
+        "penetration_rate": "29.93%",
+        "uv": 22285,
+        "pv": 97769,
+        "visits_per_user": 4.39,
+        "token_ctr": "1.19%",
+        "token_ctr_detail": "0.04%"
+      },
+      "smart_money": {
+        "penetration_rate": "3.5%",
+        "uv": 2606,
+        "pv": 13556,
+        "visits_per_user": 5.2,
+        "token_ctr": "2.15%",
+        "token_ctr_detail": "0%",
+        "quickbuy_ctr": "2.11%"
+      },
+      "social_hype": {
+        "penetration_rate": "2.03%",
+        "uv": 1508,
+        "pv": 2934,
+        "visits_per_user": 1.95,
+        "quickbuy_ctr": "1.86%"
+      },
+      "alpha": {
+        "penetration_rate": "3.53%",
+        "uv": 2629,
+        "pv": 16503,
+        "visits_per_user": 6.28,
+        "token_ctr": "1.52%",
+        "token_ctr_detail": "0.23%"
+      }
+    }
+  ]
+}

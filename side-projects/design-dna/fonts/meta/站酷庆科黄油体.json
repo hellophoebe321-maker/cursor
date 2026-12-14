@@ -1,0 +1,20 @@
+{
+  "id": "zcool-qingke-huangyou",
+  "name": "ZCOOL QingKe HuangYou",
+  "nameZh": "站酷庆科黄油体",
+  "family": "'ZCOOL QingKe HuangYou', cursive",
+  "lang": "中文",
+  "style": "playful",
+  "license": "SIL Open Font License",
+  "source": "Google Fonts / fonts.google.com/specimen/ZCOOL+QingKe+HuangYou",
+  "weights": [
+    { "label": "Regular", "value": 400 }
+  ],
+  "sampleZh": "生活就像一盒巧克力，你永远不知道下一颗是什么味道。",
+  "sampleEn": "Life is like a box of chocolates.",
+  "sampleMix": "圆圆润润软软糯糯 — perfectly round, perfectly playful.",
+  "description": "圆润可爱的手绘风中文字体。适合儿童产品、食品品牌、趣味 UI。",
+  "files": [
+    "ZCOOLQingKeHuangYou-Regular.ttf"
+  ]
+}

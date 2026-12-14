@@ -1,0 +1,314 @@
+{
+  "meta": {
+    "name": "新粗野主义 · NeoBrutalism",
+    "description": "NeoBrutalism: 2px black borders, hard-offset zero-blur shadows, flat vivid yellow accent, pure B&W base, mechanical press interactions (translate+shadow), Archivo Black display + Space Grotesk body.",
+    "source_references": ["https://www.retroui.dev/"],
+    "source_snapshots": [],
+    "categories": ["landing-page"],
+    "created_at": "2026-04-04"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "high-contrast flat with warm accent",
+      "primary": { "hex": "#FFDB33", "role": "CTAs, hero background, accent highlights, badge surfaces" },
+      "secondary": { "hex": "#000000", "role": "Borders, foreground text, solid badges, secondary buttons" },
+      "accent": { "hex": "#FAE583", "role": "Soft accent surfaces, hover highlights, secondary emphasis" },
+      "neutral": {
+        "scale": ["#FFFFFF", "#D5D5D5", "#5A5A5A", "#000000"],
+        "usage": "White for backgrounds/cards, light gray for muted surfaces, mid-gray for secondary text, black for primary text and borders"
+      },
+      "semantic": {
+        "success": "#22C55E",
+        "warning": "#FFCC00",
+        "error": "#E63946",
+        "info": "#FFDB33"
+      },
+      "surface": {
+        "background": "#FFFFFF",
+        "card": "#FFFFFF",
+        "elevated": "#FFFFFF"
+      },
+      "contrast_strategy": "Maximum — pure black on pure white, no gray middle-ground for primary content. Color only for accent/action, never for readability scaffolding."
+    },
+    "typography": {
+      "type_scale": {
+        "display": { "size": "96px (text-8xl)", "weight": "400", "line_height": "1.0", "tracking": "2px (outlined text)" },
+        "heading_1": { "size": "60px (text-6xl)", "weight": "400", "line_height": "1.1", "tracking": "normal" },
+        "heading_2": { "size": "48px (text-5xl)", "weight": "400", "line_height": "1.15", "tracking": "normal" },
+        "heading_3": { "size": "30px (text-3xl)", "weight": "500", "line_height": "1.25", "tracking": "normal" },
+        "body": { "size": "20px (text-xl)", "weight": "400", "line_height": "1.6", "tracking": "normal" },
+        "body_small": { "size": "18px (text-lg)", "weight": "400", "line_height": "1.5", "tracking": "normal" },
+        "caption": { "size": "14px (text-sm)", "weight": "600", "line_height": "1.4", "tracking": "normal" },
+        "overline": { "size": "12px (text-xs)", "weight": "600", "line_height": "1.4", "tracking": "0.05em" }
+      },
+      "font_families": {
+        "heading": "Archivo Black, Arial, sans-serif",
+        "body": "Space Grotesk, Arial, sans-serif",
+        "mono": "Space Mono, monospace"
+      },
+      "font_style_notes": "Archivo Black is a heavy, condensed display face — always weight 400 (the font is inherently black-weight). Space Grotesk is a geometric sans with subtle quirks. The combination reads as retro-digital: authoritative headings with friendly body text. Text-outlined effect uses multi-layer text-shadow in primary color for hollow display text."
+    },
+    "spacing": {
+      "base_unit": "4px (Tailwind default)",
+      "scale": ["4px", "8px", "12px", "16px", "20px", "24px", "32px", "48px", "64px", "80px", "96px", "112px", "144px"],
+      "content_density": "moderate — generous section spacing (112-144px) with tighter component internals (16-24px)",
+      "section_rhythm": "Alternating 112px (my-28) and 144px (my-36) vertical margins between major sections"
+    },
+    "layout": {
+      "grid_system": "CSS Grid + Flexbox, mobile-first responsive",
+      "max_content_width": "1152px (max-w-6xl)",
+      "columns": "1 → 2 → 3 column grid for feature cards",
+      "gutter": "24px (gap-6)",
+      "breakpoints": {
+        "sm": "640px",
+        "md": "768px",
+        "lg": "1024px",
+        "xl": "1280px"
+      },
+      "alignment_tendency": "center-aligned sections with left-aligned text inside cards; hero uses asymmetric 60/40 split"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "0px (--radius: 0)",
+        "medium": "0px",
+        "large": "0px",
+        "pill": "9999px (avatar circles only)"
+      },
+      "border_usage": "Universal 2px solid black borders on all interactive elements and containers — the defining neobrutalist signature. Borders are structural, not decorative.",
+      "divider_style": "No explicit dividers — thick borders on containers serve as visual separation"
+    },
+    "elevation": {
+      "shadow_style": "Hard-offset, zero-blur brutalist shadows using var(--border) color (black)",
+      "levels": {
+        "low": "1px 1px 0 0 #000 (shadow-xs) / 2px 2px 0 0 #000 (shadow-sm)",
+        "medium": "3px 3px 0 0 #000 (shadow) / 4px 4px 0 0 #000 (shadow-md)",
+        "high": "6px 6px 0 0 #000 (shadow-lg) / 10px 10px 0 1px #000 (shadow-xl) / 16px 16px 0 1px #000 (shadow-2xl)"
+      },
+      "depth_cues": "Shadow offset directly implies physical elevation — larger offset = higher above surface. Shadow shrinks on hover and disappears on active (press), combined with translate to simulate mechanical button depression."
+    },
+    "iconography": {
+      "style": "Minimal, inline SVG, outlined stroke icons",
+      "stroke_weight": "2px",
+      "size_scale": ["16px", "20px", "24px"],
+      "preferred_set": "Lucide React (consistent with shadcn/ui ecosystem)"
+    },
+    "motion": {
+      "easing": "linear / default CSS transition (no custom cubic-bezier for most interactions)",
+      "duration_scale": {
+        "micro": "100ms",
+        "normal": "200ms",
+        "macro": "300ms"
+      },
+      "entrance_pattern": "Fade + translate (enter keyframe with opacity and translate3d)",
+      "exit_pattern": "Fade + translate reverse",
+      "philosophy": "Mechanical and tactile — motion communicates physical cause-and-effect (press → depress → release). No elastic or bouncy easing. Snappy, predictable, immediate. The one exception: a bounce keyframe for attention-drawing elements."
+    },
+    "components": {
+      "button_style": "Filled or outlined with 2px black border, shadow-md (4px offset), translates down+right on hover (2px) and further on active (8px Y + 4px X) while shadow reduces to zero — simulates physical button press. Font: Archivo Black.",
+      "input_style": "2px border, shadow-md (4px offset), rounded-0, focus state reduces shadow to shadow-xs with no outline ring. Placeholder in muted-foreground (#5A5A5A).",
+      "card_style": "2px border, white background, no shadow by default. Content padding via p-4. Hover may remove residual shadow. Inline-block display.",
+      "navigation_pattern": "Horizontal top nav with font-semibold links in Space Grotesk. Logo in Archivo Black. CTA button in nav uses primary fill style.",
+      "modal_style": "Not observed on landing page — likely follows same 2px border + shadow pattern",
+      "list_style": "Stacked flex items with gap-4, left-aligned with check/bullet icons",
+      "component_notes": "All interactive components share the shadow-depression interaction pattern: rest → hover (shadow shrinks, slight translate) → active (shadow gone, max translate). This is the core UX signature of the system."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["bold", "playful", "confident", "retro-digital", "energetic"],
+      "visual_metaphor": "Physical machinery — buttons depress like typewriter keys, shadows imply stacked paper, thick borders recall early computing interfaces",
+      "era_influence": "1990s web meets Bauhaus — flat color blocking, geometric type, functional ornamentation reminiscent of early desktop publishing and bitmap UI",
+      "genre": "NeoBrutalism / Digital Retro",
+      "personality_traits": ["unapologetic", "direct", "handcrafted", "punk-adjacent", "structurally honest"],
+      "adjectives": ["chunky", "graphic", "loud", "tactile", "flat", "high-contrast", "raw"]
+    },
+    "visual_language": {
+      "complexity": "low-to-medium — simple geometric shapes, flat fills, no gradients, but layered shadow/border system adds perceived depth",
+      "ornamentation": "moderate — decorative shooting star SVGs, outlined text effects, and patterned backgrounds are present but serve mood, not information",
+      "whitespace_usage": "generous between sections (112-144px), moderate within components — creates rhythm without feeling sparse",
+      "visual_weight_distribution": "top-heavy hero with large type, then evenly distributed card grids below",
+      "focal_strategy": "Oversized outlined text + primary yellow draws eye first, then black-bordered cards create scannable grid",
+      "contrast_level": "maximum — pure black/white with yellow accent creates aggressive visual separation",
+      "texture_usage": "minimal — flat fills throughout; subtle SVG pattern backgrounds on select sections (stars behind stats)"
+    },
+    "composition": {
+      "hierarchy_method": "Scale + weight + color — display text is 4-5x body size; Archivo Black creates instant hierarchy over Space Grotesk; yellow marks actionable elements",
+      "balance_type": "Asymmetric hero (60/40 text/image), symmetric grid sections below",
+      "flow_direction": "Top-to-bottom scroll with alternating layout patterns (full-width hero → card grid → split 60/40 → card grid → community stats)",
+      "grouping_strategy": "Bordered containers — every logical group gets a 2px border box. No ambiguity about what belongs together.",
+      "negative_space_role": "Structural — large vertical margins create clear section breaks; white card backgrounds provide breathing room against the density of thick borders"
+    },
+    "imagery": {
+      "photo_treatment": "Circular crop with 2px black border (contributor avatars)",
+      "illustration_style": "Flat, outlined, retro-tech themed — TV/radio illustration in hero, shooting star decorative SVGs",
+      "graphic_elements": "Outlined display text, offset shadows as graphic elements, SVG decorations",
+      "pattern_usage": "Sparse — star pattern SVG behind community stats section, dot/grid pattern as hero background",
+      "image_shape": "Rectangular with no radius (cards/images) or full circle (avatars)"
+    },
+    "interaction_feel": {
+      "feedback_style": "Immediate physical — shadow shrinks and element translates to simulate mechanical depression",
+      "hover_behavior": "Translate down 2px + shadow reduction (3px → shadow); communicates 'this is pressable'",
+      "transition_personality": "Snappy and mechanical — 200ms linear, no bounce or elastic. Feels like clicking a real button.",
+      "loading_style": "Not prominently featured — likely simple fade-in",
+      "microinteraction_density": "moderate — every button and card has shadow/translate interaction, but no particle effects or complex animations"
+    },
+    "brand_voice_in_ui": {
+      "tone": "Confident and direct — 'Ship Faster', 'stand out!', 'Copy and paste'",
+      "formality": "casual-professional — uses exclamation marks sparingly, imperative verbs, developer-friendly language",
+      "cta_style": "Action verbs with yellow primary fill — 'Get Started', 'Browse Components', 'Get Pro Blocks'",
+      "empty_state_approach": "Playful — 404 page likely uses retro illustration",
+      "error_tone": "Destructive red (#E63946) with alert component — clear but not alarming"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "low — design relies on static visual weight (borders, shadows, color) rather than animation",
+      "performance_tier": "lightweight — CSS-only effects, no JS animation libraries loaded for visual effects",
+      "fallback_strategy": "Graceful — all effects are CSS-based and work without JS; reduced-motion would simply disable translate transitions",
+      "primary_technology": "CSS transitions + Tailwind utility classes"
+    },
+    "background_effects": {
+      "type": "static SVG/image pattern",
+      "description": "Hero section uses a dot/grid background image pattern. Community stats section uses a stars SVG background. Both are static, CSS-applied via background-image.",
+      "technology": "CSS background-image with SVG",
+      "params": {
+        "color_palette": ["#FFDB33", "#000000", "#FFFFFF"],
+        "speed": "static (no animation)",
+        "density": "sparse pattern repeat",
+        "opacity": "subtle, behind content",
+        "blend_mode": "normal"
+      }
+    },
+    "particle_systems": {
+      "enabled": false,
+      "type": "none",
+      "description": "No particle systems — design achieves visual energy through static graphic elements instead",
+      "technology": "n/a",
+      "params": {
+        "count": "0",
+        "shape": "n/a",
+        "size_range": "n/a",
+        "movement_pattern": "n/a",
+        "color_behavior": "n/a",
+        "interaction": "n/a",
+        "spawn_area": "n/a"
+      }
+    },
+    "3d_elements": {
+      "enabled": false,
+      "type": "none",
+      "description": "No 3D elements — flat aesthetic is intentional and core to the neobrutalist identity",
+      "technology": "n/a",
+      "params": {
+        "renderer": "n/a",
+        "lighting": "n/a",
+        "camera": "n/a",
+        "materials": "n/a",
+        "geometry": "n/a",
+        "post_processing": [],
+        "interaction_model": "n/a"
+      }
+    },
+    "shader_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "No shader effects",
+      "technology": "n/a",
+      "params": {
+        "uniforms": {},
+        "vertex_manipulation": "n/a",
+        "fragment_output": "n/a",
+        "noise_type": "n/a",
+        "distortion": "n/a"
+      }
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": false,
+        "layers": "n/a",
+        "depth_range": "n/a",
+        "speed_curve": "n/a"
+      },
+      "scroll_triggered_animations": {
+        "enabled": true,
+        "trigger_points": "Section entry via IntersectionObserver (inferred from enter/exit keyframes in CSS)",
+        "animation_type": "Fade + translate entrance on section scroll-into-view",
+        "scrub_behavior": "none — fire-once entrance animation"
+      },
+      "scroll_morphing": {
+        "enabled": false,
+        "description": "n/a"
+      }
+    },
+    "text_effects": {
+      "type": "multi-layer text-shadow outline",
+      "description": "The `.text-outlined` class creates a bold outlined/hollow text effect using 4-layer text-shadow in the primary yellow color (#FFDB33). Applied to key display words ('stand out!', 'Customize', 'Growing', 'Faster') to create a retro display typography effect. Combined with letter-spacing: 2px.",
+      "technology": "CSS text-shadow (no JS required)",
+      "params": {
+        "split_strategy": "none — applied to full word/phrase",
+        "animation_per_unit": "none — static effect",
+        "stagger": "n/a",
+        "effect_style": "text-shadow: 0 0 0 #FFDB33, 0 0 0 #FFDB33, 4px 4px 0 #FFDB33, 4px 4px 0 #FFDB33 — creates thick outlined glow with offset"
+      }
+    },
+    "cursor_effects": {
+      "enabled": false,
+      "type": "default system cursor",
+      "description": "No custom cursor — interaction feedback is handled entirely through element-level shadow/translate changes",
+      "params": {
+        "shape": "default",
+        "size": "system default",
+        "blend_mode": "n/a",
+        "trail": "none",
+        "interaction_zone": "n/a"
+      }
+    },
+    "image_effects": {
+      "type": "none",
+      "description": "Images are displayed flat with 2px borders, no filters or transforms on hover",
+      "technology": "CSS border only",
+      "params": {
+        "filter_pipeline": [],
+        "hover_transform": "none",
+        "reveal_animation": "none",
+        "distortion_type": "none"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": false,
+      "style": "n/a — explicitly anti-glassmorphism; the aesthetic demands opaque, bordered, flat surfaces",
+      "params": {
+        "blur_radius": "n/a",
+        "transparency": "n/a",
+        "border_treatment": "n/a",
+        "shadow_type": "n/a",
+        "light_source_angle": "n/a"
+      }
+    },
+    "canvas_drawings": {
+      "enabled": false,
+      "type": "none",
+      "description": "No canvas elements",
+      "technology": "n/a",
+      "params": {
+        "draw_method": "n/a",
+        "animation_loop": "n/a",
+        "color_scheme": "n/a",
+        "responsiveness": "n/a",
+        "interaction": "n/a"
+      }
+    },
+    "svg_animations": {
+      "enabled": false,
+      "type": "static decorative SVGs",
+      "description": "Shooting star SVGs are positioned absolutely as decorative elements but are not animated — they serve as static graphic accents",
+      "params": {
+        "animation_method": "none",
+        "path_morphing": "none",
+        "stroke_animation": "none",
+        "filter_effects": "none"
+      }
+    },
+    "composite_notes": "RetroUI deliberately avoids heavy visual effects. Its visual impact comes entirely from static design choices: thick borders, hard shadows, high-contrast color, and oversized typography. The only motion is the mechanical button-press interaction (shadow + translate). This restraint IS the effect — the rawness and flatness create a distinctive retro-digital presence that would be diluted by adding particles, gradients, or smooth animations."
+  }
+}

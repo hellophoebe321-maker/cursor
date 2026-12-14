@@ -1,0 +1,23 @@
+{
+  "id": "eb-garamond",
+  "name": "EB Garamond",
+  "nameZh": null,
+  "family": "'EB Garamond', serif",
+  "lang": "English",
+  "style": "serif",
+  "license": "SIL Open Font License",
+  "source": "Google Fonts / github.com/georgd/EB-Garamond",
+  "weights": [
+    { "label": "Regular", "value": 400 },
+    { "label": "Medium", "value": 500 },
+    { "label": "Bold", "value": 700 }
+  ],
+  "hasItalic": true,
+  "sampleEn": "The quick brown fox jumps over the lazy dog. 0123456789",
+  "sampleLong": "Claude Garamond's typefaces have set the standard for elegance in French typography since the 16th century. This digital revival captures that spirit — refined, readable, and quietly authoritative.",
+  "description": "经典 Garamond 复刻。优雅的衬线体，适合书籍、编辑排版、高端品牌。",
+  "files": [
+    "EBGaramond-Variable.ttf",
+    "EBGaramond-Italic-Variable.ttf"
+  ]
+}

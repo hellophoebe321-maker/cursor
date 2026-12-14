@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic Rush Web 曝光增强 - 原型 v1</title>
+<style>
+:root {
+  --bg: #181A20;
+  --card: #1E2026;
+  --border: #2B2F36;
+  --yellow: #F0B90B;
+  --green: #0ECB81;
+  --red: #F6465D;
+  --text: #EAECEF;
+  --text2: #848E9C;
+  --font: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); font-family: var(--font); color: var(--text); min-height: 100vh; font-size: 14px; }
+
+/* ───────────── PROTO NAVIGATOR ───────────── */
+.proto-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: #0B0E14; border-bottom: 1px solid #F0B90B44;
+  display: flex; align-items: center; gap: 6px; padding: 8px 20px;
+  flex-wrap: wrap;
+}
+.proto-nav .label { color: var(--yellow); font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-right: 6px; }
+.proto-btn {
+  padding: 4px 12px; border-radius: 4px; font-size: 11px; cursor: pointer;
+  background: #1E2026; border: 1px solid #2B2F36; color: var(--text2);
+  transition: all .15s;
+}
+.proto-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+.proto-btn.active { background: var(--yellow); color: #000; font-weight: 700; border-color: var(--yellow); }
+.proto-sep { width: 1px; height: 18px; background: #2B2F36; margin: 0 4px; }
+.scheme-badge {
+  margin-left: auto; padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 700;
+  background: #2B2F36; color: var(--text2); cursor: pointer; transition: all .15s;
+}
+.scheme-badge.active-a { background: #1a3a2a; color: var(--green); border: 1px solid var(--green); }
+.scheme-badge.active-b { background: #1a2a3a; color: #5BB8FF; border: 1px solid #5BB8FF; }
+
+/* ───────────── TOP NAV ───────────── */
+.top-nav {
+  position: sticky; top: 41px; z-index: 100;
+  background: var(--card); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; height: 56px; padding: 0 20px;
+}
+.nav-logo { display: flex; align-items: center; gap: 8px; margin-right: 32px; cursor: pointer; }
+.nav-logo .logo-icon {
+  width: 28px; height: 28px; background: var(--yellow);
+  clip-path: polygon(50% 0%,61%35%,98%35%,68%57%,79%91%,50%70%,21%91%,32%57%,2%35%,39%35%);
+}
+.nav-logo .logo-text { font-size: 15px; font-weight: 700; color: var(--text); }
+.nav-logo .logo-sub { font-size: 10px; color: var(--text2); margin-top: -2px; }
+.nav-links { display: flex; align-items: center; gap: 0; }
+.nav-link {
+  padding: 0 14px; height: 56px; display: flex; align-items: center; gap: 4px;
+  font-size: 13px; color: var(--text2); cursor: pointer; position: relative;
+  white-space: nowrap; transition: color .15s;
+}
+.nav-link:hover { color: var(--text); }
+.nav-link.active { color: var(--text); font-weight: 600; }
+.nav-link.active::after {
+  content: ''; position: absolute; bottom: 0; left: 14px; right: 14px;
+  height: 2px; background: var(--yellow); border-radius: 1px;
+}
+.nav-badge {
+  font-size: 9px; padding: 1px 4px; border-radius: 3px;
+  background: var(--yellow); color: #000; font-weight: 700; margin-left: 2px;
+}
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.nav-chain-btn {
+  display: flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: 6px; background: #2B2F36; font-size: 12px; cursor: pointer; border: none; color: var(--text);
+}
+.nav-chain-dot { width: 16px; height: 16px; border-radius: 50%; background: #F3BA2F; }
+.btn-connect {
+  padding: 7px 16px; border-radius: 6px; background: var(--yellow); color: #000;
+  font-size: 13px; font-weight: 600; cursor: pointer; border: none;
+}
+
+/* ───────────── PAGE LAYOUT ───────────── */
+.page-wrap { padding-top: 41px; }
+.page { display: none; }
+.page.active { display: block; }
+
+/* ───────────── MARKETS SUB-TABS ───────────── */
+.sub-tabs-bar {
+  background: var(--card); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px;
+}
+.sub-tabs { display: flex; align-items: center; }
+.sub-tab {
+  padding: 12px 16px; font-size: 13px; color: var(--text2); cursor: pointer;
+  position: relative; white-space: nowrap; transition: color .15s;
+}
+.sub-tab:hover { color: var(--text); }
+.sub-tab.active { color: var(--text); font-weight: 600; }
+.sub-tab.active::after {
+  content: ''; position: absolute; bottom: -1px; left: 8px; right: 8px;
+  height: 2px; background: var(--yellow); border-radius: 1px;
+}
+.sub-tab-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 1px 5px; border-radius: 3px; background: var(--yellow);
+  color: #000; font-size: 9px; font-weight: 700; margin-left: 4px;
+}
+.filter-bar {
+  display: flex; align-items: center; gap: 6px; padding: 10px 24px;
+  border-bottom: 1px solid var(--border); background: var(--bg);
+}
+.time-btn {
+  padding: 4px 10px; border-radius: 4px; font-size: 12px; color: var(--text2);
+  background: transparent; border: 1px solid transparent; cursor: pointer; transition: all .15s;
+}
+.time-btn:hover { color: var(--text); background: #2B2F36; }
+.time-btn.active { background: #2B2F36; color: var(--text); }
+.filter-btn {
+  display: flex; align-items: center; gap: 4px; padding: 4px 10px;
+  border-radius: 4px; font-size: 12px; color: var(--text2);
+  background: transparent; border: 1px solid #2B2F36; cursor: pointer;
+}
+.filter-bar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.sl-toggle {
+  display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2);
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; border: 1px solid #2B2F36;
+}
+.toggle-switch {
+  width: 28px; height: 16px; border-radius: 8px; background: #2B2F36; position: relative; transition: background .2s;
+}
+.toggle-switch.on { background: var(--yellow); }
+.toggle-knob {
+  position: absolute; top: 2px; left: 2px; width: 12px; height: 12px;
+  border-radius: 50%; background: #fff; transition: left .2s;
+}
+.toggle-switch.on .toggle-knob { left: 14px; }
+
+/* ───────────── TOPIC RUSH BANNER ───────────── */
+.tr-banner-wrap {
+  padding: 8px 24px;
+  background: var(--bg);
+}
+.tr-banner-label {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; color: var(--text2); margin-bottom: 6px; font-weight: 600; letter-spacing: 0.5px;
+}
+.tr-banner-label .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--yellow); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.5;transform:scale(1.3);} }
+
+.tr-banner {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--yellow);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+  position: relative;
+  overflow: hidden;
+}
+.tr-banner:hover { background: #22262E; border-color: var(--yellow); }
+.tr-banner-inner {
+  display: flex; align-items: center; flex: 1; gap: 20px; min-width: 0;
+}
+/* KOL section */
+.tr-kol { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.tr-kol-avatar {
+  width: 32px; height: 32px; border-radius: 50%; overflow: hidden;
+  background: linear-gradient(135deg, #2B2F36, #F0B90B44);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--yellow);
+  border: 1px solid var(--yellow);
+  flex-shrink: 0;
+}
+.tr-kol-info { display: flex; flex-direction: column; gap: 1px; }
+.tr-kol-name { font-size: 12px; font-weight: 700; color: var(--yellow); }
+.tr-kol-handle { font-size: 10px; color: var(--text2); }
+
+/* divider */
+.tr-divider { width: 1px; height: 32px; background: var(--border); flex-shrink: 0; }
+
+/* topic name */
+.tr-topic { display: flex; flex-direction: column; gap: 2px; }
+.tr-topic-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.tr-topic-desc { font-size: 11px; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+
+/* lead token */
+.tr-token { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.tr-token-logo {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: #000;
+  flex-shrink: 0;
+}
+.tr-token-info { display: flex; flex-direction: column; gap: 1px; }
+.tr-token-name { font-size: 12px; font-weight: 600; color: var(--text); }
+.tr-token-mcap { font-size: 11px; color: var(--text2); }
+
+/* stats */
+.tr-stats { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.tr-stat { display: flex; flex-direction: column; gap: 1px; }
+.tr-stat-label { font-size: 10px; color: var(--text2); }
+.tr-stat-val { font-size: 12px; font-weight: 600; }
+.tr-stat-val.green { color: var(--green); }
+.tr-stat-val.yellow { color: var(--yellow); }
+
+/* right arrow + dots */
+.tr-banner-right { display: flex; align-items: center; gap: 10px; margin-left: 12px; flex-shrink: 0; }
+.tr-arrow { color: var(--text2); font-size: 16px; }
+.tr-dots { display: flex; gap: 4px; align-items: center; }
+.tr-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border); transition: background .2s; cursor: pointer; }
+.tr-dot.active { background: var(--yellow); width: 12px; border-radius: 3px; }
+
+/* ───────────── TABLE ───────────── */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  padding: 10px 24px 10px; text-align: left; font-size: 12px; color: var(--text2);
+  font-weight: 500; border-bottom: 1px solid var(--border); position: sticky; top: 155px;
+  background: var(--bg); white-space: nowrap;
+}
+.data-table th.right { text-align: right; }
+.data-table th .sort-ico { color: var(--text2); font-size: 10px; opacity: .5; }
+.data-table td {
+  padding: 10px 24px; border-bottom: 1px solid #1E2026;
+  font-size: 13px; white-space: nowrap;
+}
+.data-table tr:hover td { background: rgba(255,255,255,.02); cursor: pointer; }
+.token-cell { display: flex; align-items: center; gap: 10px; }
+.token-logo {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #000; flex-shrink: 0;
+}
+.token-info .token-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.token-info .token-age { font-size: 11px; color: var(--text2); }
+.token-info .token-icons { display: flex; gap: 4px; margin-top: 2px; }
+.token-icons span { font-size: 11px; }
+.td-right { text-align: right; }
+.td-green { color: var(--green); }
+.td-red { color: var(--red); }
+.td-muted { color: var(--text2); font-size: 12px; }
+.mcap-price { display: flex; flex-direction: column; gap: 1px; text-align: right; }
+.mcap-price .mcap { font-size: 12px; color: var(--text2); }
+.mcap-price .price { font-size: 13px; color: var(--text); }
+.buy-btn {
+  padding: 5px 14px; border-radius: 6px; background: var(--yellow); color: #000;
+  font-size: 12px; font-weight: 700; border: none; cursor: pointer; transition: opacity .15s;
+}
+.buy-btn:hover { opacity: .85; }
+.sparkline { height: 30px; display: flex; align-items: flex-end; gap: 1px; }
+.sparkline-bar { width: 3px; border-radius: 2px; background: var(--green); }
+
+/* ───────────── SOCIAL HYPE PAGE ───────────── */
+.sh-section { padding: 20px 24px 0; }
+.sh-section-header {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+}
+.sh-section-title { font-size: 14px; font-weight: 600; color: var(--text); }
+.sh-info-ico { color: var(--text2); font-size: 12px; cursor: pointer; }
+.sh-mind-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 16px; margin-bottom: 20px;
+}
+.sh-mind-header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
+}
+.sh-chain-tabs { display: flex; gap: 4px; }
+.sh-chain-tab {
+  padding: 4px 10px; border-radius: 4px; font-size: 12px; cursor: pointer;
+  background: transparent; color: var(--text2); border: 1px solid transparent;
+}
+.sh-chain-tab.active { background: #2B2F36; color: var(--text); }
+.sh-chart-placeholder {
+  height: 80px; background: #22262E; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: var(--text2);
+}
+.sh-time-label { font-size: 11px; color: var(--text2); margin-top: 8px; text-align: right; }
+.sh-table th { top: 195px; }
+
+/* ───────────── TRENCHES PAGE ───────────── */
+.trenches-toolbar {
+  display: flex; align-items: center; gap: 10px; padding: 10px 24px;
+  border-bottom: 1px solid var(--border); background: var(--bg);
+}
+.tr-tool-btn {
+  display: flex; align-items: center; gap: 5px; padding: 5px 12px;
+  border-radius: 6px; font-size: 12px; color: var(--text2);
+  background: #2B2F36; border: 1px solid #2B2F36; cursor: pointer;
+}
+.tr-tool-btn:hover { border-color: var(--text2); }
+.trenches-cols {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 0; border-top: 1px solid var(--border);
+}
+.trench-col {
+  border-right: 1px solid var(--border); min-height: calc(100vh - 200px);
+}
+.trench-col:last-child { border-right: none; }
+.trench-col-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; border-bottom: 1px solid var(--border);
+  background: var(--card); position: sticky; top: 97px;
+}
+.trench-col-title { font-size: 13px; font-weight: 600; color: var(--text); }
+.trench-filter-ico { color: var(--text2); font-size: 12px; cursor: pointer; }
+.trench-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px 16px;
+  border-bottom: 1px solid #1E2026; cursor: pointer; transition: background .1s;
+}
+.trench-item:hover { background: rgba(255,255,255,.02); }
+.trench-logo {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: #000; flex-shrink: 0;
+}
+.trench-info { flex: 1; min-width: 0; }
+.trench-name { font-size: 12px; font-weight: 600; color: var(--text); }
+.trench-desc { font-size: 11px; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trench-stats { text-align: right; }
+.trench-price { font-size: 12px; font-weight: 600; color: var(--text); }
+.trench-change { font-size: 11px; }
+
+/* Trenches banner (full width) */
+.trenches-banner-wrap { padding: 8px 0; border-bottom: 1px solid var(--border); background: var(--bg); }
+.trenches-banner-inner { padding: 0 24px; }
+
+/* ───────────── SCHEME A MODAL ───────────── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,.7);
+  z-index: 500; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  width: 560px; max-height: 80vh; overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,.8);
+  animation: modalIn .2s ease-out;
+}
+@keyframes modalIn { from{opacity:0;transform:scale(.95)translateY(10px);} to{opacity:1;transform:none;} }
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+}
+.modal-title { font-size: 15px; font-weight: 700; color: var(--text); }
+.modal-close {
+  width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center;
+  justify-content: center; background: #2B2F36; cursor: pointer; color: var(--text2);
+  font-size: 16px; border: none; transition: background .15s;
+}
+.modal-close:hover { background: #3A3E46; }
+.modal-kol-row {
+  display: flex; align-items: center; gap: 10px; padding: 14px 20px;
+  border-bottom: 1px solid var(--border); background: #1A1D23;
+}
+.modal-kol-av {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, #2B2F36, #F0B90B44);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: var(--yellow);
+  border: 1px solid var(--yellow);
+}
+.modal-kol-name { font-size: 14px; font-weight: 700; color: var(--yellow); }
+.modal-kol-handle { font-size: 12px; color: var(--text2); }
+.modal-topic-name { font-size: 18px; font-weight: 700; color: var(--text); margin-left: auto; }
+.modal-stats-row {
+  display: flex; gap: 24px; padding: 12px 20px; border-bottom: 1px solid var(--border);
+}
+.modal-stat { display: flex; flex-direction: column; gap: 2px; }
+.modal-stat-label { font-size: 11px; color: var(--text2); }
+.modal-stat-val { font-size: 14px; font-weight: 600; }
+.modal-tokens-header {
+  padding: 10px 20px 6px; font-size: 11px; font-weight: 700; color: var(--text2);
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+.modal-token-row {
+  display: flex; align-items: center; padding: 10px 20px;
+  border-bottom: 1px solid #1A1D23; transition: background .1s;
+}
+.modal-token-row:hover { background: rgba(255,255,255,.02); }
+.modal-tok-logo {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: #000; flex-shrink: 0; margin-right: 10px;
+}
+.modal-tok-info .tok-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.modal-tok-info .tok-mcap { font-size: 11px; color: var(--text2); }
+.modal-tok-stats { margin-left: auto; text-align: right; }
+.modal-tok-stats .tok-price { font-size: 13px; color: var(--text); font-weight: 500; }
+.modal-tok-stats .tok-change { font-size: 12px; }
+.modal-tok-stats .tok-inflow { font-size: 11px; color: var(--text2); }
+.modal-tok-buy {
+  margin-left: 12px; padding: 5px 14px; border-radius: 6px;
+  background: var(--yellow); color: #000; font-size: 12px; font-weight: 700;
+  border: none; cursor: pointer; white-space: nowrap;
+}
+.modal-tok-buy:hover { opacity: .85; }
+.modal-footer {
+  padding: 14px 20px; border-top: 1px solid var(--border);
+  display: flex; gap: 10px; justify-content: flex-end;
+}
+.btn-outline {
+  padding: 8px 20px; border-radius: 6px; font-size: 13px; font-weight: 600;
+  background: transparent; border: 1px solid var(--border); color: var(--text2); cursor: pointer;
+}
+.btn-primary {
+  padding: 8px 20px; border-radius: 6px; font-size: 13px; font-weight: 700;
+  background: var(--yellow); color: #000; border: none; cursor: pointer;
+}
+.btn-primary:hover { opacity: .9; }
+
+/* ───────────── SCHEME B: TOPIC RUSH PAGE ───────────── */
+.tr-page-header {
+  padding: 16px 24px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 16px; background: var(--card);
+}
+.tr-page-title { font-size: 18px; font-weight: 700; color: var(--text); }
+.tr-page-subtitle { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.tr-page-tabs { display: flex; gap: 0; padding: 0 24px; border-bottom: 1px solid var(--border); background: var(--card); }
+.tr-page-tab {
+  padding: 10px 16px; font-size: 13px; color: var(--text2); cursor: pointer; position: relative;
+}
+.tr-page-tab.active { color: var(--text); font-weight: 600; }
+.tr-page-tab.active::after {
+  content: ''; position: absolute; bottom: -1px; left: 8px; right: 8px;
+  height: 2px; background: var(--yellow); border-radius: 1px;
+}
+.tr-topic-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 16px 24px;
+}
+.tr-topic-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px;
+  cursor: pointer; transition: border-color .15s;
+}
+.tr-topic-card:hover { border-color: var(--yellow); }
+.tr-topic-card.highlighted { border-color: var(--yellow); background: #22261A; box-shadow: 0 0 0 1px var(--yellow); }
+.tr-card-kol { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.tr-card-kol-av {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: linear-gradient(135deg, #2B2F36, #F0B90B44);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: var(--yellow); border: 1px solid var(--yellow);
+}
+.tr-card-kol-name { font-size: 11px; font-weight: 700; color: var(--yellow); }
+.tr-card-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.tr-card-meta { display: flex; gap: 10px; font-size: 11px; color: var(--text2); }
+.tr-card-inflow { color: var(--green); font-weight: 600; }
+.tr-card-tokens { display: flex; gap: 4px; margin-top: 8px; }
+.tr-card-tok {
+  padding: 2px 6px; border-radius: 3px; background: #2B2F36;
+  font-size: 10px; color: var(--text2);
+}
+
+/* Auto-open popup in scheme B */
+.topic-detail-popup {
+  display: none; position: fixed; top: 50%; right: 24px; transform: translateY(-50%);
+  width: 400px; background: var(--card); border: 1px solid var(--yellow);
+  border-radius: 12px; z-index: 400; box-shadow: 0 20px 60px rgba(0,0,0,.8);
+  animation: popupIn .25s ease-out;
+}
+.topic-detail-popup.open { display: block; }
+@keyframes popupIn { from{opacity:0;transform:translateY(-50%)translateX(20px);} to{opacity:1;transform:translateY(-50%)translateX(0);} }
+.popup-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+}
+.popup-kol { display: flex; align-items: center; gap: 8px; }
+.popup-kol-av {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: linear-gradient(135deg, #2B2F36, #F0B90B44);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: var(--yellow); border: 1px solid var(--yellow);
+}
+.popup-close { background: #2B2F36; border: none; color: var(--text2); width: 24px; height: 24px; border-radius: 4px; cursor: pointer; }
+.popup-stats { display: flex; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.popup-stat-label { font-size: 10px; color: var(--text2); }
+.popup-stat-val { font-size: 13px; font-weight: 600; }
+.popup-token-row {
+  display: flex; align-items: center; padding: 8px 16px;
+  border-bottom: 1px solid #1A1D23;
+}
+.popup-tok-logo {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: #000; flex-shrink: 0; margin-right: 8px;
+}
+.popup-tok-name { font-size: 12px; font-weight: 600; color: var(--text); }
+.popup-tok-mcap { font-size: 10px; color: var(--text2); }
+.popup-tok-right { margin-left: auto; text-align: right; }
+.popup-tok-price { font-size: 12px; color: var(--text); }
+.popup-tok-change { font-size: 11px; }
+.popup-buy {
+  margin-left: 10px; padding: 4px 10px; border-radius: 4px;
+  background: var(--yellow); color: #000; font-size: 11px; font-weight: 700;
+  border: none; cursor: pointer;
+}
+.popup-footer { padding: 10px 16px; border-top: 1px solid var(--border); text-align: center; }
+.popup-view-all {
+  font-size: 12px; color: var(--yellow); cursor: pointer; text-decoration: none;
+  display: inline-block;
+}
+
+/* ───────────── ANNOTATION ───────────── */
+.anno {
+  display: none; position: absolute; background: #F0B90B; color: #000;
+  font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 3px;
+  white-space: nowrap; z-index: 50; pointer-events: none;
+}
+.anno-wrap { position: relative; }
+.anno-wrap:hover .anno { display: block; }
+
+/* scheme indicator */
+.scheme-label {
+  position: fixed; bottom: 20px; right: 20px; z-index: 200;
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 14px; font-size: 12px; display: none;
+}
+.scheme-label.show { display: block; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ───────────── INLINE BANNER ───────────── */
+.inline-banner {
+  display: flex; align-items: center; gap: 5px;
+  margin-left: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--yellow);
+  border-radius: 5px;
+  padding: 0 10px 0 8px;
+  height: 28px;
+  cursor: pointer;
+  max-width: 580px;
+  overflow: hidden;
+  transition: background .15s;
+  flex-shrink: 0;
+}
+.inline-banner:hover { background: #22262E; border-left-color: var(--yellow); }
+.ib-pulse { width: 5px; height: 5px; border-radius: 50%; background: var(--yellow); animation: pulse 2s infinite; flex-shrink: 0; }
+.ib-kol { font-size: 11px; font-weight: 700; color: var(--yellow); white-space: nowrap; }
+.ib-sep { color: #3A3E46; font-size: 12px; margin: 0 1px; }
+.ib-topic { font-size: 11px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
+.ib-inflow { font-size: 11px; font-weight: 600; color: var(--green); white-space: nowrap; }
+.ib-time { font-size: 10px; color: var(--text2); white-space: nowrap; }
+.ib-tok { font-size: 11px; color: var(--text2); white-space: nowrap; }
+.ib-dots { display: flex; gap: 3px; align-items: center; margin-left: 5px; }
+.ib-dot-ind { width: 4px; height: 4px; border-radius: 50%; background: #3A3E46; cursor: pointer; transition: all .2s; }
+.ib-dot-ind.active { background: var(--yellow); width: 8px; border-radius: 2px; }
+.ib-arrow { color: var(--text2); font-size: 13px; margin-left: 3px; }
+
+/* ───────────── TRENCHES SUBTABS ───────────── */
+.trenches-subtabs {
+  display: flex; align-items: center;
+  background: var(--card); border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+}
+.trenches-subtab {
+  padding: 10px 16px; font-size: 13px; color: var(--text2); cursor: pointer;
+  position: relative; white-space: nowrap; transition: color .15s;
+}
+.trenches-subtab:hover { color: var(--text); }
+.trenches-subtab.active { color: var(--text); font-weight: 600; }
+.trenches-subtab.active::after {
+  content: ''; position: absolute; bottom: -1px; left: 8px; right: 8px;
+  height: 2px; background: var(--yellow); border-radius: 1px;
+}
+.trench-tab-content { display: none; }
+.trench-tab-content.active { display: block; }
+.trenches-filter-bar {
+  display: flex; align-items: center; gap: 6px; padding: 8px 24px;
+  border-bottom: 1px solid var(--border); background: var(--bg);
+}
+
+/* Trench item v2 - realistic */
+.trench-item-v2 {
+  padding: 8px 12px; border-bottom: 1px solid #1A1D23;
+  cursor: pointer; transition: background .1s;
+}
+.trench-item-v2:hover { background: rgba(255,255,255,.025); }
+.trench-row1 { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+.trench-row2 { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--text2); padding-left: 34px; margin-bottom: 3px; }
+.trench-row3 { display: flex; align-items: center; gap: 4px; padding-left: 34px; }
+.trench-logo-sm { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 700; color: #000; flex-shrink: 0; }
+.trench-name-sm { font-size: 12px; font-weight: 600; color: var(--text); }
+.trench-age-sm { font-size: 10px; color: var(--text2); background: #2B2F36; padding: 1px 4px; border-radius: 3px; font-variant-numeric: tabular-nums; }
+.trench-addr-sm { font-size: 10px; color: #444; font-family: monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 80px; }
+.trench-stat-chip { font-size: 10px; color: var(--text2); white-space: nowrap; }
+.trench-stat-chip b { color: var(--text); font-weight: 500; }
+.trench-action-btn { width: 20px; height: 20px; border-radius: 3px; background: #2B2F36; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--text2); transition: background .15s; padding: 0; }
+.trench-action-btn:hover { background: #3A3E46; }
+.trench-buy-sm { padding: 3px 10px; border-radius: 4px; background: var(--yellow); color: #000; font-size: 10px; font-weight: 700; border: none; cursor: pointer; margin-left: auto; white-space: nowrap; }
+
+/* Social Hype improvements */
+.sh-rank-header {
+  display: grid; grid-template-columns: 24px 28px 1fr 70px 80px 80px 70px;
+  gap: 8px; padding: 6px 16px; border-bottom: 1px solid var(--border);
+  font-size: 11px; color: var(--text2); font-weight: 500;
+}
+.sh-rank-row {
+  display: grid; grid-template-columns: 24px 28px 1fr 70px 80px 80px 70px;
+  align-items: center; gap: 8px; padding: 8px 16px;
+  border-bottom: 1px solid #1A1D23;
+}
+.sh-rank-row:hover { background: rgba(255,255,255,.02); cursor: pointer; }
+.sh-rank-num { font-size: 12px; font-weight: 700; text-align: center; }
+.sh-rank-logo { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #000; }
+.sh-rank-tok { display: flex; flex-direction: column; gap: 1px; }
+.sh-rank-name { font-size: 12px; font-weight: 600; color: var(--text); }
+.sh-rank-chain { font-size: 10px; color: var(--text2); }
+.sh-rank-kol { display: flex; align-items: center; gap: 4px; }
+.sh-rank-kol-av { width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 6px; font-weight: 700; flex-shrink: 0; border: 1px solid; }
+.sh-rank-kol-name { font-size: 11px; }
+.sh-rank-right { text-align: right; font-size: 12px; font-weight: 500; }
+.sh-rank-bar-wrap { display: flex; align-items: center; gap: 4px; }
+.sh-rank-bar { height: 5px; border-radius: 3px; min-width: 4px; }
+
+/* Bubble chart */
+.sh-mind-visual { position: relative; height: 130px; background: #0E1015; border-radius: 6px; overflow: hidden; margin-bottom: 8px; }
+.sh-time-slider { display: flex; align-items: center; gap: 8px; padding: 6px 0; }
+.sh-time-slider input { flex: 1; accent-color: var(--yellow); }
+.sh-time-slider span { font-size: 10px; color: var(--text2); white-space: nowrap; }
+
+/* Meme rank table */
+.meme-rank-table { width: 100%; border-collapse: collapse; }
+.meme-rank-table th {
+  padding: 8px 12px 8px; text-align: left; font-size: 11px; color: var(--text2);
+  font-weight: 500; border-bottom: 1px solid var(--border); white-space: nowrap;
+  background: var(--bg); position: sticky; top: 155px;
+}
+.meme-rank-table th.right { text-align: right; }
+.meme-rank-table td { padding: 8px 12px; border-bottom: 1px solid #1E2026; font-size: 12px; }
+.meme-rank-table tr:hover td { background: rgba(255,255,255,.02); cursor: pointer; }
+
+/* ═══════════════════════════════════════════
+   DESIGN ENHANCEMENTS — Polish Pass
+═══════════════════════════════════════════ */
+
+/* ── Banner slide transition ── */
+@keyframes ibOut { to { opacity: 0; transform: translateX(-5px); } }
+@keyframes ibIn  { from { opacity: 0; transform: translateX(5px); } }
+.ib-text-out { animation: ibOut .11s ease-in forwards; }
+.ib-text-in  { animation: ibIn  .14s ease-out forwards; }
+
+/* ── Inline banner refinements ── */
+.inline-banner {
+  background: linear-gradient(90deg, #1E2026 0%, #1A1D23 100%) !important;
+  border-left-width: 2px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+}
+.inline-banner:hover {
+  background: linear-gradient(90deg, #22262E 0%, #1E2228 100%) !important;
+  border-left-color: var(--yellow) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 0 0 1px rgba(240,185,11,.08);
+}
+.ib-pulse {
+  position: relative;
+  box-shadow: 0 0 0 0 rgba(240,185,11,.6);
+  animation: ibPulse 2s infinite !important;
+}
+@keyframes ibPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(240,185,11,.5); }
+  60%  { box-shadow: 0 0 0 5px rgba(240,185,11,.0); }
+  100% { box-shadow: 0 0 0 0 rgba(240,185,11,.0); }
+}
+.ib-sep { color: #2B2F36 !important; font-size: 11px !important; }
+.ib-inflow { letter-spacing: .02em; }
+.ib-time {
+  background: rgba(132,142,156,.12);
+  border-radius: 3px;
+  padding: 0px 4px;
+  font-size: 9px !important;
+}
+.ib-kol {
+  letter-spacing: .01em;
+}
+.ib-arrow {
+  color: var(--yellow) !important;
+  font-size: 14px !important;
+  opacity: .7;
+  transition: opacity .15s, transform .15s;
+}
+.inline-banner:hover .ib-arrow { opacity: 1; transform: translateX(1px); }
+
+/* ── Dot indicators ── */
+.ib-dot-ind { transition: all .25s cubic-bezier(.4,0,.2,1); }
+.ib-dot-ind.active { box-shadow: 0 0 4px rgba(240,185,11,.5); }
+
+/* ── Tab fade-in ── */
+@keyframes tabFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+.trench-tab-content.active { animation: tabFadeIn .18s ease-out; }
+
+/* ── Trench item stagger ── */
+@keyframes itemSlideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+.trench-item-v2 { animation: itemSlideIn .22s ease-out both; }
+.trench-item-v2:nth-child(1) { animation-delay: .02s; }
+.trench-item-v2:nth-child(2) { animation-delay: .05s; }
+.trench-item-v2:nth-child(3) { animation-delay: .08s; }
+.trench-item-v2:nth-child(4) { animation-delay: .11s; }
+.trench-item-v2:nth-child(5) { animation-delay: .14s; }
+.trench-item-v2:nth-child(6) { animation-delay: .17s; }
+
+/* ── Progress bar ── */
+.prog-bar-wrap { width: 48px; height: 4px; border-radius: 2px; background: #2B2F36; overflow: hidden; }
+.prog-bar-fill {
+  height: 100%; background: var(--yellow); border-radius: 2px;
+  width: var(--w, 0%);
+  animation: progFill .65s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes progFill { from { width: 0; } }
+.prog-val { font-size: 9px; color: var(--yellow); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ── Table refinements ── */
+.data-table tr:hover td:first-child { border-left: 2px solid var(--yellow); padding-left: 22px; }
+.data-table td { transition: none; }
+.data-table td:first-child { transition: padding-left .1s, border-left .1s; }
+.data-table tr td:first-child { border-left: 2px solid transparent; }
+
+/* ── Buy button glow ── */
+.buy-btn:hover {
+  opacity: .9;
+  box-shadow: 0 0 10px rgba(240,185,11,.35), 0 2px 8px rgba(0,0,0,.3);
+  transform: translateY(-1px);
+  transition: all .15s;
+}
+.buy-btn { transition: all .15s; }
+.trench-buy-sm:hover {
+  box-shadow: 0 0 8px rgba(240,185,11,.3);
+  opacity: .88;
+}
+.modal-tok-buy:hover, .popup-buy:hover {
+  box-shadow: 0 0 8px rgba(240,185,11,.3);
+  opacity: .88;
+}
+
+/* ── Sub-tab underline animation ── */
+@keyframes tabLine { from { transform: scaleX(0); } }
+.sub-tab.active::after { animation: tabLine .2s ease-out; transform-origin: left; }
+.trenches-subtab.active::after { animation: tabLine .2s ease-out; transform-origin: left; }
+
+/* ── Sparkline: rounded caps ── */
+.sparkline-bar { border-radius: 2px 2px 1px 1px !important; }
+
+/* ── Social Hype: SVG bubble animate ── */
+@keyframes bubbleIn { from { r: 0; opacity: 0; } }
+.sh-mind-visual circle { animation: none; }
+
+/* ── Table header ── */
+.data-table th {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+}
+
+/* ── Rank row: top 3 numbered styling ── */
+.sh-rank-row:nth-child(1) .sh-rank-num { color: var(--yellow); }
+.sh-rank-row:nth-child(2) .sh-rank-num { color: #C0C0C0; }
+.sh-rank-row:nth-child(3) .sh-rank-num { color: #CD7F32; }
+
+/* ── Number cells tabular ── */
+.td-green, .td-red, .td-right, .sh-rank-right, .ib-inflow {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Proto nav refinement ── */
+.proto-nav {
+  background: linear-gradient(180deg, #0D0F17 0%, #0B0E14 100%) !important;
+  border-bottom: 1px solid #F0B90B33 !important;
+}
+.proto-btn {
+  transition: all .12s !important;
+  letter-spacing: .01em;
+}
+.proto-btn.active {
+  box-shadow: 0 0 8px rgba(240,185,11,.25);
+}
+
+/* ── KOL avatar glow ── */
+.tr-kol-avatar {
+  box-shadow: 0 0 0 1px rgba(240,185,11,.4), 0 0 6px rgba(240,185,11,.12) !important;
+}
+.tr-card-kol-av {
+  box-shadow: 0 0 0 1px rgba(240,185,11,.35) !important;
+}
+
+/* ── Modal entry ── */
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(.97) translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Popup entry ── */
+@keyframes popupIn {
+  from { opacity: 0; transform: translateY(-50%) translateX(16px); }
+  to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+
+/* ── Topic card hover ── */
+.tr-topic-card {
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.tr-topic-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0,0,0,.3);
+}
+.tr-topic-card.highlighted {
+  box-shadow: 0 0 0 1px var(--yellow), 0 4px 20px rgba(240,185,11,.12);
+}
+
+/* ── Trench action button ── */
+.trench-action-btn:hover { color: var(--text) !important; }
+.trench-action-btn:active { transform: scale(.92); }
+
+/* ── Filter bar time buttons ── */
+.time-btn {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+}
+.time-btn.active {
+  background: #2B2F36 !important;
+  color: var(--text) !important;
+  font-weight: 600;
+}
+
+/* ── Trend chip (age badge) live feel ── */
+.trench-age-sm {
+  font-weight: 600;
+  letter-spacing: .01em;
+  border: 1px solid #2B2F36;
+}
+/* Very new tokens (<30s) get yellow tint */
+.trench-item-v2:nth-child(1) .trench-age-sm,
+.trench-item-v2:nth-child(2) .trench-age-sm {
+  background: rgba(240,185,11,.08);
+  border-color: rgba(240,185,11,.2);
+  color: var(--yellow);
+}
+
+/* ── Scroll reveal for social hype rows ── */
+@keyframes rowFadeIn {
+  from { opacity: 0; transform: translateX(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+.sh-rank-row { animation: rowFadeIn .2s ease-out both; }
+.sh-rank-row:nth-child(1) { animation-delay: .05s; }
+.sh-rank-row:nth-child(2) { animation-delay: .09s; }
+.sh-rank-row:nth-child(3) { animation-delay: .13s; }
+.sh-rank-row:nth-child(4) { animation-delay: .17s; }
+.sh-rank-row:nth-child(5) { animation-delay: .21s; }
+.sh-rank-row:nth-child(6) { animation-delay: .25s; }
+
+/* ── Sparklines: color-matched to chg ── */
+.sparkline .sparkline-bar { transition: none; }
+
+/* ── Inflow stat value ── */
+.tr-stat-val.green { letter-spacing: .02em; }
+.modal-stat-val { letter-spacing: .01em; }
+
+/* ── Inflow value flash when updated ── */
+@keyframes valFlash {
+  0%   { color: #fff; }
+  100% { color: var(--green); }
+}
+.ib-inflow.flash { animation: valFlash .35s ease-out; }
+
+/* ── Bubble chart: subtle float ── */
+@keyframes bubFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+.sh-mind-visual svg circle:nth-child(1) { animation: bubFloat 5.0s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.sh-mind-visual svg circle:nth-child(2) { animation: bubFloat 6.5s ease-in-out infinite .8s; transform-box: fill-box; transform-origin: center; }
+.sh-mind-visual svg circle:nth-child(3) { animation: bubFloat 4.5s ease-in-out infinite 1.4s; transform-box: fill-box; transform-origin: center; }
+.sh-mind-visual svg circle:nth-child(4) { animation: bubFloat 7.0s ease-in-out infinite 0.3s; transform-box: fill-box; transform-origin: center; }
+.sh-mind-visual svg circle:nth-child(5) { animation: bubFloat 5.5s ease-in-out infinite 2.1s; transform-box: fill-box; transform-origin: center; }
+.sh-mind-visual svg circle:nth-child(6) { animation: bubFloat 4.8s ease-in-out infinite 1.0s; transform-box: fill-box; transform-origin: center; }
+
+/* ── Trench item hover: left accent ── */
+.trench-item-v2 { border-left: 2px solid transparent; transition: background .1s, border-left-color .1s; }
+.trench-item-v2:hover { border-left-color: var(--yellow); }
+
+/* ── Age chips: fresh token highlight ── */
+.trench-age-sm { transition: none; }
+
+/* ── Table number alignment ── */
+.data-table td.td-right, .data-table th.right {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+}
+
+/* ── Meme rank: number column ── */
+.meme-rank-table td:first-child {
+  color: var(--text2);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.meme-rank-table tr:nth-child(1) td:first-child { color: var(--yellow); }
+.meme-rank-table tr:nth-child(2) td:first-child { color: #C0C0C0; }
+.meme-rank-table tr:nth-child(3) td:first-child { color: #CD7F32; }
+
+/* ── Modal token row glow on hover ── */
+.modal-token-row:hover { border-left: 2px solid rgba(240,185,11,.3); }
+.modal-token-row { border-left: 2px solid transparent; transition: background .1s, border-left-color .1s; }
+
+/* ── Scheme B notification bar ── */
+@keyframes notifPulse { 0%,100%{opacity:1} 50%{opacity:.7} }
+.scheme-b-notif { animation: notifPulse 3s ease-in-out infinite; }
+
+/* ───────────── FOMO BANNER v2 ───────────── */
+.ib-live {
+  font-size: 9px; font-weight: 800; color: #fff;
+  background: var(--red); border-radius: 3px;
+  padding: 0 4px; line-height: 16px; letter-spacing: .6px;
+  flex-shrink: 0; animation: livePulse 1.8s ease-in-out infinite;
+}
+@keyframes livePulse { 0%,100%{opacity:1} 50%{opacity:.55} }
+.ib-kol-av {
+  width: 18px; height: 18px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 7px; font-weight: 800; color: #000; flex-shrink: 0;
+  border: 1.5px solid rgba(240,185,11,.5);
+}
+.ib-divider-v {
+  width: 1px; height: 14px; background: #3A3E46; margin: 0 4px; flex-shrink: 0;
+}
+.ib-tok-logo {
+  width: 14px; height: 14px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5px; font-weight: 800; color: #000; flex-shrink: 0;
+}
+.ib-mcap {
+  font-size: 11px; color: var(--text2); white-space: nowrap;
+  font-variant-numeric: tabular-nums; margin-left: 2px;
+}
+/* Override banner height/glow for FOMO */
+.inline-banner {
+  height: 30px !important;
+  border-left: 3px solid var(--yellow) !important;
+  max-width: 660px !important;
+  box-shadow: -2px 0 8px rgba(240,185,11,.12), inset 0 1px 0 rgba(255,255,255,.03) !important;
+}
+.inline-banner:hover {
+  box-shadow: -2px 0 14px rgba(240,185,11,.22), inset 0 1px 0 rgba(255,255,255,.04), 0 0 0 1px rgba(240,185,11,.1) !important;
+}
+
+/* ───────────── TOPIC RUSH CARD MODAL ───────────── */
+.tr-modal-card {
+  width: 700px !important; max-width: 98vw;
+  background: #1A1D24 !important; border: 1px solid #2B2F36 !important;
+  border-radius: 10px !important; padding: 0 !important;
+}
+.tr-mc-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px 12px; border-bottom: 1px solid #22252C;
+}
+.tr-mc-title-row { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+.tr-mc-hash { color: var(--yellow); font-size: 16px; font-weight: 800; flex-shrink: 0; }
+.tr-mc-title { font-size: 15px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
+.tr-mc-icon { width: 18px; height: 18px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; cursor: pointer; }
+.tr-mc-icon-x { background: #000; color: #fff; }
+.tr-mc-icon-copy { background: #2B2F36; color: var(--text2); font-size: 11px; }
+.tr-mc-sep { color: var(--text2); font-size: 12px; }
+.tr-mc-time { font-size: 12px; color: var(--text2); white-space: nowrap; }
+.tr-mc-actions { display: flex; align-items: center; gap: 8px; margin-left: 12px; flex-shrink: 0; }
+.tr-mc-pin, .tr-mc-star { font-size: 14px; color: var(--text2); cursor: pointer; opacity: .45; transition: opacity .15s; }
+.tr-mc-pin:hover, .tr-mc-star:hover { opacity: 1; }
+
+.tr-mc-ai-body {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 10px 16px; border-bottom: 1px solid #22252C;
+  background: #1E2126;
+}
+.tr-mc-ai-badge {
+  display: inline-flex; align-items: center;
+  background: linear-gradient(135deg,#6c5ce7,#a29bfe); color: #fff;
+  font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px;
+  flex-shrink: 0; letter-spacing: .5px; margin-top: 1px;
+}
+.tr-mc-ai-text { font-size: 12px; color: var(--text2); line-height: 1.55; }
+
+.tr-mc-tags-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px; border-bottom: 1px solid #22252C;
+}
+.tr-mc-tags { display: flex; gap: 6px; flex: 1; flex-wrap: wrap; }
+.tr-mc-tag {
+  font-size: 11px; color: var(--text2);
+  background: #2B2F36; border-radius: 4px; padding: 2px 8px;
+}
+.tr-mc-flow-bar-wrap { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-shrink: 0; }
+.tr-mc-flow-bar { width: 100px; height: 4px; border-radius: 2px; background: #2B2F36; overflow: hidden; }
+.tr-mc-flow-fill { height: 100%; border-radius: 2px; background: var(--green); width: 0; animation: progFill .7s cubic-bezier(.4,0,.2,1) both; }
+.tr-mc-flow-fill.neg { background: var(--red); }
+.tr-mc-flow-val { font-size: 13px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Table grid */
+.tr-mc-table-head, .tr-mc-tok-row {
+  display: grid;
+  grid-template-columns: 2.2fr 0.9fr 1.3fr 1.6fr 1.4fr 1.4fr;
+  padding: 0 16px; align-items: center;
+}
+.tr-mc-table-head {
+  padding: 8px 16px 6px; border-bottom: 1px solid #22252C;
+  position: sticky; top: 0; background: #1A1D24; z-index: 2;
+}
+.tr-mc-th { font-size: 10px; color: var(--text2); font-weight: 600; letter-spacing: .3px; }
+.tr-mc-th:not(:first-child) { text-align: right; }
+.tr-mc-tok-row {
+  padding: 10px 16px; border-bottom: 1px solid #1E2126;
+  transition: background .1s;
+}
+.tr-mc-tok-row:hover { background: rgba(255,255,255,.02); }
+
+/* Avatar cell */
+.tr-mc-av-cell { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.tr-mc-av-wrap { position: relative; width: 36px; height: 36px; flex-shrink: 0; }
+.tr-mc-av-circle {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 800; color: #000;
+}
+.tr-mc-badge {
+  position: absolute; width: 14px; height: 14px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 7px; font-weight: 800; border: 1.5px solid #1A1D24;
+}
+.tr-mc-badge-chain { bottom: -2px; right: -2px; background: #F3BA2F; color: #000; }
+.tr-mc-badge-x { bottom: -2px; left: -2px; background: #000; color: #fff; }
+.tr-mc-tok-info .tr-mc-tok-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.tr-mc-tok-info .tr-mc-tok-age  { font-size: 10px; color: var(--text2); margin-top: 1px; }
+
+/* Cells right-aligned */
+.tr-mc-cell-r { text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; }
+.tr-mc-mcap-price { font-size: 12px; font-variant-numeric: tabular-nums; }
+.tr-mc-chg { font-size: 11px; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+/* Distribution */
+.tr-mc-dist-cell { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.tr-mc-dist-chips { display: flex; align-items: center; gap: 4px; }
+.tr-mc-dist-chip {
+  display: inline-flex; align-items: center;
+  background: rgba(14,203,129,.12); border: 1px solid rgba(14,203,129,.2);
+  border-radius: 4px; padding: 1px 5px; font-size: 10px; color: var(--green);
+}
+.tr-mc-sell-chip {
+  background: rgba(246,70,93,.12); border: 1px solid rgba(246,70,93,.2);
+  border-radius: 4px; padding: 1px 5px; font-size: 10px; color: var(--red);
+  display: inline-flex; align-items: center;
+}
+.tr-mc-ghost { font-size: 10px; color: var(--text2); }
+
+/* Inflow cell */
+.tr-mc-inflow-cell { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.tr-mc-inflow-val { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tr-mc-flow-mini { display: flex; height: 3px; border-radius: 2px; overflow: hidden; width: 80px; }
+.tr-mc-flow-g { background: var(--green); }
+.tr-mc-flow-r { background: var(--red); }
+
+/* Expand + footer */
+.tr-mc-expand {
+  text-align: center; padding: 9px;
+  font-size: 12px; color: var(--text2); cursor: pointer;
+  border-top: 1px solid #22252C; transition: color .15s;
+}
+.tr-mc-expand:hover { color: var(--text); }
+.tr-mc-footer {
+  padding: 12px 16px; border-top: 1px solid #22252C;
+  display: flex; justify-content: center; align-items: center;
+}
+.tr-mc-goto {
+  font-size: 13px; font-weight: 600; color: var(--yellow);
+  text-decoration: none; display: flex; align-items: center; gap: 4px;
+  transition: opacity .15s;
+}
+.tr-mc-goto:hover { opacity: .75; }
+
+/* ───────────── WATCHLIST BAND ───────────── */
+.watchlist-band {
+  position: sticky; top: 97px; z-index: 99;
+  background: #13151B; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; height: 34px;
+  overflow: hidden;
+}
+.wl-left {
+  display: flex; align-items: center; gap: 0;
+  flex: 1; overflow: hidden;
+  min-width: 0;
+  position: relative;
+}
+/* gradient fade on the right edge of watchlist items */
+.wl-left::after {
+  content: '';
+  position: absolute; right: 0; top: 0; bottom: 0; width: 64px;
+  background: linear-gradient(to right, transparent, #13151B);
+  pointer-events: none; z-index: 2;
+}
+.wl-label {
+  display: flex; align-items: center; gap: 5px;
+  padding: 0 10px 0 16px; flex-shrink: 0;
+  font-size: 11px; color: var(--text2); font-weight: 600;
+  border-right: 1px solid var(--border);
+  height: 34px;
+}
+.wl-icon-btn {
+  width: 28px; height: 34px; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: var(--text2); cursor: pointer; flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  transition: color .15s;
+}
+.wl-icon-btn:hover { color: var(--text); }
+.wl-preset {
+  padding: 0 10px; height: 34px; display: flex; align-items: center;
+  font-size: 11px; color: var(--text2); cursor: pointer; flex-shrink: 0;
+  border-right: 1px solid var(--border); gap: 3px;
+}
+.wl-preset:hover { color: var(--text); }
+.wl-items {
+  display: flex; align-items: center; gap: 0; overflow-x: auto; flex: 1;
+  scrollbar-width: none;
+}
+.wl-items::-webkit-scrollbar { display: none; }
+.wl-item {
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 14px; height: 34px; cursor: pointer; flex-shrink: 0;
+  border-right: 1px solid #1E2026; transition: background .15s;
+}
+.wl-item:hover { background: rgba(255,255,255,.03); }
+.wl-item-name { font-size: 12px; color: var(--text); white-space: nowrap; }
+.wl-item-price { font-size: 11px; color: var(--text2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wl-item-chg { font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wl-item-chg.up { color: var(--green); }
+.wl-item-chg.dn { color: var(--red); }
+
+/* ── Plan C: Topic Rush slot in watchlist band ── */
+.wl-tr-slot {
+  display: flex; align-items: center; gap: 0;
+  height: 34px; flex-shrink: 0;
+  border-left: 1px solid var(--border);
+  cursor: pointer;
+  transition: background .15s;
+  position: relative;
+}
+.wl-tr-slot:hover { background: rgba(240,185,11,.04); }
+.wl-tr-label {
+  display: flex; align-items: center; gap: 4px;
+  padding: 0 8px 0 10px; height: 34px; flex-shrink: 0;
+  font-size: 10px; font-weight: 700; color: var(--yellow);
+  letter-spacing: 0.5px; border-right: 1px solid rgba(240,185,11,.15);
+}
+.wl-tr-label .wl-tr-pulse { width: 5px; height: 5px; border-radius: 50%; background: var(--yellow); animation: pulse 2s infinite; }
+.wl-tr-content {
+  display: flex; align-items: center; gap: 5px;
+  padding: 0 12px 0 8px; height: 34px;
+}
+.wl-tr-kol-av {
+  width: 14px; height: 14px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5px; font-weight: 800; color: #000; flex-shrink: 0;
+  border: 1px solid rgba(240,185,11,.4);
+}
+.wl-tr-kol { font-size: 11px; font-weight: 700; color: var(--yellow); white-space: nowrap; }
+.wl-tr-dot { color: #444; font-size: 10px; margin: 0 1px; }
+.wl-tr-topic { font-size: 11px; color: var(--text); white-space: nowrap; }
+.wl-tr-divv { width: 1px; height: 14px; background: #2B2F36; margin: 0 6px; flex-shrink: 0; }
+.wl-tr-tok-logo {
+  width: 12px; height: 12px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5px; font-weight: 800; color: #000; flex-shrink: 0;
+}
+.wl-tr-tok { font-size: 11px; color: var(--text2); white-space: nowrap; margin-left: 2px; }
+.wl-tr-chg { font-size: 11px; color: var(--green); white-space: nowrap; font-variant-numeric: tabular-nums; margin-left: 3px; }
+.wl-tr-arrow { font-size: 12px; color: var(--text2); margin-left: 4px; }
+
+/* scheme-c highlight for proto nav */
+.scheme-badge.active-c { background: #2a1e0a; color: var(--yellow); border: 1px solid var(--yellow); }
+.wl-tr-slot.scheme-c-highlight { background: rgba(240,185,11,.07); border-left: 2px solid var(--yellow); }
+
+/* scheme dropdown in proto-nav */
+.scheme-select-wrap {
+  display: flex; align-items: center; gap: 6px;
+}
+.scheme-select-wrap .label2 { font-size: 10px; color: var(--text2); white-space: nowrap; }
+.scheme-select {
+  background: #1E2026; border: 1px solid #F0B90B66; color: var(--yellow);
+  border-radius: 4px; font-size: 11px; font-weight: 700;
+  padding: 4px 8px; cursor: pointer; outline: none;
+  font-family: var(--font); appearance: none; -webkit-appearance: none;
+  padding-right: 22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23F0B90B' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 7px center;
+  transition: border-color .15s;
+}
+.scheme-select:focus, .scheme-select:hover { border-color: var(--yellow); }
+.scheme-select option { background: #1E2026; color: var(--text); font-weight: 400; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     PROTOTYPE NAVIGATOR
+═══════════════════════════════════════════════ -->
+<div class="proto-nav">
+  <span class="label">SCREEN</span>
+  <button class="proto-btn active" onclick="showScreen('markets-trending')">Markets · 热门</button>
+  <button class="proto-btn" onclick="showScreen('markets-smart')">Markets · 聪明钱</button>
+  <button class="proto-btn" onclick="showScreen('markets-social')">Markets · 社交热度</button>
+  <button class="proto-btn" onclick="showScreen('markets-alpha')">Markets · Alpha</button>
+  <button class="proto-btn" onclick="showScreen('markets-stocks')">Markets · 证券代币</button>
+  <div class="proto-sep"></div>
+  <button class="proto-btn" onclick="showScreen('trenches')">Trenches · 战壕</button>
+  <div class="proto-sep"></div>
+  <button class="proto-btn" onclick="showScreen('scheme-b')">方案B · Topic Rush 落地页</button>
+  <div class="proto-sep"></div>
+  <div class="scheme-select-wrap">
+    <span class="label2">交互方案：</span>
+    <select class="scheme-select" id="scheme-select" onchange="setScheme(this.value)">
+      <option value="A">方案A · 就地弹窗</option>
+      <option value="B">方案B · 跳转 Topic Rush</option>
+      <option value="C">方案C · 自选栏嵌入</option>
+    </select>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+<!-- ═══════════════════════════════════════════════
+     TOP NAV (shared)
+═══════════════════════════════════════════════ -->
+<nav class="top-nav" id="top-nav">
+  <div class="nav-logo">
+    <div style="display:flex;flex-direction:column;align-items:flex-start;line-height:1;">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div style="width:22px;height:22px;background:var(--yellow);clip-path:polygon(50% 0%,62% 35%,98% 38%,68% 58%,80% 95%,50% 73%,20% 95%,32% 58%,2% 38%,38% 35%);"></div>
+        <span style="font-size:14px;font-weight:700;letter-spacing:0.5px;">BINANCE</span>
+      </div>
+      <span style="font-size:9px;color:var(--text2);letter-spacing:2px;margin-left:28px;margin-top:-1px;">WALLET</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <div class="nav-link active" id="nav-markets" onclick="switchNavTo('markets')">
+      市场 <span style="font-size:10px;color:var(--text2);">▾</span>
+    </div>
+    <div class="nav-link" id="nav-trenches" onclick="switchNavTo('trenches')">
+      <span class="nav-badge">新</span> 战壕 <span style="font-size:10px;color:var(--text2);">▾</span>
+    </div>
+    <div class="nav-link">交易</div>
+    <div class="nav-link">永续合约</div>
+    <div class="nav-link">监控</div>
+    <div class="nav-link">牛人榜</div>
+    <div class="nav-link">投资组合</div>
+    <div class="nav-link">返佣</div>
+    <div class="nav-link">Booster</div>
+    <div class="nav-link">活动 <span style="font-size:10px;color:var(--text2);">▾</span></div>
+  </div>
+  <div class="nav-right">
+    <button class="nav-chain-btn">
+      <div class="nav-chain-dot"></div> BSC <span style="color:var(--text2);font-size:10px;">▾</span>
+    </button>
+    <button class="btn-connect">连接</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     WATCHLIST BAND (方案C - Topic Rush in watchlist)
+═══════════════════════════════════════════════ -->
+<div class="watchlist-band" id="watchlist-band">
+  <div class="wl-left">
+    <!-- label + icon controls -->
+    <div class="wl-label">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      自选
+    </div>
+    <div class="wl-icon-btn" title="设置">⚙</div>
+    <div class="wl-icon-btn" title="排序">⇅</div>
+    <div class="wl-preset">默认 <span style="font-size:9px">▾</span></div>
+    <!-- watchlist token items -->
+    <div class="wl-items">
+      <div class="wl-item">
+        <span class="wl-item-name">潜龙勿用</span>
+        <span class="wl-item-price">$220.68K</span>
+        <span class="wl-item-chg dn">-0.40%</span>
+      </div>
+      <div class="wl-item">
+        <span class="wl-item-name">马到成功</span>
+        <span class="wl-item-price">$30.99K</span>
+        <span class="wl-item-chg dn">-1.15%</span>
+      </div>
+      <div class="wl-item">
+        <span class="wl-item-name">4Ball</span>
+        <span class="wl-item-price">$856.56K</span>
+        <span class="wl-item-chg dn">-3.05%</span>
+      </div>
+      <div class="wl-item">
+        <span class="wl-item-name">PEPE</span>
+        <span class="wl-item-price">$5.24B</span>
+        <span class="wl-item-chg up">+2.18%</span>
+      </div>
+      <div class="wl-item">
+        <span class="wl-item-name">WIF</span>
+        <span class="wl-item-price">$612.4M</span>
+        <span class="wl-item-chg dn">-0.87%</span>
+      </div>
+      <div class="wl-item">
+        <span class="wl-item-name">BONK</span>
+        <span class="wl-item-price">$1.18B</span>
+        <span class="wl-item-chg up">+1.34%</span>
+      </div>
+      <div class="wl-item">
+        <span class="wl-item-name">TRUMP</span>
+        <span class="wl-item-price">$89.2M</span>
+        <span class="wl-item-chg up">+3.71%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ★ PLAN C: Topic Rush signal slot -->
+  <div class="wl-tr-slot" id="wl-tr-slot" onclick="handleBannerClick()">
+    <div class="wl-tr-label">
+      <div class="wl-tr-pulse"></div>
+      TR
+    </div>
+    <div class="wl-tr-content">
+      <div class="wl-tr-kol-av" id="wl-kol-av" style="background:linear-gradient(135deg,#F3BA2F,#F0B90B)">CZ</div>
+      <span class="wl-tr-kol" id="wl-kol-name">CZ</span>
+      <span class="wl-tr-dot">·</span>
+      <span class="wl-tr-topic" id="wl-topic-name">#我们继续 BNB</span>
+      <div class="wl-tr-divv"></div>
+      <div class="wl-tr-tok-logo" id="wl-tok-logo" style="background:linear-gradient(135deg,#F3BA2F,#F0B90B)">B</div>
+      <span class="wl-tr-tok" id="wl-tok-name">BNB</span>
+      <span class="wl-tr-chg" id="wl-tok-chg">+4.2%</span>
+      <span class="wl-tr-arrow">›</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: MARKETS (所有子tab共享)
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-markets">
+
+  <!-- Sub-tab bar -->
+  <div class="sub-tabs-bar">
+    <div class="sub-tabs" id="sub-tabs">
+      <div class="sub-tab" id="stab-trending" onclick="switchSubTab('trending')">热门</div>
+      <div class="sub-tab" id="stab-smart" onclick="switchSubTab('smart')">聪明钱</div>
+      <div class="sub-tab" id="stab-social" onclick="switchSubTab('social')">社交热度</div>
+      <div class="sub-tab" id="stab-alpha" onclick="switchSubTab('alpha')">Alpha</div>
+      <div class="sub-tab" id="stab-stocks" onclick="switchSubTab('stocks')">证券代币 <span class="sub-tab-badge">新</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div style="font-size:12px;color:var(--text2);">P1</div>
+      <div style="font-size:12px;color:var(--text2);">P2</div>
+      <div style="font-size:12px;color:var(--text2);">P3</div>
+      <div style="display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:4px;border:1px solid var(--border);font-size:12px;color:var(--text2);">
+        <span>⚡</span> 0 <span style="font-size:10px;">·</span>
+        <span style="font-size:10px;color:var(--text2);">USD ▾</span>
+      </div>
+      <div class="sl-toggle">
+        <div class="toggle-switch" id="sl-toggle" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+        止盈/止损
+      </div>
+    </div>
+  </div>
+
+  <!-- STANDARD TABS CONTENT (热门 / 聪明钱 / Alpha / 证券代币 - same layout) -->
+  <div id="subtab-standard">
+
+    <!-- Filter bar with inline Topic Rush banner -->
+    <div class="filter-bar">
+      <button class="time-btn">1分钟</button>
+      <button class="time-btn">5分钟</button>
+      <button class="time-btn active">1小时</button>
+      <button class="time-btn">4小时</button>
+      <button class="time-btn">24小时</button>
+      <button class="filter-btn">
+        <span>⚙</span> 筛选
+      </button>
+      <!-- ★ TOPIC RUSH INLINE BANNER -->
+      <div class="inline-banner" id="inline-banner-main" onclick="handleBannerClick()">
+        <div class="ib-kol-av" id="ib-kol-av" style="background:linear-gradient(135deg,#F3BA2F,#F0B90B)">CZ</div>
+        <span class="ib-kol" id="ib-kol-name">CZ</span>
+        <span class="ib-sep">·</span>
+        <span class="ib-topic" id="ib-topic-name">#我们继续 BNB</span>
+        <div class="ib-divider-v"></div>
+        <div class="ib-tok-logo" id="ib-tok-logo" style="background:linear-gradient(135deg,#F3BA2F,#F0B90B)">B</div>
+        <span class="ib-tok" id="ib-tok-name">BNB</span>
+        <span class="ib-mcap" id="ib-mcap">$82.4B</span>
+        <span class="ib-sep">·</span>
+        <span class="ib-time" id="ib-time">2分钟前</span>
+        <div class="ib-dots">
+          <div class="ib-dot-ind active" onclick="event.stopPropagation();switchBannerSlide(0)"></div>
+          <div class="ib-dot-ind" onclick="event.stopPropagation();switchBannerSlide(1)"></div>
+        </div>
+        <span class="ib-arrow">›</span>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div style="overflow-x:auto;">
+      <table class="data-table" id="markets-table">
+        <thead>
+          <tr>
+            <th>详情 <span class="sort-ico">⇅</span></th>
+            <th class="right">流动性 <span class="sort-ico">⇅</span></th>
+            <th class="right">持币地址 / B.持有</th>
+            <th class="right">市值 / 价格</th>
+            <th class="right">1小时涨跌幅 <span class="sort-ico">▼</span></th>
+            <th class="right">1小时交易笔数</th>
+            <th class="right">1小时成交量</th>
+            <th class="right">走势图</th>
+            <th class="right">代币检测</th>
+            <th class="right">操作</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- JS renders rows -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SOCIAL HYPE TAB CONTENT -->
+  <div id="subtab-social" style="display:none;">
+    <!-- Filter bar with inline banner -->
+    <div class="filter-bar" style="border-bottom:1px solid var(--border);">
+      <button class="filter-btn">全部</button>
+      <button class="filter-btn" style="background:#2B2F36;color:var(--text);border-color:#2B2F36;">英语社群</button>
+      <button class="filter-btn">中文社群</button>
+      <button class="time-btn active" style="border:1px solid var(--border);margin-left:8px;">1h</button>
+      <button class="time-btn" style="border:1px solid transparent;">4h</button>
+      <button class="time-btn" style="border:1px solid transparent;">24h</button>
+      <!-- ★ TOPIC RUSH INLINE BANNER -->
+      <div class="inline-banner" onclick="handleBannerClick()">
+        <div class="ib-kol-av" style="background:linear-gradient(135deg,#c0392b,#e74c3c)">Tr</div>
+        <span class="ib-kol">Trump</span>
+        <span class="ib-sep">·</span>
+        <span class="ib-topic">#Trump 关税战升级</span>
+        <div class="ib-divider-v"></div>
+        <div class="ib-tok-logo" style="background:linear-gradient(135deg,#c0392b,#e74c3c)">T</div>
+        <span class="ib-tok">TRUMP</span>
+        <span class="ib-mcap">$89.2M</span>
+        <span class="ib-sep">·</span>
+        <span class="ib-time">5分钟前</span>
+        <div class="ib-dots">
+          <div class="ib-dot-ind"></div>
+          <div class="ib-dot-ind active"></div>
+        </div>
+        <span class="ib-arrow">›</span>
+      </div>
+    </div>
+
+    <!-- 热度排行榜 -->
+    <div class="sh-section">
+      <div class="sh-section-header">
+        <span class="sh-section-title">热度排行榜</span>
+        <span class="sh-info-ico">ⓘ</span>
+        <div class="sh-chain-tabs" style="margin-left:auto;">
+          <div class="sh-chain-tab active">All Chains</div>
+          <div class="sh-chain-tab">BSC</div>
+          <div class="sh-chain-tab">SOL</div>
+        </div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:16px;">
+        <div class="sh-rank-header">
+          <span>#</span><span></span>
+          <span>代币</span>
+          <span style="text-align:right;">关联 KOL</span>
+          <span style="text-align:right;">社交提及</span>
+          <span style="text-align:right;">热度变化</span>
+          <span style="text-align:right;">价格变化</span>
+        </div>
+        <div class="sh-rank-row">
+          <span class="sh-rank-num" style="color:var(--yellow);">1</span>
+          <div class="sh-rank-logo" style="background:linear-gradient(135deg,#e67e22,#F0B90B);">BNB</div>
+          <div class="sh-rank-tok"><div class="sh-rank-name">BNB</div><div class="sh-rank-chain">BSC · >1y</div></div>
+          <div class="sh-rank-kol" style="justify-content:flex-end;">
+            <div class="sh-rank-kol-av" style="background:#F0B90B22;color:var(--yellow);border-color:var(--yellow);">CZ</div>
+            <span class="sh-rank-kol-name" style="color:var(--yellow);">CZ</span>
+          </div>
+          <div style="text-align:right;font-size:12px;color:var(--text2);">48.2K</div>
+          <div class="sh-rank-right td-green">+2840%</div>
+          <div class="sh-rank-right td-green">+4.2%</div>
+        </div>
+        <div class="sh-rank-row">
+          <span class="sh-rank-num" style="color:var(--text2);">2</span>
+          <div class="sh-rank-logo" style="background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;">TR</div>
+          <div class="sh-rank-tok"><div class="sh-rank-name">TRUMP</div><div class="sh-rank-chain">SOL · 180d</div></div>
+          <div class="sh-rank-kol" style="justify-content:flex-end;">
+            <div class="sh-rank-kol-av" style="background:#e74c3c22;color:#e74c3c;border-color:#e74c3c;">TR</div>
+            <span class="sh-rank-kol-name" style="color:#e74c3c;">Trump</span>
+          </div>
+          <div style="text-align:right;font-size:12px;color:var(--text2);">31.7K</div>
+          <div class="sh-rank-right td-green">+880%</div>
+          <div class="sh-rank-right td-green">+12.4%</div>
+        </div>
+        <div class="sh-rank-row">
+          <span class="sh-rank-num" style="color:var(--text2);">3</span>
+          <div class="sh-rank-logo" style="background:linear-gradient(135deg,#8e44ad,#9b59b6);color:#fff;">SOL</div>
+          <div class="sh-rank-tok"><div class="sh-rank-name">SOL</div><div class="sh-rank-chain">SOL · >1y</div></div>
+          <div class="sh-rank-kol" style="justify-content:flex-end;">
+            <div class="sh-rank-kol-av" style="background:#9b59b622;color:#9b59b6;border-color:#9b59b6;">VB</div>
+            <span class="sh-rank-kol-name" style="color:#9b59b6;">Vitalik</span>
+          </div>
+          <div style="text-align:right;font-size:12px;color:var(--text2);">19.4K</div>
+          <div class="sh-rank-right td-green">+432%</div>
+          <div class="sh-rank-right td-green">+3.1%</div>
+        </div>
+        <div class="sh-rank-row">
+          <span class="sh-rank-num" style="color:var(--text2);">4</span>
+          <div class="sh-rank-logo" style="background:linear-gradient(135deg,#1abc9c,#27ae60);">DG</div>
+          <div class="sh-rank-tok"><div class="sh-rank-name">DOGE</div><div class="sh-rank-chain">ETH · >1y</div></div>
+          <div class="sh-rank-kol" style="justify-content:flex-end;">
+            <div class="sh-rank-kol-av" style="background:#1abc9c22;color:#1abc9c;border-color:#1abc9c;">EL</div>
+            <span class="sh-rank-kol-name" style="color:#1abc9c;">Elon</span>
+          </div>
+          <div style="text-align:right;font-size:12px;color:var(--text2);">14.8K</div>
+          <div class="sh-rank-right td-green">+318%</div>
+          <div class="sh-rank-right td-green">+7.8%</div>
+        </div>
+        <div class="sh-rank-row">
+          <span class="sh-rank-num" style="color:var(--text2);">5</span>
+          <div class="sh-rank-logo" style="background:linear-gradient(135deg,#2c3e50,#34495e);color:#fff;">BTC</div>
+          <div class="sh-rank-tok"><div class="sh-rank-name">BTC</div><div class="sh-rank-chain">BTC · >1y</div></div>
+          <div class="sh-rank-kol" style="justify-content:flex-end;">
+            <div class="sh-rank-kol-av" style="background:#F0B90B22;color:var(--yellow);border-color:var(--yellow);">CZ</div>
+            <span class="sh-rank-kol-name" style="color:var(--yellow);">CZ</span>
+          </div>
+          <div style="text-align:right;font-size:12px;color:var(--text2);">9.2K</div>
+          <div class="sh-rank-right td-green">+87%</div>
+          <div class="sh-rank-right td-red">-0.4%</div>
+        </div>
+        <div class="sh-rank-row">
+          <span class="sh-rank-num" style="color:var(--text2);">6</span>
+          <div class="sh-rank-logo" style="background:linear-gradient(135deg,#27ae60,#2ecc71);">PEPE</div>
+          <div class="sh-rank-tok"><div class="sh-rank-name">PEPE</div><div class="sh-rank-chain">ETH · 310d</div></div>
+          <div class="sh-rank-kol" style="justify-content:flex-end;"><span style="font-size:11px;color:var(--text2);">—</span></div>
+          <div style="text-align:right;font-size:12px;color:var(--text2);">6.5K</div>
+          <div class="sh-rank-right td-green">+64%</div>
+          <div class="sh-rank-right td-green">+2.3%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 心智份额 -->
+    <div class="sh-section">
+      <div class="sh-section-header">
+        <span class="sh-section-title">心智份额</span>
+        <span class="sh-info-ico">ⓘ</span>
+        <div class="sh-chain-tabs" style="margin-left:auto;">
+          <div class="sh-chain-tab active">All Chains</div>
+          <div class="sh-chain-tab">BSC</div>
+          <div class="sh-chain-tab">SOL</div>
+        </div>
+      </div>
+      <div class="sh-mind-card">
+        <div class="sh-mind-visual">
+          <svg width="100%" height="100%" viewBox="0 0 820 130" preserveAspectRatio="xMidYMid meet">
+            <circle cx="130" cy="68" r="44" fill="#F3BA2F" opacity="0.88"/>
+            <text x="130" y="65" text-anchor="middle" fill="#000" font-size="11" font-weight="700">BNB</text>
+            <text x="130" y="78" text-anchor="middle" fill="#00000099" font-size="9">42%</text>
+            <circle cx="270" cy="60" r="30" fill="#F7931A" opacity="0.85"/>
+            <text x="270" y="57" text-anchor="middle" fill="#000" font-size="10" font-weight="700">BTC</text>
+            <text x="270" y="70" text-anchor="middle" fill="#00000088" font-size="8">18%</text>
+            <circle cx="380" cy="72" r="24" fill="#e74c3c" opacity="0.85"/>
+            <text x="380" y="69" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">TRUMP</text>
+            <text x="380" y="82" text-anchor="middle" fill="#ffffff88" font-size="8">12%</text>
+            <circle cx="470" cy="52" r="20" fill="#9945FF" opacity="0.85"/>
+            <text x="470" y="49" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">SOL</text>
+            <text x="470" y="62" text-anchor="middle" fill="#ffffff88" font-size="8">9%</text>
+            <circle cx="545" cy="75" r="16" fill="#627EEA" opacity="0.85"/>
+            <text x="545" y="79" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">ETH</text>
+            <circle cx="610" cy="55" r="14" fill="#1abc9c" opacity="0.85"/>
+            <text x="610" y="59" text-anchor="middle" fill="#000" font-size="8" font-weight="700">DOGE</text>
+            <circle cx="670" cy="72" r="11" fill="#27ae60" opacity="0.85"/>
+            <text x="670" y="76" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">PEPE</text>
+            <circle cx="720" cy="52" r="9" fill="#3498db" opacity="0.85"/>
+            <text x="720" y="56" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">SUI</text>
+            <circle cx="760" cy="75" r="7" fill="#9b59b6" opacity="0.7"/>
+            <text x="760" y="79" text-anchor="middle" fill="#fff" font-size="6">ARB</text>
+          </svg>
+        </div>
+        <div class="sh-time-slider">
+          <span>0h</span>
+          <input type="range" min="0" max="24" value="24" style="flex:1;accent-color:var(--yellow);">
+          <span>24小时回溯</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 热度攀升 -->
+    <div class="sh-section">
+      <div class="sh-section-header">
+        <span class="sh-section-title">热度攀升</span>
+        <span class="sh-info-ico">ⓘ</span>
+      </div>
+      <table class="data-table sh-table">
+        <thead>
+          <tr>
+            <th>代币</th>
+            <th>关联 KOL</th>
+            <th class="right">社交提及 ▼</th>
+            <th class="right">热度变化</th>
+            <th class="right">价格涨跌%</th>
+            <th class="right">净流入</th>
+            <th class="right">走势图</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="token-cell"><div class="token-logo" style="background:linear-gradient(135deg,#F3BA2F,#F0B90B);">BNB</div><div class="token-info"><div class="token-name">BNB</div><div class="token-age">BSC · >1y</div></div></div></td>
+            <td><div style="display:flex;align-items:center;gap:4px;"><div style="width:18px;height:18px;border-radius:50%;background:#F0B90B22;border:1px solid var(--yellow);display:flex;align-items:center;justify-content:center;font-size:7px;color:var(--yellow);font-weight:700;">CZ</div><span style="font-size:12px;color:var(--yellow);">CZ</span></div></td>
+            <td class="td-right" style="color:var(--text);">48,241</td>
+            <td class="td-right td-green">+2840%</td>
+            <td class="td-right td-green">+4.2%</td>
+            <td class="td-right td-green">+$8.3M</td>
+            <td class="td-right"><div class="sparkline" style="justify-content:flex-end;"><div class="sparkline-bar" style="height:8px;"></div><div class="sparkline-bar" style="height:12px;"></div><div class="sparkline-bar" style="height:20px;"></div><div class="sparkline-bar" style="height:16px;"></div><div class="sparkline-bar" style="height:28px;"></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="token-cell"><div class="token-logo" style="background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;">TR</div><div class="token-info"><div class="token-name">TRUMP</div><div class="token-age">SOL · 180d</div></div></div></td>
+            <td><div style="display:flex;align-items:center;gap:4px;"><div style="width:18px;height:18px;border-radius:50%;background:#e74c3c22;border:1px solid #e74c3c;display:flex;align-items:center;justify-content:center;font-size:7px;color:#e74c3c;font-weight:700;">TR</div><span style="font-size:12px;color:#e74c3c;">Trump</span></div></td>
+            <td class="td-right" style="color:var(--text);">31,728</td>
+            <td class="td-right td-green">+880%</td>
+            <td class="td-right td-green">+12.4%</td>
+            <td class="td-right td-green">+$3.1M</td>
+            <td class="td-right"><div class="sparkline" style="justify-content:flex-end;"><div class="sparkline-bar" style="height:6px;"></div><div class="sparkline-bar" style="height:14px;"></div><div class="sparkline-bar" style="height:18px;"></div><div class="sparkline-bar" style="height:24px;"></div><div class="sparkline-bar" style="height:30px;"></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="token-cell"><div class="token-logo" style="background:linear-gradient(135deg,#1abc9c,#27ae60);">DG</div><div class="token-info"><div class="token-name">DOGE</div><div class="token-age">ETH · >1y</div></div></div></td>
+            <td><div style="display:flex;align-items:center;gap:4px;"><div style="width:18px;height:18px;border-radius:50%;background:#1abc9c22;border:1px solid #1abc9c;display:flex;align-items:center;justify-content:center;font-size:7px;color:#1abc9c;font-weight:700;">EL</div><span style="font-size:12px;color:#1abc9c;">Elon</span></div></td>
+            <td class="td-right" style="color:var(--text);">14,803</td>
+            <td class="td-right td-green">+318%</td>
+            <td class="td-right td-green">+7.8%</td>
+            <td class="td-right td-green">+$1.4M</td>
+            <td class="td-right"><div class="sparkline" style="justify-content:flex-end;"><div class="sparkline-bar" style="height:10px;"></div><div class="sparkline-bar" style="height:16px;"></div><div class="sparkline-bar" style="height:14px;"></div><div class="sparkline-bar" style="height:22px;"></div><div class="sparkline-bar" style="height:26px;"></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="token-cell"><div class="token-logo" style="background:linear-gradient(135deg,#8e44ad,#9b59b6);color:#fff;">SOL</div><div class="token-info"><div class="token-name">SOL</div><div class="token-age">SOL · >1y</div></div></div></td>
+            <td><div style="display:flex;align-items:center;gap:4px;"><div style="width:18px;height:18px;border-radius:50%;background:#9b59b622;border:1px solid #9b59b6;display:flex;align-items:center;justify-content:center;font-size:7px;color:#9b59b6;font-weight:700;">VB</div><span style="font-size:12px;color:#9b59b6;">Vitalik</span></div></td>
+            <td class="td-right" style="color:var(--text);">9,427</td>
+            <td class="td-right td-green">+432%</td>
+            <td class="td-right td-green">+3.1%</td>
+            <td class="td-right td-green">+$1.8M</td>
+            <td class="td-right"><div class="sparkline" style="justify-content:flex-end;"><div class="sparkline-bar" style="height:12px;"></div><div class="sparkline-bar" style="height:10px;"></div><div class="sparkline-bar" style="height:18px;"></div><div class="sparkline-bar" style="height:20px;"></div><div class="sparkline-bar" style="height:24px;"></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="token-cell"><div class="token-logo" style="background:linear-gradient(135deg,#27ae60,#2ecc71);">PEPE</div><div class="token-info"><div class="token-name">PEPE</div><div class="token-age">ETH · 310d</div></div></div></td>
+            <td><span style="font-size:11px;color:var(--text2);">—</span></td>
+            <td class="td-right" style="color:var(--text);">6,521</td>
+            <td class="td-right td-green">+64%</td>
+            <td class="td-right td-green">+2.3%</td>
+            <td class="td-right td-green">+$420K</td>
+            <td class="td-right"><div class="sparkline" style="justify-content:flex-end;"><div class="sparkline-bar" style="height:14px;"></div><div class="sparkline-bar" style="height:16px;"></div><div class="sparkline-bar" style="height:12px;"></div><div class="sparkline-bar" style="height:18px;"></div><div class="sparkline-bar" style="height:20px;"></div></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="height:40px;"></div>
+  </div>
+
+</div><!-- /page-markets -->
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: TRENCHES
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-trenches">
+  <!-- Toolbar -->
+  <div class="trenches-toolbar">
+    <button class="tr-tool-btn"><span>⚙</span> 自定义</button>
+    <button class="tr-tool-btn"><span>🔔</span> 通知</button>
+    <button class="tr-tool-btn"><span>🙈</span> 隐藏代币</button>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:8px;">
+      <div style="display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:4px;border:1px solid var(--border);font-size:12px;color:var(--text2);">
+        <span>⚡</span> 0 <span style="font-size:10px;">·</span>
+        <span style="font-size:10px;color:var(--text2);">USD ▾</span>
+      </div>
+      <div class="sl-toggle">
+        <div class="toggle-switch"><div class="toggle-knob"></div></div>
+        止盈/止损
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-tabs: Meme Rush | Meme 币排名 | 热点雷达 -->
+  <div class="trenches-subtabs">
+    <div class="trenches-subtab active" id="ttab-meme-rush" onclick="switchTrenchTab('meme-rush')">Meme Rush</div>
+    <div class="trenches-subtab" id="ttab-meme-rank" onclick="switchTrenchTab('meme-rank')">Meme 币排名</div>
+    <div class="trenches-subtab" id="ttab-radar" onclick="switchTrenchTab('radar')">热点雷达</div>
+  </div>
+
+  <!-- ── TAB: Meme Rush ── -->
+  <div class="trench-tab-content active" id="ttab-content-meme-rush">
+    <!-- Filter bar with inline banner -->
+    <div class="trenches-filter-bar">
+      <button class="time-btn active" style="border:1px solid var(--border);">5s</button>
+      <button class="time-btn" style="border:1px solid transparent;">30s</button>
+      <button class="time-btn" style="border:1px solid transparent;">1m</button>
+      <button class="time-btn" style="border:1px solid transparent;">5m</button>
+      <button class="filter-btn" style="margin-left:4px;"><span>⚙</span> 筛选</button>
+      <!-- ★ TOPIC RUSH INLINE BANNER -->
+      <div class="inline-banner" onclick="handleBannerClick()">
+        <div class="ib-kol-av" style="background:linear-gradient(135deg,#F3BA2F,#F0B90B)">CZ</div>
+        <span class="ib-kol">CZ</span>
+        <span class="ib-sep">·</span>
+        <span class="ib-topic">#我们继续 BNB</span>
+        <div class="ib-divider-v"></div>
+        <div class="ib-tok-logo" style="background:linear-gradient(135deg,#F3BA2F,#F0B90B)">B</div>
+        <span class="ib-tok">BNB</span>
+        <span class="ib-mcap">$82.4B</span>
+        <span class="ib-sep">·</span>
+        <span class="ib-time">2分钟前</span>
+        <div class="ib-dots">
+          <div class="ib-dot-ind active"></div>
+          <div class="ib-dot-ind"></div>
+        </div>
+        <span class="ib-arrow">›</span>
+      </div>
+    </div>
+    <!-- 3-column layout -->
+    <div class="trenches-cols">
+      <div class="trench-col">
+        <div class="trench-col-header">
+          <span class="trench-col-title">新币</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:11px;color:var(--text2);">BSC ▾</span>
+            <span class="trench-filter-ico">⚙</span>
+          </div>
+        </div>
+        <div id="trench-new-coins"></div>
+      </div>
+      <div class="trench-col">
+        <div class="trench-col-header">
+          <span class="trench-col-title">即将毕业</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:11px;color:var(--text2);">进度 ▾</span>
+            <span class="trench-filter-ico">⚙</span>
+          </div>
+        </div>
+        <div id="trench-upcoming"></div>
+      </div>
+      <div class="trench-col">
+        <div class="trench-col-header">
+          <span class="trench-col-title">已迁移</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:11px;color:var(--text2);">时间 ▾</span>
+            <span class="trench-filter-ico">⚙</span>
+          </div>
+        </div>
+        <div id="trench-migrated"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TAB: Meme 币排名 ── -->
+  <div class="trench-tab-content" id="ttab-content-meme-rank">
+    <!-- Filter bar with inline banner -->
+    <div class="trenches-filter-bar">
+      <button class="time-btn active" style="border:1px solid var(--border);">1小时</button>
+      <button class="time-btn" style="border:1px solid transparent;">4小时</button>
+      <button class="time-btn" style="border:1px solid transparent;">24小时</button>
+      <button class="filter-btn" style="margin-left:4px;"><span>⚙</span> 筛选</button>
+      <!-- ★ TOPIC RUSH INLINE BANNER -->
+      <div class="inline-banner" onclick="handleBannerClick()">
+        <div class="ib-kol-av" style="background:linear-gradient(135deg,#c0392b,#e74c3c)">Tr</div>
+        <span class="ib-kol">Trump</span>
+        <span class="ib-sep">·</span>
+        <span class="ib-topic">#Trump 关税战升级</span>
+        <div class="ib-divider-v"></div>
+        <div class="ib-tok-logo" style="background:linear-gradient(135deg,#c0392b,#e74c3c)">T</div>
+        <span class="ib-tok">TRUMP</span>
+        <span class="ib-mcap">$89.2M</span>
+        <span class="ib-sep">·</span>
+        <span class="ib-time">5分钟前</span>
+        <div class="ib-dots">
+          <div class="ib-dot-ind"></div>
+          <div class="ib-dot-ind active"></div>
+        </div>
+        <span class="ib-arrow">›</span>
+      </div>
+    </div>
+    <!-- Meme rank table -->
+    <div style="overflow-x:auto;">
+      <table class="meme-rank-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>代币</th>
+            <th class="right">市值</th>
+            <th class="right">价格</th>
+            <th class="right">1h涨跌幅 ▼</th>
+            <th class="right">1h成交量</th>
+            <th class="right">1h买/卖</th>
+            <th class="right">持有者</th>
+            <th class="right">代币检测</th>
+            <th class="right">操作</th>
+          </tr>
+        </thead>
+        <tbody id="meme-rank-body">
+          <!-- rendered by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── TAB: 热点雷达 ── -->
+  <div class="trench-tab-content" id="ttab-content-radar">
+    <div style="padding:20px 24px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <div style="font-size:15px;font-weight:700;">热点雷达</div>
+        <div style="font-size:11px;color:var(--text2);">基于 Topic Rush 信号 · 实时更新</div>
+      </div>
+      <div id="radar-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;"></div>
+    </div>
+  </div>
+
+</div><!-- /page-trenches -->
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: SCHEME B - Topic Rush 落地页
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-scheme-b">
+  <div class="tr-page-header">
+    <div>
+      <div class="tr-page-title">Topic Rush</div>
+      <div class="tr-page-subtitle">追踪 KOL 话题 · 发现资金机会</div>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:8px;">
+      <button class="time-btn active" style="border:1px solid var(--border);">Newest</button>
+      <button class="time-btn" style="border:1px solid var(--border);">Trending</button>
+    </div>
+  </div>
+  <div class="tr-page-tabs">
+    <div class="tr-page-tab active">全部</div>
+    <div class="tr-page-tab">知名人士 🔥</div>
+    <div class="tr-page-tab">Meme</div>
+    <div class="tr-page-tab">DeFi</div>
+    <div class="tr-page-tab">AI</div>
+  </div>
+
+  <!-- auto-open prompt -->
+  <div style="background:#1A2A1A;border:1px solid var(--green);border-radius:6px;padding:8px 16px;margin:12px 24px;font-size:12px;color:var(--green);display:flex;align-items:center;gap:8px;">
+    <span>✦</span>
+    <span>从 Markets 页面跳转 — 已自动定位到「<strong>#我们继续 BNB</strong>」话题</span>
+    <button onclick="openSchemeB_popup()" style="margin-left:auto;padding:4px 12px;border-radius:4px;background:var(--green);color:#000;font-size:11px;font-weight:700;border:none;cursor:pointer;">查看详情</button>
+  </div>
+
+  <!-- Topic grid -->
+  <div class="tr-topic-grid" id="topic-grid"></div>
+
+  <!-- Topic detail popup (auto-open in scheme B) -->
+  <div class="topic-detail-popup" id="topic-popup">
+    <div class="popup-header">
+      <div class="popup-kol">
+        <div class="popup-kol-av">CZ</div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--yellow);">CZ · <span style="color:var(--text);font-weight:700;">#我们继续 BNB</span></div>
+          <div style="font-size:11px;color:var(--text2);">话题详情 · 已检测 14 个代币</div>
+        </div>
+      </div>
+      <button class="popup-close" onclick="document.getElementById('topic-popup').classList.remove('open')">✕</button>
+    </div>
+    <div class="popup-stats">
+      <div class="tr-stat">
+        <div class="popup-stat-label">总净流入</div>
+        <div class="popup-stat-val green">+$8.3M</div>
+      </div>
+      <div class="tr-stat">
+        <div class="popup-stat-label">1h变化</div>
+        <div class="popup-stat-val green">+38%</div>
+      </div>
+      <div class="tr-stat">
+        <div class="popup-stat-label">监测代币</div>
+        <div class="popup-stat-val yellow">14 个</div>
+      </div>
+    </div>
+    <!-- Token rows -->
+    <div style="font-size:10px;color:var(--text2);padding:6px 16px;letter-spacing:.5px;font-weight:700;">相关代币 TOP 5</div>
+    <div class="popup-token-row">
+      <div class="popup-tok-logo" style="background:linear-gradient(135deg,#F3BA2F,#F0B90B);">BNB</div>
+      <div><div class="popup-tok-name">BNB</div><div class="popup-tok-mcap">$82.4B</div></div>
+      <div class="popup-tok-right"><div class="popup-tok-price">$623.8</div><div class="popup-tok-change td-green">+4.2%</div></div>
+      <button class="popup-buy">买入</button>
+    </div>
+    <div class="popup-token-row">
+      <div class="popup-tok-logo" style="background:linear-gradient(135deg,#27ae60,#2ecc71);">BNBF</div>
+      <div><div class="popup-tok-name">BNBFROG</div><div class="popup-tok-mcap">$12.3M</div></div>
+      <div class="popup-tok-right"><div class="popup-tok-price">$0.00123</div><div class="popup-tok-change td-green">+28.4%</div></div>
+      <button class="popup-buy">买入</button>
+    </div>
+    <div class="popup-token-row">
+      <div class="popup-tok-logo" style="background:linear-gradient(135deg,#2980b9,#3498db);">CZBULL</div>
+      <div><div class="popup-tok-name">CZBULL</div><div class="popup-tok-mcap">$5.8M</div></div>
+      <div class="popup-tok-right"><div class="popup-tok-price">$0.0058</div><div class="popup-tok-change td-green">+61.3%</div></div>
+      <button class="popup-buy">买入</button>
+    </div>
+    <div class="popup-footer">
+      <a class="popup-view-all" onclick="void(0)">查看全部 14 个相关代币 →</a>
+    </div>
+  </div>
+
+</div><!-- /page-scheme-b -->
+
+</div><!-- /page-wrap -->
+
+<!-- ═══════════════════════════════════════════════
+     SCHEME A MODAL
+═══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="scheme-a-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box tr-modal-card">
+    <!-- Card Header -->
+    <div class="tr-mc-header">
+      <div class="tr-mc-title-row">
+        <span class="tr-mc-hash">#</span>
+        <span class="tr-mc-title" id="modal-topic-name">我们继续 BNB</span>
+        <span class="tr-mc-icon tr-mc-icon-copy">⊞</span>
+        <span class="tr-mc-icon tr-mc-icon-x">𝕏</span>
+        <span class="tr-mc-sep">·</span>
+        <span class="tr-mc-time" id="modal-time">2分钟前</span>
+      </div>
+      <div class="tr-mc-actions">
+        <span class="tr-mc-star">☆</span>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+    </div>
+    <!-- AI Summary -->
+    <div class="tr-mc-ai-body">
+      <span class="tr-mc-ai-badge">AI</span>
+      <span class="tr-mc-ai-text" id="modal-ai-text">CZ 发推表态继续持有 BNB，并号召社区长期持有，相关代币资金大量涌入，话题热度在 1 小时内上涨 38%...</span>
+    </div>
+    <!-- Tags + Net Flow Bar -->
+    <div class="tr-mc-tags-row">
+      <div class="tr-mc-tags" id="modal-tags">
+        <span class="tr-mc-tag">知名人士</span>
+        <span class="tr-mc-tag">BNB生态</span>
+      </div>
+      <div class="tr-mc-flow-bar-wrap">
+        <div class="tr-mc-flow-bar">
+          <div class="tr-mc-flow-fill" id="modal-flow-fill" style="width:72%"></div>
+        </div>
+        <span class="tr-mc-flow-val" id="modal-inflow" style="color:var(--green)">+$8.3M</span>
+      </div>
+    </div>
+    <!-- Token table -->
+    <div class="tr-mc-table-head">
+      <div class="tr-mc-th">代币</div>
+      <div class="tr-mc-th" style="text-align:right">持有者</div>
+      <div class="tr-mc-th" style="text-align:right">市值</div>
+      <div class="tr-mc-th" style="text-align:right">代币分布</div>
+      <div class="tr-mc-th" style="text-align:right">1小时交易人数</div>
+      <div class="tr-mc-th" style="text-align:right">净流入</div>
+    </div>
+    <div id="modal-tok-rows"><!-- rendered by JS --></div>
+    <!-- Expand -->
+    <div class="tr-mc-expand" id="modal-expand">其他 5 项 ∨</div>
+    <!-- Footer -->
+    <div class="tr-mc-footer">
+      <a class="tr-mc-goto" href="#" onclick="event.preventDefault();closeModal();showScreen('scheme-b');openSchemeB_popup()">
+        去 Topic Rush 查看完整话题 →
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ───────────── DATA ─────────────
+const MARKET_ROWS = [
+  { name:'quq', age:'>1y', addr:'0x4fa7...6b03bf', liq:'$2.61M', holders:'50.36K', bnb_holders:'13.18K', mcap:'$1.66M', price:'$0.0020979', chg:'+0.04', txns:'3.26K', vol:'$14.62M', color:'#f39c12' },
+  { name:'ARTX', age:'131d', addr:'0x8105...4c2c32', liq:'$991.61K', holders:'12.06K', bnb_holders:'311', mcap:'$6.46M', price:'$0.098323', chg:'+0.36', txns:'2.65K', vol:'$7M', color:'#3498db' },
+  { name:'WMTX', age:'>1y', addr:'0xdbb5...5439d7', liq:'$1.29M', holders:'27.5K', bnb_holders:'207', mcap:'$5.43M', price:'$0.088035', chg:'-0.25', txns:'6.92K', vol:'$5.25M', color:'#27ae60' },
+  { name:'KOGE', age:'>1y', addr:'0xe6df...8c5528', liq:'$12.43M', holders:'78.24K', bnb_holders:'23.46K', mcap:'$162.21M', price:'$47.99', chg:'+0.03', txns:'1.71K', vol:'$4.23M', color:'#e74c3c' },
+  { name:'MGO', age:'277d', addr:'0x5e0d...118eb1', liq:'$878.55K', holders:'141.49K', bnb_holders:'134', mcap:'$32.15M', price:'$0.020225', chg:'-0.24', txns:'2.19K', vol:'$3.25M', color:'#9b59b6' },
+  { name:'JCT', age:'146d', addr:'0xea37...b17707', liq:'$1.45M', holders:'14.59K', bnb_holders:'619', mcap:'$25.16M', price:'$0.0039719', chg:'-4.58', txns:'6.26K', vol:'$2.57M', color:'#1abc9c' },
+  { name:'BANANAS31', age:'>1y', addr:'0x3d4f...a9a760', liq:'$4.98M', holders:'135.8K', bnb_holders:'33.3K', mcap:'$140.4M', price:'$0.014118', chg:'+8.3', txns:'5.88K', vol:'$2.47M', color:'#f1c40f' },
+  { name:'FF', age:'180d', addr:'0xac23...3d4db2', liq:'$3.83M', holders:'26.82K', bnb_holders:'1.23K', mcap:'$34.45M', price:'$0.070539', chg:'-0.31', txns:'2.39K', vol:'$1.64M', color:'#e67e22' },
+  { name:'BTR', age:'223d', addr:'0xfed1...d75c51', liq:'$931.02K', holders:'28.58K', bnb_holders:'24.32K', mcap:'$13.26M', price:'$0.14852', chg:'-23.33', txns:'6.13K', vol:'$1.27M', color:'#2c3e50' },
+];
+
+// Trench cols v2 data: new/graduating/migrated
+const TRENCH_COINS_NEW = [
+  { name:'BNBFROG', age:'5s', addr:'0x4fa7...6b03', vol:'$2.4K', mc:'$18K', tx:'142', color:'#27ae60', chg:'+142%' },
+  { name:'CZPEPE', age:'12s', addr:'0x8105...4c2c', vol:'$890', mc:'$6.2K', tx:'58', color:'#f39c12', chg:'+89%' },
+  { name:'MOONDOG', age:'28s', addr:'0xdbb5...5439', vol:'$4.1K', mc:'$31K', tx:'203', color:'#3498db', chg:'+56%' },
+  { name:'TRUMPCAT', age:'44s', addr:'0xe6df...8c55', vol:'$1.2K', mc:'$9.8K', tx:'76', color:'#e74c3c', chg:'+234%' },
+  { name:'BNBCAT', age:'1m3s', addr:'0x5e0d...118e', vol:'$680', mc:'$4.1K', tx:'34', color:'#9b59b6', chg:'+38%' },
+  { name:'CZBULL2', age:'1m22s', addr:'0xea37...b177', vol:'$3.3K', mc:'$25K', tx:'168', color:'#1abc9c', chg:'+312%' },
+];
+const TRENCH_COINS_GRAD = [
+  { name:'PEPEBNB', age:'4m', addr:'0x3d4f...a9a7', vol:'$28K', mc:'$180K', tx:'1.2K', color:'#f1c40f', chg:'+68%', prog:82 },
+  { name:'CZKING', age:'12m', addr:'0xac23...3d4d', vol:'$61K', mc:'$390K', tx:'2.8K', color:'#e67e22', chg:'+124%', prog:94 },
+  { name:'BNBDOGE', age:'27m', addr:'0xfed1...d75c', vol:'$12K', mc:'$76K', tx:'540', color:'#2c3e50', chg:'+44%', prog:61 },
+  { name:'SOLCAT', age:'38m', addr:'0x7ac1...c3f2', vol:'$8.4K', mc:'$52K', tx:'390', color:'#8e44ad', chg:'+29%', prog:47 },
+  { name:'DOGBNB', age:'52m', addr:'0x2b8e...1a09', vol:'$5.1K', mc:'$31K', tx:'241', color:'#16a085', chg:'+18%', prog:33 },
+];
+const TRENCH_COINS_MIG = [
+  { name:'BANANAS31', age:'2h', addr:'0x3d4f...a9a7', vol:'$2.47M', mc:'$140M', tx:'5.88K', color:'#f1c40f', chg:'+8.3%' },
+  { name:'ARTX', age:'6h', addr:'0x8105...4c2c', vol:'$7M', mc:'$6.46M', tx:'2.65K', color:'#3498db', chg:'+0.36%' },
+  { name:'KOGE', age:'14h', addr:'0xe6df...8c55', vol:'$4.23M', mc:'$162M', tx:'1.71K', color:'#e74c3c', chg:'+0.03%' },
+  { name:'MGO', age:'1d', addr:'0x5e0d...118e', vol:'$3.25M', mc:'$32.1M', tx:'2.19K', color:'#9b59b6', chg:'-0.24%' },
+  { name:'JCT', age:'2d', addr:'0xea37...b177', vol:'$2.57M', mc:'$25.2M', tx:'6.26K', color:'#1abc9c', chg:'-4.58%' },
+];
+
+const MEME_RANK_ROWS = [
+  { name:'BANANAS31', mc:'$140M', price:'$0.01412', chg:'+8.3', vol:'$2.47M', buy:'3.2K', sell:'2.7K', holders:'135K', color:'#f1c40f' },
+  { name:'CZPEPE', mc:'$89M', price:'$0.000891', chg:'+62.4', vol:'$4.1M', buy:'5.8K', sell:'4.2K', holders:'42K', color:'#f39c12' },
+  { name:'BNBFROG', mc:'$56M', price:'$0.0000234', chg:'+142', vol:'$8.6M', buy:'9.1K', sell:'6.3K', holders:'28K', color:'#27ae60' },
+  { name:'TRUMPCAT', mc:'$34M', price:'$0.00048', chg:'+31.2', vol:'$1.8M', buy:'2.4K', sell:'1.9K', holders:'19K', color:'#e74c3c' },
+  { name:'MGO', mc:'$32.1M', price:'$0.02023', chg:'-0.24', vol:'$3.25M', buy:'1.1K', sell:'1.1K', holders:'141K', color:'#9b59b6' },
+  { name:'KOGE', mc:'$162M', price:'$47.99', chg:'+0.03', vol:'$4.23M', buy:'890', sell:'820', holders:'78K', color:'#e74c3c' },
+  { name:'ARTX', mc:'$6.46M', price:'$0.09832', chg:'+0.36', vol:'$7M', buy:'1.3K', sell:'1.3K', holders:'12K', color:'#3498db' },
+];
+
+const TOPIC_GRID_DATA = [
+  { kol:'CZ', kolColor:'var(--yellow)', topic:'#我们继续 BNB', inflow:'+$8.3M', tokens:14, highlight:true },
+  { kol:'Trump', kolColor:'#e74c3c', topic:'#Trump 关税战升级', inflow:'+$3.1M', tokens:7, highlight:false },
+  { kol:'Vitalik', kolColor:'#9b59b6', topic:'#以太坊 L2 爆发', inflow:'+$1.8M', tokens:5, highlight:false },
+  { kol:'SBF', kolColor:'#3498db', topic:'#监管宽松预期', inflow:'+$0.9M', tokens:3, highlight:false },
+  { kol:'CZ', kolColor:'var(--yellow)', topic:'#BSC 生态扩张', inflow:'+$2.4M', tokens:9, highlight:false },
+  { kol:'Elon', kolColor:'#1abc9c', topic:'#DOGE 再度起飞', inflow:'+$4.6M', tokens:6, highlight:false },
+];
+
+const SLIDES = [
+  {
+    kol:'CZ', handle:'@cz_binance',
+    kolColor:'linear-gradient(135deg,#F3BA2F,#F0B90B)',
+    topic:'#我们继续 BNB',
+    aiText:'CZ 发推表态继续持有 BNB，并号召社区长期持有，相关代币资金大量涌入，话题热度在 1 小时内上涨 38%...',
+    tok:'BNB', tokColor:'linear-gradient(135deg,#F3BA2F,#F0B90B)',
+    mcapShort:'$82.4B', mcap:'市值 $82.4B',
+    inflow:'+$8.3M', inflowSign:1, tokens:'14 个', lead:'BNB', time:'2分钟前',
+    tags:['知名人士','BNB生态'],
+    modalToks:[
+      { name:'BNB',     av:'BNB', color:'linear-gradient(135deg,#F3BA2F,#F0B90B)', holders:'3.12M', mcap:'$82.4B', mcapColor:'var(--yellow)', change:'+4.2%',  dist:'9.4%',  ghost:'2.1%', traders:'3.26K/1.42K', inflowVal:'+$5.1M',   inflowSign:1  },
+      { name:'BNBFROG', av:'BF',  color:'linear-gradient(135deg,#27ae60,#2ecc71)', holders:'5.97K',  mcap:'$12.3M', mcapColor:'var(--yellow)', change:'+28.4%', dist:'14.2%', ghost:'8.3%', traders:'255/623',    inflowVal:'+$1.8M',   inflowSign:1  },
+      { name:'CZBULL',  av:'CZB', color:'linear-gradient(135deg,#2980b9,#3498db)', holders:'2.31K',  mcap:'$5.8M',  mcapColor:'var(--text)',   change:'+61.3%', dist:'6.7%',  ghost:'0%',   traders:'140/88',     inflowVal:'+$860K',   inflowSign:1  },
+    ]
+  },
+  {
+    kol:'Trump', handle:'@realDonaldTrump',
+    kolColor:'linear-gradient(135deg,#c0392b,#e74c3c)',
+    topic:'#Trump 关税战升级',
+    aiText:'特朗普宣布加征对华关税，相关 Meme 代币社交热度飙升，链上资金快速流入，但部分大户出现减仓迹象...',
+    tok:'TRUMP', tokColor:'linear-gradient(135deg,#c0392b,#e74c3c)',
+    mcapShort:'$89.2M', mcap:'市值 $89.2M',
+    inflow:'+$3.1M', inflowSign:1, tokens:'7 个', lead:'TRUMP', time:'5分钟前',
+    tags:['知名人士','政治Meme'],
+    modalToks:[
+      { name:'TITAN', av:'TIT', color:'linear-gradient(135deg,#636e72,#b2bec3)', holders:'5.97K', mcap:'$2.18M', mcapColor:'var(--yellow)', change:'+11.78%', dist:'9.4%', ghost:'2.9%', traders:'255/623', inflowVal:'-$84.71K', inflowSign:-1 },
+      { name:'泰坦',   av:'泰',  color:'linear-gradient(135deg,#636e72,#95a5a6)', holders:'279',   mcap:'$20.18K',mcapColor:'var(--yellow)', change:'+2.3%',   dist:'6.7%', ghost:'0%',   traders:'10/13',   inflowVal:'+$8.19K',  inflowSign:1  },
+    ]
+  },
+];
+
+let currentSlide = 0;
+let currentScheme = 'A';
+
+// ───────────── INIT ─────────────
+function init() {
+  renderTableRows();
+  renderTrenchCols();
+  renderMemeRankTable();
+  renderRadarGrid();
+  renderTopicGrid();
+  showScreen('markets-trending');
+}
+
+// ───────────── TABLE ROWS ─────────────
+function renderTableRows() {
+  const tb = document.getElementById('table-body');
+  if (!tb) return;
+  tb.innerHTML = MARKET_ROWS.map(r => {
+    const chgVal = parseFloat(r.chg);
+    const chgClass = chgVal >= 0 ? 'td-green' : 'td-red';
+    const chgDisplay = (chgVal >= 0 ? '+' : '') + chgVal + '%';
+    const isPos = parseFloat(r.chg) >= 0;
+    const grad = isPos
+      ? 'linear-gradient(to top,#0ECB81,rgba(14,203,129,.2))'
+      : 'linear-gradient(to top,#F6465D,rgba(246,70,93,.2))';
+    const bars = Array.from({length:8}, (_,i) => {
+      const h = 5 + Math.random() * 23;
+      return `<div class="sparkline-bar" style="height:${h}px;background:${grad};"></div>`;
+    }).join('');
+    return `<tr>
+      <td><div class="token-cell">
+        <div class="token-logo" style="background:${r.color};">${r.name.substring(0,3)}</div>
+        <div class="token-info"><div class="token-name">${r.name}</div><div class="token-age">${r.age} · ${r.addr}</div></div>
+      </div></td>
+      <td class="td-right">${r.liq}</td>
+      <td class="td-right"><div style="text-align:right;">${r.holders}<br><span style="color:var(--text2);font-size:11px;">${r.bnb_holders}</span></div></td>
+      <td class="td-right"><div class="mcap-price"><div class="mcap">${r.mcap}</div><div class="price">${r.price}</div></div></td>
+      <td class="td-right ${chgClass}">${chgDisplay}</td>
+      <td class="td-right">${r.txns}</td>
+      <td class="td-right">${r.vol}</td>
+      <td class="td-right"><div class="sparkline" style="justify-content:flex-end;">${bars}</div></td>
+      <td class="td-right"><span style="font-size:11px;color:var(--text2);">✓ 安全</span></td>
+      <td class="td-right"><button class="buy-btn">买入</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function trenchItemV2(c, showProg) {
+  const isGreen = c.chg && c.chg.startsWith('+');
+  const progBar = showProg ? `<div style="display:flex;align-items:center;gap:4px;margin-left:auto;">
+    <div class="prog-bar-wrap">
+      <div class="prog-bar-fill" style="--w:${c.prog}%;"></div>
+    </div>
+    <span class="prog-val">${c.prog}%</span>
+  </div>` : '';
+  return `<div class="trench-item-v2">
+    <div class="trench-row1">
+      <div class="trench-logo-sm" style="background:${c.color};">${c.name.substring(0,3)}</div>
+      <span class="trench-name-sm">${c.name}</span>
+      <span class="trench-age-sm">${c.age}</span>
+      <span class="trench-addr-sm">${c.addr}</span>
+      ${progBar}
+      <span class="${isGreen ? 'td-green' : 'td-red'}" style="font-size:11px;font-weight:600;margin-left:auto;">${c.chg}</span>
+    </div>
+    <div class="trench-row2">
+      <span class="trench-stat-chip">V:<b>${c.vol}</b></span>
+      <span style="color:#3A3E46;">·</span>
+      <span class="trench-stat-chip">MC:<b>${c.mc}</b></span>
+      <span style="color:#3A3E46;">·</span>
+      <span class="trench-stat-chip">TX:<b>${c.tx}</b></span>
+    </div>
+    <div class="trench-row3">
+      <button class="trench-action-btn" title="信息">🔍</button>
+      <button class="trench-action-btn" title="持有者">👤</button>
+      <button class="trench-action-btn" title="提醒">🔔</button>
+      <button class="trench-buy-sm">买入</button>
+    </div>
+  </div>`;
+}
+
+function renderTrenchCols() {
+  const newEl = document.getElementById('trench-new-coins');
+  if (newEl) newEl.innerHTML = TRENCH_COINS_NEW.map(c => trenchItemV2(c, false)).join('');
+  const upEl = document.getElementById('trench-upcoming');
+  if (upEl) upEl.innerHTML = TRENCH_COINS_GRAD.map(c => trenchItemV2(c, true)).join('');
+  const migEl = document.getElementById('trench-migrated');
+  if (migEl) migEl.innerHTML = TRENCH_COINS_MIG.map(c => trenchItemV2(c, false)).join('');
+}
+
+function renderMemeRankTable() {
+  const tbody = document.getElementById('meme-rank-body');
+  if (!tbody) return;
+  tbody.innerHTML = MEME_RANK_ROWS.map((r, i) => {
+    const chgVal = parseFloat(r.chg);
+    const chgClass = chgVal >= 0 ? 'td-green' : 'td-red';
+    const chgDisplay = (chgVal >= 0 ? '+' : '') + chgVal + '%';
+    return `<tr>
+      <td style="color:var(--text2);font-size:12px;">${i + 1}</td>
+      <td><div class="token-cell">
+        <div class="token-logo" style="background:${r.color};width:30px;height:30px;font-size:10px;">${r.name.substring(0,3)}</div>
+        <div class="token-info"><div class="token-name" style="font-size:12px;">${r.name}</div><div class="token-age">BSC · Meme</div></div>
+      </div></td>
+      <td class="td-right" style="font-size:12px;">${r.mc}</td>
+      <td class="td-right" style="font-size:12px;">${r.price}</td>
+      <td class="td-right ${chgClass}" style="font-size:12px;">${chgDisplay}</td>
+      <td class="td-right" style="font-size:12px;">${r.vol}</td>
+      <td class="td-right" style="font-size:11px;color:var(--text2);">${r.buy}/<span style="color:var(--red)">${r.sell}</span></td>
+      <td class="td-right" style="font-size:12px;color:var(--text2);">${r.holders}</td>
+      <td class="td-right"><span style="font-size:11px;color:var(--green);">✓ 安全</span></td>
+      <td class="td-right"><button class="buy-btn" style="padding:4px 12px;font-size:11px;">买入</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderRadarGrid() {
+  const grid = document.getElementById('radar-grid');
+  if (!grid) return;
+  grid.innerHTML = TOPIC_GRID_DATA.map(t => `
+    <div class="tr-topic-card" onclick="handleBannerClick()">
+      <div class="tr-card-kol">
+        <div class="tr-card-kol-av">${t.kol.substring(0,2)}</div>
+        <span class="tr-card-kol-name" style="color:${t.kolColor};">${t.kol}</span>
+        <span style="font-size:10px;color:var(--text2);margin-left:2px;">· 知名人士</span>
+      </div>
+      <div class="tr-card-title">${t.topic}</div>
+      <div class="tr-card-meta">
+        <span class="tr-card-inflow">${t.inflow}</span>
+        <span>·</span>
+        <span>${t.tokens} 个代币</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function switchTrenchTab(tab) {
+  document.querySelectorAll('.trenches-subtab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.trench-tab-content').forEach(t => t.classList.remove('active'));
+  const el = document.getElementById(`ttab-${tab}`);
+  const content = document.getElementById(`ttab-content-${tab}`);
+  if (el) el.classList.add('active');
+  if (content) {
+    content.classList.add('active');
+    // Re-trigger stagger animations on trench items
+    content.querySelectorAll('.trench-item-v2').forEach(item => {
+      item.style.animation = 'none';
+      void item.offsetHeight; // force reflow
+      item.style.animation = '';
+    });
+    // Re-trigger progress bar animations
+    content.querySelectorAll('.prog-bar-fill').forEach(bar => {
+      bar.style.animation = 'none';
+      void bar.offsetHeight;
+      bar.style.animation = '';
+    });
+  }
+}
+
+function renderTopicGrid() {
+  const grid = document.getElementById('topic-grid');
+  if (!grid) return;
+  grid.innerHTML = TOPIC_GRID_DATA.map(t => `
+    <div class="tr-topic-card ${t.highlight ? 'highlighted' : ''}" onclick="openSchemeB_popup()">
+      <div class="tr-card-kol">
+        <div class="tr-card-kol-av">${t.kol.substring(0,2)}</div>
+        <span class="tr-card-kol-name" style="color:${t.kolColor};">${t.kol}</span>
+        <span style="font-size:10px;color:var(--text2);margin-left:2px;">· 知名人士</span>
+      </div>
+      <div class="tr-card-title">${t.topic}</div>
+      <div class="tr-card-meta">
+        <span class="tr-card-inflow">${t.inflow}</span>
+        <span>·</span>
+        <span>${t.tokens} 个代币</span>
+      </div>
+      ${t.highlight ? '<div style="margin-top:6px;font-size:10px;background:#1A3A1A;border:1px solid var(--green);border-radius:3px;padding:2px 6px;color:var(--green);display:inline-block;">← 从 Banner 跳转</div>' : ''}
+    </div>
+  `).join('');
+}
+
+// ───────────── SCREEN SWITCHING ─────────────
+function showScreen(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.proto-btn').forEach(b => b.classList.remove('active'));
+
+  // Update nav
+  const navMarkets = document.getElementById('nav-markets');
+  const navTrenches = document.getElementById('nav-trenches');
+  if (navMarkets) { navMarkets.classList.remove('active'); }
+  if (navTrenches) { navTrenches.classList.remove('active'); }
+
+  if (name.startsWith('markets')) {
+    document.getElementById('page-markets').classList.add('active');
+    if (navMarkets) navMarkets.classList.add('active');
+    const subMap = { 'markets-trending':'trending', 'markets-smart':'smart', 'markets-social':'social', 'markets-alpha':'alpha', 'markets-stocks':'stocks' };
+    switchSubTab(subMap[name] || 'trending');
+  } else if (name === 'trenches') {
+    document.getElementById('page-trenches').classList.add('active');
+    if (navTrenches) navTrenches.classList.add('active');
+  } else if (name === 'scheme-b') {
+    document.getElementById('page-scheme-b').classList.add('active');
+    if (navMarkets) navMarkets.classList.add('active');
+  }
+
+  // Highlight nav btn
+  const btnMap = {
+    'markets-trending': 0, 'markets-smart': 1, 'markets-social': 2,
+    'markets-alpha': 3, 'markets-stocks': 4, 'trenches': 5, 'scheme-b': 6
+  };
+  const btns = document.querySelectorAll('.proto-btn');
+  const idx = btnMap[name];
+  if (idx !== undefined && btns[idx]) btns[idx].classList.add('active');
+}
+
+function switchSubTab(tab) {
+  document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+  const tabEl = document.getElementById(`stab-${tab}`);
+  if (tabEl) tabEl.classList.add('active');
+
+  const isStandard = tab !== 'social';
+  document.getElementById('subtab-standard').style.display = isStandard ? 'block' : 'none';
+  document.getElementById('subtab-social').style.display = isStandard ? 'none' : 'block';
+
+  // Update table header/content based on tab
+  updateTableForTab(tab);
+}
+
+function updateTableForTab(tab) {
+  const tableHeaders = {
+    'trending': ['详情','流动性','持币地址 / B.持有','市值 / 价格','1小时涨跌幅 ▼','1小时交易笔数','1小时成交量','走势图','代币检测','操作'],
+    'smart': ['详情','流动性','聪明钱净买入 ▼','市值 / 价格','24小时涨跌幅','交易笔数','成交量','走势图','检测','操作'],
+    'alpha': ['详情','Alpha分 ▼','净流入','市值 / 价格','24小时涨跌幅','交易笔数','成交量','走势图','检测','操作'],
+    'stocks': ['详情','流动性','锚定资产','市值 / 价格','24小时涨跌幅 ▼','交易笔数','成交量','走势图','检测','操作'],
+  };
+  const heads = tableHeaders[tab] || tableHeaders['trending'];
+  const table = document.querySelector('.data-table thead tr');
+  if (table) {
+    table.innerHTML = heads.map((h,i) => `<th ${i > 0 ? 'class="right"' : ''}>${h}</th>`).join('');
+  }
+}
+
+function switchNavTo(target) {
+  if (target === 'markets') showScreen('markets-trending');
+  else if (target === 'trenches') showScreen('trenches');
+}
+
+// ───────────── BANNER CAROUSEL ─────────────
+function switchBannerSlide(idx) {
+  currentSlide = idx;
+  const s = SLIDES[idx];
+  const IDS = ['ib-kol-name','ib-topic-name','ib-tok-name','ib-mcap','ib-time'];
+  const els = IDS.map(id => document.getElementById(id)).filter(Boolean);
+
+  // Animate out
+  els.forEach(e => { e.classList.remove('ib-text-in'); e.classList.add('ib-text-out'); });
+
+  setTimeout(() => {
+    const el = id => document.getElementById(id);
+    // Update kol avatar
+    if (el('ib-kol-av')) {
+      el('ib-kol-av').textContent = s.kol.substring(0,2);
+      el('ib-kol-av').style.background = s.kolColor;
+    }
+    if (el('ib-kol-name'))   el('ib-kol-name').textContent   = s.kol;
+    if (el('ib-topic-name')) el('ib-topic-name').textContent = s.topic;
+    // Update token logo
+    if (el('ib-tok-logo')) {
+      el('ib-tok-logo').textContent = s.tok.charAt(0);
+      el('ib-tok-logo').style.background = s.tokColor;
+    }
+    if (el('ib-tok-name')) el('ib-tok-name').textContent = s.tok;
+    if (el('ib-mcap'))     el('ib-mcap').textContent     = s.mcapShort;
+    if (el('ib-time'))     el('ib-time').textContent     = s.time;
+    // Animate in
+    els.forEach(e => { e.classList.remove('ib-text-out'); e.classList.add('ib-text-in'); });
+    document.querySelectorAll('.ib-dot-ind').forEach((d,i) => d.classList.toggle('active', i === idx));
+    // ── sync watchlist Plan C slot ──
+    const chg = s.inflowSign > 0 ? '+' + (parseFloat(s.inflow.replace(/[^0-9.]/g,''))).toFixed(1) + '%' : '-' + (parseFloat(s.inflow.replace(/[^0-9.]/g,''))).toFixed(1) + '%';
+    if (el('wl-kol-av'))    { el('wl-kol-av').textContent = s.kol.substring(0,2); el('wl-kol-av').style.background = s.kolColor; }
+    if (el('wl-kol-name'))  el('wl-kol-name').textContent  = s.kol;
+    if (el('wl-topic-name')) el('wl-topic-name').textContent = s.topic;
+    if (el('wl-tok-logo'))  { el('wl-tok-logo').textContent = s.tok.charAt(0); el('wl-tok-logo').style.background = s.tokColor; }
+    if (el('wl-tok-name'))  el('wl-tok-name').textContent  = s.tok;
+    const wlChgEl = el('wl-tok-chg');
+    if (wlChgEl) {
+      const t = s.modalToks && s.modalToks[0] ? s.modalToks[0].change : s.inflow;
+      wlChgEl.textContent = t;
+      wlChgEl.style.color = (t.startsWith('+') || s.inflowSign > 0) ? 'var(--green)' : 'var(--red)';
+    }
+  }, 115);
+}
+
+// ───────────── INTERACTION ─────────────
+function handleBannerClick() {
+  if (currentScheme === 'B') {
+    showScreen('scheme-b');
+    setTimeout(openSchemeB_popup, 400);
+  } else {
+    // A or C → open modal in place
+    openSchemeA();
+  }
+}
+
+function openSchemeA() {
+  const s = SLIDES[currentSlide];
+  const el = id => document.getElementById(id);
+
+  // Header
+  el('modal-topic-name').textContent = s.topic.replace(/^#/,'');
+  if (el('modal-time')) el('modal-time').textContent = s.time;
+
+  // AI summary
+  if (el('modal-ai-text')) el('modal-ai-text').textContent = s.aiText || s.desc || '';
+
+  // Tags
+  if (el('modal-tags')) {
+    el('modal-tags').innerHTML = (s.tags||[]).map(t => `<span class="tr-mc-tag">${t}</span>`).join('');
+  }
+
+  // Net flow bar + value
+  const isPos = s.inflowSign >= 0;
+  if (el('modal-inflow')) {
+    el('modal-inflow').textContent = s.inflow;
+    el('modal-inflow').style.color = isPos ? 'var(--green)' : 'var(--red)';
+  }
+  const fill = el('modal-flow-fill');
+  if (fill) {
+    fill.className = 'tr-mc-flow-fill' + (isPos ? '' : ' neg');
+    fill.style.animation = 'none'; void fill.offsetHeight; fill.style.animation = '';
+    fill.style.width = isPos ? '72%' : '28%';
+  }
+
+  // "其他 N 项"
+  const extra = Math.max(0, (s.modalToks||[]).length > 0 ? ((parseInt(s.tokens)||0) - (s.modalToks||[]).length) : 0);
+  if (el('modal-expand')) el('modal-expand').textContent = extra > 0 ? `其他 ${extra} 项 ∨` : '';
+
+  // Token rows
+  if (el('modal-tok-rows')) {
+    el('modal-tok-rows').innerHTML = (s.modalToks||[]).map(t => {
+      const pos = t.inflowSign >= 0;
+      const gw = pos ? 65 : 35, rw = 100 - gw;
+      const chgPos = parseFloat(t.change) >= 0;
+      return `
+        <div class="tr-mc-tok-row">
+          <div class="tr-mc-av-cell">
+            <div class="tr-mc-av-wrap">
+              <div class="tr-mc-av-circle" style="background:${t.color}">${t.av}</div>
+              <div class="tr-mc-badge tr-mc-badge-chain">⬡</div>
+              <div class="tr-mc-badge tr-mc-badge-x">𝕏</div>
+            </div>
+            <div class="tr-mc-tok-info">
+              <div class="tr-mc-tok-name">${t.name}</div>
+              <div class="tr-mc-tok-age">6d · 𝕏</div>
+            </div>
+          </div>
+          <div class="tr-mc-cell-r">${t.holders}</div>
+          <div class="tr-mc-cell-r">
+            <div class="tr-mc-mcap-price" style="color:${t.mcapColor||'var(--text)'}">${t.mcap}</div>
+            <div class="tr-mc-chg" style="color:${chgPos?'var(--green)':'var(--red)'}">${t.change}</div>
+          </div>
+          <div class="tr-mc-dist-cell">
+            <div class="tr-mc-dist-chips">
+              <span class="tr-mc-dist-chip">≡ ${t.dist}</span>
+              <span class="tr-mc-sell-chip">卖出</span>
+            </div>
+            <div class="tr-mc-ghost">👻 ${t.ghost}</div>
+          </div>
+          <div class="tr-mc-cell-r">${t.traders}</div>
+          <div class="tr-mc-inflow-cell">
+            <div class="tr-mc-inflow-val" style="color:${pos?'var(--green)':'var(--red)'}">${t.inflowVal}</div>
+            <div class="tr-mc-flow-mini">
+              <div class="tr-mc-flow-g" style="width:${gw}%"></div>
+              <div class="tr-mc-flow-r" style="width:${rw}%"></div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  el('scheme-a-modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('scheme-a-modal').classList.remove('open');
+}
+
+function openSchemeB_popup() {
+  document.getElementById('topic-popup').classList.add('open');
+}
+
+function setScheme(val) {
+  currentScheme = val;
+  const wlSlot = document.getElementById('wl-tr-slot');
+  const inlineBanners = document.querySelectorAll('.inline-banner');
+
+  if (val === 'C') {
+    // Hide inline banners, emphasise watchlist slot
+    inlineBanners.forEach(b => { b.style.display = 'none'; });
+    if (wlSlot) {
+      wlSlot.classList.add('scheme-c-highlight');
+      // brief flash
+      wlSlot.style.transition = 'background .15s';
+      wlSlot.style.background = 'rgba(240,185,11,.18)';
+      setTimeout(() => { wlSlot.style.background = ''; }, 500);
+    }
+  } else {
+    // Restore inline banners, clear slot highlight
+    inlineBanners.forEach(b => { b.style.display = ''; });
+    if (wlSlot) wlSlot.classList.remove('scheme-c-highlight');
+  }
+}
+
+// ───────────── AUTO CAROUSEL ─────────────
+let autoPlay = setInterval(() => {
+  switchBannerSlide((currentSlide + 1) % SLIDES.length);
+}, 5000);
+
+const inlineBannerMain = document.getElementById('inline-banner-main');
+if (inlineBannerMain) {
+  inlineBannerMain.addEventListener('mouseenter', () => clearInterval(autoPlay));
+  inlineBannerMain.addEventListener('mouseleave', () => {
+    autoPlay = setInterval(() => switchBannerSlide((currentSlide + 1) % SLIDES.length), 5000);
+  });
+}
+
+// ───────────── START ─────────────
+init();
+</script>
+</body>
+</html>

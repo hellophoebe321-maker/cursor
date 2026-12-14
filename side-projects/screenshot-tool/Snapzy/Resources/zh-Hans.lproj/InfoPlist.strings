@@ -1,0 +1,5 @@
+"CFBundleName" = "截屏工具";
+"CFBundleDisplayName" = "截屏工具";
+"NSMicrophoneUsageDescription" = "截屏工具需要麦克风访问权限才能在屏幕录制中录制音频。";
+"NSCameraUsageDescription" = "截屏工具需要相机访问权限才能在屏幕录制中添加相机画面。";
+"NSScreenCaptureUsageDescription" = "截屏工具需要屏幕录制权限才能捕获屏幕截图并录制屏幕。";

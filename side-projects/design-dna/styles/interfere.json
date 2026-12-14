@@ -1,0 +1,362 @@
+{
+  "meta": {
+    "name": "暖白极简SaaS · Warm Minimal SaaS",
+    "description": "Interfere's landing page — a clean, light SaaS product site with warm cream background, serif display headings, sans-serif body copy, and a calm editorial feel. Targets engineering teams building reliable software.",
+    "source_references": ["https://interfere.com/?ref=saaspo.com"],
+    "source_snapshots": [
+      {
+        "url": "https://interfere.com/?ref=saaspo.com",
+        "saved_path": ".design-dna/snapshots/interfere-full.png",
+        "saved_at": "2026-04-04",
+        "method": "full_screenshot"
+      }
+    ],
+    "categories": ["saas", "landing-page"],
+    "created_at": "2026-04-04"
+  },
+  "design_guidelines": {
+    "users": {
+      "who": "Engineering teams and product managers at modern software companies — developer-oriented decision makers who care about reliability and ship quality",
+      "context": "Evaluating a bug detection and resolution tool. Arriving from Product Hunt, Hacker News, or YC network referrals. Technically sophisticated, skeptical of marketing fluff.",
+      "primary_job": "Quickly understand what Interfere does, trust the credibility signals (YC-backed, Vercel-trusted), and convert to waitlist or demo request.",
+      "emotional_state": "Curious but time-constrained. Responds to precision and confidence over enthusiasm. Wants to see the product, not just read about it."
+    },
+    "brand_personality": {
+      "three_words": "Calm. Precise. Trustworthy.",
+      "voice": "Understated confidence. Short, declarative sentences. No superlatives. The product speaks through a clear value proposition and product UI screenshots, not feature lists.",
+      "emotional_goal": "Visitors should feel like they've found a serious, well-crafted tool built by people who deeply understand the problem — not a startup trying to overhype itself."
+    },
+    "design_principles": [
+      "Let the product UI do the talking — hero section is dominated by a realistic app screenshot, not illustrations or abstract graphics",
+      "Warm neutrals over cold grays — cream background and warm text tones signal approachability without sacrificing professionalism",
+      "Serif display + sans-serif body — typographic contrast creates editorial hierarchy without extra visual elements",
+      "Restraint in color — near-monochromatic palette keeps the focus on content and product clarity",
+      "Structured progression — numbered sections (01/02/03) guide the reader through a logical narrative arc: detect → understand → fix"
+    ],
+    "anti_references": [
+      "Loud gradient hero backgrounds that fight for attention with the product",
+      "Excessive animations or scroll-jacking that slows information access",
+      "Cold corporate blue palettes that feel generic SaaS",
+      "Dense feature grids with no narrative flow"
+    ],
+    "do_dont": {
+      "do": [
+        "Use warm off-white (#FFFDF9) as the base — it feels premium without being stark",
+        "Pair Benne (or similar humanist serif) for display with a clean geometric sans for body",
+        "Show real product UI screenshots in a slightly elevated card with subtle shadow",
+        "Use numbered callouts (01, 02, 03) to create scannable narrative sections",
+        "Keep CTAs paired: one primary filled, one secondary outlined/ghost"
+      ],
+      "dont": [
+        "Don't use a pure white #FFFFFF background — too cold for this warm editorial tone",
+        "Don't add color accents beyond near-black and warm grays",
+        "Don't use heavy drop shadows — elevation should be subtle",
+        "Don't fill sections with excessive copy — trust whitespace"
+      ]
+    }
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "warm monochromatic light",
+      "primary": { "hex": "#222222", "role": "Primary text, headings, borders, nav" },
+      "secondary": { "hex": "#524C42", "role": "Secondary text, captions, testimonial quotes — warm brown-gray" },
+      "accent": { "hex": "#222222", "role": "No distinct accent; brand uses high-contrast B&W with warm neutrals" },
+      "neutral": {
+        "scale": ["#FFFDF9", "#FFFFFF", "#F5F5F2", "#E8E4DE", "#524C42", "#222222"],
+        "usage": "Warm cream base, pure white for elevated surfaces (cards/UI panels), warm mid-gray for secondary text"
+      },
+      "semantic": {
+        "success": "#222222",
+        "warning": "#222222",
+        "error": "#222222",
+        "info": "#222222"
+      },
+      "surface": {
+        "background": "#FFFDF9",
+        "card": "#FFFFFF",
+        "elevated": "#FFFFFF"
+      },
+      "contrast_strategy": "Near-black (#222222) on warm cream (#FFFDF9) — high contrast without stark coldness. Product UI screenshots provide the only strong color variety on the page."
+    },
+    "typography": {
+      "type_scale": {
+        "display": { "size": "60px", "weight": "400", "line_height": "1.0", "tracking": "normal" },
+        "heading_1": { "size": "60px", "weight": "400", "line_height": "80px", "tracking": "normal" },
+        "heading_2": { "size": "60px", "weight": "400", "line_height": "60px", "tracking": "normal" },
+        "heading_3": { "size": "48px", "weight": "400", "line_height": "52px", "tracking": "normal" },
+        "body": { "size": "16px", "weight": "400", "line_height": "22.86px", "tracking": "normal" },
+        "body_small": { "size": "14px", "weight": "400", "line_height": "20px", "tracking": "normal" },
+        "caption": { "size": "12px", "weight": "400", "line_height": "16px", "tracking": "0.02em" },
+        "overline": { "size": "11px", "weight": "500", "line_height": "13px", "tracking": "0.08em" }
+      },
+      "font_families": {
+        "heading": "Benne, Georgia, serif",
+        "body": "Manrope, -apple-system, sans-serif",
+        "mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+      },
+      "font_style_notes": "Benne is a humanist transitional serif used exclusively for display/hero headings — giving the product an editorial, trustworthy character. Manrope handles all body copy and UI text. The contrast between the two creates strong visual hierarchy without needing heavy weights."
+    },
+    "spacing": {
+      "base_unit": "8px",
+      "scale": ["4px", "8px", "12px", "16px", "24px", "32px", "48px", "64px", "96px", "128px"],
+      "content_density": "relaxed — generous vertical rhythm between sections, ample whitespace around content blocks",
+      "section_rhythm": "Full-width sections with ~80–120px vertical padding, creating clear visual chapters in the narrative"
+    },
+    "layout": {
+      "grid_system": "Centered single-column with constrained content width",
+      "max_content_width": "1200px",
+      "columns": "12-column grid, content typically spans 8–10 columns centered",
+      "gutter": "24px",
+      "breakpoints": {
+        "sm": "640px",
+        "md": "768px",
+        "lg": "1024px",
+        "xl": "1280px"
+      },
+      "alignment_tendency": "Center-aligned for hero/CTA sections; left-aligned for feature detail sections"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "4px",
+        "medium": "8px",
+        "large": "12px",
+        "pill": "9999px"
+      },
+      "border_usage": "Thin 1px borders in near-black (#222222) or warm gray for UI card frames; separator lines between sections",
+      "divider_style": "Full-width 1px horizontal rules in warm gray (#E8E4DE), used to separate major page sections"
+    },
+    "elevation": {
+      "shadow_style": "Subtle warm shadows — not dramatic, suggests paper layering",
+      "levels": {
+        "low": "0 1px 3px rgba(0,0,0,0.06)",
+        "medium": "0 4px 16px rgba(0,0,0,0.08)",
+        "high": "0 8px 32px rgba(0,0,0,0.12)"
+      },
+      "depth_cues": "Product UI screenshots appear as slightly elevated cards with soft shadows — the only real depth layering on an otherwise flat page"
+    },
+    "iconography": {
+      "style": "Minimal line icons, monochrome",
+      "stroke_weight": "1.5px",
+      "size_scale": ["16px", "20px", "24px"],
+      "preferred_set": "Custom or Lucide-style minimal line icons in #222222"
+    },
+    "motion": {
+      "easing": "cubic-bezier(0.25, 0.1, 0.25, 1.0) — standard ease",
+      "duration_scale": {
+        "micro": "100ms",
+        "normal": "200ms",
+        "macro": "400ms"
+      },
+      "entrance_pattern": "Fade-in with slight upward translate — elements appear as user scrolls into section",
+      "exit_pattern": "Fade out on scroll past",
+      "philosophy": "Motion serves clarity, not spectacle. Transitions are fast and purposeful. The site avoids scroll-jacking or dramatic entrance animations that would slow reading."
+    },
+    "components": {
+      "button_style": "Two variants: primary (filled #222222 background, white text, ~9999px border-radius pill) and secondary (ghost — transparent background, #222222 border + text, same pill radius). Both use Manrope medium weight.",
+      "input_style": "Minimal 1px border input, rounded corners, no fill — consistent with the clean editorial aesthetic",
+      "card_style": "Pure white (#FFFFFF) surface with 1px border and subtle shadow, 8–12px border-radius. Used to frame product UI screenshots.",
+      "navigation_pattern": "Sticky top nav: left logo, center nav links, right auth CTAs. Transparent or frosted white background. Clean and unobtrusive.",
+      "modal_style": "White surface, centered, soft shadow overlay",
+      "list_style": "Feature lists use small chevron or bullet icons, body text size, minimal spacing",
+      "component_notes": "UI inside screenshots shows a product with its own richer color system (blues, greens, status colors). The landing page itself stays monochromatic cream/black — the product screenshots provide all the visual energy."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["calm", "editorial", "trustworthy", "understated-premium"],
+      "visual_metaphor": "A well-designed technical whitepaper — precise, confident, and respectful of the reader's intelligence",
+      "era_influence": "2020s minimal SaaS — influenced by Linear, Vercel, Raycast visual language",
+      "genre": "Editorial SaaS landing page",
+      "personality_traits": ["restrained", "confident", "developer-oriented", "polished"],
+      "adjectives": ["clean", "warm", "minimal", "serious", "trustworthy", "typographic"]
+    },
+    "visual_language": {
+      "complexity": "low — minimal visual noise, few decorative elements",
+      "ornamentation": "none — no illustrations, icons used sparingly, product screenshots are the primary visual",
+      "whitespace_usage": "generous — breathing room around all elements, sections have substantial vertical padding",
+      "visual_weight_distribution": "top-heavy with hero content, then alternating left/right feature sections below",
+      "focal_strategy": "Hero headline + product screenshot drives first fold; numbered sections create secondary focal anchors below",
+      "contrast_level": "high between text (#222222) and background (#FFFDF9); low contrast decorative elements",
+      "texture_usage": "minimal — warm cream background implies very subtle warmth but no explicit texture"
+    },
+    "composition": {
+      "hierarchy_method": "Size and serif weight drive hierarchy; numbered section labels (01/02/03) act as structural wayfinders",
+      "balance_type": "Symmetrical for hero/CTA; asymmetric for feature detail sections (text left, UI right or vice versa)",
+      "flow_direction": "Top-to-bottom narrative: problem → solution (detect → understand → fix) → social proof → CTA",
+      "grouping_strategy": "Section-based grouping with clear horizontal rules; related content shares a section container",
+      "negative_space_role": "Active — whitespace communicates premium quality and gives content room to breathe; absence of clutter signals confidence"
+    },
+    "imagery": {
+      "photo_treatment": "No photography — product UI screenshots only",
+      "illustration_style": "None — the brand avoids illustrations entirely",
+      "graphic_elements": "Product app screenshots as the primary visual; logo lockups in the social proof bar",
+      "pattern_usage": "None",
+      "image_shape": "Rectangular with rounded corners (8–12px), slight elevation shadow"
+    },
+    "interaction_feel": {
+      "feedback_style": "Immediate, subtle — hover states use gentle color/opacity transitions",
+      "hover_behavior": "Links and buttons show smooth color or underline transitions; nav links have clean hover states",
+      "transition_personality": "Calm and predictable — no springy or bouncy easing; linear/ease transitions signal reliability",
+      "loading_style": "Instant — no skeleton loaders visible; static site or SSR with fast load",
+      "microinteraction_density": "low — only functional hover/focus states, no decorative micro-interactions"
+    },
+    "brand_voice_in_ui": {
+      "tone": "Direct and confident — 'Build software that never breaks' is a bold claim stated matter-of-factly",
+      "formality": "Professional but not corporate — addresses engineers as peers, not customers",
+      "cta_style": "Action-oriented and specific: 'Join waitlist', 'Request a demo' — no vague 'Get started'",
+      "empty_state_approach": "Not applicable on landing page",
+      "error_tone": "Not applicable on landing page"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "minimal",
+      "performance_tier": "high — lightweight static-first page, minimal JS runtime",
+      "fallback_strategy": "No effects to fall back from — content is fully accessible without JS",
+      "primary_technology": "CSS transitions, Next.js / React SSR"
+    },
+    "background_effects": {
+      "type": "flat warm cream",
+      "description": "Solid warm off-white background (#FFFDF9) with no gradients, patterns, or overlays. Pure static warm tone.",
+      "technology": "CSS background-color",
+      "params": {
+        "color_palette": ["#FFFDF9"],
+        "speed": "none",
+        "density": "none",
+        "opacity": "1.0",
+        "blend_mode": "normal"
+      }
+    },
+    "particle_systems": {
+      "enabled": false,
+      "type": "none",
+      "description": "No particle effects",
+      "technology": "none",
+      "params": {
+        "count": "0",
+        "shape": "none",
+        "size_range": "none",
+        "movement_pattern": "none",
+        "color_behavior": "none",
+        "interaction": "none",
+        "spawn_area": "none"
+      }
+    },
+    "3d_elements": {
+      "enabled": false,
+      "type": "none",
+      "description": "No 3D or WebGL elements",
+      "technology": "none",
+      "params": {
+        "renderer": "none",
+        "lighting": "none",
+        "camera": "none",
+        "materials": "none",
+        "geometry": "none",
+        "post_processing": [],
+        "interaction_model": "none"
+      }
+    },
+    "shader_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "No shader effects",
+      "technology": "none",
+      "params": {
+        "uniforms": {},
+        "vertex_manipulation": "none",
+        "fragment_output": "none",
+        "noise_type": "none",
+        "distortion": "none"
+      }
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": false,
+        "layers": "none",
+        "depth_range": "none",
+        "speed_curve": "none"
+      },
+      "scroll_triggered_animations": {
+        "enabled": true,
+        "trigger_points": "Section entry — elements animate in as user scrolls to each numbered section",
+        "animation_type": "fade-in with subtle upward translate (~20px)",
+        "scrub_behavior": "trigger-based, not scrubbed"
+      },
+      "scroll_morphing": {
+        "enabled": false,
+        "description": "No scroll morphing"
+      }
+    },
+    "text_effects": {
+      "type": "word-by-word reveal",
+      "description": "Hero h1 text is split into individual word spans — likely animated in sequentially on page load. Each word wrapped in a separate span element.",
+      "technology": "CSS transitions or lightweight JS text split",
+      "params": {
+        "split_strategy": "word",
+        "animation_per_unit": "fade-in or slide-up per word",
+        "stagger": "~50ms per word",
+        "effect_style": "entrance reveal"
+      }
+    },
+    "cursor_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "Standard browser cursor — no custom cursor implementation detected",
+      "params": {
+        "shape": "default",
+        "size": "default",
+        "blend_mode": "normal",
+        "trail": "none",
+        "interaction_zone": "none"
+      }
+    },
+    "image_effects": {
+      "type": "static with elevation",
+      "description": "Product UI screenshots displayed as static images in elevated card containers. No hover distortion or reveal animations beyond standard fade-in.",
+      "technology": "CSS box-shadow, border-radius",
+      "params": {
+        "filter_pipeline": [],
+        "hover_transform": "subtle scale(1.01) or none",
+        "reveal_animation": "fade-in on scroll",
+        "distortion_type": "none"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": false,
+      "style": "none",
+      "params": {
+        "blur_radius": "none",
+        "transparency": "none",
+        "border_treatment": "none",
+        "shadow_type": "none",
+        "light_source_angle": "none"
+      }
+    },
+    "canvas_drawings": {
+      "enabled": false,
+      "type": "none",
+      "description": "No canvas elements",
+      "technology": "none",
+      "params": {
+        "draw_method": "none",
+        "animation_loop": "none",
+        "color_scheme": "none",
+        "responsiveness": "none",
+        "interaction": "none"
+      }
+    },
+    "svg_animations": {
+      "enabled": false,
+      "type": "none",
+      "description": "No SVG animations detected",
+      "params": {
+        "animation_method": "none",
+        "path_morphing": "none",
+        "stroke_animation": "none",
+        "filter_effects": "none"
+      }
+    },
+    "composite_notes": "Interfere's site is intentionally effect-light — the visual restraint is deliberate and on-brand. The only motion is functional: scroll-triggered section reveals and a word-by-word hero text entrance. No particle systems, WebGL, or canvas. The product UI screenshots carry all the visual weight, not effects."
+  }
+}

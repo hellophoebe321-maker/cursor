@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "fontsDir": "ttf/",
+  "fonts": [
+    { "id": "lxgw-wenkai", "name": "霞鹜文楷 / LXGW WenKai", "file": "meta/霞鹜文楷 LXGW WenKai.json" },
+    { "id": "courier-prime", "name": "Courier Prime", "file": "meta/Courier Prime.json" },
+    { "id": "smiley-sans", "name": "得意黑 / SmileySans", "file": "meta/得意黑 SmileySans.json" },
+    { "id": "noto-serif-sc", "name": "思源宋体 / Noto Serif SC", "file": "meta/思源宋体 Noto Serif SC.json" },
+    { "id": "zcool-qingke-huangyou", "name": "站酷庆科黄油体", "file": "meta/站酷庆科黄油体.json" },
+    { "id": "zcool-xiaowei", "name": "站酷小薇体", "file": "meta/站酷小薇体.json" },
+    { "id": "eb-garamond", "name": "EB Garamond", "file": "meta/EB Garamond.json" },
+    { "id": "space-grotesk", "name": "Space Grotesk", "file": "meta/Space Grotesk.json" },
+    { "id": "playfair-display", "name": "Playfair Display", "file": "meta/Playfair Display.json" }
+  ],
+  "combos": [
+    { "id": "literary-typewriter", "name": "文艺打字机", "file": "combos/文艺打字机.json" },
+    { "id": "industrial-mono", "name": "Industrial Mono", "file": "combos/Industrial Mono.json" },
+    { "id": "classic-literary", "name": "书卷古典", "file": "combos/书卷古典.json" },
+    { "id": "trendy-magazine", "name": "潮流杂志", "file": "combos/潮流杂志.json" },
+    { "id": "editorial-elegant", "name": "端庄编辑", "file": "combos/端庄编辑.json" },
+    { "id": "warm-rounded", "name": "温暖圆润", "file": "combos/温暖圆润.json" },
+    { "id": "fresh-creative", "name": "清新文创", "file": "combos/清新文创.json" }
+  ]
+}

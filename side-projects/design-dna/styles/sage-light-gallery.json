@@ -1,0 +1,352 @@
+{
+  "meta": {
+    "name": "清透森绿 · Sage Light Gallery",
+    "description": "Light sage-green documentation gallery — clean white surfaces on a soft sage base, deep forest-green accent, generous spacing. Built for browsing and comparing design systems without visual fatigue.",
+    "source_references": [],
+    "source_snapshots": [],
+    "categories": ["documentation", "dashboard"],
+    "created_at": "2026-04-04"
+  },
+  "design_guidelines": {
+    "users": {
+      "who": "Designers and product managers browsing a gallery of design systems / DNA entries",
+      "context": "Using a desktop browser to scan, compare, and inspect visual styles. Low time pressure; exploratory mindset.",
+      "primary_job": "Quickly identify which design DNA entry matches a target aesthetic, then drill into its full token set and component previews.",
+      "emotional_state": "Calm, curious, investigative — wants clarity and easy scanning, not drama or stimulation"
+    },
+    "brand_personality": {
+      "three_words": "Clear. Considered. Natural.",
+      "voice": "Quiet confidence. Labels are terse and precise; no decorative copy. The UI steps back and lets the content (the design systems themselves) speak.",
+      "emotional_goal": "The user should feel organised and in control — as if they have an authoritative catalogue at their fingertips."
+    },
+    "design_principles": [
+      "Clarity over decoration — every element earns its place by aiding navigation or comprehension",
+      "Green signals meaning — the forest-green accent marks interactive affordances and active states, never used decoratively",
+      "Generous breathing room — ample whitespace prevents cognitive overload when comparing dense design data",
+      "Subtle motion only — hover lifts and border-color transitions communicate interactivity without distracting",
+      "Light-mode authority — the sage-white palette projects professionalism and readability without sterility"
+    ],
+    "anti_references": [
+      "Dark trading UIs — high contrast, aggressive yellow, dense crypto data grids",
+      "Maximalist editorial pages — heavy typographic decoration and kinetic effects",
+      "Glassmorphism portfolios — frosted layers and neon glow are too loud for a reference tool"
+    ],
+    "do_dont": {
+      "do": [
+        "Use forest green (#1B5E3B) exclusively for interactive affordances and active state indicators",
+        "Maintain card-level separation with subtle #E0E4E0 borders on white surfaces",
+        "Apply translateY(-2px) + green-tinted shadow on card hover as the primary feedback gesture",
+        "Use pill-shaped chips with accent-dim background for category labels",
+        "Keep the overlay backdrop at blur(24px) + rgba(27,94,59,0.08) — tinted but transparent"
+      ],
+      "dont": [
+        "Don't use the accent green for body text or decorative fills",
+        "Don't add drop shadows heavier than 0 4px 16px rgba(27,94,59,0.08)",
+        "Don't introduce warm tones or yellows — this palette is cool and botanical",
+        "Don't reduce padding below 14px inside cards",
+        "Don't use the overlay style outside the detail modal context"
+      ]
+    }
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "light monochromatic with single deep accent",
+      "primary": { "hex": "#1B5E3B", "role": "Interactive accent — links, active borders, CTA backgrounds, count chips" },
+      "secondary": { "hex": "#555555", "role": "Secondary text — labels, subtitles, spec values" },
+      "accent": { "hex": "#1B5E3B", "role": "Same as primary; dim variant rgba(27,94,59,0.1) used for chip backgrounds and overlay tint" },
+      "neutral": {
+        "scale": ["#1A1A1A", "#555555", "#999999", "#E0E4E0", "#F0F2F0", "#F5F7F5", "#FFFFFF"],
+        "usage": "Text hierarchy (1A → 55 → 99), borders (E0E4E0), hover surface (F0F2F0), page bg (F5F7F5), card bg (FFFFFF)"
+      },
+      "semantic": {
+        "success": "#0ECB81",
+        "warning": "#F59E0B",
+        "error": "#F6465D",
+        "info": "#3B82F6"
+      },
+      "surface": {
+        "background": "#F5F7F5",
+        "card": "#FFFFFF",
+        "elevated": "#FFFFFF"
+      },
+      "contrast_strategy": "Dark text on light backgrounds throughout; accent green used only on white/near-white surfaces to maintain WCAG AA contrast"
+    },
+    "typography": {
+      "type_scale": {
+        "display": { "size": "32px", "weight": "700", "line_height": "1.2", "tracking": "-0.02em" },
+        "heading_1": { "size": "28px", "weight": "700", "line_height": "1.25", "tracking": "-0.02em" },
+        "heading_2": { "size": "22px", "weight": "700", "line_height": "1.3", "tracking": "0" },
+        "heading_3": { "size": "20px", "weight": "700", "line_height": "1.35", "tracking": "0" },
+        "body": { "size": "15px", "weight": "400", "line_height": "1.6", "tracking": "0" },
+        "body_small": { "size": "13px", "weight": "400", "line_height": "1.5", "tracking": "0" },
+        "caption": { "size": "12px", "weight": "400", "line_height": "1.4", "tracking": "0" },
+        "overline": { "size": "14px", "weight": "600", "line_height": "1.4", "tracking": "0.08em" }
+      },
+      "font_families": {
+        "heading": "'Inter', -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif",
+        "body": "'Inter', -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif",
+        "mono": "'SF Mono', 'Fira Code', monospace"
+      },
+      "font_style_notes": "Inter at weight 700 for all headings; 600 for overlines and section labels in uppercase with 0.08em tracking; 400/500 for body and spec values. Monospace used only for hex/code snippets in color swatches."
+    },
+    "spacing": {
+      "base_unit": "4px",
+      "scale": ["4px", "6px", "8px", "10px", "12px", "14px", "16px", "20px", "24px", "32px", "48px", "64px"],
+      "content_density": "comfortable",
+      "section_rhythm": "32px between major sections; 16px between sub-blocks; 20px grid gap between cards"
+    },
+    "layout": {
+      "grid_system": "CSS Grid auto-fill, minmax(400px, 1fr)",
+      "max_content_width": "1400px",
+      "columns": "auto-fill (responsive, ~3 columns at 1400px)",
+      "gutter": "20px",
+      "breakpoints": {
+        "mobile": "max-width: 860px — single column, reduced padding (20px horizontal)"
+      },
+      "alignment_tendency": "Left-aligned content; centered page container with auto margins"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "6px",
+        "medium": "8px",
+        "large": "12px",
+        "pill": "999px"
+      },
+      "border_usage": "1px solid #E0E4E0 on all cards and section blocks; border-color transitions to #1B5E3B on card hover",
+      "divider_style": "1px solid #E0E4E0 used as horizontal dividers within detail blocks"
+    },
+    "elevation": {
+      "shadow_style": "green-tinted soft shadow",
+      "levels": {
+        "low": "none",
+        "medium": "0 4px 16px rgba(27,94,59,0.08)",
+        "high": "0 0 60px rgba(27,94,59,0.06)"
+      },
+      "depth_cues": "Elevation expressed through border-color change (card→accent on hover) + translateY(-2px) lift rather than stacking heavy shadows. Overlay panel uses high shadow for modal separation."
+    },
+    "iconography": {
+      "style": "minimal, stroke-based",
+      "stroke_weight": "1.5px",
+      "size_scale": ["14px", "16px", "20px"],
+      "preferred_set": "No icon set referenced in source; only text-based navigation (← Back arrow as Unicode)"
+    },
+    "motion": {
+      "easing": "ease",
+      "duration_scale": {
+        "micro": "150ms",
+        "normal": "200ms",
+        "macro": "300ms"
+      },
+      "entrance_pattern": "none — no entrance animations; overlay appears immediately via display:block",
+      "exit_pattern": "none — overlay hides via display:none on class removal",
+      "philosophy": "Functional-only motion. Transitions exist solely to communicate state change (border-color, transform on hover). Zero decorative animation."
+    },
+    "components": {
+      "button_style": "Solid filled with accent (#1B5E3B) background for primary; ghost with 1px border for secondary. Both use pill or large border-radius. Font-weight 600, font-size 10–13px.",
+      "input_style": "Not used in source UI; would follow card surface style with 1px #E0E4E0 border and 8px radius",
+      "card_style": "White (#FFFFFF) surface, 1px solid #E0E4E0 border, 12px radius. Hover: border transitions to #1B5E3B, box-shadow 0 4px 16px rgba(27,94,59,0.08), translateY(-2px). Overflow hidden. Cursor pointer.",
+      "navigation_pattern": "Static page header with h1 + subtitle. No persistent nav bar. Overlay (detail page) has a back button at top-left.",
+      "modal_style": "Full-viewport overlay with backdrop-filter blur(24px) + rgba(27,94,59,0.08) tint. Inner content panel max-width 960px, centered, white background, left/right 1px border, high shadow. Scroll within overlay.",
+      "list_style": "CSS Grid for gallery (auto-fill cards); definition-list style kv-table (grid 130px / 1fr) for spec data inside detail view",
+      "component_notes": "Effect tags use pill chips: active state uses rgba(27,94,59,0.1) background + #1B5E3B text + rgba(27,94,59,0.25) border; inactive state uses transparent background + #999999 text + #E0E4E0 border. Count badge in header uses same accent-dim / accent color pairing."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["calm", "natural", "professional", "botanical", "airy"],
+      "visual_metaphor": "A well-lit library reading room — organised, scholarly, with a single plant on the desk as the only colour",
+      "era_influence": "2020s light-mode SaaS (Notion / Linear family)",
+      "genre": "documentation tool / design reference gallery",
+      "personality_traits": ["methodical", "restrained", "trustworthy", "accessible"],
+      "adjectives": ["sage", "clean", "quiet", "structured", "breathable"]
+    },
+    "visual_language": {
+      "complexity": "low — purposeful minimalism with full information density in data sections",
+      "ornamentation": "none — no decorative elements; all visual interest comes from the design DNA content cards themselves",
+      "whitespace_usage": "generous — 48px page padding, 20px card gutter, 32px section spacing gives the UI room to breathe",
+      "visual_weight_distribution": "Top-heavy header anchors the page; uniform card grid below; detail overlay is left-to-right reading flow",
+      "focal_strategy": "Colour accent on hover draws the eye to the interactable card; otherwise content (card name, mini-preview) drives attention",
+      "contrast_level": "moderate — #1A1A1A text on #F5F7F5/white backgrounds; secondary text at #555555; muted at #999999",
+      "texture_usage": "none — flat surfaces throughout, no gradients or noise"
+    },
+    "composition": {
+      "hierarchy_method": "Type size + weight (28px/700 h1 → 16px/700 card name → 12px spec) with colour stepping (text → text-secondary → text-muted)",
+      "balance_type": "symmetric grid layout; cards have equal weight",
+      "flow_direction": "top-to-bottom page scroll; left-to-right card grid scan",
+      "grouping_strategy": "Cards grouped by CSS grid auto-placement; within detail view, sections separated by section-block containers",
+      "negative_space_role": "Active breathing room — whitespace is load-bearing for readability; not decorative minimalism"
+    },
+    "imagery": {
+      "photo_treatment": "none — no photography used",
+      "illustration_style": "none — mini-preview panels are live HTML UI simulations, not illustrations",
+      "graphic_elements": "Colour swatches (72×48px rounded rectangles) and border-radius visual demos are the only graphic primitives",
+      "pattern_usage": "none",
+      "image_shape": "n/a"
+    },
+    "interaction_feel": {
+      "feedback_style": "Immediate and subtle — card border turns forest-green + micro-lift on hover; back button text darkens on hover. No ripple or flash effects.",
+      "hover_behavior": "Cards: border-color → #1B5E3B, transform translateY(-2px), box-shadow 0 4px 16px rgba(27,94,59,0.08). Back button: color → #1A1A1A. Transition duration 200ms ease.",
+      "transition_personality": "Understated — transitions exist to confirm interactivity, not to entertain",
+      "loading_style": "Instant render from inline JS data; no loading states in source",
+      "microinteraction_density": "sparse — only hover states; no click animations, no scroll triggers"
+    },
+    "brand_voice_in_ui": {
+      "tone": "Neutral and informative — descriptive labels, no personality injected into UI copy",
+      "formality": "semi-formal — professional but not stiff; uses plain English technical terms",
+      "cta_style": "Direct imperative — 'Create Project', 'Export Data', '← Back to Gallery'. Short, action-first.",
+      "empty_state_approach": "Gallery count chip updates to '0 styles' if no data; no illustrated empty state",
+      "error_tone": "Not specified in source UI; would follow neutral-informative tone matching the overall voice"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "none",
+      "performance_tier": "minimal — pure CSS, no JS animation libraries",
+      "fallback_strategy": "n/a — CSS-only, works in all modern browsers without fallback logic",
+      "primary_technology": "CSS transitions (border-color, transform)"
+    },
+    "background_effects": {
+      "type": "solid",
+      "description": "Flat solid background #F5F7F5, no gradient, no animation",
+      "technology": "CSS background-color",
+      "params": {
+        "color_palette": ["#F5F7F5"],
+        "speed": "n/a",
+        "density": "n/a",
+        "opacity": "1",
+        "blend_mode": "normal"
+      }
+    },
+    "particle_systems": {
+      "enabled": false,
+      "type": "none",
+      "description": "No particle system",
+      "technology": "none",
+      "params": {
+        "count": "0",
+        "shape": "n/a",
+        "size_range": "n/a",
+        "movement_pattern": "n/a",
+        "color_behavior": "n/a",
+        "interaction": "none",
+        "spawn_area": "n/a"
+      }
+    },
+    "3d_elements": {
+      "enabled": false,
+      "type": "none",
+      "description": "No 3D elements",
+      "technology": "none",
+      "params": {
+        "renderer": "none",
+        "lighting": "n/a",
+        "camera": "n/a",
+        "materials": "n/a",
+        "geometry": "n/a",
+        "post_processing": [],
+        "interaction_model": "none"
+      }
+    },
+    "shader_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "No shader effects",
+      "technology": "none",
+      "params": {
+        "uniforms": {},
+        "vertex_manipulation": "none",
+        "fragment_output": "none",
+        "noise_type": "none",
+        "distortion": "none"
+      }
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": false,
+        "layers": "0",
+        "depth_range": "none",
+        "speed_curve": "n/a"
+      },
+      "scroll_triggered_animations": {
+        "enabled": false,
+        "trigger_points": "none",
+        "animation_type": "none",
+        "scrub_behavior": "none"
+      },
+      "scroll_morphing": {
+        "enabled": false,
+        "description": "No scroll morphing"
+      }
+    },
+    "text_effects": {
+      "type": "none",
+      "description": "Plain static text, no split/reveal/gradient text effects",
+      "technology": "none",
+      "params": {
+        "split_strategy": "none",
+        "animation_per_unit": "none",
+        "stagger": "none",
+        "effect_style": "none"
+      }
+    },
+    "cursor_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "Default browser cursor throughout",
+      "params": {
+        "shape": "default",
+        "size": "n/a",
+        "blend_mode": "n/a",
+        "trail": "none",
+        "interaction_zone": "n/a"
+      }
+    },
+    "image_effects": {
+      "type": "none",
+      "description": "No image effects; colour swatches rendered as plain divs with background-color",
+      "technology": "none",
+      "params": {
+        "filter_pipeline": [],
+        "hover_transform": "none",
+        "reveal_animation": "none",
+        "distortion_type": "none"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": false,
+      "style": "none",
+      "params": {
+        "blur_radius": "n/a",
+        "transparency": "n/a",
+        "border_treatment": "n/a",
+        "shadow_type": "n/a",
+        "light_source_angle": "n/a"
+      }
+    },
+    "canvas_drawings": {
+      "enabled": false,
+      "type": "none",
+      "description": "No canvas elements",
+      "technology": "none",
+      "params": {
+        "draw_method": "none",
+        "animation_loop": "none",
+        "color_scheme": "n/a",
+        "responsiveness": "n/a",
+        "interaction": "none"
+      }
+    },
+    "svg_animations": {
+      "enabled": false,
+      "type": "none",
+      "description": "No SVG animations",
+      "params": {
+        "animation_method": "none",
+        "path_morphing": "none",
+        "stroke_animation": "none",
+        "filter_effects": "none"
+      }
+    },
+    "composite_notes": "This is a CSS-only static gallery page. The sole visual effect is a 200ms CSS transition on card hover (border-color + transform + box-shadow). The overlay detail panel uses backdrop-filter blur(24px) with a very faint green tint (rgba(27,94,59,0.08)) — this is the one exception to the 'no effects' rule, and it serves a functional purpose: softening the gallery behind the focused detail view while maintaining the botanical green identity."
+  }
+}

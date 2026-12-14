@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "name": "清透智能仪表盘 · Clean AI Dashboard",
+    "description": "Light, airy SaaS CRM dashboard with subtle sage-green gradient, clean white cards, AI chat sidebar, pill-shaped filter chips, data tables with AI scoring badges, and a warm human tone. Professional yet approachable — the UI feels like a calm, capable assistant.",
+    "source_references": ["Enrich CRM AI Sales Dashboard screenshot"],
+    "source_snapshots": [],
+    "categories": ["dashboard", "saas"],
+    "created_at": "2026-04-04"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "light neutral base with sage-green gradient accent",
+      "primary": { "hex": "#1A1A2E", "role": "Primary dark — nav text, headings, table text, strong foreground" },
+      "secondary": { "hex": "#D4E8D0", "role": "Sage-green gradient wash behind hero/header area, soft environmental accent" },
+      "accent": { "hex": "#2D6A4F", "role": "Deep green for active states, AI assistant accents, selected tabs" },
+      "neutral": {
+        "scale": ["#1A1A2E", "#3A3A4A", "#6B7280", "#9CA3AF", "#D1D5DB", "#E5E7EB", "#F3F4F6", "#F9FAFB", "#FFFFFF"],
+        "usage": "Near-black for primary text → slate grays for secondary text and labels → light grays for borders and dividers → white for card surfaces"
+      },
+      "semantic": {
+        "success": "#22C55E",
+        "warning": "#F59E0B",
+        "error": "#EF4444",
+        "info": "#3B82F6"
+      },
+      "surface": {
+        "background": "#F3F4F6",
+        "card": "#FFFFFF",
+        "elevated": "#FFFFFF"
+      },
+      "contrast_strategy": "Dark text on white cards ensures maximum readability. Sage-green gradient provides a soft environmental wash behind the header — not competing with content, creating warmth. AI chat panel uses dark bubbles on white for clear message hierarchy."
+    },
+    "typography": {
+      "type_scale": {
+        "display": { "size": "36px", "weight": "600", "line_height": "1.2", "tracking": "-0.02em" },
+        "heading_1": { "size": "28px", "weight": "600", "line_height": "1.25", "tracking": "-0.01em" },
+        "heading_2": { "size": "20px", "weight": "600", "line_height": "1.3", "tracking": "0" },
+        "heading_3": { "size": "16px", "weight": "600", "line_height": "1.4", "tracking": "0" },
+        "body": { "size": "14px", "weight": "400", "line_height": "1.5", "tracking": "0" },
+        "body_small": { "size": "13px", "weight": "400", "line_height": "1.5", "tracking": "0" },
+        "caption": { "size": "12px", "weight": "500", "line_height": "1.4", "tracking": "0.01em" },
+        "overline": { "size": "11px", "weight": "500", "line_height": "1.4", "tracking": "0.03em" }
+      },
+      "font_families": {
+        "heading": "'Inter', -apple-system, 'Helvetica Neue', sans-serif",
+        "body": "'Inter', -apple-system, 'Helvetica Neue', sans-serif",
+        "mono": "'SF Mono', 'JetBrains Mono', monospace"
+      },
+      "font_style_notes": "Single font family (Inter) across all levels — hierarchy achieved purely through weight and size, not font pairing. Clean, geometric letterforms project professionalism without coldness. Semi-bold (600) headings, regular (400) body. Tab labels like 'Overview', 'Deals', 'Insights' use large light-weight text with opacity for inactive states."
+    },
+    "spacing": {
+      "base_unit": "4px",
+      "scale": ["4px", "8px", "12px", "16px", "20px", "24px", "32px", "40px", "48px", "64px"],
+      "content_density": "moderate — generous card padding (24px) with compact table rows (48px height)",
+      "section_rhythm": "Header banner 80px, 24px gap between metric cards, 32px between major sections"
+    },
+    "layout": {
+      "grid_system": "Two-zone layout: main content area (fluid ~70%) + AI chat sidebar (fixed ~320px)",
+      "max_content_width": "1400px",
+      "columns": "Main area uses 3-column card grid for metrics, full-width for tables. Sidebar is single column.",
+      "gutter": "20px",
+      "breakpoints": { "desktop": "1400px", "tablet": "1024px", "mobile": "640px" },
+      "alignment_tendency": "Left-aligned headings and content. Tab navigation left-aligned. Table cells left-aligned except numeric values which are right-aligned."
+    },
+    "shape": {
+      "border_radius": {
+        "small": "6px",
+        "medium": "12px",
+        "large": "16px",
+        "pill": "9999px"
+      },
+      "border_usage": "Very light 1px borders (#E5E7EB) on cards and table containers. Filter chips use pill-shaped borders. Overall minimal — whitespace and surface color changes do most separation work.",
+      "divider_style": "Thin 1px #E5E7EB horizontal lines between table rows. No heavy dividers — spacing handles section separation."
+    },
+    "elevation": {
+      "shadow_style": "Very subtle, barely perceptible drop shadows on cards",
+      "levels": {
+        "low": "0 1px 2px rgba(0,0,0,0.04)",
+        "medium": "0 2px 8px rgba(0,0,0,0.06)",
+        "high": "0 4px 16px rgba(0,0,0,0.08)"
+      },
+      "depth_cues": "White cards on light gray background create natural depth. AI chat sidebar separated by a subtle border rather than shadow. Elevation is implied through surface color, not shadows."
+    },
+    "iconography": {
+      "style": "Outlined line icons with rounded joins, clean and friendly",
+      "stroke_weight": "1.5px",
+      "size_scale": ["16px", "20px", "24px"],
+      "preferred_set": "Lucide or Heroicons — clean geometric style matching Inter font"
+    },
+    "motion": {
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "duration_scale": {
+        "micro": "150ms",
+        "normal": "250ms",
+        "macro": "350ms"
+      },
+      "entrance_pattern": "Fade-in with subtle upward translate (4-8px)",
+      "exit_pattern": "Quick fade-out",
+      "philosophy": "Calm and professional — motion exists to orient the user, never to entertain. Tab switches are instant. Chat messages slide in gently. Card hover states are subtle."
+    },
+    "components": {
+      "button_style": "Primary: dark fill (#1A1A2E) with white text, medium radius (8px). Secondary: outlined with gray border. Pill-shaped filter chips with light gray fill and dark text. 'Add deal' button is text-style with icon.",
+      "input_style": "Chat input at bottom of AI sidebar — rounded (pill), light border, emoji and mic icons inline. Search/filter inputs likely follow same light-bordered style.",
+      "card_style": "Pure white (#FFFFFF) background, 12px radius, 24px padding, very subtle shadow. Metric cards contain title + description + data visualization (donut chart, bar chart, sparkline). Clean internal hierarchy.",
+      "navigation_pattern": "Top bar with logo (left), user avatar + dropdown (center-left), folder icon, then right-aligned 'Dashboard', bell, team, settings icons. Below: large text tabs (Overview / Deals / Insights) with active state as bold dark, inactive as light gray. Sub-tabs (Performance / Forecast / Pipeline) smaller, underline-style active indicator.",
+      "modal_style": "Not visible — likely centered white card with backdrop blur",
+      "list_style": "Data table with column headers (Deal, Stage, Value, Win %, AI Score, Next Action, Last Activity, Owner). Rows are 48px height with subtle hover. AI Score uses colored pill badges (High=green, Medium=yellow, Low=blue).",
+      "component_notes": "AI Assistant panel is a standout feature — chat-style interface with avatar, dark message bubbles for AI responses, light bubbles for user messages, and timestamps. Filter chips (New Deals, High Priority, At Risk, Closing Soon) use pill shapes with light borders. Avatar stacks for team members use overlapping circles. Progress visualization: donut chart (68% orange), vertical bar charts (green + gray), sparkline area chart (green)."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["calm", "professional", "approachable", "intelligent", "trustworthy"],
+      "visual_metaphor": "A calm, well-organized workspace with an AI assistant sitting beside you — the interface is your desk, the chat is your advisor",
+      "era_influence": "2025-2026 SaaS trend: AI-native dashboards with conversational sidebars, soft gradients replacing flat whites, warmth in enterprise tools (Linear, Notion, Vercel influence)",
+      "genre": "AI-powered enterprise SaaS dashboard",
+      "personality_traits": ["helpful", "organized", "intelligent", "calm", "modern"],
+      "adjectives": ["clean", "airy", "soft", "warm-neutral", "structured", "intelligent", "transparent"]
+    },
+    "visual_language": {
+      "complexity": "Low-to-moderate — clean card-based layout with clear visual hierarchy, enriched by data visualizations and AI chat",
+      "ornamentation": "Minimal — the sage-green gradient wash is the only decorative element. Everything else is functional.",
+      "whitespace_usage": "Generous — cards breathe, table rows are comfortable, sections are well-spaced. The design feels uncrowded and calm.",
+      "visual_weight_distribution": "Top-weighted — large tab navigation and metric cards draw the eye first, then the table below. AI sidebar creates a persistent secondary attention zone.",
+      "focal_strategy": "Large 'Overview' tab anchors the page. Metric cards with data visualizations (68% donut, 302/840 numbers) create clear data focal points. AI chat sidebar uses contrast (dark bubbles on white) to draw peripheral attention.",
+      "contrast_level": "Moderate — soft overall palette with selective high contrast for data points (colored badges, chart segments, dark text on white)",
+      "texture_usage": "None — flat surfaces throughout. The sage-green gradient provides the only visual warmth beyond pure flatness."
+    },
+    "composition": {
+      "hierarchy_method": "Size + weight + position — large tab text dominates, bold metric titles are secondary, regular table text is tertiary. Data visualizations use color and size to rank importance.",
+      "balance_type": "Asymmetric two-zone — wide main content + narrow AI sidebar creates a deliberate reading path from analysis to action",
+      "flow_direction": "Top-to-bottom in main area (tabs → metrics → table), persistent right sidebar for AI interaction. User flow: scan metrics → drill into table → consult AI.",
+      "grouping_strategy": "Card-based enclosure — each metric is a white card, the table is a card, the AI chat is a card. Cards group related information. Filter chips group status categories.",
+      "negative_space_role": "The light gray background (#F3F4F6) creates breathing room between cards. The sage gradient at top softens the transition from nav to content, preventing the page from feeling like a spreadsheet."
+    },
+    "imagery": {
+      "photo_treatment": "Circular avatar crops for user profiles and AI assistant persona. Overlapping avatar stacks for team assignments.",
+      "illustration_style": "No illustrations — data visualizations (charts, sparklines) serve as the visual interest",
+      "graphic_elements": "Donut progress chart, vertical bar charts, sparkline area chart, colored pill badges (High/Medium/Low), filter chip pills, avatar stacks, notification bell, play button with progress bar at footer",
+      "pattern_usage": "None",
+      "image_shape": "Circular for avatars, rounded-rect for everything else"
+    },
+    "interaction_feel": {
+      "feedback_style": "Gentle — hover states provide subtle background shifts, active tabs transition smoothly",
+      "hover_behavior": "Table rows: light gray background highlight. Cards: very subtle shadow increase. Filter chips: fill color shift. Buttons: slight darkening.",
+      "transition_personality": "Calm and measured — 200-300ms transitions feel professional, never jumpy. Chat messages appear with a gentle slide-in.",
+      "loading_style": "Skeleton screens with rounded gray placeholder blocks matching card layout",
+      "microinteraction_density": "Low — essential feedback only. The AI chat typing indicator and message arrival are the primary microinteractions. No decorative animations."
+    },
+    "brand_voice_in_ui": {
+      "tone": "Warm and competent — 'Guiding your deals to close', 'You have 4 high-impact deals at risk'",
+      "formality": "Professional-friendly — uses natural language, not corporate-speak. AI speaks in complete sentences with specific data.",
+      "cta_style": "Calm action words — 'Add deal', 'Write a message'. No urgency or exclamation marks. Filter chips state categories factually: 'New Deals', 'At Risk', 'Closing Soon'.",
+      "empty_state_approach": "Likely conversational — the AI assistant would suggest next steps in an empty state",
+      "error_tone": "Supportive and specific — the AI tone ('Stripe Inc and NovaTech haven't responded in 3+ days') suggests errors would be stated factually with actionable suggestions"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "minimal",
+      "performance_tier": "lightweight",
+      "fallback_strategy": "Graceful — all styling is CSS-based, fully works without JS effects",
+      "primary_technology": "CSS gradients + transitions"
+    },
+    "background_effects": {
+      "type": "soft gradient wash",
+      "description": "A subtle sage-green to white gradient covers the upper portion of the page behind the header/metrics area. It's barely noticeable — more of a warm tint than a deliberate gradient. Creates a sense of openness, like a skylight above the workspace.",
+      "technology": "CSS linear-gradient",
+      "params": {
+        "color_palette": ["#D4E8D0", "#E8F0E6", "#F3F4F6"],
+        "speed": "static",
+        "density": "full-width, fades to gray by mid-page",
+        "opacity": "0.3-0.5",
+        "blend_mode": "normal"
+      }
+    },
+    "particle_systems": { "enabled": false },
+    "3d_elements": { "enabled": false },
+    "shader_effects": { "enabled": false },
+    "scroll_effects": {
+      "parallax": { "enabled": false, "layers": "n/a", "depth_range": "n/a", "speed_curve": "n/a" },
+      "scroll_triggered_animations": {
+        "enabled": false,
+        "trigger_points": "n/a",
+        "animation_type": "n/a",
+        "scrub_behavior": "n/a"
+      },
+      "scroll_morphing": { "enabled": false, "description": "n/a" }
+    },
+    "text_effects": {
+      "type": "none",
+      "description": "Static text rendering — the clean Inter typography needs no embellishment",
+      "technology": "CSS",
+      "params": {
+        "split_strategy": "n/a",
+        "animation_per_unit": "n/a",
+        "stagger": "n/a",
+        "effect_style": "n/a"
+      }
+    },
+    "cursor_effects": { "enabled": false },
+    "image_effects": {
+      "type": "none",
+      "description": "No image effects — avatars and charts render statically",
+      "technology": "CSS",
+      "params": {
+        "filter_pipeline": [],
+        "hover_transform": "none",
+        "reveal_animation": "none",
+        "distortion_type": "none"
+      }
+    },
+    "glassmorphism_neumorphism": { "enabled": false },
+    "canvas_drawings": { "enabled": false },
+    "svg_animations": { "enabled": false },
+    "composite_notes": "This design achieves its appeal through material simplicity: white cards on gray, a barely-there sage gradient, and data visualizations as the primary visual interest. The AI chat sidebar is the most visually dynamic element, with sequential message bubbles creating a conversational rhythm. The restraint is intentional — a CRM dashboard needs to be a calm, efficient work environment, not a visual experience. The sage-green gradient is the single artistic touch that prevents it from feeling sterile."
+  }
+}

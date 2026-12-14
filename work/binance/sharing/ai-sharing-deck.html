@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我最近发现 AI 挺好玩的</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0d0f14;
+    color: #EAECEF;
+    font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    height: 100vh; overflow: hidden; user-select: none;
+  }
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 64px 120px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .slide.active { opacity: 1; pointer-events: all; }
+
+  /* nav */
+  .nav { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 100; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #2B2F36; transition: all .25s; cursor: pointer; }
+  .dot.on { background: #F0B90B; width: 22px; border-radius: 3px; }
+  .hint { position: fixed; bottom: 30px; left: 48px; font-size: 12px; color: #3a3f4a; }
+  .pg   { position: fixed; bottom: 30px; right: 48px; font-size: 12px; color: #3a3f4a; }
+
+  .y { color: #F0B90B; }
+  .g { color: #0ECB81; }
+  .r { color: #F6465D; }
+  .m { color: #848E9C; }
+
+  .tag {
+    display: inline-block; background: #1E2026; border: 1px solid #2B2F36;
+    border-radius: 20px; padding: 5px 14px;
+    font-size: 12px; color: #848E9C; letter-spacing: .1em; text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+
+  /* ── 1 Title ── */
+  .s-title { text-align: center; background: radial-gradient(ellipse at 35% 45%, #161b26 0%, #0d0f14 68%); }
+  .s-title h1 { font-size: 58px; font-weight: 700; line-height: 1.15; margin-bottom: 18px; }
+  .s-title .sub { font-size: 19px; color: #848E9C; }
+
+  /* ── story ── */
+  .s-story { background: #0d0f14; max-width: 840px; width: 100%; align-items: flex-start; }
+  .s-story h2 { font-size: 36px; font-weight: 700; margin-bottom: 24px; }
+  .s-story p  { font-size: 18px; color: #848E9C; line-height: 1.75; margin-bottom: 14px; }
+  .s-story p strong { color: #EAECEF; }
+
+  /* code block */
+  .code-block {
+    background: #12141a; border: 1px solid #2B2F36;
+    border-radius: 10px; padding: 20px 24px; margin: 16px 0;
+    font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; line-height: 1.8;
+    width: 100%;
+  }
+  .c-key   { color: #9BBBF0; }
+  .c-str   { color: #CE9178; }
+  .c-yel   { color: #F0B90B; }
+  .c-punc  { color: #848E9C; }
+  .c-cmt   { color: #4a5060; font-style: italic; }
+
+  .play-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #1E2026; border: 1px solid #2B2F36;
+    border-radius: 8px; padding: 9px 16px;
+    font-size: 13px; color: #EAECEF; cursor: pointer;
+    margin-top: 12px; margin-right: 10px;
+    transition: border-color .2s, background .2s;
+  }
+  .play-btn:hover { border-color: #F0B90B60; background: #22251e; }
+  .play-btn.playing { border-color: #F0B90B; color: #F0B90B; }
+
+  /* ── two col ── */
+  .s-two { background: #0d0f14; flex-direction: row; gap: 48px; align-items: flex-start; justify-content: center; max-width: 1100px; width: 100%; }
+  .col { flex: 1; }
+  .col h3 { font-size: 22px; font-weight: 700; margin-bottom: 20px; line-height: 1.2; }
+  .col p  { font-size: 16px; color: #848E9C; line-height: 1.7; margin-bottom: 12px; }
+  .col p strong { color: #EAECEF; }
+
+  .card {
+    background: #1E2026; border: 1px solid #2B2F36; border-radius: 10px;
+    padding: 16px 20px; margin-bottom: 12px;
+  }
+  .card .cl { font-size: 11px; color: #848E9C; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 6px; }
+  .card .cb { font-size: 14px; color: #EAECEF; line-height: 1.6; }
+
+  .pill {
+    display: inline-block; background: #121e14; border: 1px solid #0ECB8130;
+    color: #0ECB81; font-size: 11px; padding: 2px 8px; border-radius: 3px; margin-top: 8px;
+  }
+
+  /* ── big center ── */
+  .s-big { text-align: center; background: #0d0f14; }
+  .s-big h2 { font-size: 50px; font-weight: 700; line-height: 1.2; margin-bottom: 18px; }
+  .s-big p  { font-size: 19px; color: #848E9C; max-width: 560px; line-height: 1.65; }
+
+  /* ── remote flow ── */
+  .flow { display: flex; align-items: center; justify-content: center; gap: 0; flex-wrap: wrap; }
+  .fstep {
+    background: #1E2026; border: 1px solid #2B2F36; border-radius: 10px;
+    padding: 16px 20px; text-align: center; min-width: 140px;
+  }
+  .fstep.hi { border-color: #F0B90B40; }
+  .fstep .fi { font-size: 26px; margin-bottom: 6px; }
+  .fstep .fl { font-size: 13px; color: #EAECEF; font-weight: 500; }
+  .fstep .fs { font-size: 11px; color: #848E9C; margin-top: 3px; }
+  .farrow { color: #2B2F36; font-size: 22px; padding: 0 10px; }
+
+  /* ── close ── */
+  .s-close {
+    text-align: center;
+    background: radial-gradient(ellipse at 60% 50%, #0e1a0e 0%, #0d0f14 65%);
+  }
+  .s-close .big { font-size: 50px; font-weight: 700; line-height: 1.25; margin-bottom: 20px; }
+  .s-close .sm  { font-size: 20px; color: #EAECEF; line-height: 1.6; }
+  .s-close .sm2 { font-size: 16px; color: #848E9C; margin-top: 14px; }
+  .divider { width: 40px; height: 3px; background: #F0B90B; margin: 20px auto; }
+</style>
+</head>
+<body>
+
+<!-- ① Title -->
+<div class="slide s-title active" data-i="0">
+  <div class="tag">Signal Team · Sharing</div>
+  <h1>我最近发现<br>AI <span class="y">挺好玩的</span></h1>
+  <div class="sub">几件让我觉得有点意思的事</div>
+</div>
+
+<!-- ② Whisper hook -->
+<div class="slide s-story" data-i="1">
+  <h2>先讲一个很没必要但我很喜欢的设置</h2>
+  <p>每次 AI 完成任务，<strong>Mac 会用耳语声念我的名字</strong>。要提醒我时，换成外星人声。</p>
+  <div class="code-block">
+    <span class="c-cmt">// settings.json — hooks</span><br>
+    <span class="c-key">"Stop"</span><span class="c-punc">: [{</span><span class="c-key"> "command"</span><span class="c-punc">:</span> <span class="c-str">"say -v <span class="c-yel">Whisper</span> 'Phoebe'"</span> <span class="c-punc">}]</span><br>
+    <span class="c-key">"Notification"</span><span class="c-punc">: [{</span><span class="c-key"> "command"</span><span class="c-punc">:</span> <span class="c-str">"say -v <span class="c-yel">Trinoids</span> 'Phoebe'"</span> <span class="c-punc">}]</span>
+  </div>
+  <div>
+    <button class="play-btn" id="btn-w" onclick="playVoice('w',this)">▶ 耳语版</button>
+    <button class="play-btn" id="btn-a" onclick="playVoice('a',this)">▶ 外星人版</button>
+  </div>
+  <p style="margin-top:14px">没什么实际价值，但让 AI 感觉<strong>有点像个真实存在的东西</strong>。</p>
+</div>
+
+<!-- ③ Harness -->
+<div class="slide s-story" data-i="2">
+  <h2>Harness：AI 外面包着一层壳</h2>
+  <p><strong>Claude Code 是一个可编程的工作环境</strong>，不只是一个聊天框。</p>
+  <div class="code-block">
+    <span class="c-cmt">// 每次 AI 用 Bash 前，先检查一遍</span><br>
+    <span class="c-key">"PreToolUse"</span> <span class="c-punc">→</span> 自定义命令<br><br>
+    <span class="c-cmt">// 每次 AI 停下来，自动执行</span><br>
+    <span class="c-key">"Stop"</span> <span class="c-punc">→</span> say / 记账 / 通知<br><br>
+    <span class="c-cmt">// 权限、MCP 服务器、环境变量……</span><br>
+    <span class="c-key">"permissions"</span><span class="c-punc">,</span> <span class="c-key">"mcpServers"</span><span class="c-punc">,</span> <span class="c-key">"env"</span> <span class="c-punc">→</span> 随你定义
+  </div>
+  <p><strong>Whisper 那个</strong>就是一个 Stop hook，两行 JSON。<br>
+  这层壳让你把 AI 嵌进任何工作流里。</p>
+</div>
+
+<!-- ④ Subagent -->
+<div class="slide s-two" data-i="3">
+  <div class="col">
+    <h3>Subagent：<br>让 AI 召唤更多 AI</h3>
+    <p>你可以让 Claude <strong>分裂成多个 Agent</strong>，同时跑不同任务，最后汇总结果。</p>
+    <p>每个 subagent 有自己的工具集、独立的上下文，互不干扰。</p>
+    <div class="pill">并行，不是串行</div>
+  </div>
+  <div class="col">
+    <div class="card">
+      <div class="cl">单 Agent 方式</div>
+      <div class="cb">调研 A → 调研 B → 调研 C → 整合<br><span class="m">顺序执行，等 3 遍</span></div>
+    </div>
+    <div class="card" style="border-color:#F0B90B30">
+      <div class="cl">Subagent 方式</div>
+      <div class="cb">同时派出 A、B、C<br>三个 agent 各跑各的<br><span class="y">→ 一次等待，拿到三份结果</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑤ Remote / Schedule -->
+<div class="slide s-story" data-i="4">
+  <h2>远程控制：给 AI 设一个闹钟</h2>
+  <p>Claude Code 可以<strong>不依赖你在场</strong>，按计划自动执行任务。</p>
+  <div class="flow" style="margin: 20px 0;">
+    <div class="fstep">
+      <div class="fi">⏰</div>
+      <div class="fl">设定触发条件</div>
+      <div class="fs">cron / 远程 API</div>
+    </div>
+    <div class="farrow">→</div>
+    <div class="fstep">
+      <div class="fi">🤖</div>
+      <div class="fl">Claude 自动启动</div>
+      <div class="fs">你不用在电脑前</div>
+    </div>
+    <div class="farrow">→</div>
+    <div class="fstep hi">
+      <div class="fi">📬</div>
+      <div class="fl">结果送达</div>
+      <div class="fs">通知 / 文件 / 消息</div>
+    </div>
+  </div>
+  <p>我现在有个脚本在后台跑，<strong>检测到市场热点自动弹通知、顺带生成文案</strong>。<br>
+  不用开着屏幕，它叫我就过来看。</p>
+</div>
+
+<!-- ⑥ Close -->
+<div class="slide s-close" data-i="5">
+  <div class="big">顺便说一句</div>
+  <div class="divider"></div>
+  <div class="sm">
+    这次分享的内容和结构<br>
+    是我用 <span class="y">brainstorming skill</span> 跟 AI 一起想出来的
+  </div>
+  <div class="sm2">大概问了它 8 个问题，20 分钟</div>
+</div>
+
+<!-- nav -->
+<div class="nav" id="nav"></div>
+<div class="hint">← → 切换</div>
+<div class="pg" id="pg"></div>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const nav = document.getElementById('nav');
+const pg  = document.getElementById('pg');
+let cur = 0;
+
+slides.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot';
+  d.onclick = () => go(i);
+  nav.appendChild(d);
+});
+
+function go(n) {
+  slides[cur].classList.remove('active');
+  nav.children[cur].classList.remove('on');
+  cur = Math.max(0, Math.min(n, slides.length - 1));
+  slides[cur].classList.add('active');
+  nav.children[cur].classList.add('on');
+  pg.textContent = `${cur + 1} / ${slides.length}`;
+}
+go(0);
+
+document.addEventListener('keydown', e => {
+  if (['ArrowRight','ArrowDown',' '].includes(e.key)) { e.preventDefault(); go(cur+1); }
+  if (['ArrowLeft','ArrowUp'].includes(e.key))        { e.preventDefault(); go(cur-1); }
+});
+document.body.addEventListener('click', e => {
+  if (e.target.closest('.nav') || e.target.closest('.play-btn')) return;
+  e.clientX > innerWidth/2 ? go(cur+1) : go(cur-1);
+});
+
+function playVoice(type, btn) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance('Phoebe');
+  if (type === 'w') { u.volume = 0.5; u.rate = 0.7; u.pitch = 0.3; }
+  else              { u.volume = 1;   u.rate = 1.5; u.pitch = 2.0; }
+  btn.classList.add('playing');
+  u.onend = () => btn.classList.remove('playing');
+  speechSynthesis.speak(u);
+}
+</script>
+</body>
+</html>

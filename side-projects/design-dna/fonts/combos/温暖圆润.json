@@ -1,0 +1,25 @@
+{
+  "id": "warm-rounded",
+  "name": "温暖圆润",
+  "description": "站酷黄油体 + 圆角英文，适合儿童教育、食品饮料、生活方式品牌",
+  "dark": false,
+  "headingFont": "'ZCOOL QingKe HuangYou', cursive",
+  "bodyFont": "'ZCOOL QingKe HuangYou', sans-serif",
+  "css": "font-family: 'ZCOOL QingKe HuangYou', 'Nunito', sans-serif;",
+  "fontFace": [
+    {
+      "family": "ZCOOL QingKe HuangYou",
+      "weight": 400,
+      "file": "ZCOOLQingKeHuangYou-Regular.ttf"
+    }
+  ],
+  "requiredFiles": [
+    "ZCOOLQingKeHuangYou-Regular.ttf"
+  ],
+  "usedFonts": ["zcool-qingke-huangyou"],
+  "sample": {
+    "heading": "今天吃什么？",
+    "subtitle": "WHAT SHALL WE EAT TODAY?",
+    "body": "春天到了，适合吃点甜的。\n草莓大福、抹茶蛋糕、焦糖布丁……\n\n选择困难？那就全都要吧！Life is too short for just one dessert."
+  }
+}

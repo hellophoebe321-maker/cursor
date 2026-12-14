@@ -1,0 +1,49 @@
+{
+  "id": "literary-typewriter",
+  "name": "文艺打字机",
+  "description": "中文为主的文艺写作风格，适合博客、笔记、个人网站",
+  "dark": false,
+  "headingFont": "'LXGW WenKai Mono', serif",
+  "bodyFont": "'LXGW WenKai Mono', 'Courier Prime', monospace",
+  "css": "font-family: 'LXGW WenKai Mono', 'Courier Prime', monospace;",
+  "fontFace": [
+    {
+      "family": "LXGW WenKai Mono",
+      "weight": 400,
+      "file": "LXGWWenKaiMono-Regular.ttf"
+    },
+    {
+      "family": "LXGW WenKai Mono",
+      "weight": 300,
+      "file": "LXGWWenKaiMono-Light.ttf"
+    },
+    {
+      "family": "LXGW WenKai Mono",
+      "weight": 500,
+      "file": "LXGWWenKaiMono-Medium.ttf"
+    },
+    {
+      "family": "Courier Prime",
+      "weight": 400,
+      "file": "CourierPrime-Regular.ttf"
+    },
+    {
+      "family": "Courier Prime",
+      "weight": 700,
+      "file": "CourierPrime-Bold.ttf"
+    }
+  ],
+  "requiredFiles": [
+    "LXGWWenKaiMono-Regular.ttf",
+    "LXGWWenKaiMono-Light.ttf",
+    "LXGWWenKaiMono-Medium.ttf",
+    "CourierPrime-Regular.ttf",
+    "CourierPrime-Bold.ttf"
+  ],
+  "usedFonts": ["lxgw-wenkai", "courier-prime"],
+  "sample": {
+    "heading": "写给时间的信",
+    "subtitle": "2026 年春，某个下午",
+    "body": "有些事情需要被慢慢写下来。不是因为重要，而是因为容易忘记。打字机的节奏刚好 — 不太快，不太慢，just enough to think between keystrokes."
+  }
+}

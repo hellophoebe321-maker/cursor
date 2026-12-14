@@ -1,0 +1,21 @@
+{
+  "id": "playfair-display",
+  "name": "Playfair Display",
+  "nameZh": null,
+  "family": "'Playfair Display', serif",
+  "lang": "English",
+  "style": "display",
+  "license": "SIL Open Font License",
+  "source": "Google Fonts",
+  "weights": [
+    { "label": "Regular", "value": 400 },
+    { "label": "Bold", "value": 700 },
+    { "label": "Black", "value": 900 }
+  ],
+  "sampleEn": "The quick brown fox jumps over the lazy dog. 0123456789",
+  "sampleLong": "Designed for headlines and display use, Playfair Display carries the high contrast and refined style of the Enlightenment era into modern screens.",
+  "description": "高对比度展示衬线体。粗细反差极大，适合时尚杂志、奢侈品牌标题。",
+  "files": [
+    "PlayfairDisplay-Variable.ttf"
+  ]
+}

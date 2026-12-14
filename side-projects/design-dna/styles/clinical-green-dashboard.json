@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "name": "临床绿意仪表盘 · Clinical Green Dashboard",
+    "description": "Clean white base with deep forest-green accent, KPI sparkline cards, AI recommendation panels, alert severity system, rounded components — professional healthcare/clinical data dashboard.",
+    "source_references": ["VitalTrack hospital dashboard screenshot"],
+    "source_snapshots": [],
+    "categories": ["dashboard", "saas"],
+    "created_at": "2026-04-04"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "clean white base with monochromatic green accent system",
+      "primary": { "hex": "#1B5E3B", "role": "Active sidebar, primary badges ('See All'), chart fills, KPI numbers accent, progress bars" },
+      "secondary": { "hex": "#E8F5E9", "role": "Light green tint backgrounds — active sidebar fill, subtle card highlights, badge surfaces" },
+      "accent": { "hex": "#C62828", "role": "Critical alert indicators — high-severity badges, warning icons" },
+      "neutral": {
+        "scale": ["#1A1A1A", "#333333", "#666666", "#999999", "#CCCCCC", "#E8E8E8", "#F5F7F5", "#FFFFFF"],
+        "usage": "Near-black for headings → medium gray for body text and labels → light gray for card borders and sparkline baselines → off-white for page background → white for card surfaces"
+      },
+      "semantic": {
+        "success": "#1B5E3B",
+        "warning": "#F9A825",
+        "error": "#C62828",
+        "info": "#1976D2"
+      },
+      "surface": {
+        "background": "#F5F7F5",
+        "card": "#FFFFFF",
+        "elevated": "#FFFFFF"
+      },
+      "contrast_strategy": "Clean clinical white dominates. Forest green is the single chromatic accent for positive states, active elements, and data visualization. Red appears only for critical alerts — its rarity makes it impactful. The monochromatic green system (dark green → medium green → light green tint) creates depth without introducing new hues."
+    },
+    "typography": {
+      "type_scale": {
+        "display": { "size": "48px", "weight": "700", "line_height": "1.1", "tracking": "-0.02em" },
+        "heading_1": { "size": "32px", "weight": "700", "line_height": "1.2", "tracking": "-0.01em" },
+        "heading_2": { "size": "20px", "weight": "600", "line_height": "1.3", "tracking": "0" },
+        "heading_3": { "size": "16px", "weight": "600", "line_height": "1.35", "tracking": "0" },
+        "body": { "size": "14px", "weight": "400", "line_height": "1.5", "tracking": "0" },
+        "body_small": { "size": "13px", "weight": "400", "line_height": "1.5", "tracking": "0" },
+        "caption": { "size": "12px", "weight": "500", "line_height": "1.4", "tracking": "0" },
+        "overline": { "size": "11px", "weight": "500", "line_height": "1.4", "tracking": "0.02em" }
+      },
+      "font_families": {
+        "heading": "'Inter', 'DM Sans', -apple-system, sans-serif",
+        "body": "'Inter', 'DM Sans', -apple-system, sans-serif",
+        "mono": "'JetBrains Mono', 'SF Mono', monospace"
+      },
+      "font_style_notes": "Single sans-serif font family throughout — clean, neutral, clinical. KPI numbers use large bold display weight (48px, 700) in the green accent color for impact. No serif fonts — the all-sans approach reinforces the clinical/scientific feel. Label text for KPI cards uses small regular weight above the large numbers."
+    },
+    "spacing": {
+      "base_unit": "8px",
+      "scale": ["4px", "8px", "12px", "16px", "20px", "24px", "32px", "48px"],
+      "content_density": "high — dense dashboard with multiple panels, but well-organized with clear card boundaries",
+      "section_rhythm": "Top KPI row → AI panel → Charts row. Cards use 16-20px internal padding, 12-16px gaps between cards."
+    },
+    "layout": {
+      "grid_system": "Left sidebar + main content area + right panel (alerts)",
+      "max_content_width": "1440px",
+      "columns": "Sidebar (240px) + Main (~65%) + Right alerts panel (~280px)",
+      "gutter": "16px",
+      "breakpoints": { "desktop": "1440px", "tablet": "1024px" },
+      "alignment_tendency": "Left-aligned sidebar nav, left-aligned card headings, KPI numbers left-aligned with sparklines right-aligned within each card"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "8px",
+        "medium": "12px",
+        "large": "16px",
+        "pill": "9999px"
+      },
+      "border_usage": "1px light gray (#E8E8E8) borders on cards and KPI tiles. Subtle, structural — define card boundaries without visual heaviness.",
+      "divider_style": "Thin horizontal lines within card sections; dotted/dashed separators between alert items"
+    },
+    "elevation": {
+      "shadow_style": "Very subtle, almost flat",
+      "levels": {
+        "low": "0 1px 3px rgba(0,0,0,0.04)",
+        "medium": "0 2px 8px rgba(0,0,0,0.06)",
+        "high": "0 4px 16px rgba(0,0,0,0.08)"
+      },
+      "depth_cues": "Cards are elevated above the off-white (#F5F7F5) background through white surface + minimal shadow. The sidebar uses a flat green fill with no shadow. Depth is mostly conveyed through background color differentiation."
+    },
+    "iconography": {
+      "style": "Outlined line icons, rounded, friendly but clinical",
+      "stroke_weight": "1.5px",
+      "size_scale": ["16px", "20px", "24px"],
+      "preferred_set": "Lucide or Phosphor — clean outlined set matching the clinical aesthetic. Special category icons for nav items (stethoscope, bed, people, inventory, chart, gear)."
+    },
+    "motion": {
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "duration_scale": {
+        "micro": "150ms",
+        "normal": "250ms",
+        "macro": "350ms"
+      },
+      "entrance_pattern": "Subtle fade-in for cards and data updates, sparkline chart draw-on animation",
+      "exit_pattern": "Quick fade-out for dismissed alerts and recommendations",
+      "philosophy": "Functional and unobtrusive — motion serves data updates and state changes, never decorative. Alert animations should be noticeable but not alarming. Chart transitions should feel smooth and data-driven."
+    },
+    "components": {
+      "button_style": "Primary: outlined with dark green border + text, pill radius. 'Accept' and 'View More' use green outline. 'Dismiss' uses gray outline. '+ Add Patient' uses outlined with plus icon prefix. Active period selector (1 Day) uses green filled pill.",
+      "input_style": "Search bar with light gray background, rounded (12px), search icon left, placeholder in muted gray — 'Search patients, staff, or inventory...'",
+      "card_style": "White (#FFFFFF) on off-white (#F5F7F5) background, 12px radius, 1px #E8E8E8 border, 16-20px padding. KPI cards: compact with label + large number + sparkline. AI panel: larger card with recommendation cards nested inside.",
+      "navigation_pattern": "Left sidebar — logo + hamburger at top, 'MAIN' section label, vertical nav with icon + label. Active item: green (#E8F5E9) background fill with darker green icon. Collapsible (« toggle visible). 'Alerts' at bottom with bell icon.",
+      "modal_style": "AI recommendation cards function as inline modals — featured card with doctor photo, recommendation text, 'Accept'/'Dismiss' buttons, confidence percentage, and 'Reasoning ∨' expandable section",
+      "list_style": "Alert list: severity icon + category tag (High/Medium) + timestamp + description + action buttons. Recommendation list: category icon + label + confidence + time + preview text. Both use consistent row height with thin separators.",
+      "component_notes": "Key UI pattern: KPI cards show a large number + inline sparkline chart (bar or line mini-visualization). The AI Recommendations Panel is a standout component — it shows a featured recommendation with a doctor's photo, confidence score, time, and Accept/Dismiss actions, flanked by smaller recommendation cards for other categories (Inventory, Wellness, Supply). The Bed Utilization section uses grouped progress bars with percentage labels. Time period selectors (6 Month / 1 Month / 7 Day / 1 Day) use pill-toggle pattern."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["clinical", "trustworthy", "organized", "calm-under-pressure", "data-driven"],
+      "visual_metaphor": "A well-organized hospital command center — clean surfaces, clear status indicators, actionable data at a glance",
+      "era_influence": "2024-2026 healthcare SaaS: clean white interfaces, single-accent color systems, AI-assisted decision panels, data-forward dashboards (Epic, Athenahealth modernization trend)",
+      "genre": "Healthcare/clinical dashboard / hospital operations management",
+      "personality_traits": ["reliable", "precise", "calm", "efficient", "evidence-based"],
+      "adjectives": ["clean", "clinical", "green-accented", "data-rich", "organized", "white", "professional"]
+    },
+    "visual_language": {
+      "complexity": "high information density but visually organized — many data points structured into clear card boundaries",
+      "ornamentation": "zero — every element serves a functional purpose",
+      "whitespace_usage": "moderate — enough breathing room within cards, but overall density is high because of the operational nature",
+      "visual_weight_distribution": "top row of KPI cards draws eye first (large numbers), then AI panel in the middle (largest card with photo), then charts below",
+      "focal_strategy": "Large KPI numbers in green draw immediate attention. The AI recommendation featured card with the doctor photo is the visual anchor. Red alert indicators create urgency focal points in the right panel.",
+      "contrast_level": "moderate — soft whites and grays with green and occasional red. Not high-contrast; designed for long viewing sessions.",
+      "texture_usage": "none — pure flat clinical surfaces"
+    },
+    "composition": {
+      "hierarchy_method": "Size + color — KPI numbers are largest and greenest. Section headings are bold. Body text is small and gray. Alert severity uses color coding (red for High).",
+      "balance_type": "Three-zone layout — sidebar (navigation), main (data/AI), right panel (alerts). Each zone has a clear role.",
+      "flow_direction": "Top-to-bottom within each zone. Left sidebar for navigation, main area scans top-down: KPIs → AI recommendations → charts. Right panel is an independent alert stream.",
+      "grouping_strategy": "Card-based enclosure — every functional unit is a white card on the off-white background. Cards are clearly bordered and padded.",
+      "negative_space_role": "The off-white (#F5F7F5) background between cards provides visual separation and reduces eye strain during long monitoring sessions"
+    },
+    "imagery": {
+      "photo_treatment": "Doctor/staff photos: circular crop within AI recommendation cards, natural color",
+      "illustration_style": "No illustrations — data visualizations (sparklines, charts, progress bars) serve as the visual elements",
+      "graphic_elements": "Sparkline bar charts in KPI cards, line charts for Patient Flow, grouped progress bars for Bed Utilization, donut-style progress rings",
+      "pattern_usage": "none",
+      "image_shape": "Circular for avatars/staff photos, rectangular for charts"
+    },
+    "interaction_feel": {
+      "feedback_style": "Clear and immediate — accept/dismiss actions have distinct visual feedback. Real-time data updates with smooth transitions.",
+      "hover_behavior": "Cards: subtle border color shift or shadow increase. Buttons: background fill transition (outline → filled on hover). Nav items: green tint background.",
+      "transition_personality": "Calm and professional — never flashy. Smooth 250ms transitions that don't distract from critical data monitoring.",
+      "loading_style": "Skeleton cards matching the card layout, or spinner within individual data sections for partial updates",
+      "microinteraction_density": "moderate — data updates, sparkline animations, alert entry animations, recommendation expand/collapse. Enough to feel alive without overwhelming."
+    },
+    "brand_voice_in_ui": {
+      "tone": "Professional and action-oriented — 'Reallocate stable patients from ICU to Ward 6', 'ICU beds over 90% full'",
+      "formality": "clinical-professional — clear, factual, no emotional language. Confidence percentages (87%, 93%) add evidence-based credibility.",
+      "cta_style": "Paired action buttons: 'Accept' / 'Dismiss', 'View More' / 'Dismiss'. Green outline for positive actions, gray for neutral. '+ Add Patient' for creation actions.",
+      "empty_state_approach": "Likely shows 'No alerts' or 'All systems normal' with a subtle green checkmark",
+      "error_tone": "Clinical alert format — severity level (High/Medium/Low) + category + factual description + suggested action. Never alarming in tone, always actionable."
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "minimal — data visualization animations are the primary visual effect",
+      "performance_tier": "lightweight — CSS transitions + SVG chart animations",
+      "fallback_strategy": "Static chart renders if animation fails — data is always readable",
+      "primary_technology": "CSS transitions + SVG/Canvas chart libraries"
+    },
+    "background_effects": {
+      "type": "solid off-white",
+      "description": "Flat off-white (#F5F7F5) background with subtle green tint — creates a clean, clinical base that's softer than pure white",
+      "technology": "CSS background-color",
+      "params": {
+        "color_palette": ["#F5F7F5", "#FFFFFF"],
+        "speed": "static",
+        "density": "n/a",
+        "opacity": "1",
+        "blend_mode": "normal"
+      }
+    },
+    "particle_systems": { "enabled": false },
+    "3d_elements": { "enabled": false },
+    "shader_effects": { "enabled": false },
+    "scroll_effects": {
+      "parallax": { "enabled": false, "layers": "n/a", "depth_range": "n/a", "speed_curve": "n/a" },
+      "scroll_triggered_animations": { "enabled": false, "trigger_points": "n/a", "animation_type": "n/a", "scrub_behavior": "n/a" },
+      "scroll_morphing": { "enabled": false, "description": "n/a" }
+    },
+    "text_effects": {
+      "type": "none",
+      "description": "Static text — clinical interfaces must be instantly readable",
+      "technology": "CSS",
+      "params": { "split_strategy": "n/a", "animation_per_unit": "n/a", "stagger": "n/a", "effect_style": "n/a" }
+    },
+    "cursor_effects": { "enabled": false },
+    "image_effects": {
+      "type": "none",
+      "description": "No image effects — photos and charts render as-is",
+      "technology": "CSS",
+      "params": { "filter_pipeline": [], "hover_transform": "none", "reveal_animation": "none", "distortion_type": "none" }
+    },
+    "glassmorphism_neumorphism": { "enabled": false },
+    "canvas_drawings": {
+      "enabled": true,
+      "type": "data visualization charts",
+      "description": "Sparkline bar charts in KPI cards, line chart for Patient Flow with data point tooltips, grouped horizontal progress bars for Bed Utilization. Charts use the green monochrome palette.",
+      "technology": "SVG or Chart.js/D3.js",
+      "params": {
+        "draw_method": "SVG paths and rects for sparklines; Canvas or SVG for main charts",
+        "animation_loop": "one-time draw-on animation for initial load, smooth transitions for data updates",
+        "color_scheme": "monochromatic green (#1B5E3B, #4CAF50, #A5D6A7, #E8F5E9) + gray for inactive",
+        "responsiveness": "charts resize within card containers",
+        "interaction": "hover tooltips showing data point values (e.g., '155, Mar 21, 2022')"
+      }
+    },
+    "svg_animations": { "enabled": false },
+    "composite_notes": "The visual sophistication here comes from data visualization, not decorative effects. Sparkline mini-charts within KPI cards pack maximum information into minimal space. The AI Recommendations Panel is the design's most innovative component — it presents AI-generated suggestions with confidence scores, reasoning expandability, and accept/dismiss actions in a clean, non-threatening format that builds clinical trust. The monochromatic green palette ensures the red alert indicators have maximum signal-to-noise ratio."
+  }
+}

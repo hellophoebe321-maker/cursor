@@ -1,0 +1,606 @@
+{
+  "weeks": [
+    {
+      "label": "01-23~01-29",
+      "start": "2026-01-23",
+      "end": "2026-01-29",
+      "web_behavior": {
+        "penetration_rate": "8.69%",
+        "uv": 5278,
+        "pv": 15366,
+        "visits_per_user": 2.91,
+        "quick_buy": 237,
+        "quick_buy_pct": "4.44%",
+        "strategy_buy": 326,
+        "filter_click": 479,
+        "token_detail_click": 1066,
+        "token_detail_click_pct": "19.95%"
+      },
+      "web_trade": {
+        "total_trade_usdt": 24708.0,
+        "trade_user": 89,
+        "trades": 674,
+        "avg_trading_amount": 277.62,
+        "avg_txns": 8.0
+      },
+      "mp_behavior": null,
+      "mp_flash_trade": null
+    },
+    {
+      "label": "01-30~02-05",
+      "start": "2026-01-30",
+      "end": "2026-02-05",
+      "web_behavior": {
+        "penetration_rate": "4.81%",
+        "uv": 3671,
+        "pv": 10106,
+        "visits_per_user": 2.75,
+        "quick_buy": 123,
+        "quick_buy_pct": "3.30%",
+        "strategy_buy": 183,
+        "filter_click": 193,
+        "token_detail_click": 429,
+        "token_detail_click_pct": "11.51%"
+      },
+      "web_trade": {
+        "total_trade_usdt": 6057.0,
+        "trade_user": 33,
+        "trades": 479,
+        "avg_trading_amount": 183.55,
+        "avg_txns": 15.0
+      },
+      "mp_behavior": null,
+      "mp_flash_trade": null
+    },
+    {
+      "label": "02-06~02-12",
+      "start": "2026-02-06",
+      "end": "2026-02-12",
+      "web_behavior": {
+        "penetration_rate": "3.67%",
+        "uv": 2355,
+        "pv": 5816,
+        "visits_per_user": 2.47,
+        "quick_buy": 86,
+        "quick_buy_pct": "3.59%",
+        "strategy_buy": 147,
+        "filter_click": 142,
+        "token_detail_click": 373,
+        "token_detail_click_pct": "15.55%"
+      },
+      "web_trade": {
+        "total_trade_usdt": 3621.26,
+        "trade_user": 26,
+        "trades": 239,
+        "avg_trading_amount": 139.28,
+        "avg_txns": 9.0
+      },
+      "mp_behavior": null,
+      "mp_flash_trade": null,
+      "mp_normal_trade": {
+        "total_trade_usdt": 15851.77,
+        "trade_user": 92,
+        "trades": 267,
+        "avg_trading_amount": 172.3,
+        "avg_txns": 2.9
+      }
+    },
+    {
+      "label": "02-13~02-19",
+      "start": "2026-02-13",
+      "end": "2026-02-19",
+      "web_behavior": {
+        "penetration_rate": "3.30%",
+        "uv": 1833,
+        "pv": 4546,
+        "visits_per_user": 2.48,
+        "quick_buy": 59,
+        "quick_buy_pct": "3.16%",
+        "strategy_buy": 111,
+        "filter_click": 119,
+        "token_detail_click": 327,
+        "token_detail_click_pct": "17.51%"
+      },
+      "web_trade": {
+        "total_trade_usdt": 3023.04,
+        "trade_user": 18,
+        "trades": 216,
+        "avg_trading_amount": 167.95,
+        "avg_txns": 12.0
+      },
+      "mp_behavior": {
+        "uv": 13772,
+        "pv": 158728,
+        "visits_per_user": 11.53,
+        "quick_buy": 6596,
+        "quick_buy_pct": "47.89%",
+        "filter_click": 1356,
+        "topic_detail_click": 3396
+      },
+      "mp_flash_trade": {
+        "total_trade_usdt": 17174.0,
+        "trade_user": 237,
+        "trades": 581,
+        "avg_trading_amount": 72.46,
+        "avg_txns": 2.0
+      },
+      "mp_normal_trade": {
+        "total_trade_usdt": 42595.92,
+        "trade_user": 379,
+        "trades": 1896,
+        "avg_trading_amount": 112.39,
+        "avg_txns": 5.0
+      }
+    },
+    {
+      "label": "02-20~02-26",
+      "start": "2026-02-20",
+      "end": "2026-02-26",
+      "web_behavior": {
+        "penetration_rate": "2.68%",
+        "uv": 1627,
+        "pv": 4025,
+        "visits_per_user": 2.47,
+        "quick_buy": 49,
+        "quick_buy_pct": "2.96%",
+        "strategy_buy": 93,
+        "filter_click": 112,
+        "token_detail_click": 226,
+        "token_detail_click_pct": "13.67%"
+      },
+      "web_trade": {
+        "total_trade_usdt": 8072.0,
+        "trade_user": 20,
+        "trades": 885,
+        "avg_trading_amount": 403.6,
+        "avg_txns": 44.0
+      },
+      "mp_behavior": {
+        "uv": 13828,
+        "pv": 145872,
+        "visits_per_user": 10.55,
+        "quick_buy": 5760,
+        "quick_buy_pct": "41.65%",
+        "filter_click": 1480,
+        "topic_detail_click": 2904
+      },
+      "mp_flash_trade": {
+        "total_trade_usdt": 9358.0,
+        "trade_user": 188,
+        "trades": 483,
+        "avg_trading_amount": 49.78,
+        "avg_txns": 3.0
+      },
+      "mp_normal_trade": {
+        "total_trade_usdt": 42706.1,
+        "trade_user": 320,
+        "trades": 1796,
+        "avg_trading_amount": 133.46,
+        "avg_txns": 5.61
+      }
+    },
+    {
+      "label": "02-27~03-05",
+      "start": "2026-02-27",
+      "end": "2026-03-05",
+      "web_behavior": {
+        "penetration_rate": "3.15%",
+        "uv": 2174,
+        "pv": 5828,
+        "visits_per_user": 2.68,
+        "quick_buy": 78,
+        "quick_buy_pct": "3.56%",
+        "strategy_buy": 98,
+        "filter_click": 128,
+        "token_detail_click": 265,
+        "token_detail_click_pct": "12.11%"
+      },
+      "web_trade": {
+        "total_trade_usdt": 6749.75,
+        "trade_user": 23,
+        "trades": 522,
+        "avg_trading_amount": 293.47,
+        "avg_txns": 22.7
+      },
+      "mp_behavior": {
+        "uv": 14484,
+        "pv": 108384,
+        "visits_per_user": 7.48,
+        "quick_buy": 4892,
+        "quick_buy_pct": "33.78%",
+        "filter_click": 1272,
+        "topic_detail_click": 2996
+      },
+      "mp_flash_trade": {
+        "total_trade_usdt": 7198.95,
+        "trade_user": 165,
+        "trades": 426,
+        "avg_trading_amount": 43.63,
+        "avg_txns": 2.58
+      },
+      "mp_normal_trade": {
+        "total_trade_usdt": 39827.49,
+        "trade_user": 294,
+        "trades": 1615,
+        "avg_trading_amount": 135.47,
+        "avg_txns": 5.49
+      }
+    },
+    {
+      "label": "03-06~03-12",
+      "start": "2026-03-06",
+      "end": "2026-03-12",
+      "web_behavior": {
+        "penetration_rate": "2.66%",
+        "uv": 1942,
+        "pv": 6678,
+        "visits_per_user": 3.44,
+        "quick_buy": 91,
+        "quick_buy_pct": "4.64%",
+        "strategy_buy": 32,
+        "filter_click": 160,
+        "token_detail_click": 279,
+        "token_detail_click_pct": "14.21%"
+      },
+      "web_trade": {
+        "total_trade_usdt": 17289.3,
+        "trade_user": 22,
+        "trades": 234,
+        "avg_trading_amount": 785.88,
+        "avg_txns": 10.64
+      },
+      "mp_behavior": {
+        "uv": 16060,
+        "pv": 146520,
+        "visits_per_user": 9.12,
+        "quick_buy": 5840,
+        "quick_buy_pct": "36.36%",
+        "filter_click": 1524,
+        "topic_detail_click": 3220
+      },
+      "mp_flash_trade": {
+        "total_trade_usdt": 8535.56,
+        "trade_user": 209,
+        "trades": 543,
+        "avg_trading_amount": 40.84,
+        "avg_txns": 2.6
+      },
+      "mp_normal_trade": {
+        "total_trade_usdt": 45095.65,
+        "trade_user": 357,
+        "trades": 2096,
+        "avg_trading_amount": 126.32,
+        "avg_txns": 5.87
+      }
+    },
+    {
+      "label": "03-13~03-19",
+      "start": "2026-03-13",
+      "end": "2026-03-19",
+      "web_behavior": {
+        "penetration_rate": "2.70%",
+        "uv": 2041,
+        "pv": 6530,
+        "visits_per_user": 3.2,
+        "quick_buy": 83,
+        "quick_buy_pct": "4.04%",
+        "strategy_buy": 23,
+        "filter_click": 171,
+        "token_detail_click": 315,
+        "token_detail_click_pct": "15.31%"
+      },
+      "web_trade": {
+        "total_trade_usdt": 19307.73,
+        "trade_user": 18,
+        "trades": 167,
+        "avg_trading_amount": 1072.65,
+        "avg_txns": 9.28
+      },
+      "mp_behavior": {
+        "uv": 16316,
+        "pv": 162136,
+        "visits_per_user": 9.94,
+        "quick_buy": 6912,
+        "quick_buy_pct": "42.36%",
+        "filter_click": 1500,
+        "topic_detail_click": 2964
+      },
+      "mp_flash_trade": {
+        "total_trade_usdt": 10886.22,
+        "trade_user": 215,
+        "trades": 611,
+        "avg_trading_amount": 50.63,
+        "avg_txns": 2.84
+      },
+      "mp_normal_trade": {
+        "total_trade_usdt": 68950.37,
+        "trade_user": 411,
+        "trades": 2864,
+        "avg_trading_amount": 167.76,
+        "avg_txns": 6.97
+      }
+    },
+    {
+      "label": "03-20~03-26",
+      "start": "2026-03-20",
+      "end": "2026-03-26",
+      "web_behavior": {
+        "penetration_rate": "2.76%",
+        "uv": 1715,
+        "pv": 5453,
+        "visits_per_user": 3.18,
+        "quick_buy": 61,
+        "quick_buy_pct": "3.53%",
+        "strategy_buy": 27,
+        "filter_click": 144,
+        "token_detail_click": 249,
+        "token_detail_click_pct": "14.42%"
+      },
+      "web_trade": {
+        "total_trade_usdt": 2591.64,
+        "trade_user": 25,
+        "trades": 182,
+        "avg_trading_amount": 103.67,
+        "avg_txns": 7.28
+      },
+      "mp_behavior": {
+        "uv": 13604,
+        "pv": 152240,
+        "visits_per_user": 11.19,
+        "quick_buy": 6224,
+        "quick_buy_pct": "45.75%",
+        "filter_click": 1580,
+        "topic_detail_click": 2844
+      },
+      "mp_flash_trade": {
+        "total_trade_usdt": 2929.73,
+        "trade_user": 69,
+        "trades": 175,
+        "avg_trading_amount": 42.46,
+        "avg_txns": 2.54
+      },
+      "mp_normal_trade": {
+        "total_trade_usdt": 70145.53,
+        "trade_user": 369,
+        "trades": 2717,
+        "avg_trading_amount": 190.09,
+        "avg_txns": 7.36
+      },
+      "meme_rush": {
+        "web": {
+          "uv": 4775,
+          "visits_per_user": 26.36,
+          "token_ctr": "29.53%",
+          "trade_ctr": "3.87%",
+          "ctr_tdp_trade": "29.8%",
+          "clicks_per_user": 48.69,
+          "token_clicks_per_user": 47.08,
+          "trade_clicks_per_user": 15.69
+        },
+        "mp": {
+          "uv": 53747,
+          "visits_per_user": 4.53,
+          "token_ctr": "22.45%",
+          "trade_ctr": "12.94%",
+          "ctr_tdp_trade": "29.05%",
+          "clicks_per_user": 23.36,
+          "token_clicks_per_user": 28.71,
+          "trade_clicks_per_user": 2.63
+        }
+      }
+    },
+    {
+      "label": "03-27~04-02",
+      "start": "2026-03-27",
+      "end": "2026-04-02",
+      "web_behavior": {
+        "penetration_rate": "3.39%",
+        "uv": 1881,
+        "pv": 5453,
+        "visits_per_user": 2.9,
+        "quick_buy": 102,
+        "quick_buy_pct": "5.37%",
+        "strategy_buy": 26,
+        "filter_click": 293,
+        "token_detail_click": 272,
+        "token_detail_click_pct": "14.32%"
+      },
+      "web_trade": {
+        "total_trade_usdt": 7112.85,
+        "trade_user": 32,
+        "trades": 525,
+        "avg_trading_amount": 222.28,
+        "avg_txns": 16.41
+      },
+      "mp_behavior": {
+        "uv": 17096,
+        "pv": 153160,
+        "visits_per_user": 8.96,
+        "quick_buy": 6272,
+        "quick_buy_pct": "36.69%",
+        "filter_click": 1796,
+        "topic_detail_click": 2864
+      },
+      "mp_flash_trade": {
+        "total_trade_usdt": 5096.12,
+        "trade_user": 81,
+        "trades": 507,
+        "avg_trading_amount": 62.92,
+        "avg_txns": 6.26
+      },
+      "mp_normal_trade": {
+        "total_trade_usdt": 75225.98,
+        "trade_user": 375,
+        "trades": 2945,
+        "avg_trading_amount": 200.6,
+        "avg_txns": 7.85
+      },
+      "meme_rush": {
+        "web": {
+          "uv": 4355,
+          "visits_per_user": 24.44,
+          "token_ctr": "29.99%",
+          "trade_ctr": "4.32%",
+          "ctr_tdp_trade": "30.26%",
+          "clicks_per_user": 51.73,
+          "token_clicks_per_user": 49.8,
+          "trade_clicks_per_user": 16.69
+        },
+        "mp": {
+          "uv": 53063,
+          "visits_per_user": 4.65,
+          "token_ctr": "21.65%",
+          "trade_ctr": "12.84%",
+          "ctr_tdp_trade": "28.38%",
+          "clicks_per_user": 26.45,
+          "token_clicks_per_user": 33.2,
+          "trade_clicks_per_user": 2.48
+        }
+      }
+    },
+    {
+      "label": "04-03~04-09",
+      "start": "2026-04-03",
+      "end": "2026-04-09",
+      "web_behavior": {
+        "penetration_rate": "2.09%",
+        "uv": 1384,
+        "pv": 5091,
+        "visits_per_user": 3.68,
+        "quick_buy": 74,
+        "quick_buy_pct": "5.27%",
+        "strategy_buy": 12,
+        "filter_click": 97,
+        "token_detail_click": 191,
+        "token_detail_click_pct": "13.61%"
+      },
+      "web_trade": {
+        "total_trade_usdt": 772.48,
+        "trade_user": 15,
+        "trades": 51,
+        "avg_trading_amount": 51.5,
+        "avg_txns": 3.4
+      },
+      "mp_behavior": {
+        "uv": 17420,
+        "pv": 164240,
+        "visits_per_user": 9.43,
+        "quick_buy": 8304,
+        "quick_buy_pct": "47.67%",
+        "filter_click": 1840,
+        "topic_detail_click": 2996
+      },
+      "mp_flash_trade": {
+        "total_trade_usdt": 300223.76,
+        "trade_user": 169,
+        "trades": 645,
+        "avg_trading_amount": 1776.47,
+        "avg_txns": 3.82
+      },
+      "mp_normal_trade": {
+        "total_trade_usdt": 36950.33,
+        "trade_user": 374,
+        "trades": 2348,
+        "avg_trading_amount": 98.8,
+        "avg_txns": 6.28
+      },
+      "meme_rush": {
+        "web": {
+          "uv": 4749,
+          "visits_per_user": 20.92,
+          "penetration_rate": "7.16%",
+          "token_ctr": "4.91%",
+          "trade_ctr": "4.78%"
+        },
+        "mp": {
+          "uv": 61740,
+          "visits_per_user": 4.03,
+          "token_ctr": "21.0%",
+          "trade_ctr": "13.51%",
+          "ctr_tdp_trade": "28.41%",
+          "clicks_per_user": 20.29,
+          "token_clicks_per_user": 25.81,
+          "trade_clicks_per_user": 2.53
+        }
+      }
+    },
+    {
+      "label": "04-10~04-16",
+      "start": "2026-04-10",
+      "end": "2026-04-16",
+      "web_behavior": {
+        "penetration_rate": "2.46%",
+        "uv": 1828,
+        "pv": 7413,
+        "visits_per_user": 4.06,
+        "quick_buy": 169,
+        "quick_buy_pct": "9.18%",
+        "strategy_buy": 23,
+        "filter_click": 106,
+        "token_detail_click": 445,
+        "token_detail_click_pct": "24.17%"
+      },
+      "web_trade": {
+        "total_trade_usdt": 7591.17,
+        "trade_user": 22,
+        "trades": 272,
+        "avg_trading_amount": 345.05,
+        "avg_txns": 12.36
+      },
+      "mp_behavior": {
+        "uv": 24900,
+        "pv": 203104,
+        "visits_per_user": 8.16,
+        "quick_buy": 10684,
+        "quick_buy_pct": "42.91%",
+        "filter_click": 1972,
+        "topic_detail_click": 3828
+      },
+      "mp_flash_trade": {
+        "total_trade_usdt": 74166.34,
+        "trade_user": 17,
+        "trades": 25,
+        "avg_trading_amount": 4362.73,
+        "avg_txns": 1.47
+      },
+      "mp_normal_trade": {
+        "total_trade_usdt": 63147.41,
+        "trade_user": 450,
+        "trades": 2866,
+        "avg_trading_amount": 140.33,
+        "avg_txns": 6.37
+      },
+      "web_signal": {
+        "signal_viewport": 219146,
+        "signal_click": 3796,
+        "signal_trade_click": 9,
+        "signal_click_rate": "1.73%",
+        "signal_trade_rate": "0.24%"
+      },
+      "web_funnel_cr": {
+        "click_events": 2294,
+        "click_users": 288,
+        "swap_users": 4,
+        "swap_addresses": 4,
+        "swap_txns": 35,
+        "swap_volume": 216.29,
+        "swap_cr": "1.39%"
+      },
+      "meme_rush": {
+        "web": {
+          "uv": 5875,
+          "visits_per_user": 21.4,
+          "penetration_rate": "7.89%",
+          "token_ctr": "5.19%",
+          "trade_ctr": "5.17%"
+        },
+        "mp": {
+          "uv": 75603,
+          "visits_per_user": 3.55,
+          "token_ctr": "21.48%",
+          "trade_ctr": "13.53%"
+        }
+      }
+    }
+  ]
+}

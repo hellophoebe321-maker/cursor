@@ -1,0 +1,103 @@
+# KOL 蒸馏画像索引
+
+来源：[crypto-kol-quant](https://github.com/0xquqi/crypto-kol-quant)（99 交易员 LLM 蒸馏）
+
+| Handle | 流派 | IC 30d | 风险 | 信号 | 文件 |
+|--------|------|--------|------|------|------|
+| @Yodaskk | 混合 | +0.145 | 稳健 | 可跟 | [kol-yodaskk.md](kol-yodaskk.md) |
+| @pierre_crypt0 | 纯技术分析 | +0.098 | 稳健 | 可跟 | [kol-pierre_crypt0.md](kol-pierre_crypt0.md) |
+| @Jiangzhuoer2 | 周期分析 | +0.098 | 稳健 | 可跟 | [kol-jiangzhuoer2.md](kol-jiangzhuoer2.md) |
+| @KillaXBT | 混合 | +0.097 | 激进 | 可跟 | [killaxbt-killa.md](../killaxbt-killa.md) *(deep)* |
+| @inmortalcrypto | 周期分析 | +0.093 | 稳健 | 可跟 | [kol-inmortalcrypto.md](kol-inmortalcrypto.md) |
+| @ChartsBTC | 周期分析 | +0.093 | undefined | 可跟 | [kol-chartsbtc.md](kol-chartsbtc.md) |
+| @JakeGagain | 内容创作者 | +0.091 | 激进 | 可跟 | [kol-jakegagain.md](kol-jakegagain.md) |
+| @Michael_Liu93 | 市场结构 | +0.089 | 稳健 | 可跟 | [kol-michael_liu93.md](kol-michael_liu93.md) |
+| @CrashiusClay69 | 混合 | +0.086 | 激进 | 可跟 | [kol-crashiusclay69.md](kol-crashiusclay69.md) |
+| @therationalroot | 周期分析 | +0.086 | 稳健 | 可跟 | [kol-therationalroot.md](kol-therationalroot.md) |
+| @TATrader_Alan | 混合 | +0.085 | 激进 | 可跟 | [kol-tatrader_alan.md](kol-tatrader_alan.md) |
+| @MMCrypto | 混合 | +0.085 | 激进 | 可跟 | [kol-mmcrypto.md](kol-mmcrypto.md) |
+| @iamjosephyoung | 内容创作者 | +0.082 | 稳健 | 可跟 | [kol-iamjosephyoung.md](kol-iamjosephyoung.md) |
+| @VentureCoinist | 混合 | +0.080 | 稳健 | 可跟 | [kol-venturecoinist.md](kol-venturecoinist.md) |
+| @IamCryptoWolf | 混合 | +0.078 | 激进 | 可跟 | [kol-iamcryptowolf.md](kol-iamcryptowolf.md) |
+| @ecoinometrics | 混合 | +0.078 | 稳健 | 可跟 | [kol-ecoinometrics.md](kol-ecoinometrics.md) |
+| @Tradermayne | 混合 | +0.078 | 稳健 | 可跟 | [kol-tradermayne.md](kol-tradermayne.md) |
+| @rektcapital | 周期分析 | +0.078 | 稳健 | 可跟 | [kol-rektcapital.md](kol-rektcapital.md) |
+| @milesdeutscher | 混合 | +0.077 | 稳健 | 可跟 | [kol-milesdeutscher.md](kol-milesdeutscher.md) |
+| @DrProfitCrypto | 混合 | +0.075 | 激进 | 可跟 | [kol-drprofitcrypto.md](kol-drprofitcrypto.md) |
+| @blockchainedbb | 混合 | +0.074 | 稳健 | 可跟 | [kol-blockchainedbb.md](kol-blockchainedbb.md) |
+| @ki_young_ju | 链上分析 | +0.073 | 稳健 | 可跟 | [kol-ki_young_ju.md](kol-ki_young_ju.md) |
+| @CryptoMichNL | 混合 | +0.072 | 稳健 | 可跟 | [kol-cryptomichnl.md](kol-cryptomichnl.md) |
+| @CryptoRover | 内容创作者 | +0.071 | 激进 | 可跟 | [kol-cryptorover.md](kol-cryptorover.md) |
+| @TylerSCrypto | 内容创作者 | +0.071 | 激进 | 可跟 | [kol-tylerscrypto.md](kol-tylerscrypto.md) |
+| @EmperorBTC | 混合 | +0.070 | 激进 | 可跟 | [kol-emperorbtc.md](kol-emperorbtc.md) |
+| @WhalePanda | 混合 | +0.067 | undefined | 可跟 | [kol-whalepanda.md](kol-whalepanda.md) |
+| @Negentropic_ | 混合 | +0.067 | 稳健 | 可跟 | [kol-negentropic_.md](kol-negentropic_.md) |
+| @BullTheoryio | 混合 | +0.066 | 稳健 | 可跟 | [kol-bulltheoryio.md](kol-bulltheoryio.md) |
+| @Jamie1Coutts | 混合 | +0.066 | 稳健 | 可跟 | [kol-jamie1coutts.md](kol-jamie1coutts.md) |
+| @algerstmehn | 内容创作者 | +0.060 | undefined | 可跟 | [kol-algerstmehn.md](kol-algerstmehn.md) |
+| @LookOnChain | 链上分析 | +0.060 | 稳健 | 可跟 | [kol-lookonchain.md](kol-lookonchain.md) |
+| @IvanOnTech | 内容创作者 | +0.059 | 激进 | 可跟 | [kol-ivanontech.md](kol-ivanontech.md) |
+| @intocryptoverse | 周期分析 | +0.056 | 稳健 | 可跟 | [kol-intocryptoverse.md](kol-intocryptoverse.md) |
+| @LayahHeilpern | 内容创作者 | +0.051 | 稳健 | 可跟 | [kol-layahheilpern.md](kol-layahheilpern.md) |
+| @Deltaking888 | 纯技术分析 | +0.050 | 激进 | 可跟 | [kol-deltaking888.md](kol-deltaking888.md) |
+| @Jackyi_ld | 混合 | +0.050 | 激进 | 弱 | [kol-jackyi_ld.md](kol-jackyi_ld.md) |
+| @TraderKoz | 混合 | +0.050 | 激进 | 弱 | [kol-traderkoz.md](kol-traderkoz.md) |
+| @scottmelker | 混合 | +0.049 | 稳健 | 弱 | [kol-scottmelker.md](kol-scottmelker.md) |
+| @Kingpincrypto12 | 市场结构 | +0.048 | 稳健 | 弱 | [kol-kingpincrypto12.md](kol-kingpincrypto12.md) |
+| @StackerSatoshi | 混合 | +0.045 | 稳健 | 弱 | [kol-stackersatoshi.md](kol-stackersatoshi.md) |
+| @PeterLBrandt | 混合 | +0.043 | 稳健 | 弱 | [kol-peterlbrandt.md](kol-peterlbrandt.md) |
+| @hyblockcapital | derivatives | +0.042 | 稳健 | 弱 | [kol-hyblockcapital.md](kol-hyblockcapital.md) |
+| @CryptoFaibik | 纯技术分析 | +0.034 | 激进 | 弱 | [kol-cryptofaibik.md](kol-cryptofaibik.md) |
+| @CryptoTony__ | 混合 | +0.030 | 稳健 | 弱 | [kol-cryptotony__.md](kol-cryptotony__.md) |
+| @LedgerStatus | 混合 | +0.028 | 稳健 | 弱 | [kol-ledgerstatus.md](kol-ledgerstatus.md) |
+| @TechDev_52 | 周期分析 | +0.027 | 稳健 | 弱 | [kol-techdev_52.md](kol-techdev_52.md) |
+| @ai_9684xtpa | 链上分析 | +0.025 | 稳健 | 弱 | [kol-ai_9684xtpa.md](kol-ai_9684xtpa.md) |
+| @paulbarron | 内容创作者 | +0.023 | 稳健 | 弱 | [kol-paulbarron.md](kol-paulbarron.md) |
+| @Pentosh1 | 内容创作者 | +0.015 | undefined | 弱 | [kol-pentosh1.md](kol-pentosh1.md) |
+| @CryptoKaleo | 混合 | +0.014 | 激进 | 弱 | [kol-cryptokaleo.md](kol-cryptokaleo.md) |
+| @Ninjascalp | 混合 | +0.012 | 稳健 | 弱 | [kol-ninjascalp.md](kol-ninjascalp.md) |
+| @CryptoNTez | 混合 | +0.008 | 稳健 | 弱 | [kol-cryptontez.md](kol-cryptontez.md) |
+| @TimmerFidelity | 混合 | +0.007 | 稳健 | 弱 | [kol-timmerfidelity.md](kol-timmerfidelity.md) |
+| @ewforecast | 市场结构 | -0.000 | 稳健 | 弱 | [kol-ewforecast.md](kol-ewforecast.md) |
+| @WillyWoo | 链上分析 | -0.004 | 稳健 | 弱 | [kol-willywoo.md](kol-willywoo.md) |
+| @matthughes13 | 混合 | -0.008 | 激进 | 弱 | [kol-matthughes13.md](kol-matthughes13.md) |
+| @JamieSaettele | 混合 | -0.019 | 稳健 | 弱 | [kol-jamiesaettele.md](kol-jamiesaettele.md) |
+| @EmberCN | 混合 | -0.029 | 稳健 | 弱 | [kol-embercn.md](kol-embercn.md) |
+| @byzgeneral | derivatives | -0.031 | 稳健 | 弱 | [kol-byzgeneral.md](kol-byzgeneral.md) |
+| @VetleLunde | derivatives | -0.039 | 稳健 | 弱 | [kol-vetlelunde.md](kol-vetlelunde.md) |
+| @devchart | 混合 | -0.047 | 激进 | 弱 | [kol-devchart.md](kol-devchart.md) |
+| @OnchainDataNerd | 链上分析 | -0.047 | undefined | 弱 | [kol-onchaindatanerd.md](kol-onchaindatanerd.md) |
+| @TraderMercury | 纯技术分析 | -0.049 | 稳健 | 弱 | [kol-tradermercury.md](kol-tradermercury.md) |
+| @NickTimiraos | 宏观 | -0.049 | 保守 | 弱 | [kol-nicktimiraos.md](kol-nicktimiraos.md) |
+| @EWaveMonitor | 纯技术分析 | -0.052 | undefined | 反指 | [kol-ewavemonitor.md](kol-ewavemonitor.md) |
+| @Anbessa100 | 混合 | -0.056 | 稳健 | 反指 | [kol-anbessa100.md](kol-anbessa100.md) |
+| @Crypto_Birb | 混合 | -0.058 | 激进 | 反指 | [kol-crypto_birb.md](kol-crypto_birb.md) |
+| @GuruMemeCoin | 混合 | -0.059 | 激进 | 反指 | [kol-gurumemecoin.md](kol-gurumemecoin.md) |
+| @BigCheds | 纯技术分析 | -0.061 | 保守 | 反指 | [kol-bigcheds.md](kol-bigcheds.md) |
+| @krugermacro | 宏观 | -0.063 | 稳健 | 反指 | [kol-krugermacro.md](kol-krugermacro.md) |
+| @52kskew | derivatives | -0.064 | 稳健 | 反指 | [kol-52kskew.md](kol-52kskew.md) |
+| @laojiucai123 | 混合 | -0.069 | 稳健 | 反指 | [kol-laojiucai123.md](kol-laojiucai123.md) |
+| @defi_mochi | 混合 | -0.070 | 稳健 | 反指 | [kol-defi_mochi.md](kol-defi_mochi.md) |
+| @gurgavin | 内容创作者 | -0.071 | 激进 | 反指 | [kol-gurgavin.md](kol-gurgavin.md) |
+| @GarethSoloway | 混合 | -0.089 | 稳健 | 反指 | [kol-garethsoloway.md](kol-garethsoloway.md) |
+| @MacroCRG | 混合 | -0.092 | 稳健 | 反指 | [kol-macrocrg.md](kol-macrocrg.md) |
+| @AltcoinSherpa | 混合 | -0.095 | 稳健 | 反指 | [kol-altcoinsherpa.md](kol-altcoinsherpa.md) |
+| @CoinHuSays | 混合 | -0.100 | 稳健 | 反指 | [kol-coinhusays.md](kol-coinhusays.md) |
+| @qinbafrank | 混合 | -0.104 | 稳健 | 反指 | [kol-qinbafrank.md](kol-qinbafrank.md) |
+| @IncomeSharks | 混合 | -0.113 | 稳健 | 反指 | [kol-incomesharks.md](kol-incomesharks.md) |
+| @CryptoGodJohn | 混合 | -0.117 | 激进 | 反指 | [kol-cryptogodjohn.md](kol-cryptogodjohn.md) |
+| @CrypNuevo | derivatives | -0.118 | 稳健 | 反指 | [kol-crypnuevo.md](kol-crypnuevo.md) |
+| @Steph_iscrypto | 内容创作者 | -0.118 | 激进 | 反指 | [kol-steph_iscrypto.md](kol-steph_iscrypto.md) |
+| @HsakaTrades | derivatives | -0.118 | 激进 | 反指 | [kol-hsakatrades.md](kol-hsakatrades.md) |
+| @ColdBloodShill | 混合 | -0.126 | 稳健 | 反指 | [kol-coldbloodshill.md](kol-coldbloodshill.md) |
+| @CastilloTrading | 市场结构 | -0.128 | 稳健 | 反指 | [kol-castillotrading.md](kol-castillotrading.md) |
+| @CryptoCred | 混合 | -0.140 | 稳健 | 反指 | [kol-cryptocred.md](kol-cryptocred.md) |
+| @Sheldon_Sniper | 纯技术分析 | -0.142 | 激进 | 反指 | [kol-sheldon_sniper.md](kol-sheldon_sniper.md) |
+| @fundstrat | 混合 | -0.142 | 稳健 | 反指 | [kol-fundstrat.md](kol-fundstrat.md) |
+| @GugaOnChain | 链上分析 | -0.143 | 保守 | 反指 | [kol-gugaonchain.md](kol-gugaonchain.md) |
+| @Engineercryptoo | 混合 | -0.157 | 激进 | 反指 | [kol-engineercryptoo.md](kol-engineercryptoo.md) |
+| @WClementeIII | 宏观 | -0.158 | 稳健 | 反指 | [kol-wclementeiii.md](kol-wclementeiii.md) |
+| @shufen46250836 | 混合 | -0.180 | 稳健 | 反指 | [kol-shufen46250836.md](kol-shufen46250836.md) |
+| @christiaandefi | 混合 | -0.201 | 激进 | 反指 | [kol-christiaandefi.md](kol-christiaandefi.md) |
+
+共 95 个蒸馏画像。手写画像见 [README.md](README.md)。

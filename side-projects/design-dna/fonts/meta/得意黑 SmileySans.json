@@ -1,0 +1,20 @@
+{
+  "id": "smiley-sans",
+  "name": "SmileySans",
+  "nameZh": "得意黑",
+  "family": "'SmileySans', sans-serif",
+  "lang": "中英",
+  "style": "display",
+  "license": "SIL Open Font License",
+  "source": "github.com/atelier-anchor/smiley-sans",
+  "weights": [
+    { "label": "Oblique", "value": 400 }
+  ],
+  "sampleZh": "得意忘形的字体设计",
+  "sampleEn": "Smiley Sans — A condensed & oblique Chinese typeface.",
+  "sampleMix": "这是一款在人文观感和几何特征之间寻求平衡的中文黑体 — with a distinctive oblique angle.",
+  "description": "窄体+倾斜的中文黑体，自带态度。标题、海报、潮流品牌一把好手。",
+  "files": [
+    "SmileySans-Oblique.ttf"
+  ]
+}

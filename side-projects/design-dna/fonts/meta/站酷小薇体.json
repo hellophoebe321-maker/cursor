@@ -1,0 +1,20 @@
+{
+  "id": "zcool-xiaowei",
+  "name": "ZCOOL XiaoWei",
+  "nameZh": "站酷小薇体",
+  "family": "'ZCOOL XiaoWei', serif",
+  "lang": "中文",
+  "style": "literary",
+  "license": "SIL Open Font License",
+  "source": "Google Fonts / fonts.google.com/specimen/ZCOOL+XiaoWei",
+  "weights": [
+    { "label": "Regular", "value": 400 }
+  ],
+  "sampleZh": "你好世界，愿每一行代码都有意义。",
+  "sampleEn": "Hello World — may every line of code have meaning.",
+  "sampleMix": "清新的笔触带有一点宋体的骨骼 — structured yet warm.",
+  "description": "清新文艺的中文字体，介于宋体和楷体之间。适合文创品牌、杂志、诗集排版。",
+  "files": [
+    "ZCOOLXiaoWei-Regular.ttf"
+  ]
+}

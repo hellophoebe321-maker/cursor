@@ -1,0 +1,38 @@
+{
+  "id": "classic-literary",
+  "name": "书卷古典",
+  "description": "中文楷书 + 英文 Garamond，适合文学博客、读书笔记、个人随笔",
+  "dark": false,
+  "headingFont": "'LXGW WenKai', serif",
+  "bodyFont": "'LXGW WenKai', 'EB Garamond', serif",
+  "css": "font-family: 'LXGW WenKai', 'EB Garamond', serif;",
+  "fontFace": [
+    {
+      "family": "LXGW WenKai",
+      "weight": "300 500",
+      "file": "LXGWWenKai-Regular.ttf"
+    },
+    {
+      "family": "EB Garamond",
+      "weight": "400 700",
+      "file": "EBGaramond-Variable.ttf"
+    },
+    {
+      "family": "EB Garamond",
+      "weight": "400 700",
+      "style": "italic",
+      "file": "EBGaramond-Italic-Variable.ttf"
+    }
+  ],
+  "requiredFiles": [
+    "LXGWWenKai-Regular.ttf",
+    "EBGaramond-Variable.ttf",
+    "EBGaramond-Italic-Variable.ttf"
+  ],
+  "usedFonts": ["lxgw-wenkai", "eb-garamond"],
+  "sample": {
+    "heading": "读书札记",
+    "subtitle": "二〇二六年 · 春",
+    "body": "最近在读加缪的《局外人》。他写的第一句话是 \"Aujourd'hui, maman est morte.\" — 母亲今天死了。没有形容词，没有情绪铺垫，只有事实。\n\n好的文字和好的字体一样，克制本身就是力量。"
+  }
+}

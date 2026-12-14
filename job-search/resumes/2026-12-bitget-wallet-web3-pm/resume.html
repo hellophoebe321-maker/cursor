@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phoebe Pan - 高级产品经理 - Web3钱包DEX</title>
+<style>
+  :root {
+    --ink: #1a1d21;
+    --body: #2f343a;
+    --muted: #6b7280;
+    --accent: #1f4e5f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #eef0f2;
+    color: var(--body);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: 11.5px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 28px auto;
+    padding: 14mm 17mm 13mm;
+    background: #fff;
+    box-shadow: 0 6px 28px rgba(20, 30, 40, .10);
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #d9dde3;
+  }
+  .name {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: var(--ink);
+    line-height: 1.1;
+    margin: 0;
+  }
+  .name-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0;
+    margin-left: 10px;
+    vertical-align: 3px;
+    white-space: nowrap;
+  }
+  .contact {
+    text-align: right;
+    font-size: 10.5px;
+    line-height: 1.7;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .contact span { color: #9aa1aa; margin: 0 5px; }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 22px 0 9px;
+  }
+  .section-mark {
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    flex: 0 0 auto;
+  }
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .company { margin: 0 0 18px; }
+
+  .block-divider {
+    border-top: 1px solid #d9dde3;
+    margin: 0;
+  }
+
+  .edu-head { margin-top: 14px; }
+  .company-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .company-left { min-width: 0; }
+  .company-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: .2px;
+  }
+  .company-date {
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .company-body {
+    padding-left: 0;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 13px;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    margin: 0 0 3px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #3a4048;
+  }
+  li:last-child { margin-bottom: 0; }
+  li::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: .62em;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  li strong { font-weight: 700; color: var(--ink); }
+
+  .edu-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 3px;
+  }
+  .edu-school { font-weight: 700; font-size: 12.5px; color: var(--ink); }
+  .edu-detail { font-size: 11.5px; color: var(--accent); font-weight: 600; }
+  .edu-date {
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .edu-note { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+
+  .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+
+  @media print {
+    @page { size: A4; margin: 0; }
+    body { background: #fff; }
+    .page {
+      width: auto;
+      min-height: auto;
+      margin: 0;
+      padding: 12mm 16mm 11mm;
+      box-shadow: none;
+    }
+    .section-head { break-after: avoid; page-break-after: avoid; }
+    .company-head { break-after: avoid; page-break-after: avoid; }
+    .company-body { break-inside: avoid; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <h1 class="name">Phoebe Pan <span class="name-title">高级产品经理｜Web3 钱包 / DEX</span></h1>
+    <div class="contact">
+      yueyuan2333@gmail.com<span>·</span>852 64853641<br>
+      WeChat: baytiuer<span>·</span>Remote / 深圳 / 香港
+    </div>
+  </header>
+
+  <div class="section-head">
+    <span class="section-mark"></span>
+    <span class="section-title">工作经历</span>
+  </div>
+
+  <section class="company avoid-break">
+    <div class="company-head">
+      <div class="company-left">
+        <span class="company-name">Binance Wallet</span>
+      </div>
+      <div class="company-date">2025.6 – 2026.12</div>
+    </div>
+    <div class="company-body">
+      <ul>
+        <li><strong>地址跟踪：</strong>负责 Binance Wallet Watch 地址监控与异动提醒，持续优化地址跟踪体验。</li>
+        <li><strong>Markets / Social Hype：</strong>主导 Markets 产品重构，重新设计 Markets / Tracker / Trenches 导航体系与 Trending 排名算法；从 0 上线 Social Hype，提升资产发现与热点追踪效率。</li>
+        <li><strong>Topic Rush：</strong>Web3 热点话题发现与交易产品；基于用户调研识别语言 / 审美 / 判断门槛，定义「话题聚合 + AI 摘要 + 快捷交易」方案，聚合社媒 / 链上热点与关联代币；冷启动并主导 Web / App 双端上线及后续迭代，完成标签体系、闪购、通知、热点日报等核心功能；验证「热点内容 → 交易转化」路径：App 周活 13,772 → 25,664（+86%），交易用户 92 → 810；但自动生成话题效果不及 UGC，后续资源集中到内容平台。</li>
+        <li><strong>币安广场链上接入：</strong>从 0 到 1 搭建币安广场链上内容生态，设计内容创作奖励机制，将 Square 内容与消费场景引入币安钱包，打通内容消费与链上资产 / 交易场景；以 CEX 与链上账户的统一账号交互体系为底座，解决身份、内容与交易断点；作为项目负责人向币安联合创始人何一汇报并成功立项，争取 4 个团队、十余名研发资源；基于 4 周窗口做取舍，主动砍掉用户手动删除、多对一绑定等非核心账号功能，优先保障账号打通与内容入口上线。</li>
+        <li><strong>AI 与团队：</strong>搭建覆盖 PRD、调研、数据分析与文案的 AI 工作流，设计 2 个 Hexa 自动化流程；组织 2 次 AI 分享，覆盖近百人；mentor 2 名实习生（1 名转正），沉淀 AI 工作流与协作规范。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="company avoid-break">
+    <div class="company-head">
+      <div class="company-left">
+        <span class="company-name">OKX DEX</span>
+      </div>
+      <div class="company-date">2024.8 – 2025.6</div>
+    </div>
+    <div class="company-body">
+      <ul>
+        <li><strong>DEX 交易体验：</strong>负责 OKX DEX / Swap 交易基础设施与用户增长工具，覆盖「行情发现 → 交易决策 → 地址跟踪 → 价格提醒 → 社交交易入口」的用户旅程；负责代币详情、K 线、行情数据等核心交易链路，优化市值 K 线、数据实时性与性能，提升 Meme / DEX 用户的交易决策效率。</li>
+        <li><strong>通知平台：</strong>构建 OKX Web3 首个用户可配置通知系统，完成价格预警、涨跌幅提醒及链上地址监控；累计活跃规则 16 万+，日均触发 10 万+；设计可扩展框架，支持推特通知、代币异动等场景快速接入。</li>
+        <li><strong>钱包智能工具：</strong>设计自选地址管理与资产视图，支持地址添加、分组与批量查看，聚合持仓、交易历史与资产变化，服务 Meme Trader 的跟踪与复盘。</li>
+        <li><strong>推特行情插件：</strong>主导 OKX Wallet 在 Twitter / Solscan 的代币行情卡片注入功能，用户可在社交平台直接查看实时价格与风险标签；日活 1 万+，获社区好评。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="company avoid-break">
+    <div class="company-head">
+      <div class="company-left">
+        <span class="company-name">Galxe</span>
+      </div>
+      <div class="company-date">2022.12 – 2024.6</div>
+    </div>
+    <div class="company-body">
+      <ul>
+        <li><strong>Smart Savings：</strong>主导多链 DeFi 收益产品设计与迭代，完成用户存款、流动性管理及收益策略方案，以及 Ethena 等收益资产接入；上线半年用户 11 万+，累计充值 $1.34M。</li>
+        <li><strong>Space 增长平台：</strong>负责项目方增长工具建设，设计等级激励、客户关系管理和 Gas 代付模块；提升用户留存率 20%+ → 40%+，新用户转化率 40% → 89%。</li>
+        <li><strong>Galxe ID：</strong>升级多链、多地址及社交账号登录体系，支持 EOA/AA 钱包；降低用户工单 70%+。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="company avoid-break">
+    <div class="company-head">
+      <div class="company-left">
+        <span class="company-name">NFTGo</span>
+      </div>
+      <div class="company-date">2022.1 – 2022.12</div>
+    </div>
+    <div class="company-body">
+      <ul>
+        <li><strong>NFT 交易聚合：</strong>负责 NFT 交易聚合产品设计，搭建交易分析、项目 / 地址 / NFT 数据指标体系及稀有度模型；推动平台成为 NFT 发现与交易一体化入口。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="company avoid-break">
+    <div class="company-head">
+      <div class="company-left">
+        <span class="company-name">安讯科技</span>
+      </div>
+      <div class="company-date">2019 – 2021</div>
+    </div>
+    <div class="company-body">
+      <ul>
+        <li><strong>金融科技产品：</strong>负责信用卡增信产品和南京银行智能客服产品。</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="block-divider"></div>
+
+  <div class="section-head edu-head">
+    <span class="section-mark"></span>
+    <span class="section-title">教育经历</span>
+  </div>
+
+  <div class="edu-line">
+    <div>
+      <span class="edu-school">南京大学</span>
+      <span class="edu-detail">商学院 · 本科</span>
+    </div>
+    <div class="edu-date">2015 – 2019</div>
+  </div>
+  <p class="edu-note">共青团南京大学宣传部平台主任、南京大学辩论协会副会长。</p>
+
+</div>
+</body>
+</html>

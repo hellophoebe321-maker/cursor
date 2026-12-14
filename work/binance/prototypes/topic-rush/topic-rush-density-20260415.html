@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic Rush Web — High Density Iteration (Wesson Feedback)</title>
+<style>
+:root {
+  --bg: #181A20;
+  --card: #1E2026;
+  --border: #2B2F36;
+  --yellow: #F0B90B;
+  --green: #0ECB81;
+  --red: #F6465D;
+  --text: #EAECEF;
+  --text2: #848E9C;
+  --font: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  --ease: cubic-bezier(.16,1,.3,1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); font-family:var(--font); color:var(--text); font-size:13px; }
+
+/* ───── Proto Nav ───── */
+.proto-nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  background:#0B0E14; border-bottom:1px solid #F0B90B44;
+  display:flex; align-items:center; gap:6px; padding:8px 20px; flex-wrap:wrap;
+}
+.proto-nav .label { color:var(--yellow); font-size:11px; font-weight:700; letter-spacing:1px; margin-right:6px; }
+.proto-btn {
+  padding:4px 12px; border-radius:4px; font-size:11px; cursor:pointer;
+  background:#1E2026; border:1px solid #2B2F36; color:var(--text2); transition:all .15s;
+}
+.proto-btn:hover { border-color:var(--yellow); color:var(--yellow); }
+.proto-btn.active { background:var(--yellow); color:#000; font-weight:700; border-color:var(--yellow); }
+.proto-desc {
+  margin-left:auto; font-size:10px; color:var(--text2); max-width:600px;
+  line-height:1.4; padding:2px 8px; background:#22262E; border-radius:4px;
+}
+
+/* ───── Page Tabs (Meme Rush / Meme 币排名 / 热点雷达) ───── */
+.page-wrap { padding-top:41px; max-width:1440px; margin:0 auto; }
+.page-tabs {
+  display:flex; align-items:center; gap:0; padding:0 24px;
+  background:var(--card); border-bottom:1px solid var(--border); height:44px;
+}
+.page-tab {
+  padding:0 16px; height:44px; display:flex; align-items:center; gap:4px;
+  font-size:13px; color:var(--text2); cursor:pointer; position:relative; white-space:nowrap;
+}
+.page-tab:hover { color:var(--text); }
+.page-tab.active { color:var(--text); font-weight:700; }
+.page-tab.active::after {
+  content:''; position:absolute; bottom:0; left:8px; right:8px;
+  height:2px; background:var(--yellow); border-radius:1px;
+}
+.page-tab .fire { font-size:16px; }
+
+/* ───── Toolbar row ───── */
+.toolbar {
+  display:flex; align-items:center; gap:12px; padding:10px 24px;
+  border-bottom:1px solid var(--border); background:var(--bg);
+}
+.tool-chip {
+  display:flex; align-items:center; gap:4px; padding:3px 10px;
+  border-radius:4px; font-size:12px; color:var(--text2); background:#2B2F36;
+}
+.tool-chip .dot { width:6px; height:6px; border-radius:50%; background:var(--green); }
+.tool-right { margin-left:auto; display:flex; align-items:center; gap:8px; }
+.tool-btn {
+  padding:5px 12px; border-radius:6px; font-size:12px; cursor:pointer;
+  background:#2B2F36; border:1px solid var(--border); color:var(--text2);
+}
+.tool-btn-yellow {
+  padding:6px 16px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;
+  background:var(--yellow); border:none; color:#000;
+}
+
+/* ───── Section toggle ───── */
+.section { display:none; }
+.section.active { display:block; }
+
+/* ───── Version label ───── */
+.version-bar {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:8px 24px; background:#0B0E14; border-bottom:1px solid var(--border);
+}
+.version-tag { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; }
+.version-tag .dot { width:8px; height:8px; border-radius:50%; }
+.version-tag .dot.old { background:var(--text2); }
+.version-tag .dot.new { background:var(--green); }
+
+/* ═══════════════════════════════════════
+   CARD GRID (shared)
+   ═══════════════════════════════════════ */
+.card-grid {
+  display:grid; grid-template-columns:repeat(2,1fr); gap:12px; padding:14px 24px;
+}
+
+/* ═══════════════════════════════════════
+   BEFORE CARD — 1:1 match current UI
+   ═══════════════════════════════════════ */
+.tr-card {
+  background:var(--card); border:1px solid var(--border); border-radius:8px;
+  padding:14px; cursor:pointer; transition:border-color .15s;
+}
+.tr-card:hover { border-color:#474D57; }
+
+/* Header: # title ☆ ⊞ · time */
+.tr-hd { display:flex; align-items:center; gap:4px; margin-bottom:6px; }
+.tr-hash { color:var(--yellow); font-weight:800; font-size:14px; }
+.tr-title { font-size:14px; font-weight:700; color:var(--text); flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tr-hd-icons { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text2); flex-shrink:0; }
+.tr-hd-icons span { cursor:pointer; }
+.tr-hd-icons span:hover { color:var(--text); }
+.tr-hd-right { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text2); flex-shrink:0; margin-left:auto; }
+.tr-hd-right span { cursor:pointer; }
+.tr-hd-right span:hover { color:var(--text); }
+
+/* AI summary */
+.tr-ai { display:flex; align-items:flex-start; gap:6px; margin-bottom:8px; }
+.tr-ai-badge {
+  font-size:9px; font-weight:700; padding:2px 5px; border-radius:3px;
+  background:linear-gradient(135deg,#9b59b6,#3498db); color:#fff; flex-shrink:0; margin-top:1px;
+}
+.tr-ai-text { font-size:11px; color:var(--text2); line-height:1.4; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; }
+
+/* Tags + flow bar row */
+.tr-tags-flow { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; gap:8px; }
+.tr-tags { display:flex; gap:4px; flex-wrap:wrap; flex:1; min-width:0; }
+.tr-tag {
+  font-size:10px; padding:2px 7px; border-radius:4px; white-space:nowrap;
+  background:#2B2F36; color:var(--text2); font-weight:500;
+}
+.tr-tag.green { background:rgba(14,203,129,.12); color:var(--green); }
+.tr-tag.blue { background:rgba(88,166,255,.12); color:#58a6ff; }
+.tr-tag.yellow { background:rgba(240,185,11,.12); color:var(--yellow); }
+
+.tr-flow-wrap { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+.tr-flow-bar { width:80px; height:6px; border-radius:3px; background:var(--red); overflow:hidden; }
+.tr-flow-fill { height:100%; background:var(--green); border-radius:3px; }
+.tr-flow-val { font-size:12px; font-weight:700; }
+
+/* Token table */
+.tr-tok-head {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr 36px;
+  padding:6px 0 4px; border-top:1px solid var(--border); border-bottom:1px solid #22262E;
+  font-size:10px; color:var(--text2);
+}
+.tr-tok-head span:not(:first-child) { text-align:right; }
+.tr-tok-row {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr 36px;
+  align-items:center; padding:7px 0; border-bottom:1px solid #16181E;
+}
+.tr-tok-row:last-child { border-bottom:none; }
+.tr-tok-cell { display:flex; align-items:center; gap:6px; min-width:0; }
+.tr-tok-av {
+  width:24px; height:24px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:8px; font-weight:700; color:#000;
+}
+.tr-tok-info { min-width:0; }
+.tr-tok-name { font-size:12px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tr-tok-age { font-size:9px; color:var(--text2); display:flex; align-items:center; gap:3px; }
+.tr-tok-chain { display:inline-block; width:10px; height:10px; border-radius:50%; background:#F3BA2F; flex-shrink:0; }
+.tr-val { text-align:right; font-size:11px; color:var(--text); }
+.tr-val.g { color:var(--green); }
+.tr-val.r { color:var(--red); }
+.tr-flash-btn {
+  width:28px; height:22px; border-radius:4px; background:var(--yellow);
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; color:#000; cursor:pointer; border:none; margin-left:auto;
+}
+.tr-flash-btn:hover { opacity:.85; }
+.tr-tok-more {
+  text-align:center; font-size:10px; color:var(--text2); padding:6px 0 2px; cursor:pointer;
+  border-top:1px solid #16181E;
+}
+.tr-tok-more:hover { color:var(--yellow); }
+
+/* Mini flow bar in token row */
+.tr-mini-flow { display:flex; height:3px; border-radius:2px; overflow:hidden; width:40px; margin-left:auto; margin-top:2px; }
+.tr-mf-g { background:var(--green); }
+.tr-mf-r { background:var(--red); }
+
+/* ═══════════════════════════════════════
+   AFTER CARD — density optimized
+   ═══════════════════════════════════════ */
+.tr-card-new {
+  background:var(--card); border:1px solid var(--border); border-radius:8px;
+  padding:10px 12px; cursor:pointer; transition:border-color .15s;
+}
+.tr-card-new:hover { border-color:#474D57; }
+.tr-card-new.hot {
+  border-color:rgba(240,185,11,.3); background:#22261A;
+  box-shadow:0 0 0 1px rgba(240,185,11,.12);
+}
+
+/* Signal icon */
+.signal { display:inline-flex; align-items:flex-end; gap:1.5px; height:12px; flex-shrink:0; }
+.signal .bar { width:3px; border-radius:1px; background:#2B2F36; }
+.signal .bar:nth-child(1) { height:3px; }
+.signal .bar:nth-child(2) { height:6px; }
+.signal .bar:nth-child(3) { height:9px; }
+.signal .bar:nth-child(4) { height:12px; }
+.signal.lv1 .bar:nth-child(1) { background:#848E9C; }
+.signal.lv2 .bar:nth-child(1),
+.signal.lv2 .bar:nth-child(2) { background:var(--yellow); }
+.signal.lv3 .bar:nth-child(1),
+.signal.lv3 .bar:nth-child(2),
+.signal.lv3 .bar:nth-child(3) { background:var(--yellow); }
+.signal.lv4 .bar:nth-child(1),
+.signal.lv4 .bar:nth-child(2),
+.signal.lv4 .bar:nth-child(3),
+.signal.lv4 .bar:nth-child(4) { background:var(--green); }
+
+/* Version A: tags + signal row */
+.va-tags-signal { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; gap:8px; }
+
+/* Version B: top progress bar */
+.trn-top { display:flex; align-items:center; gap:6px; margin-bottom:4px; }
+.trn-pbar { flex:1; height:4px; border-radius:2px; background:#2B2F36; overflow:hidden; }
+.trn-pfill { height:100%; border-radius:2px; }
+.trn-pfill.up { background:var(--green); }
+.trn-pfill.down { background:var(--red); }
+
+/* Header: # title 📋 𝕏 · time ………… ↗ ☆ */
+.trn-hd { display:flex; align-items:center; gap:4px; margin-bottom:5px; }
+.trn-hash { color:var(--yellow); font-weight:800; font-size:13px; }
+.trn-title { font-size:13px; font-weight:700; color:var(--text); flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.trn-trail { display:flex; align-items:center; gap:5px; font-size:11px; color:var(--text2); flex-shrink:0; }
+.trn-trail span { cursor:pointer; }
+.trn-trail span:hover { color:var(--text); }
+.trn-right { display:flex; align-items:center; gap:6px; flex-shrink:0; margin-left:auto; }
+.trn-right span { font-size:11px; color:var(--text2); cursor:pointer; }
+.trn-right span:hover { color:var(--text); }
+.trn-flow-val { font-size:11px; font-weight:700; }
+
+/* AI + inline tags */
+.trn-ai { display:flex; align-items:center; gap:4px; margin-bottom:6px; overflow:hidden; }
+.trn-ai .ai-badge {
+  font-size:8px; font-weight:700; padding:1px 4px; border-radius:2px;
+  background:linear-gradient(135deg,#9b59b6,#3498db); color:#fff; flex-shrink:0;
+}
+.trn-ai .tr-tag { flex-shrink:0; }
+.trn-ai-text { font-size:11px; color:var(--text2); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+
+/* Token table — full 5 columns same as Before */
+.trn-tok-head {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr 32px;
+  padding:5px 0 3px; border-top:1px solid var(--border);
+  font-size:10px; color:var(--text2);
+}
+.trn-tok-head span:not(:first-child) { text-align:right; }
+.trn-tok-row {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr 32px;
+  align-items:center; padding:4px 0;
+}
+.trn-tok-cell { display:flex; align-items:center; gap:4px; min-width:0; }
+.trn-tok-av {
+  width:20px; height:20px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:7px; font-weight:700; color:#000;
+}
+.trn-dragon {
+  font-size:8px; font-weight:800; color:var(--yellow);
+  padding:0 3px; background:rgba(240,185,11,.15); border-radius:3px; line-height:1.4; flex-shrink:0;
+}
+.trn-tok-name { font-size:11px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.trn-val { text-align:right; font-size:11px; color:var(--text); }
+.trn-val.g { color:var(--green); }
+.trn-val.r { color:var(--red); }
+.trn-flash {
+  width:24px; height:20px; border-radius:4px; background:var(--yellow);
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; color:#000; cursor:pointer; border:none; margin-left:auto;
+}
+.trn-tok-more {
+  text-align:center; font-size:10px; color:var(--text2); padding:4px 0 0; cursor:pointer;
+}
+
+/* ───── Spec panel ───── */
+.spec-panel { padding:20px 24px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+.spec-card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px; }
+.spec-card-title { font-size:13px; font-weight:700; color:var(--text); margin-bottom:12px; }
+.spec-item { display:flex; gap:8px; font-size:12px; color:var(--text); line-height:1.6; margin-bottom:6px; }
+.spec-item .n { color:var(--green); font-weight:700; flex-shrink:0; }
+.spec-quote { font-size:12px; color:var(--text2); line-height:1.7; margin-bottom:8px; padding-left:10px; border-left:2px solid var(--yellow); }
+.spec-quote strong { color:var(--yellow); font-weight:700; }
+.signal-legend { display:flex; flex-direction:column; gap:10px; }
+.signal-legend-item { display:flex; align-items:center; gap:10px; }
+</style>
+</head>
+<body>
+
+<!-- Proto Nav -->
+<div class="proto-nav">
+  <span class="label">PROTOTYPE</span>
+  <button class="proto-btn active" onclick="show('before')">Before</button>
+  <button class="proto-btn" onclick="show('a')">A 信号替代</button>
+  <button class="proto-btn" onclick="show('b')">B 极致密度</button>
+  <button class="proto-btn" onclick="show('c')">C 均衡精简</button>
+  <button class="proto-btn" onclick="show('spec')">Spec</button>
+  <div class="proto-desc">基于 Wesson 用研反馈 · 三套密度方案对比 · A 最保守 → B 最激进 → C 取中间</div>
+</div>
+
+<div class="page-wrap">
+
+<!-- Page tabs -->
+<div class="page-tabs">
+  <div class="page-tab">Meme Rush</div>
+  <div class="page-tab">Meme 币排名</div>
+  <div class="page-tab active"><span class="fire">🔥</span> 热点雷达</div>
+</div>
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <div class="tool-chip"><span class="dot"></span> Top token Focus</div>
+  <div class="tool-chip" style="background:transparent; color:var(--text2);">📊 11223</div>
+  <div class="tool-chip" style="background:transparent; color:var(--text2);">3 代币</div>
+  <div class="tool-chip" style="background:transparent; color:var(--text2);">0.01</div>
+  <div class="tool-right">
+    <button class="tool-btn">我的持仓</button>
+    <button class="tool-btn">管理预设</button>
+    <button class="tool-btn-yellow">⚡ 策略 0.21B</button>
+  </div>
+</div>
+
+<!-- ═══════════ BEFORE ═══════════ -->
+<div class="section active" id="s-before">
+  <div class="version-bar">
+    <div class="version-tag"><span class="dot old"></span> <span style="color:var(--text2);">BEFORE — 当前 UI 还原</span></div>
+  </div>
+  <div class="card-grid" id="grid-before"></div>
+</div>
+
+<!-- ═══════════ A: 信号替代 ═══════════ -->
+<div class="section" id="s-a">
+  <div class="version-bar">
+    <div class="version-tag"><span class="dot new"></span> <span style="color:var(--green);">A — 信号图标替代热度条 · 标签精简(首个+N) · 龙一 badge · 全代币展示</span></div>
+  </div>
+  <div class="card-grid" id="grid-a" style="gap:10px;"></div>
+</div>
+
+<!-- ═══════════ B: 极致密度 ═══════════ -->
+<div class="section" id="s-b">
+  <div class="version-bar">
+    <div class="version-tag"><span class="dot new"></span> <span style="color:var(--yellow);">B — 顶部进度条 · 标签入AI行 · 仅展示龙一 · 极致密度</span></div>
+  </div>
+  <div class="card-grid" id="grid-b" style="gap:8px;"></div>
+</div>
+
+<!-- ═══════════ C: 均衡精简 ═══════════ -->
+<div class="section" id="s-c">
+  <div class="version-bar">
+    <div class="version-tag"><span class="dot new"></span> <span style="color:#58a6ff;">C — 信号+金额入标题行 · 标签入AI行 · 全代币展示</span></div>
+  </div>
+  <div class="card-grid" id="grid-c" style="gap:10px;"></div>
+</div>
+
+<!-- ═══════════ SPEC ═══════════ -->
+<div class="section" id="s-spec">
+  <div class="spec-panel">
+    <div class="spec-card">
+      <div class="spec-card-title">Signal Strength = 话题热度</div>
+      <div class="signal-legend">
+        <div class="signal-legend-item">
+          <div class="signal lv4" style="transform:scale(1.4);margin:0 6px;"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+          <div><div style="font-size:12px;font-weight:600;color:var(--green);">Level 4 — Extreme</div><div style="font-size:11px;color:var(--text2);">净流入 > $5M</div></div>
+        </div>
+        <div class="signal-legend-item">
+          <div class="signal lv3" style="transform:scale(1.4);margin:0 6px;"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+          <div><div style="font-size:12px;font-weight:600;color:var(--yellow);">Level 3 — High</div><div style="font-size:11px;color:var(--text2);">净流入 $1M–$5M</div></div>
+        </div>
+        <div class="signal-legend-item">
+          <div class="signal lv2" style="transform:scale(1.4);margin:0 6px;"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+          <div><div style="font-size:12px;font-weight:600;color:var(--yellow);">Level 2 — Medium</div><div style="font-size:11px;color:var(--text2);">净流入 $100K–$1M</div></div>
+        </div>
+        <div class="signal-legend-item">
+          <div class="signal lv1" style="transform:scale(1.4);margin:0 6px;"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+          <div><div style="font-size:12px;font-weight:600;color:var(--text2);">Level 1 — Low</div><div style="font-size:11px;color:var(--text2);">净流入 < $100K</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-card-title">改动清单</div>
+      <div class="spec-item"><span class="n">1.</span><span>热度条 → 信号格图标（标签行右侧，替代流入条）</span></div>
+      <div class="spec-item"><span class="n">2.</span><span>Tags 保留 — 标签行 + 信号图标 + 净流入金额</span></div>
+      <div class="spec-item"><span class="n">3.</span><span>代币表格保留全部 5 列 + 龙一行加「龙1」badge</span></div>
+      <div class="spec-item"><span class="n">4.</span><span>扫描序优化：标题 → 龙一代币名 → 市值</span></div>
+      <div class="spec-item"><span class="n">5.</span><span>Card padding: 14px → 10px 12px / Gap: 12→8px</span></div>
+      <div class="spec-item"><span class="n">6.</span><span>Token avatar: 24px → 20px / 表格行高压缩</span></div>
+      <div class="spec-item"><span class="n">7.</span><span>保持所有展示字段 + 2 列布局 + 1440px 最大宽度</span></div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-card-title">用研 — Wesson (2026-04-15)</div>
+      <div style="font-size:11px;color:var(--text2);margin-bottom:10px;line-height:1.5;">活跃 Meme 交易者 · GMGN · 市值偏好 30K→100K</div>
+      <div class="spec-quote"><strong>扫描序：</strong>标题 → 代币名称 → 市值 → AI 叙事 → 跳转查看更多</div>
+      <div class="spec-quote"><strong>龙一优先：</strong>"龙一 > 叙事，先找龙一、看市值，决定买入"</div>
+      <div class="spec-quote"><strong>标签无用：</strong>"标签就是关键词总结，参考价值不大"</div>
+      <div class="spec-quote"><strong>信号图标：</strong>"关键词和热度条做成类似手机信号图标，减少信息量"</div>
+      <div class="spec-quote"><strong>信息索引：</strong>"这些都是信息索引，有四个层级"</div>
+      <div class="spec-quote"><strong>分屏验证：</strong>主屏 GMGN 交易，副屏热点雷达对照验证叙事</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const D = [
+  { topic:'政府推出AI助手', time:'15m', ai:'@vitalikbuterin 发布帖子称其布局了一款政府级别的AI助手，引发关注及数字货币市场的联想', tags:[{t:'政通技术',c:'green'},{t:'AI文章',c:'blue'},{t:'AI关注',c:'blue'}], flowPct:72, flowVal:'$255.78', flowG:1, signal:3, hot:false,
+    tokens:[
+      {av:'UV',color:'#9b59b6',name:'Uniswap shiv...',chain:1,age:'$3.7M',mc:'$3.7M',dist:'86%',traders:'1/1',inflow:'+$162.79',inflowG:1,d:1},
+      {av:'AM',color:'#e67e22',name:'AMA',chain:1,age:'$1.8M',mc:'$1.8M',dist:'1/1',traders:'1/1',inflow:'+$8.01',inflowG:1,d:0}
+    ], more:0
+  },
+  { topic:'存疑:币安聊天功能概念建议', time:'2d', ai:'@BinanceSquare 发帖称有人建议开发Binance Chat功能，与币安服务相关的叙事概念探讨', tags:[{t:'Binance相关',c:'yellow'},{t:'社区讨论',c:''}], flowPct:85, flowVal:'$15,566', flowG:1, signal:4, hot:true,
+    tokens:[
+      {av:'BC',color:'#F3BA2F',name:'Binance Chat',chain:1,age:'2.07M/10.24M',mc:'$3.84K',dist:'4.4%',traders:'1/2',inflow:'+$162.79',inflowG:1,d:1},
+      {av:'BC',color:'#3498db',name:'Binance Chat',chain:1,age:'2.07M/10.24M',mc:'$3.81K',dist:'+0.01%',traders:'1/1',inflow:'<$0.01',inflowG:1,d:0}
+    ], more:1
+  },
+  { topic:'赵长鹏宣布AMA问答活动', time:'4h', ai:'@cz_binance 宣布将在币安广场上举办直播AMA问答活动，市场关注相关概念代币异动', tags:[{t:'CZ相关',c:'yellow'},{t:'Binance社区',c:'yellow'},{t:'AMA',c:''}], flowPct:68, flowVal:'$255.78', flowG:1, signal:3, hot:false,
+    tokens:[
+      {av:'BN',color:'#F3BA2F',name:'bored',chain:1,age:'$1.9M',mc:'$1.9M',dist:'1/1',traders:'',inflow:'+$194.47',inflowG:1,d:1},
+      {av:'AM',color:'#e74c3c',name:'AMAMA',chain:1,age:'$1.85K',mc:'$1.85K',dist:'1/1',traders:'',inflow:'<$0.01',inflowG:1,d:0}
+    ], more:0
+  },
+  { topic:'存疑:币安推出聊天APP', time:'2h', ai:'@BinanceOM 发布帖子称币安推出了自己的社交聊天APP，关注BNB Chain上相关概念币', tags:[{t:'Binance相关',c:'yellow'},{t:'社交APP',c:'blue'}], flowPct:90, flowVal:'$7,458', flowG:1, signal:3, hot:false,
+    tokens:[
+      {av:'BC',color:'#F3BA2F',name:'Binance Chat',chain:1,age:'2.07M/10.24M',mc:'$3.84K',dist:'4.4%',traders:'1/2',inflow:'+$162.79',inflowG:1,d:1},
+      {av:'BC',color:'#3498db',name:'BNB Chat',chain:1,age:'2.07M/10.24M',mc:'$3.81K',dist:'+0.01%',traders:'1/1',inflow:'<$0.01',inflowG:1,d:0}
+    ], more:1
+  },
+  { topic:'Trump签署稳定币监管法案', time:'1h', ai:'路透社报道美国总统签署稳定币监管框架法案，利好合规稳定币项目及RWA赛道代币异动', tags:[{t:'监管利好',c:'green'},{t:'RWA',c:'blue'},{t:'美国政策',c:''}], flowPct:95, flowVal:'$82,341', flowG:1, signal:4, hot:true,
+    tokens:[
+      {av:'US',color:'#2ecc71',name:'USDR',chain:1,age:'$12.5M',mc:'$12.5M',dist:'72%',traders:'48/12',inflow:'+$41,203',inflowG:1,d:1},
+      {av:'RW',color:'#3498db',name:'RWAfi',chain:1,age:'$4.2M',mc:'$4.2M',dist:'55%',traders:'21/8',inflow:'+$8,652',inflowG:1,d:0}
+    ], more:2
+  },
+  { topic:'Solana DeFi TVL突破新高', time:'30m', ai:'DefiLlama数据显示Solana链上DeFi锁仓量突破$18B创历史新高，生态代币普涨', tags:[{t:'Solana生态',c:'green'},{t:'DeFi',c:'blue'}], flowPct:78, flowVal:'$5,127', flowG:1, signal:3, hot:false,
+    tokens:[
+      {av:'JU',color:'#c84cf0',name:'Jupiter',chain:2,age:'$2.1B',mc:'$2.1B',dist:'45%',traders:'156/42',inflow:'+$3,842',inflowG:1,d:1},
+      {av:'RN',color:'#00d18c',name:'Raydium',chain:2,age:'$890M',mc:'$890M',dist:'38%',traders:'89/31',inflow:'+$1,205',inflowG:1,d:0}
+    ], more:3
+  },
+  { topic:'以太坊L2费用降至历史低点', time:'6h', ai:'Dune数据显示以太坊主要L2交易费用降至$0.001以下，Arbitrum和Optimism用户活跃度飙升', tags:[{t:'Layer2',c:'blue'},{t:'ETH生态',c:''}], flowPct:45, flowVal:'-$1,203', flowG:0, signal:2, hot:false,
+    tokens:[
+      {av:'AR',color:'#28a0f0',name:'Arbitrum',chain:1,age:'$1.8B',mc:'$1.8B',dist:'52%',traders:'34/18',inflow:'-$892',inflowG:0,d:1},
+      {av:'OP',color:'#ff0420',name:'Optimism',chain:1,age:'$1.2B',mc:'$1.2B',dist:'48%',traders:'28/15',inflow:'-$311',inflowG:0,d:0}
+    ], more:1
+  },
+  { topic:'韩国五大交易所联合声明', time:'12h', ai:'韩国五大加密交易所发布联合声明将统一KYC标准并支持跨平台资产转移，影响韩元市场', tags:[{t:'韩国市场',c:''},{t:'合规',c:'green'},{t:'交易所',c:'yellow'}], flowPct:35, flowVal:'-$456', flowG:0, signal:1, hot:false,
+    tokens:[
+      {av:'KR',color:'#e74c3c',name:'KTOKEN',chain:1,age:'$320K',mc:'$320K',dist:'22%',traders:'5/3',inflow:'-$456',inflowG:0,d:1}
+    ], more:0
+  },
+];
+
+function renderBefore() {
+  document.getElementById('grid-before').innerHTML = D.map(d => {
+    const rows = d.tokens.map(tk => `
+      <div class="tr-tok-row">
+        <div class="tr-tok-cell">
+          <div class="tr-tok-av" style="background:${tk.color}">${tk.av}</div>
+          <div class="tr-tok-info">
+            <div class="tr-tok-name">${tk.name}</div>
+            <div class="tr-tok-age"><span class="tr-tok-chain"></span> ${tk.age}</div>
+          </div>
+        </div>
+        <div class="tr-val">${tk.mc}</div>
+        <div class="tr-val">${tk.dist}</div>
+        <div class="tr-val">${tk.traders}</div>
+        <div style="text-align:right;">
+          <div class="tr-val ${tk.inflowG?'g':'r'}">${tk.inflow}</div>
+          <div class="tr-mini-flow"><div class="tr-mf-g" style="width:${tk.inflowG?65:35}%"></div><div class="tr-mf-r" style="width:${tk.inflowG?35:65}%"></div></div>
+        </div>
+        <div><button class="tr-flash-btn">⚡</button></div>
+      </div>`).join('');
+    const tags = d.tags.map(t => `<span class="tr-tag ${t.c}">${t.t}</span>`).join('');
+    return `
+    <div class="tr-card">
+      <div class="tr-hd">
+        <span class="tr-hash">#</span>
+        <span class="tr-title">${d.topic}</span>
+        <div class="tr-hd-icons"><span>📋</span><span>𝕏</span><span>· ${d.time}</span></div><div class="tr-hd-right"><span>↗</span><span>☆</span></div>
+      </div>
+      <div class="tr-ai">
+        <span class="tr-ai-badge">AI</span>
+        <span class="tr-ai-text">${d.ai}</span>
+      </div>
+      <div class="tr-tags-flow">
+        <div class="tr-tags">${tags}</div>
+        <div class="tr-flow-wrap">
+          <div class="tr-flow-bar"><div class="tr-flow-fill" style="width:${d.flowPct}%"></div></div>
+          <span class="tr-flow-val" style="color:${d.flowG?'var(--green)':'var(--red)'}">${d.flowVal}</span>
+        </div>
+      </div>
+      <div class="tr-tok-head">
+        <span>代币</span><span>市值</span><span>代币分布</span><span>1小时交易人</span><span>净流入</span><span></span>
+      </div>
+      ${rows}
+      ${d.more > 0 ? `<div class="tr-tok-more">其他 ${d.more} 项 ∨</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+/* ── helpers ── */
+function sigHtml(lv) { return `<div class="signal lv${lv}"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>`; }
+function tagHtml(tags) {
+  const first = tags[0] ? `<span class="tr-tag ${tags[0].c}">${tags[0].t}</span>` : '';
+  return first + (tags.length > 1 ? `<span class="tr-tag">+${tags.length-1}</span>` : '');
+}
+function tokRow(tk, prefix) {
+  const cls = prefix || 'trn';
+  return `<div class="${cls}-tok-row">
+    <div class="${cls}-tok-cell">
+      <div class="${cls}-tok-av" style="background:${tk.color}">${tk.av}</div>
+      ${tk.d ? `<span class="${cls === 'tr' ? 'trn' : cls}-dragon">龙1</span>` : ''}
+      <span class="${cls}-tok-name">${tk.name}</span>
+    </div>
+    <div class="${cls}-val">${tk.mc}</div>
+    <div class="${cls}-val">${tk.dist}</div>
+    <div class="${cls}-val">${tk.traders}</div>
+    <div class="${cls}-val ${tk.inflowG?'g':'r'}">${tk.inflow}</div>
+    <div><button class="${cls}-flash">⚡</button></div>
+  </div>`;
+}
+
+/* ═══ A: 信号替代热度条 · 标签独立行(首个+N) · 全代币 ═══ */
+function renderA() {
+  document.getElementById('grid-a').innerHTML = D.map(d => {
+    const rows = d.tokens.map(tk => tokRow(tk,'trn')).join('');
+    return `
+    <div class="tr-card-new${d.hot?' hot':''}" style="padding:12px">
+      <div class="trn-hd">
+        <span class="trn-hash">#</span>
+        <span class="trn-title">${d.topic}</span>
+        <div class="trn-trail"><span>📋</span><span>𝕏</span><span>· ${d.time}</span></div>
+        <div class="trn-right"><span>↗</span><span>☆</span></div>
+      </div>
+      <div class="trn-ai" style="align-items:flex-start">
+        <span class="ai-badge" style="margin-top:2px">AI</span>
+        <span class="trn-ai-text">${d.ai}</span>
+      </div>
+      <div class="va-tags-signal">
+        <div style="display:flex;gap:4px;align-items:center">${tagHtml(d.tags)}</div>
+        <div style="display:flex;align-items:center;gap:6px">
+          ${sigHtml(d.signal)}
+          <span class="trn-flow-val" style="color:${d.flowG?'var(--green)':'var(--red)'}">${d.flowVal}</span>
+        </div>
+      </div>
+      <div class="trn-tok-head">
+        <span>代币</span><span>市值</span><span>代币分布</span><span>1小时交易人</span><span>净流入</span><span></span>
+      </div>
+      ${rows}
+      ${d.more > 0 ? `<div class="trn-tok-more">其他 ${d.more} 项 ∨</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+/* ═══ B: 顶部进度条 · 标签入AI行 · 仅龙一 ═══ */
+function renderB() {
+  document.getElementById('grid-b').innerHTML = D.map(d => {
+    const dragon = d.tokens.find(tk => tk.d);
+    const dragonRow = dragon ? tokRow(dragon,'trn') : '';
+    const restCount = d.tokens.length - 1 + d.more;
+    return `
+    <div class="tr-card-new${d.hot?' hot':''}">
+      <div class="trn-top">
+        ${sigHtml(d.signal)}
+        <div class="trn-pbar"><div class="trn-pfill ${d.flowG?'up':'down'}" style="width:${d.flowPct}%"></div></div>
+        <span class="trn-flow-val" style="color:${d.flowG?'var(--green)':'var(--red)'}">${d.flowVal}</span>
+      </div>
+      <div class="trn-hd">
+        <span class="trn-hash">#</span>
+        <span class="trn-title">${d.topic}</span>
+        <div class="trn-trail"><span>📋</span><span>𝕏</span><span>· ${d.time}</span></div>
+        <div class="trn-right"><span>↗</span><span>☆</span></div>
+      </div>
+      <div class="trn-ai">
+        <span class="ai-badge">AI</span>
+        ${tagHtml(d.tags)}
+        <span class="trn-ai-text">${d.ai}</span>
+      </div>
+      <div class="trn-tok-head">
+        <span>代币</span><span>市值</span><span>代币分布</span><span>1小时交易人</span><span>净流入</span><span></span>
+      </div>
+      ${dragonRow}
+      ${restCount > 0 ? `<div class="trn-tok-more">其他 ${restCount} 项 ∨</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+/* ═══ C: 信号+金额入标题行 · 标签入AI行 · 全代币 ═══ */
+function renderC() {
+  document.getElementById('grid-c').innerHTML = D.map(d => {
+    const rows = d.tokens.map(tk => tokRow(tk,'trn')).join('');
+    return `
+    <div class="tr-card-new${d.hot?' hot':''}" style="padding:12px">
+      <div class="trn-hd">
+        <span class="trn-hash">#</span>
+        <span class="trn-title">${d.topic}</span>
+        <div class="trn-trail"><span>📋</span><span>𝕏</span><span>· ${d.time}</span></div>
+        <div class="trn-right">
+          ${sigHtml(d.signal)}
+          <span class="trn-flow-val" style="color:${d.flowG?'var(--green)':'var(--red)'}">${d.flowVal}</span>
+          <span>↗</span><span>☆</span>
+        </div>
+      </div>
+      <div class="trn-ai">
+        <span class="ai-badge">AI</span>
+        ${tagHtml(d.tags)}
+        <span class="trn-ai-text">${d.ai}</span>
+      </div>
+      <div class="trn-tok-head">
+        <span>代币</span><span>市值</span><span>代币分布</span><span>1小时交易人</span><span>净流入</span><span></span>
+      </div>
+      ${rows}
+      ${d.more > 0 ? `<div class="trn-tok-more">其他 ${d.more} 项 ∨</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function show(s) {
+  document.querySelectorAll('.section').forEach(e => e.classList.remove('active'));
+  document.querySelectorAll('.proto-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('s-'+s).classList.add('active');
+  const map = {before:0,a:1,b:2,c:3,spec:4};
+  document.querySelectorAll('.proto-btn')[map[s]].classList.add('active');
+}
+
+renderBefore();
+renderA();
+renderB();
+renderC();
+</script>
+</body>
+</html>

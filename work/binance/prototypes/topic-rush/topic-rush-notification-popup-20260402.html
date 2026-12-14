@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic Rush 通知弹窗直达交易 - 原型</title>
+<style>
+:root {
+  --bg: #181A20;
+  --card: #1E2026;
+  --border: #2B2F36;
+  --yellow: #F0B90B;
+  --green: #0ECB81;
+  --red: #F6465D;
+  --text: #EAECEF;
+  --text2: #848E9C;
+  --font: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); font-family: var(--font); color: var(--text); min-height: 100vh; font-size: 14px; --ease: cubic-bezier(.16,1,.3,1); }
+
+/* ───────────── PROTO NAVIGATOR ───────────── */
+.proto-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: #0B0E14; border-bottom: 1px solid #F0B90B44;
+  display: flex; align-items: center; gap: 6px; padding: 8px 20px;
+  flex-wrap: wrap;
+}
+.proto-nav .label { color: var(--yellow); font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-right: 6px; }
+.proto-btn {
+  padding: 4px 12px; border-radius: 4px; font-size: 11px; cursor: pointer;
+  background: #1E2026; border: 1px solid #2B2F36; color: var(--text2);
+  transition: all .15s;
+}
+.proto-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+.proto-btn.active { background: var(--yellow); color: #000; font-weight: 700; border-color: var(--yellow); }
+.scheme-btn {
+  padding: 4px 10px; border-radius: 4px; font-size: 10px; cursor: pointer;
+  background: #1E2026; border: 1px solid #3A3E46; color: #848E9C;
+  transition: all .15s;
+}
+.scheme-btn:hover { border-color: #0ECB81; color: #0ECB81; }
+.scheme-btn.active { background: #0ECB81; color: #000; font-weight: 700; border-color: #0ECB81; }
+.proto-desc {
+  margin-left: auto; font-size: 10px; color: var(--text2); max-width: 500px;
+  line-height: 1.4; padding: 2px 8px; background: #22262E; border-radius: 4px;
+}
+
+/* ───────────── TOP NAV ───────────── */
+.top-nav {
+  position: sticky; top: 41px; z-index: 100;
+  background: var(--card); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; height: 56px; padding: 0 20px;
+}
+.nav-logo { display: flex; align-items: center; gap: 8px; margin-right: 32px; cursor: pointer; }
+.nav-logo .logo-icon {
+  width: 28px; height: 28px; background: var(--yellow);
+  clip-path: polygon(50% 0%,61%35%,98%35%,68%57%,79%91%,50%70%,21%91%,32%57%,2%35%,39%35%);
+}
+.nav-logo .logo-text { font-size: 15px; font-weight: 700; color: var(--text); }
+.nav-logo .logo-sub { font-size: 10px; color: var(--text2); margin-top: -2px; }
+.nav-links { display: flex; align-items: center; gap: 0; }
+.nav-link {
+  padding: 0 14px; height: 56px; display: flex; align-items: center; gap: 4px;
+  font-size: 13px; color: var(--text2); cursor: pointer; position: relative;
+  white-space: nowrap; transition: color .15s;
+}
+.nav-link:hover { color: var(--text); }
+.nav-link.active { color: var(--text); font-weight: 600; }
+.nav-link.active::after {
+  content: ''; position: absolute; bottom: 0; left: 14px; right: 14px;
+  height: 2px; background: var(--yellow); border-radius: 1px;
+}
+.nav-badge {
+  font-size: 9px; padding: 1px 4px; border-radius: 3px;
+  background: var(--yellow); color: #000; font-weight: 700; margin-left: 2px;
+}
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.nav-chain-btn {
+  display: flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: 6px; background: #2B2F36; font-size: 12px; cursor: pointer; border: none; color: var(--text);
+}
+.nav-chain-dot { width: 16px; height: 16px; border-radius: 50%; background: #F3BA2F; }
+.btn-connect {
+  padding: 7px 16px; border-radius: 6px; background: var(--yellow); color: #000;
+  font-size: 13px; font-weight: 600; cursor: pointer; border: none;
+}
+
+/* Notification bell */
+.nav-bell {
+  position: relative; cursor: pointer; padding: 6px;
+}
+.nav-bell svg { width: 20px; height: 20px; fill: var(--text2); }
+.nav-bell:hover svg { fill: var(--text); }
+.nav-bell .bell-dot {
+  position: absolute; top: 4px; right: 4px; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--red); border: 2px solid var(--card);
+}
+
+/* ───────────── NOTIFICATION DROPDOWN ───────────── */
+.notif-dropdown {
+  display: none; position: absolute; top: 100%; right: 0;
+  width: 380px; background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; box-shadow: 0 12px 40px rgba(0,0,0,.6);
+  z-index: 200; overflow: hidden;
+  animation: dropIn .2s ease-out;
+}
+.notif-dropdown.open { display: block; }
+@keyframes dropIn { from{opacity:0;transform:translateY(-8px);} to{opacity:1;transform:none;} }
+.notif-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+}
+.notif-title { font-size: 14px; font-weight: 700; color: var(--text); }
+.notif-mark { font-size: 12px; color: var(--yellow); cursor: pointer; }
+.notif-item {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px;
+  border-bottom: 1px solid #22262E; cursor: pointer; transition: background .1s;
+  position: relative;
+}
+.notif-item:hover { background: rgba(255,255,255,.02); }
+.notif-item.unread::before {
+  content: ''; position: absolute; left: 8px; top: 18px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--yellow);
+}
+.notif-icon {
+  width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+}
+.notif-icon.tr { background: linear-gradient(135deg, #2B2F36, #F0B90B33); color: var(--yellow); border: 1px solid var(--yellow); }
+.notif-icon.sys { background: #2B2F36; color: var(--text2); }
+.notif-body { flex: 1; min-width: 0; }
+.notif-body-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.notif-body-desc { font-size: 12px; color: var(--text2); line-height: 1.4; }
+.notif-body-time { font-size: 10px; color: var(--text2); margin-top: 4px; }
+.notif-body-tag {
+  display: inline-block; font-size: 9px; padding: 1px 5px; border-radius: 3px;
+  background: #F0B90B22; color: var(--yellow); font-weight: 600; margin-left: 4px;
+}
+
+/* ───────────── PAGE LAYOUT ───────────── */
+.page-wrap { padding-top: 41px; }
+.page { display: none; }
+.page.active { display: block; }
+
+/* ───────────── MARKETS SUB-TABS ───────────── */
+.sub-tabs-bar {
+  background: var(--card); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px;
+}
+.sub-tabs { display: flex; align-items: center; }
+.sub-tab {
+  padding: 12px 16px; font-size: 13px; color: var(--text2); cursor: pointer;
+  position: relative; white-space: nowrap; transition: color .15s;
+}
+.sub-tab:hover { color: var(--text); }
+.sub-tab.active { color: var(--text); font-weight: 600; }
+.sub-tab.active::after {
+  content: ''; position: absolute; bottom: -1px; left: 8px; right: 8px;
+  height: 2px; background: var(--yellow); border-radius: 1px;
+}
+.filter-bar {
+  display: flex; align-items: center; gap: 6px; padding: 10px 24px;
+  border-bottom: 1px solid var(--border); background: var(--bg);
+}
+.time-btn {
+  padding: 4px 10px; border-radius: 4px; font-size: 12px; color: var(--text2);
+  background: transparent; border: 1px solid transparent; cursor: pointer; transition: all .15s;
+}
+.time-btn:hover { color: var(--text); background: #2B2F36; }
+.time-btn.active { background: #2B2F36; color: var(--text); }
+.filter-btn {
+  display: flex; align-items: center; gap: 4px; padding: 4px 10px;
+  border-radius: 4px; font-size: 12px; color: var(--text2);
+  background: transparent; border: 1px solid #2B2F36; cursor: pointer;
+}
+
+/* ───────────── TABLE ───────────── */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  padding: 10px 24px; text-align: left; font-size: 12px; color: var(--text2);
+  font-weight: 500; border-bottom: 1px solid var(--border); position: sticky; top: 155px;
+  background: var(--bg); white-space: nowrap;
+}
+.data-table th.right { text-align: right; }
+.data-table td {
+  padding: 10px 24px; border-bottom: 1px solid #1E2026;
+  font-size: 13px; white-space: nowrap;
+}
+.data-table tr:hover td { background: rgba(255,255,255,.02); cursor: pointer; }
+.token-cell { display: flex; align-items: center; gap: 10px; }
+.token-logo {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #000; flex-shrink: 0;
+}
+.token-info .token-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.token-info .token-age { font-size: 11px; color: var(--text2); }
+.td-right { text-align: right; }
+.td-green { color: var(--green); }
+.td-red { color: var(--red); }
+.buy-btn {
+  padding: 5px 14px; border-radius: 6px; background: var(--yellow); color: #000;
+  font-size: 12px; font-weight: 700; border: none; cursor: pointer; transition: opacity .15s;
+}
+.buy-btn:hover { opacity: .85; }
+.sparkline { height: 30px; display: flex; align-items: flex-end; gap: 1px; }
+.sparkline-bar { width: 3px; border-radius: 2px; }
+
+/* ───────────── SCHEME A MODAL (Topic Rush Detail) ───────────── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,.7);
+  z-index: 500; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.open { display: flex; }
+
+.tr-modal-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  width: 620px; max-height: 80vh; overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,.8);
+  animation: modalIn .2s var(--ease);
+}
+@keyframes modalIn { from{opacity:0;transform:scale(.97)translateY(8px);} to{opacity:1;transform:none;} }
+
+/* Modal Header */
+.tr-mc-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px; border-bottom: 1px solid var(--border);
+}
+.tr-mc-title-row { display: flex; align-items: center; gap: 4px; }
+.tr-mc-hash { font-size: 16px; font-weight: 700; color: var(--yellow); }
+.tr-mc-title { font-size: 16px; font-weight: 700; color: var(--text); }
+.tr-mc-icon { font-size: 12px; color: var(--text2); cursor: pointer; margin-left: 6px; }
+.tr-mc-icon:hover { color: var(--text); }
+.tr-mc-sep { color: var(--text2); margin: 0 4px; }
+.tr-mc-time { font-size: 12px; color: var(--text2); }
+.tr-mc-actions { display: flex; align-items: center; gap: 8px; }
+.tr-mc-star { font-size: 16px; color: var(--text2); cursor: pointer; transition: color .15s; }
+.tr-mc-star:hover { color: var(--yellow); }
+.modal-close {
+  width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center;
+  justify-content: center; background: #2B2F36; cursor: pointer; color: var(--text2);
+  font-size: 16px; border: none; transition: background .15s;
+}
+.modal-close:hover { background: #3A3E46; }
+
+/* Trading Preset Bar */
+.tr-mc-preset-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 20px; border-bottom: 1px solid var(--border);
+  background: #16181E;
+}
+.tr-preset-group {
+  display: flex; align-items: center; background: #2B2F36;
+  border-radius: 6px; overflow: hidden; height: 28px;
+}
+.tr-preset-btn {
+  padding: 0 10px; height: 28px; font-size: 12px; font-weight: 600;
+  color: var(--text2); cursor: pointer; border: none; background: transparent;
+  transition: all .15s; min-width: 32px; text-align: center;
+}
+.tr-preset-btn:hover { color: var(--text); }
+.tr-preset-btn.active {
+  background: var(--yellow); color: #000; font-weight: 700;
+}
+.tr-preset-flash {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 28px; border-radius: 6px; background: var(--yellow);
+  cursor: pointer; border: none; font-size: 14px; color: #000;
+  transition: opacity .15s;
+}
+.tr-preset-flash:hover { opacity: .85; }
+.tr-preset-slip {
+  display: flex; align-items: center; gap: 4px; padding: 0 10px; height: 28px;
+  border-radius: 6px; background: #2B2F36; font-size: 12px; color: var(--text2);
+  cursor: pointer; border: none; transition: all .15s;
+}
+.tr-preset-slip:hover { color: var(--text); }
+.tr-preset-slip .slip-val { color: var(--green); font-weight: 600; }
+.tr-preset-slip .slip-icon { width: 14px; height: 14px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; font-size: 8px; color: #000; font-weight: 700; }
+.tr-preset-toggle {
+  display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2);
+  cursor: pointer; margin-left: auto;
+}
+.tr-preset-toggle-track {
+  width: 28px; height: 16px; border-radius: 8px; background: #2B2F36;
+  position: relative; transition: background .2s; flex-shrink: 0;
+}
+.tr-preset-toggle-track.on { background: var(--yellow); }
+.tr-preset-toggle-thumb {
+  width: 12px; height: 12px; border-radius: 50%; background: #fff;
+  position: absolute; top: 2px; left: 2px; transition: left .2s;
+}
+.tr-preset-toggle-track.on .tr-preset-toggle-thumb { left: 14px; }
+.tr-preset-tpsl {
+  display: flex; align-items: center; gap: 4px; padding: 0 10px; height: 28px;
+  border-radius: 6px; font-size: 12px; color: var(--text2);
+  cursor: pointer; border: none; background: transparent; transition: color .15s;
+}
+.tr-preset-tpsl:hover { color: var(--text); }
+.tr-preset-tpsl .chevron { font-size: 10px; }
+
+/* Scheme D: Sidebar */
+.tr-modal-with-sidebar {
+  display: flex; gap: 0; align-items: flex-start;
+}
+.tr-sidebar {
+  display: none; flex-direction: column; gap: 0;
+  width: 180px; flex-shrink: 0;
+  background: #16181E; border: 1px solid var(--border); border-left: none;
+  border-radius: 0 12px 12px 0;
+  box-shadow: 4px 0 20px rgba(0,0,0,.3);
+  overflow: hidden;
+}
+.tr-sidebar.show { display: flex; }
+.tr-modal-with-sidebar:has(.tr-sidebar.show) .tr-modal-card {
+  border-radius: 12px 0 0 12px;
+  border-right-color: transparent;
+}
+/* Sidebar header */
+.tr-sb-header {
+  padding: 14px 14px; border-bottom: 1px solid var(--border);
+  font-size: 11px; font-weight: 600; color: var(--text);
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 49px;
+}
+.tr-sb-header span { font-size: 9px; color: var(--text2); opacity: .5; }
+/* Sidebar row */
+.tr-sb-row {
+  padding: 10px 14px; border-bottom: 1px solid var(--border);
+}
+.tr-sb-row-label {
+  font-size: 10px; color: var(--text2); margin-bottom: 6px;
+}
+/* P1 P2 P3 horizontal */
+.tr-sb-presets {
+  display: flex; gap: 0; background: #2B2F36; border-radius: 6px; overflow: hidden;
+}
+.tr-sb-btn {
+  flex: 1; height: 28px; font-size: 12px; font-weight: 600;
+  color: var(--text2); cursor: pointer; border: none; background: transparent;
+  transition: all .15s; text-align: center;
+}
+.tr-sb-btn:hover { color: var(--text); background: rgba(255,255,255,.04); }
+.tr-sb-btn.active { background: var(--yellow); color: #000; font-weight: 700; }
+.tr-sb-btn.active:hover { background: var(--yellow); }
+/* Amount input row */
+.tr-sb-amount-wrap {
+  display: flex; align-items: center; gap: 6px;
+}
+.tr-sb-amount-input {
+  width: 100%; min-width: 0; height: 32px; border-radius: 6px; border: 1px solid var(--border);
+  background: #2B2F36; color: var(--text); font-size: 13px; font-weight: 600;
+  padding: 0 10px; outline: none; font-family: var(--font);
+  transition: border-color .15s; box-sizing: border-box;
+}
+.tr-sb-amount-input:focus { border-color: var(--yellow); }
+.tr-sb-amount-input::placeholder { color: #555; }
+.tr-sb-amount-unit {
+  font-size: 11px; color: var(--text2); flex-shrink: 0;
+}
+/* TP/SL row */
+.tr-sb-tpsl-row {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.tr-sb-tpsl-label { font-size: 12px; color: var(--text); }
+.tr-sb-toggle-track {
+  width: 32px; height: 18px; border-radius: 9px; background: #2B2F36;
+  position: relative; transition: background .2s; cursor: pointer;
+}
+.tr-sb-toggle-track.on { background: var(--yellow); }
+.tr-sb-toggle-thumb {
+  width: 14px; height: 14px; border-radius: 50%; background: #fff;
+  position: absolute; top: 2px; left: 2px; transition: left .2s;
+}
+.tr-sb-toggle-track.on .tr-sb-toggle-thumb { left: 16px; }
+
+/* AI Summary */
+.tr-mc-ai-body {
+  padding: 12px 20px; display: flex; align-items: flex-start; gap: 8px;
+  border-bottom: 1px solid var(--border); background: #1A1D23;
+}
+.tr-mc-ai-badge {
+  font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 3px;
+  background: linear-gradient(135deg, #9b59b6, #3498db); color: #fff;
+  flex-shrink: 0; margin-top: 1px;
+}
+.tr-mc-ai-text { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+/* Tags + Flow Bar */
+.tr-mc-tags-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 20px; border-bottom: 1px solid var(--border);
+}
+.tr-mc-tags { display: flex; gap: 6px; }
+.tr-mc-tag {
+  font-size: 11px; padding: 2px 8px; border-radius: 4px;
+  background: #2B2F36; color: var(--text2); font-weight: 500;
+}
+.tr-mc-flow-bar-wrap { display: flex; align-items: center; gap: 8px; }
+.tr-mc-flow-bar {
+  width: 80px; height: 6px; border-radius: 3px; background: var(--red);
+  overflow: hidden;
+}
+.tr-mc-flow-fill {
+  height: 100%; background: var(--green); border-radius: 3px;
+  animation: flowFill .6s ease-out;
+}
+.tr-mc-flow-fill.neg { background: var(--red); }
+@keyframes flowFill { from{width:0;} }
+.tr-mc-flow-val { font-size: 12px; font-weight: 600; }
+
+/* Token table header */
+.tr-mc-table-head {
+  display: grid; grid-template-columns: 2fr 1fr 1.2fr 1.2fr 1.2fr 1.2fr;
+  padding: 8px 20px; border-bottom: 1px solid var(--border);
+  font-size: 11px; color: var(--text2); font-weight: 500;
+}
+.tr-mc-th { white-space: nowrap; }
+
+/* Token rows */
+.tr-mc-tok-row {
+  display: grid; grid-template-columns: 2fr 1fr 1.2fr 1.2fr 1.2fr 1.2fr;
+  align-items: center; padding: 10px 20px;
+  border-bottom: 1px solid #1A1D23; transition: background .1s;
+}
+.tr-mc-tok-row:hover { background: rgba(255,255,255,.02); }
+.tr-mc-av-cell { display: flex; align-items: center; gap: 8px; }
+.tr-mc-av-wrap { position: relative; flex-shrink: 0; }
+.tr-mc-av-circle {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: #000;
+}
+.tr-mc-badge {
+  position: absolute; width: 14px; height: 14px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 7px; font-weight: 700; border: 1.5px solid var(--card);
+}
+.tr-mc-badge-chain { bottom: -2px; left: -2px; background: #F3BA2F; color: #000; }
+.tr-mc-badge-x { bottom: -2px; right: -2px; background: #1DA1F2; color: #fff; }
+.tr-mc-tok-info { min-width: 0; }
+.tr-mc-tok-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.tr-mc-tok-age { font-size: 10px; color: var(--text2); }
+.tr-mc-cell-r { text-align: right; font-size: 12px; color: var(--text); }
+.tr-mc-mcap-price { font-size: 12px; color: var(--text); }
+.tr-mc-chg { font-size: 11px; }
+.tr-mc-dist-cell { text-align: right; }
+.tr-mc-dist-chips { display: flex; gap: 4px; justify-content: flex-end; }
+.tr-mc-dist-chip {
+  font-size: 10px; padding: 1px 5px; border-radius: 3px;
+  background: #2B2F36; color: var(--text2);
+}
+.tr-mc-sell-chip {
+  font-size: 10px; padding: 1px 5px; border-radius: 3px;
+  background: rgba(246,70,93,.15); color: var(--red);
+}
+.tr-mc-ghost { font-size: 10px; color: var(--text2); margin-top: 2px; }
+.tr-mc-inflow-cell { text-align: right; }
+.tr-mc-inflow-val { font-size: 12px; font-weight: 600; }
+.tr-mc-flow-mini { display: flex; height: 3px; border-radius: 2px; overflow: hidden; margin-top: 3px; }
+.tr-mc-flow-g { background: var(--green); }
+.tr-mc-flow-r { background: var(--red); }
+
+/* Expand + Footer */
+.tr-mc-expand {
+  padding: 10px 20px; text-align: center; font-size: 12px;
+  color: var(--text2); cursor: pointer; border-bottom: 1px solid var(--border);
+}
+.tr-mc-expand:hover { color: var(--yellow); }
+.tr-mc-footer {
+  padding: 12px 20px; text-align: center;
+}
+.tr-mc-goto {
+  font-size: 12px; color: var(--yellow); cursor: pointer; text-decoration: none;
+}
+.tr-mc-goto:hover { text-decoration: underline; }
+
+/* ───────────── TOPIC RUSH PAGE ───────────── */
+.tr-page-header {
+  padding: 16px 24px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 16px; background: var(--card);
+}
+.tr-page-title { font-size: 18px; font-weight: 700; color: var(--text); }
+.tr-page-subtitle { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.tr-page-tabs {
+  display: flex; gap: 0; padding: 0 24px;
+  border-bottom: 1px solid var(--border); background: var(--card);
+}
+.tr-page-tab {
+  padding: 10px 16px; font-size: 13px; color: var(--text2); cursor: pointer; position: relative;
+}
+.tr-page-tab.active { color: var(--text); font-weight: 600; }
+.tr-page-tab.active::after {
+  content: ''; position: absolute; bottom: -1px; left: 8px; right: 8px;
+  height: 2px; background: var(--yellow); border-radius: 1px;
+}
+
+/* Topic cards grid */
+.tr-topic-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 16px 24px;
+}
+.tr-topic-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px;
+  cursor: pointer; transition: border-color .15s var(--ease);
+}
+.tr-topic-card:hover { border-color: var(--yellow); }
+.tr-topic-card.highlighted {
+  border-color: var(--yellow); background: #22261A;
+  box-shadow: 0 0 0 1px var(--yellow), 0 0 20px rgba(240,185,11,.15);
+  animation: highlightPulse 1.5s ease-in-out;
+}
+@keyframes highlightPulse {
+  0% { box-shadow: 0 0 0 1px var(--yellow), 0 0 0px rgba(240,185,11,0); }
+  50% { box-shadow: 0 0 0 2px var(--yellow), 0 0 30px rgba(240,185,11,.25); }
+  100% { box-shadow: 0 0 0 1px var(--yellow), 0 0 20px rgba(240,185,11,.15); }
+}
+.tr-card-kol { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.tr-card-kol-av {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: linear-gradient(135deg, #2B2F36, #F0B90B44);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: var(--yellow); border: 1px solid var(--yellow);
+}
+.tr-card-kol-name { font-size: 11px; font-weight: 700; }
+.tr-card-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.tr-card-meta { display: flex; gap: 10px; font-size: 11px; color: var(--text2); }
+.tr-card-inflow { color: var(--green); font-weight: 600; }
+.tr-card-ai { font-size: 11px; color: var(--text2); margin-top: 6px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tr-card-tags { display: flex; gap: 4px; margin-top: 6px; }
+.tr-card-tag { font-size: 10px; padding: 1px 6px; border-radius: 3px; background: #2B2F36; color: var(--text2); }
+
+/* Scroll indicator */
+.scroll-indicator {
+  display: none; position: fixed; top: 50%; right: 40px; transform: translateY(-50%);
+  background: var(--yellow); color: #000; padding: 8px 14px; border-radius: 8px;
+  font-size: 12px; font-weight: 700; z-index: 300;
+  animation: scrollBounce 1s ease-in-out 3;
+  box-shadow: 0 4px 20px rgba(240,185,11,.4);
+}
+.scroll-indicator.show { display: block; }
+@keyframes scrollBounce {
+  0%,100% { transform: translateY(-50%); }
+  50% { transform: translateY(-50%) translateY(-8px); }
+}
+
+/* ───────────── WATCHLIST BAND ───────────── */
+.watchlist-band {
+  display: flex; align-items: center; gap: 0;
+  background: var(--card); border-bottom: 1px solid var(--border);
+  padding: 0 24px; height: 42px; overflow-x: auto;
+}
+.wl-item {
+  display: flex; align-items: center; gap: 6px; padding: 0 14px;
+  height: 42px; border-right: 1px solid var(--border);
+  font-size: 12px; cursor: pointer; white-space: nowrap;
+  transition: background .1s;
+}
+.wl-item:hover { background: #22262E; }
+.wl-item .wl-name { color: var(--text); font-weight: 600; }
+.wl-item .wl-price { color: var(--text2); }
+.wl-item .wl-chg { font-size: 11px; font-weight: 600; }
+
+/* Annotation lines */
+.annotation {
+  position: fixed; z-index: 600; pointer-events: none;
+}
+.anno-label {
+  background: var(--yellow); color: #000; font-size: 11px; font-weight: 700;
+  padding: 4px 10px; border-radius: 4px; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,.4);
+}
+.anno-line {
+  width: 2px; background: var(--yellow); opacity: .6;
+}
+
+/* ───────────── NOTIFICATION BUBBLE (小气泡) ───────────── */
+.notif-bubble {
+  position: fixed; top: 52px; right: 80px; z-index: 200;
+  width: 320px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.6), 0 0 0 1px rgba(240,185,11,.1);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color .15s;
+}
+.notif-bubble:hover { border-color: var(--yellow); }
+.notif-bubble.hidden { display: none; }
+/* 小三角 */
+.notif-bubble::before {
+  content: ''; position: absolute; top: -6px; right: 24px;
+  width: 12px; height: 12px; background: var(--card);
+  border-left: 1px solid var(--border); border-top: 1px solid var(--border);
+  transform: rotate(45deg);
+}
+.notif-bubble-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px 8px;
+}
+.notif-bubble-icon {
+  width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;
+  background: linear-gradient(135deg, #2B2F36, #F0B90B33);
+  border: 1px solid var(--yellow);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: var(--yellow);
+}
+.notif-bubble-meta { flex: 1; min-width: 0; }
+.notif-bubble-source {
+  font-size: 11px; font-weight: 700; color: var(--yellow);
+  display: flex; align-items: center; gap: 4px;
+}
+.notif-bubble-time { font-size: 10px; color: var(--text2); }
+.notif-bubble-dismiss {
+  width: 20px; height: 20px; border-radius: 4px; background: transparent;
+  border: none; color: var(--text2); cursor: pointer; font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.notif-bubble-dismiss:hover { color: var(--text); background: #2B2F36; }
+.notif-bubble-body {
+  padding: 0 14px 10px;
+}
+.notif-bubble-title {
+  font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px;
+}
+.notif-bubble-desc {
+  font-size: 12px; color: var(--text2); line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.notif-bubble-footer {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-top: 1px solid var(--border);
+  background: #1A1D23;
+}
+.notif-bubble-stat {
+  font-size: 11px; color: var(--green); font-weight: 600;
+}
+.notif-bubble-stat.tokens { color: var(--text2); font-weight: 400; }
+.notif-bubble-cta {
+  margin-left: auto; font-size: 11px; color: var(--yellow); font-weight: 600;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ PROTO NAV ═══════════ -->
+<div class="proto-nav">
+  <span class="label">PROTOTYPE</span>
+  <button class="proto-btn active" onclick="showPage('markets')">Demo 1: Markets 页面</button>
+  <button class="proto-btn" onclick="showPage('topic-rush')">Demo 2: Topic Rush 页面</button>
+  <span class="label" style="margin-left:12px;">预设栏位置</span>
+  <button class="scheme-btn" onclick="switchScheme('A')">A: 底部</button>
+  <button class="scheme-btn" onclick="switchScheme('B')">B: Header</button>
+  <button class="scheme-btn" onclick="switchScheme('C')">C: 表头上方</button>
+  <button class="scheme-btn active" onclick="switchScheme('D')">D: 侧边栏</button>
+  <div class="proto-desc" id="proto-desc">
+    用户在 Markets 页面收到 Topic Rush 通知 → 点击通知 → 就地弹出话题详情弹窗 → 支持直接交易
+  </div>
+</div>
+
+<!-- ═══════════ NOTIFICATION BUBBLE ═══════════ -->
+<div class="notif-bubble" id="notif-bubble" onclick="handleBubbleClick()">
+  <div class="notif-bubble-header">
+    <div class="notif-bubble-icon">TR</div>
+    <div class="notif-bubble-meta">
+      <div class="notif-bubble-source">Topic Rush <span style="color:var(--text2);font-weight:400;">· 通知</span></div>
+      <div class="notif-bubble-time">刚刚</div>
+    </div>
+  </div>
+  <div class="notif-bubble-body">
+    <div class="notif-bubble-title">🔥 #我们继续 BNB</div>
+    <div class="notif-bubble-desc">CZ 发推表态继续持有 BNB，相关代币资金大量涌入，1h 净流入 +$8.3M</div>
+  </div>
+  <div class="notif-bubble-footer">
+    <span class="notif-bubble-stat">+$8.3M 净流入</span>
+    <span class="notif-bubble-stat tokens">· 14 个代币</span>
+    <span class="notif-bubble-cta">点击查看 →</span>
+  </div>
+</div>
+
+<!-- ═══════════ TOP NAV (shared) ═══════════ -->
+<div class="page-wrap">
+<div class="top-nav">
+  <div class="nav-logo">
+    <div class="logo-icon"></div>
+    <div><div class="logo-text">Binance</div><div class="logo-sub">Web3 Wallet</div></div>
+  </div>
+  <div class="nav-links">
+    <div class="nav-link" id="nav-discover">Discover</div>
+    <div class="nav-link active" id="nav-markets">Markets</div>
+    <div class="nav-link" id="nav-trenches">Trenches</div>
+    <div class="nav-link" id="nav-topic-rush">Topic Rush <span class="nav-badge">HOT</span></div>
+    <div class="nav-link">Swap</div>
+    <div class="nav-link">Perps</div>
+    <div class="nav-link">Bridge</div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-chain-btn"><div class="nav-chain-dot"></div> BNB Chain ▾</div>
+    <!-- Notification Bell -->
+    <div class="nav-bell" id="nav-bell" onclick="toggleNotifDropdown()">
+      <svg viewBox="0 0 24 24"><path d="M12 2C10.9 2 10 2.9 10 4c0 .15.02.29.05.43C7.67 5.23 6 7.41 6 10v6l-2 2v1h16v-1l-2-2v-6c0-2.59-1.67-4.77-4.05-5.57.03-.14.05-.28.05-.43 0-1.1-.9-2-2-2zm0 20c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2z"/></svg>
+      <div class="bell-dot" id="bell-dot"></div>
+      <!-- Dropdown -->
+      <div class="notif-dropdown" id="notif-dropdown">
+        <div class="notif-header">
+          <span class="notif-title">通知</span>
+          <span class="notif-mark">全部已读</span>
+        </div>
+        <!-- TR notification -->
+        <div class="notif-item unread" id="notif-tr-1" onclick="event.stopPropagation();handleNotifClick()">
+          <div class="notif-icon tr">TR</div>
+          <div class="notif-body">
+            <div class="notif-body-title">
+              🔥 #我们继续 BNB
+              <span class="notif-body-tag">Topic Rush</span>
+            </div>
+            <div class="notif-body-desc">CZ 发推表态继续持有 BNB，相关代币资金大量涌入，1h 净流入 +$8.3M</div>
+            <div class="notif-body-time">2分钟前</div>
+          </div>
+        </div>
+        <!-- TR notification 2 -->
+        <div class="notif-item unread" onclick="event.stopPropagation()">
+          <div class="notif-icon tr">TR</div>
+          <div class="notif-body">
+            <div class="notif-body-title">
+              ⚡ #Trump 关税战升级
+              <span class="notif-body-tag">Topic Rush</span>
+            </div>
+            <div class="notif-body-desc">特朗普宣布加征对华关税，TRUMP 相关代币热度飙升</div>
+            <div class="notif-body-time">5分钟前</div>
+          </div>
+        </div>
+        <!-- System notification -->
+        <div class="notif-item" onclick="event.stopPropagation()">
+          <div class="notif-icon sys">⚙</div>
+          <div class="notif-body">
+            <div class="notif-body-title">交易确认</div>
+            <div class="notif-body-desc">您的 BNB 买入订单已成功执行</div>
+            <div class="notif-body-time">15分钟前</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-connect">连接钱包</button>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE 1: MARKETS ═══════════ -->
+<div class="page active" id="page-markets">
+
+  <!-- Watchlist band -->
+  <div class="watchlist-band">
+    <div class="wl-item"><span class="wl-name">BNB</span> <span class="wl-price">$623.8</span> <span class="wl-chg td-green">+4.2%</span></div>
+    <div class="wl-item"><span class="wl-name">BTC</span> <span class="wl-price">$84,231</span> <span class="wl-chg td-green">+1.8%</span></div>
+    <div class="wl-item"><span class="wl-name">ETH</span> <span class="wl-price">$1,823</span> <span class="wl-chg td-red">-2.1%</span></div>
+    <div class="wl-item"><span class="wl-name">SOL</span> <span class="wl-price">$127.5</span> <span class="wl-chg td-green">+3.4%</span></div>
+    <div class="wl-item"><span class="wl-name">DOGE</span> <span class="wl-price">$0.168</span> <span class="wl-chg td-red">-0.8%</span></div>
+    <div class="wl-item"><span class="wl-name">PEPE</span> <span class="wl-price">$0.0000089</span> <span class="wl-chg td-green">+12.3%</span></div>
+  </div>
+
+  <!-- Sub tabs -->
+  <div class="sub-tabs-bar">
+    <div class="sub-tabs">
+      <div class="sub-tab active">Trending</div>
+      <div class="sub-tab">Smart Money</div>
+      <div class="sub-tab">Social Hype</div>
+      <div class="sub-tab">Alpha</div>
+      <div class="sub-tab">Tokenized Stocks</div>
+    </div>
+  </div>
+
+  <!-- Filter bar -->
+  <div class="filter-bar">
+    <div class="time-btn active">1H</div>
+    <div class="time-btn">6H</div>
+    <div class="time-btn">24H</div>
+    <div class="filter-btn">🔧 筛选</div>
+    <div class="filter-btn">BSC ▾</div>
+    <div class="filter-btn">SOL ▾</div>
+  </div>
+
+  <!-- Data table -->
+  <table class="data-table">
+    <thead><tr>
+      <th>详情</th><th class="right">流动性</th><th class="right">持币地址</th>
+      <th class="right">市值 / 价格</th><th class="right">1小时涨跌幅 ▼</th>
+      <th class="right">1小时交易笔数</th><th class="right">1小时成交量</th>
+      <th class="right">走势图</th><th class="right">操作</th>
+    </tr></thead>
+    <tbody id="table-body"></tbody>
+  </table>
+</div>
+
+<!-- ═══════════ PAGE 2: TOPIC RUSH ═══════════ -->
+<div class="page" id="page-topic-rush">
+  <div class="tr-page-header">
+    <div>
+      <div class="tr-page-title">🔥 Topic Rush</div>
+      <div class="tr-page-subtitle">实时热点话题追踪 · 捕捉事件驱动的交易机会</div>
+    </div>
+  </div>
+  <div class="tr-page-tabs">
+    <div class="tr-page-tab active">Newest</div>
+    <div class="tr-page-tab">Trending</div>
+    <div class="tr-page-tab">Favorites</div>
+  </div>
+  <div class="tr-topic-grid" id="topic-grid"></div>
+</div>
+
+</div><!-- /page-wrap -->
+
+<!-- ═══════════ TOPIC RUSH MODAL (1:1 from exposure prototype Scheme A) ═══════════ -->
+<div class="modal-overlay" id="tr-modal" onclick="if(event.target===this)closeModal()">
+  <div class="tr-modal-with-sidebar">
+  <div class="tr-modal-card">
+    <!-- Card Header -->
+    <div class="tr-mc-header">
+      <div class="tr-mc-title-row">
+        <span class="tr-mc-hash">#</span>
+        <span class="tr-mc-title">我们继续 BNB</span>
+        <span class="tr-mc-icon">⊞</span>
+        <span class="tr-mc-icon">𝕏</span>
+        <span class="tr-mc-sep">·</span>
+        <span class="tr-mc-time">2分钟前</span>
+      </div>
+      <div class="tr-mc-actions" id="header-actions">
+        <span class="tr-mc-star">☆</span>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+    </div>
+    <!-- Scheme B: Preset below header, compact -->
+    <div class="tr-mc-preset-bar scheme-b" style="display:none; border-bottom:none; padding:6px 0 6px 12px; background:transparent;">
+      <div class="tr-preset-group" style="height:24px;">
+        <button class="tr-preset-btn active" onclick="selectPreset(this)" style="height:24px;font-size:11px;padding:0 8px;">P1</button>
+        <button class="tr-preset-btn" onclick="selectPreset(this)" style="height:24px;font-size:11px;padding:0 8px;">P2</button>
+        <button class="tr-preset-btn" onclick="selectPreset(this)" style="height:24px;font-size:11px;padding:0 8px;">P3</button>
+      </div>
+      <button class="tr-preset-flash" style="width:24px;height:24px;font-size:12px;border-radius:4px;">⚡</button>
+      <button class="tr-preset-slip" style="height:24px;font-size:11px;padding:0 8px;">
+        <span class="slip-val">0</span> <span class="slip-icon" style="width:12px;height:12px;">✦</span>
+      </button>
+      <div class="tr-preset-toggle">
+        <div class="tr-preset-toggle-track" onclick="this.classList.toggle('on')"><div class="tr-preset-toggle-thumb"></div></div>
+      </div>
+      <button class="tr-preset-tpsl" style="font-size:11px;padding:0 6px;">止盈/止损 <span class="chevron">›</span></button>
+    </div>
+    <!-- AI Summary -->
+    <div class="tr-mc-ai-body">
+      <span class="tr-mc-ai-badge">AI</span>
+      <span class="tr-mc-ai-text">CZ 发推表态继续持有 BNB，并号召社区长期持有，相关代币资金大量涌入，话题热度在 1 小时内上涨 38%...</span>
+    </div>
+    <!-- Tags + Net Flow Bar -->
+    <div class="tr-mc-tags-row">
+      <div class="tr-mc-tags">
+        <span class="tr-mc-tag">知名人士</span>
+        <span class="tr-mc-tag">BNB生态</span>
+      </div>
+      <div class="tr-mc-flow-bar-wrap">
+        <div class="tr-mc-flow-bar">
+          <div class="tr-mc-flow-fill" style="width:72%"></div>
+        </div>
+        <span class="tr-mc-flow-val" style="color:var(--green)">+$8.3M</span>
+      </div>
+    </div>
+    <!-- Scheme C: Preset above token table -->
+    <div class="tr-mc-preset-bar scheme-c" style="display:none;">
+      <div class="tr-preset-group">
+        <button class="tr-preset-btn active" onclick="selectPreset(this)">P1</button>
+        <button class="tr-preset-btn" onclick="selectPreset(this)">P2</button>
+        <button class="tr-preset-btn" onclick="selectPreset(this)">P3</button>
+      </div>
+      <button class="tr-preset-flash" title="Flash Buy">⚡</button>
+      <button class="tr-preset-slip">
+        <span class="slip-val">0</span>
+        <span class="slip-icon">✦</span>
+      </button>
+      <div class="tr-preset-toggle">
+        <div class="tr-preset-toggle-track" onclick="this.classList.toggle('on')"><div class="tr-preset-toggle-thumb"></div></div>
+      </div>
+      <button class="tr-preset-tpsl">止盈/止损 <span class="chevron">›</span></button>
+    </div>
+    <!-- Token table -->
+    <div class="tr-mc-table-head">
+      <div class="tr-mc-th">代币</div>
+      <div class="tr-mc-th" style="text-align:right">持有者</div>
+      <div class="tr-mc-th" style="text-align:right">市值</div>
+      <div class="tr-mc-th" style="text-align:right">代币分布</div>
+      <div class="tr-mc-th" style="text-align:right">1小时交易人数</div>
+      <div class="tr-mc-th" style="text-align:right">净流入</div>
+    </div>
+    <div id="modal-tok-rows"></div>
+    <!-- Expand -->
+    <div class="tr-mc-expand">其他 11 项 ∨</div>
+    <!-- Scheme A: Preset at bottom -->
+    <div class="tr-mc-preset-bar scheme-a" style="display:none;">
+      <div class="tr-preset-group">
+        <button class="tr-preset-btn active" onclick="selectPreset(this)">P1</button>
+        <button class="tr-preset-btn" onclick="selectPreset(this)">P2</button>
+        <button class="tr-preset-btn" onclick="selectPreset(this)">P3</button>
+      </div>
+      <button class="tr-preset-flash" title="Flash Buy">⚡</button>
+      <button class="tr-preset-slip">
+        <span class="slip-val">0</span>
+        <span class="slip-icon">✦</span>
+      </button>
+      <div class="tr-preset-toggle">
+        <div class="tr-preset-toggle-track" onclick="this.classList.toggle('on')"><div class="tr-preset-toggle-thumb"></div></div>
+      </div>
+      <button class="tr-preset-tpsl">止盈/止损 <span class="chevron">›</span></button>
+    </div>
+    <!-- Footer -->
+    <div class="tr-mc-footer">
+      <a class="tr-mc-goto" onclick="closeModal();showPage('topic-rush')">去 Topic Rush 查看完整话题 →</a>
+    </div>
+  </div>
+  <!-- Scheme D: Sidebar -->
+  <div class="tr-sidebar scheme-d show" id="tr-sidebar">
+    <div class="tr-sb-header">交易预设 <span>Preset</span></div>
+    <!-- Row 1: P1 P2 P3 -->
+    <div class="tr-sb-row">
+      <div class="tr-sb-presets">
+        <button class="tr-sb-btn active" onclick="selectSbPreset(this)">P1</button>
+        <button class="tr-sb-btn" onclick="selectSbPreset(this)">P2</button>
+        <button class="tr-sb-btn" onclick="selectSbPreset(this)">P3</button>
+      </div>
+    </div>
+    <!-- Row 2: Amount -->
+    <div class="tr-sb-row">
+      <div class="tr-sb-row-label">金额</div>
+      <div class="tr-sb-amount-wrap">
+        <input class="tr-sb-amount-input" type="text" value="0.5" placeholder="0.00">
+        <span class="tr-sb-amount-unit">BNB</span>
+      </div>
+    </div>
+    <!-- Row 3: TP/SL -->
+    <div class="tr-sb-row" style="border-bottom:none;">
+      <div class="tr-sb-tpsl-row">
+        <span class="tr-sb-tpsl-label">止盈/止损</span>
+        <div class="tr-sb-toggle-track" onclick="this.classList.toggle('on')">
+          <div class="tr-sb-toggle-thumb"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div><!-- /tr-modal-with-sidebar -->
+</div>
+
+<!-- Scroll indicator for Demo 2 -->
+<div class="scroll-indicator" id="scroll-indicator">↓ 已定位到话题</div>
+
+<script>
+// ───────────── DATA ─────────────
+const MARKET_ROWS = [
+  { name:'quq', age:'>1y', addr:'0x4fa7...6b03', liq:'$2.61M', holders:'50.36K', mcap:'$1.66M', price:'$0.0021', chg:'+0.04', txns:'3.26K', vol:'$14.62M', color:'#f39c12' },
+  { name:'ARTX', age:'131d', addr:'0x8105...4c2c', liq:'$991.61K', holders:'12.06K', mcap:'$6.46M', price:'$0.098', chg:'+0.36', txns:'2.65K', vol:'$7M', color:'#3498db' },
+  { name:'WMTX', age:'>1y', addr:'0xdbb5...5439', liq:'$1.29M', holders:'27.5K', mcap:'$5.43M', price:'$0.088', chg:'-0.25', txns:'6.92K', vol:'$5.25M', color:'#27ae60' },
+  { name:'KOGE', age:'>1y', addr:'0xe6df...8c55', liq:'$12.43M', holders:'78.24K', mcap:'$162.21M', price:'$47.99', chg:'+0.03', txns:'1.71K', vol:'$4.23M', color:'#e74c3c' },
+  { name:'MGO', age:'277d', addr:'0x5e0d...118e', liq:'$878.55K', holders:'141.49K', mcap:'$32.15M', price:'$0.020', chg:'-0.24', txns:'2.19K', vol:'$3.25M', color:'#9b59b6' },
+  { name:'JCT', age:'146d', addr:'0xea37...b177', liq:'$1.45M', holders:'14.59K', mcap:'$25.16M', price:'$0.0040', chg:'-4.58', txns:'6.26K', vol:'$2.57M', color:'#1abc9c' },
+  { name:'BANANAS31', age:'>1y', addr:'0x3d4f...a9a7', liq:'$4.98M', holders:'135.8K', mcap:'$140.4M', price:'$0.014', chg:'+8.3', txns:'5.88K', vol:'$2.47M', color:'#f1c40f' },
+  { name:'FF', age:'180d', addr:'0xac23...3d4d', liq:'$3.83M', holders:'26.82K', mcap:'$34.45M', price:'$0.071', chg:'-0.31', txns:'2.39K', vol:'$1.64M', color:'#e67e22' },
+];
+
+const MODAL_TOKENS = [
+  { name:'BNB', av:'BNB', color:'linear-gradient(135deg,#F3BA2F,#F0B90B)', holders:'3.12M', mcap:'$82.4B', change:'+4.2%', dist:'9.4%', ghost:'2.1%', traders:'3.26K/1.42K', inflow:'+$5.1M', inflowSign:1 },
+  { name:'BNBFROG', av:'BF', color:'linear-gradient(135deg,#27ae60,#2ecc71)', holders:'5.97K', mcap:'$12.3M', change:'+28.4%', dist:'14.2%', ghost:'8.3%', traders:'255/623', inflow:'+$1.8M', inflowSign:1 },
+  { name:'CZBULL', av:'CZB', color:'linear-gradient(135deg,#2980b9,#3498db)', holders:'2.31K', mcap:'$5.8M', change:'+61.3%', dist:'6.7%', ghost:'0%', traders:'140/88', inflow:'+$860K', inflowSign:1 },
+];
+
+const TOPIC_GRID_DATA = [
+  { kol:'Trump', kolColor:'#e74c3c', topic:'#Trump 关税战升级', inflow:'+$3.1M', tokens:7, ai:'特朗普宣布加征对华关税，相关 Meme 代币社交热度飙升...', tags:['知名人士','政治Meme'], isTarget: false },
+  { kol:'Vitalik', kolColor:'#9b59b6', topic:'#以太坊 L2 爆发', inflow:'+$1.8M', tokens:5, ai:'Vitalik 在 ETH Denver 演讲中提及多个 L2 项目的突破进展...', tags:['技术突破','ETH生态'], isTarget: false },
+  { kol:'SBF', kolColor:'#3498db', topic:'#监管宽松预期', inflow:'+$0.9M', tokens:3, ai:'SEC 暗示可能放宽加密监管，市场情绪显著改善...', tags:['监管','宏观'], isTarget: false },
+  { kol:'Elon', kolColor:'#1abc9c', topic:'#DOGE 再度起飞', inflow:'+$4.6M', tokens:6, ai:'Elon Musk 推特再提 DOGE，链上交易量 1 小时暴增 200%...', tags:['Meme','知名人士'], isTarget: false },
+  { kol:'Ansem', kolColor:'#e67e22', topic:'#Solana AI Agent 浪潮', inflow:'+$1.2M', tokens:4, ai:'Ansem 在推特上连续发布 Solana AI Agent 相关内容，带动板块上涨...', tags:['AI','SOL生态'], isTarget: false },
+  { kol:'Arthur', kolColor:'#2c3e50', topic:'#BTC 突破 $85K', inflow:'+$6.1M', tokens:8, ai:'Arthur Hayes 看多 BTC，发文认为 85K 只是开始...', tags:['BTC','宏观'], isTarget: false },
+  { kol:'CZ', kolColor:'var(--yellow)', topic:'#我们继续 BNB', inflow:'+$8.3M', tokens:14, ai:'CZ 发推表态继续持有 BNB，号召社区长期持有，链上资金大量涌入...', tags:['知名人士','BNB生态'], isTarget: true },
+  { kol:'CZ', kolColor:'var(--yellow)', topic:'#BSC 生态扩张', inflow:'+$2.4M', tokens:9, ai:'BSC 日活跃地址创新高，多个新协议上线...', tags:['BNB生态','DeFi'], isTarget: false },
+  { kol:'Cobie', kolColor:'#16a085', topic:'#Layer1 混战', inflow:'+$0.7M', tokens:5, ai:'Cobie 深度分析各 Layer1 竞争格局，ETH vs SOL vs BSC...', tags:['技术分析','L1'], isTarget: false },
+];
+
+let currentPage = 'markets';
+
+// ───────────── INIT ─────────────
+function init() {
+  renderMarketTable();
+  renderTopicGrid();
+  renderModalTokens();
+}
+
+function renderMarketTable() {
+  const tb = document.getElementById('table-body');
+  tb.innerHTML = MARKET_ROWS.map(r => {
+    const chgVal = parseFloat(r.chg);
+    const chgClass = chgVal >= 0 ? 'td-green' : 'td-red';
+    const chgDisplay = (chgVal >= 0 ? '+' : '') + chgVal + '%';
+    const isPos = chgVal >= 0;
+    const grad = isPos
+      ? 'linear-gradient(to top,#0ECB81,rgba(14,203,129,.2))'
+      : 'linear-gradient(to top,#F6465D,rgba(246,70,93,.2))';
+    const bars = Array.from({length:8}, () => {
+      const h = 5 + Math.random() * 23;
+      return `<div class="sparkline-bar" style="height:${h}px;background:${grad};"></div>`;
+    }).join('');
+    return `<tr>
+      <td><div class="token-cell">
+        <div class="token-logo" style="background:${r.color};">${r.name.substring(0,3)}</div>
+        <div class="token-info"><div class="token-name">${r.name}</div><div class="token-age">${r.age} · ${r.addr}</div></div>
+      </div></td>
+      <td class="td-right">${r.liq}</td>
+      <td class="td-right">${r.holders}</td>
+      <td class="td-right"><div style="text-align:right;">${r.mcap}<br><span style="color:var(--text2);font-size:11px;">${r.price}</span></div></td>
+      <td class="td-right ${chgClass}">${chgDisplay}</td>
+      <td class="td-right">${r.txns}</td>
+      <td class="td-right">${r.vol}</td>
+      <td class="td-right"><div class="sparkline" style="justify-content:flex-end;">${bars}</div></td>
+      <td class="td-right"><button class="buy-btn">买入</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderTopicGrid() {
+  const grid = document.getElementById('topic-grid');
+  grid.innerHTML = TOPIC_GRID_DATA.map((t, i) => `
+    <div class="tr-topic-card" id="topic-card-${i}" data-target="${t.isTarget}">
+      <div class="tr-card-kol">
+        <div class="tr-card-kol-av">${t.kol.substring(0,2)}</div>
+        <span class="tr-card-kol-name" style="color:${t.kolColor};">${t.kol}</span>
+        <span style="font-size:10px;color:var(--text2);margin-left:2px;">· 知名人士</span>
+      </div>
+      <div class="tr-card-title">${t.topic}</div>
+      <div class="tr-card-ai">${t.ai}</div>
+      <div class="tr-card-tags">${t.tags.map(tag => `<span class="tr-card-tag">${tag}</span>`).join('')}</div>
+      <div class="tr-card-meta">
+        <span class="tr-card-inflow">${t.inflow}</span>
+        <span>·</span>
+        <span>${t.tokens} 个代币</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderModalTokens() {
+  const container = document.getElementById('modal-tok-rows');
+  container.innerHTML = MODAL_TOKENS.map(t => {
+    const pos = t.inflowSign >= 0;
+    const gw = pos ? 65 : 35, rw = 100 - gw;
+    const chgPos = parseFloat(t.change) >= 0;
+    return `
+      <div class="tr-mc-tok-row">
+        <div class="tr-mc-av-cell">
+          <div class="tr-mc-av-wrap">
+            <div class="tr-mc-av-circle" style="background:${t.color}">${t.av}</div>
+            <div class="tr-mc-badge tr-mc-badge-chain">⬡</div>
+            <div class="tr-mc-badge tr-mc-badge-x">𝕏</div>
+          </div>
+          <div class="tr-mc-tok-info">
+            <div class="tr-mc-tok-name">${t.name}</div>
+            <div class="tr-mc-tok-age">6d · 𝕏</div>
+          </div>
+        </div>
+        <div class="tr-mc-cell-r">${t.holders}</div>
+        <div class="tr-mc-cell-r">
+          <div class="tr-mc-mcap-price">${t.mcap}</div>
+          <div class="tr-mc-chg" style="color:${chgPos?'var(--green)':'var(--red)'}">${t.change}</div>
+        </div>
+        <div class="tr-mc-dist-cell">
+          <div class="tr-mc-dist-chips">
+            <span class="tr-mc-dist-chip">≡ ${t.dist}</span>
+            <span class="tr-mc-sell-chip">卖出</span>
+          </div>
+          <div class="tr-mc-ghost">👻 ${t.ghost}</div>
+        </div>
+        <div class="tr-mc-cell-r">${t.traders}</div>
+        <div class="tr-mc-inflow-cell">
+          <div class="tr-mc-inflow-val" style="color:${pos?'var(--green)':'var(--red)'}">${t.inflow}</div>
+          <div class="tr-mc-flow-mini">
+            <div class="tr-mc-flow-g" style="width:${gw}%"></div>
+            <div class="tr-mc-flow-r" style="width:${rw}%"></div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ───────────── PAGE SWITCHING ─────────────
+function showPage(name) {
+  currentPage = name;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.proto-btn').forEach(b => b.classList.remove('active'));
+
+  // Reset nav
+  document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+
+  if (name === 'markets') {
+    document.getElementById('page-markets').classList.add('active');
+    document.getElementById('nav-markets').classList.add('active');
+    document.querySelectorAll('.proto-btn')[0].classList.add('active');
+    document.getElementById('proto-desc').textContent = '用户在 Markets 页面收到 Topic Rush 通知 → 点击通知 → 就地弹出话题详情弹窗 → 支持直接交易';
+  } else {
+    document.getElementById('page-topic-rush').classList.add('active');
+    document.getElementById('nav-topic-rush').classList.add('active');
+    document.querySelectorAll('.proto-btn')[1].classList.add('active');
+    document.getElementById('proto-desc').textContent = '用户在 Topic Rush 页面收到通知 → 点击通知 → 页面自动滚动定位到对应话题卡片';
+    // Reset highlights
+    document.querySelectorAll('.tr-topic-card').forEach(c => c.classList.remove('highlighted'));
+  }
+
+  // Close dropdown & reset states
+  document.getElementById('notif-dropdown').classList.remove('open');
+  document.getElementById('bell-dot').style.display = '';
+
+  closeModal();
+  document.getElementById('scroll-indicator').classList.remove('show');
+
+  // Re-show bubble on page switch (reset demo)
+  showBubble();
+}
+
+// ───────────── NOTIFICATION BUBBLE ─────────────
+function handleBubbleClick() {
+  dismissBubble();
+  document.getElementById('bell-dot').style.display = 'none';
+
+  if (currentPage === 'markets') {
+    // Demo 1: Open modal in place
+    openModal();
+  } else {
+    // Demo 2: Scroll to topic card
+    scrollToTopic();
+  }
+}
+
+function dismissBubble() {
+  document.getElementById('notif-bubble').classList.add('hidden');
+}
+
+function showBubble() {
+  document.getElementById('notif-bubble').classList.remove('hidden');
+}
+
+// ───────────── NOTIFICATION DROPDOWN (bell) ─────────────
+function toggleNotifDropdown() {
+  const dd = document.getElementById('notif-dropdown');
+  dd.classList.toggle('open');
+}
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.nav-bell')) {
+    document.getElementById('notif-dropdown').classList.remove('open');
+  }
+});
+
+function handleNotifClick() {
+  const dd = document.getElementById('notif-dropdown');
+  dd.classList.remove('open');
+  dismissBubble();
+  document.getElementById('bell-dot').style.display = 'none';
+  document.getElementById('notif-tr-1').classList.remove('unread');
+
+  if (currentPage === 'markets') {
+    openModal();
+  } else {
+    scrollToTopic();
+  }
+}
+
+// ───────────── PRESET SWITCH ─────────────
+function selectPreset(btn) {
+  btn.parentElement.querySelectorAll('.tr-preset-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+let currentScheme = 'D';
+function switchScheme(scheme) {
+  currentScheme = scheme;
+  document.querySelectorAll('.scheme-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.scheme-btn').forEach(b => {
+    if (b.textContent.startsWith(scheme + ':')) b.classList.add('active');
+  });
+  // Hide all preset bars and sidebar
+  document.querySelectorAll('.scheme-a, .scheme-b, .scheme-c').forEach(el => el.style.display = 'none');
+  document.querySelector('.tr-sidebar').classList.remove('show');
+  // Show selected
+  if (scheme === 'D') {
+    document.querySelector('.tr-sidebar').classList.add('show');
+  } else {
+    const target = document.querySelector('.scheme-' + scheme.toLowerCase());
+    if (target) target.style.display = 'flex';
+  }
+  // Auto open modal to show effect
+  openModal();
+}
+
+function selectSbPreset(btn) {
+  btn.parentElement.querySelectorAll('.tr-sb-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ───────────── MODAL (Demo 1) ─────────────
+function openModal() {
+  document.getElementById('tr-modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('tr-modal').classList.remove('open');
+}
+
+// ───────────── SCROLL TO TOPIC (Demo 2) ─────────────
+function scrollToTopic() {
+  const target = document.getElementById('topic-card-0');
+  if (!target) return;
+
+  // Show scroll indicator
+  const indicator = document.getElementById('scroll-indicator');
+  indicator.classList.add('show');
+
+  // Smooth scroll to the card
+  target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  // Highlight after scroll
+  setTimeout(() => {
+    target.classList.add('highlighted');
+    indicator.classList.remove('show');
+  }, 800);
+}
+
+// ───────────── START ─────────────
+init();
+</script>
+</body>
+</html>

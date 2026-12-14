@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Binance Design System · Brand + DEX Web 视觉规范 v2.0</title>
+<style>
+/* ─── Reset ─── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ─── Tokens ─── */
+:root {
+  --bg:       #181A20;
+  --card:     #1E2026;
+  --card2:    #22262E;
+  --border:   #2B2F36;
+  --active:   #474D57;
+  --yellow:   #F0B90B;
+  --green:    #0ECB81;
+  --red:      #F6465D;
+  --blue:     #5BB8FF;
+  --purple:   #B39DDB;
+  --text:     #EAECEF;
+  --text2:    #848E9C;
+  --font: -apple-system,'PingFang SC','Helvetica Neue',sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ─── Sidebar ─── */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+  padding: 24px 0 40px;
+}
+.sidebar-logo {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.sidebar-logo .brand { font-size: 13px; font-weight: 700; color: var(--yellow); letter-spacing: 1px; text-transform: uppercase; }
+.sidebar-logo .sub { font-size: 11px; color: var(--text2); margin-top: 2px; }
+.sidebar-section { padding: 6px 20px 4px; font-size: 10px; color: var(--text2); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 12px; }
+.sidebar-link {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 20px; font-size: 12.5px; color: var(--text2);
+  cursor: pointer; transition: all .15s; text-decoration: none;
+  border-left: 2px solid transparent;
+}
+.sidebar-link:hover { color: var(--text); background: rgba(255,255,255,.04); }
+.sidebar-link.active { color: var(--yellow); border-left-color: var(--yellow); background: rgba(240,185,11,.06); }
+.sidebar-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+/* ─── Main ─── */
+.main {
+  margin-left: 220px;
+  flex: 1;
+  padding: 40px 48px;
+  max-width: 960px;
+}
+
+/* ─── Section headers ─── */
+.page-title {
+  font-size: 28px; font-weight: 700; color: var(--text);
+  margin-bottom: 6px;
+}
+.page-sub {
+  font-size: 14px; color: var(--text2); line-height: 1.6; margin-bottom: 48px;
+}
+.section {
+  margin-bottom: 64px;
+  scroll-margin-top: 32px;
+}
+.section-title {
+  font-size: 18px; font-weight: 700; color: var(--text);
+  margin-bottom: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.section-desc {
+  font-size: 13px; color: var(--text2); margin: 10px 0 20px; line-height: 1.6;
+}
+.subsection { margin-top: 28px; }
+.subsection-title {
+  font-size: 13px; font-weight: 600; color: var(--text2); text-transform: uppercase;
+  letter-spacing: 1px; margin-bottom: 14px;
+}
+
+/* ─── Showcase blocks ─── */
+.demo-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 12px;
+}
+.demo-block.dark { background: var(--bg); }
+.code-label {
+  font-size: 11px; color: var(--text2); font-family: 'SF Mono', 'Consolas', monospace;
+  margin-top: 8px; cursor: pointer; transition: color .15s;
+}
+.code-label:hover { color: var(--yellow); }
+.code-label.copied { color: var(--green); }
+
+/* ─── COLOR SWATCHES ─── */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+}
+.color-swatch {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.color-swatch:hover .swatch-bar { filter: brightness(1.15); }
+.swatch-bar { height: 72px; transition: filter .15s; }
+.swatch-info {
+  background: var(--card);
+  padding: 8px 10px;
+}
+.swatch-name { font-size: 12px; font-weight: 600; color: var(--text); }
+.swatch-hex { font-size: 11px; color: var(--text2); font-family: 'SF Mono', monospace; }
+.swatch-role { font-size: 10px; color: var(--text2); margin-top: 2px; opacity: .7; }
+
+/* ─── TYPOGRAPHY ─── */
+.type-row {
+  display: flex; align-items: baseline; gap: 16px;
+  padding: 16px 0; border-bottom: 1px solid var(--border);
+}
+.type-row:last-child { border-bottom: none; }
+.type-meta {
+  width: 140px; flex-shrink: 0;
+  font-size: 11px; color: var(--text2); font-family: 'SF Mono', monospace;
+  line-height: 1.5;
+}
+.type-meta b { display: block; color: var(--text); font-size: 12px; margin-bottom: 2px; }
+.type-sample { flex: 1; color: var(--text); }
+
+/* ─── SPACING ─── */
+.spacing-grid { display: flex; flex-direction: column; gap: 10px; }
+.spacing-row { display: flex; align-items: center; gap: 16px; }
+.spacing-bar-wrap { flex: 1; }
+.spacing-bar {
+  background: var(--yellow);
+  height: 8px;
+  border-radius: 2px;
+  opacity: .7;
+}
+.spacing-label { width: 140px; flex-shrink: 0; font-size: 12px; color: var(--text2); font-family: 'SF Mono', monospace; }
+.spacing-value { width: 60px; flex-shrink: 0; font-size: 12px; color: var(--text); text-align: right; }
+
+/* ─── BUTTONS ─── */
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 20px; border-radius: 6px; font-size: 13px; font-weight: 600;
+  border: none; cursor: pointer; transition: all .15s; font-family: var(--font);
+}
+.btn-primary { background: var(--yellow); color: #000; }
+.btn-primary:hover { background: #d4a309; }
+.btn-secondary { background: var(--border); color: var(--text); }
+.btn-secondary:hover { background: var(--active); }
+.btn-ghost { background: transparent; color: var(--text2); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--text); color: var(--text); }
+.btn-danger { background: transparent; color: var(--red); border: 1px solid var(--red); }
+.btn-danger:hover { background: rgba(246,70,93,.1); }
+.btn-sm { padding: 5px 14px; font-size: 12px; border-radius: 4px; }
+.btn-lg { padding: 12px 28px; font-size: 15px; border-radius: 8px; }
+.btn[disabled] { opacity: .4; cursor: not-allowed; }
+
+/* ─── CHIPS ─── */
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 4px; font-size: 12px; cursor: pointer;
+  transition: all .15s; border: 1px solid transparent;
+}
+.chip-default { background: var(--border); color: var(--text2); }
+.chip-default:hover { background: var(--active); color: var(--text); }
+.chip-active { background: rgba(240,185,11,.15); color: var(--yellow); border-color: rgba(240,185,11,.4); }
+.chip-blue { background: rgba(91,184,255,.12); color: var(--blue); border-color: rgba(91,184,255,.3); }
+.chip-green { background: rgba(14,203,129,.12); color: var(--green); border-color: rgba(14,203,129,.3); }
+.chip-red { background: rgba(246,70,93,.12); color: var(--red); border-color: rgba(246,70,93,.3); }
+.chip-purple { background: rgba(179,157,219,.12); color: var(--purple); border-color: rgba(179,157,219,.3); }
+
+/* ─── BADGE ─── */
+.badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 1px 5px; border-radius: 3px;
+  font-size: 10px; font-weight: 700;
+}
+.badge-yellow { background: var(--yellow); color: #000; }
+.badge-green { background: var(--green); color: #000; }
+.badge-red { background: var(--red); color: #fff; }
+.badge-gray { background: var(--active); color: var(--text2); }
+
+/* ─── NAV ─── */
+.nav-demo {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  overflow: hidden;
+}
+.nav-bar {
+  display: flex; align-items: center; height: 56px; padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo-demo { display: flex; align-items: center; gap: 8px; margin-right: 32px; }
+.nav-logo-icon {
+  width: 28px; height: 28px; background: var(--yellow); flex-shrink: 0;
+  clip-path: polygon(50% 0%,61%35%,98%35%,68%57%,79%91%,50%70%,21%91%,32%57%,2%35%,39%35%);
+}
+.nav-logo-text { font-size: 15px; font-weight: 700; }
+.nav-links-demo { display: flex; }
+.nav-item {
+  padding: 0 14px; height: 56px; display: flex; align-items: center; gap: 4px;
+  font-size: 13px; color: var(--text2); cursor: pointer; position: relative; transition: color .15s;
+}
+.nav-item:hover { color: var(--text); }
+.nav-item.active { color: var(--text); font-weight: 600; }
+.nav-item.active::after {
+  content: ''; position: absolute; bottom: 0; left: 14px; right: 14px;
+  height: 2px; background: var(--yellow); border-radius: 1px;
+}
+.nav-right-demo { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.chain-btn {
+  display: flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: 6px; background: var(--border); font-size: 12px; border: none; color: var(--text);
+}
+.chain-dot { width: 14px; height: 14px; border-radius: 50%; background: #F3BA2F; flex-shrink: 0; }
+
+/* ─── TABS ─── */
+.tabs-demo {
+  display: flex; border-bottom: 1px solid var(--border); gap: 0;
+}
+.tab-item {
+  padding: 12px 16px; font-size: 13px; color: var(--text2);
+  cursor: pointer; position: relative; transition: color .15s;
+}
+.tab-item:hover { color: var(--text); }
+.tab-item.active { color: var(--text); font-weight: 600; }
+.tab-item.active::after {
+  content: ''; position: absolute; bottom: -1px; left: 8px; right: 8px;
+  height: 2px; background: var(--yellow); border-radius: 1px;
+}
+
+/* ─── CARD ─── */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 16px;
+}
+.card-left-accent { border-left: 3px solid var(--yellow); }
+.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.card-title { font-size: 14px; font-weight: 700; }
+.card-more { font-size: 12px; color: var(--text2); cursor: pointer; }
+.card-more:hover { color: var(--yellow); }
+
+/* ─── TABLE ─── */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase;
+  letter-spacing: .5px; padding: 8px 12px; text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.data-table td {
+  padding: 10px 12px; font-size: 13px; border-bottom: 1px solid var(--border);
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: rgba(255,255,255,.03); }
+.num { font-feature-settings: "tnum"; font-variant-numeric: tabular-nums; }
+.gain { color: var(--green); }
+.loss { color: var(--red); }
+.token-cell { display: flex; align-items: center; gap: 8px; }
+.token-logo {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: #000; flex-shrink: 0;
+}
+
+/* ─── INPUT ─── */
+.input-demo {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 6px; padding: 8px 12px; font-size: 13px; color: var(--text);
+  font-family: var(--font); outline: none; transition: border-color .15s;
+  width: 100%;
+}
+.input-demo:focus { border-color: var(--yellow); }
+.input-demo::placeholder { color: var(--text2); }
+
+/* ─── TOGGLE ─── */
+.toggle-wrap { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text2); cursor: pointer; }
+.toggle {
+  width: 36px; height: 20px; border-radius: 10px; background: var(--border);
+  position: relative; transition: background .2s; flex-shrink: 0;
+}
+.toggle.on { background: var(--yellow); }
+.toggle-knob {
+  position: absolute; top: 3px; left: 3px;
+  width: 14px; height: 14px; border-radius: 50%; background: #fff;
+  transition: left .2s;
+}
+.toggle.on .toggle-knob { left: 19px; }
+
+/* ─── DIVIDERS ─── */
+.divider { height: 1px; background: var(--border); margin: 16px 0; }
+.divider-v { width: 1px; background: var(--border); align-self: stretch; margin: 0 8px; }
+
+/* ─── ICON SYSTEM placeholder ─── */
+.icon-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.icon-item {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 12px 16px; background: var(--card); border: 1px solid var(--border);
+  border-radius: 6px; cursor: pointer; transition: border-color .15s;
+  min-width: 64px;
+}
+.icon-item:hover { border-color: var(--yellow); }
+.icon-symbol { font-size: 18px; color: var(--text2); }
+.icon-name { font-size: 10px; color: var(--text2); }
+
+/* ─── MOTION ─── */
+.motion-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.motion-card {
+  flex: 1; min-width: 140px; padding: 14px; background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.motion-label { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.motion-val { font-size: 11px; color: var(--yellow); font-family: 'SF Mono', monospace; }
+.motion-desc { font-size: 11px; color: var(--text2); margin-top: 4px; }
+
+/* ─── DO / DON'T ─── */
+.dd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dd-block { border-radius: 8px; overflow: hidden; }
+.dd-header {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+  padding: 7px 14px;
+}
+.dd-block.do .dd-header { background: rgba(14,203,129,.18); color: var(--green); }
+.dd-block.dont .dd-header { background: rgba(246,70,93,.18); color: var(--red); }
+.dd-body {
+  background: var(--card); border: 1px solid var(--border);
+  border-top: none; padding: 16px; font-size: 13px; color: var(--text2);
+  line-height: 1.7;
+}
+.dd-body ul { padding-left: 16px; }
+.dd-body li { margin-bottom: 4px; }
+.dd-block.do .dd-body { border-color: rgba(14,203,129,.2); }
+.dd-block.dont .dd-body { border-color: rgba(246,70,93,.2); }
+
+/* ─── SCROLL ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--active); }
+
+/* ─── TOOLTIP ─── */
+.copied-toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--green); color: #000;
+  padding: 8px 16px; border-radius: 6px;
+  font-size: 13px; font-weight: 600;
+  opacity: 0; transform: translateY(8px);
+  transition: all .2s; pointer-events: none;
+  z-index: 9999;
+}
+.copied-toast.show { opacity: 1; transform: translateY(0); }
+
+/* ─── Tag system ─── */
+.tag-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+.category-tag {
+  padding: 3px 8px; border-radius: 3px; font-size: 11px; font-weight: 600;
+  border: 1px solid transparent;
+}
+.tag-defi { background: rgba(91,184,255,.12); color: var(--blue); border-color: rgba(91,184,255,.3); }
+.tag-meme { background: rgba(240,185,11,.12); color: var(--yellow); border-color: rgba(240,185,11,.3); }
+.tag-layer2 { background: rgba(179,157,219,.12); color: var(--purple); border-color: rgba(179,157,219,.3); }
+.tag-rwa { background: rgba(14,203,129,.12); color: var(--green); border-color: rgba(14,203,129,.3); }
+.tag-ai { background: rgba(246,70,93,.12); color: var(--red); border-color: rgba(246,70,93,.3); }
+
+/* Responsive sidebar collapse hint */
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="brand">Binance Design</div>
+    <div class="sub">Brand + DEX Web 规范 v2.0</div>
+  </div>
+
+  <div class="sidebar-section">Brand</div>
+  <a class="sidebar-link" href="#brand-colors"><span class="sidebar-dot"></span>Brand Colours</a>
+  <a class="sidebar-link" href="#brand-typography"><span class="sidebar-dot"></span>Brand Typography</a>
+  <a class="sidebar-link" href="#logo"><span class="sidebar-dot"></span>Logo System</a>
+  <a class="sidebar-link" href="#visual-elements"><span class="sidebar-dot"></span>Visual Elements</a>
+  <a class="sidebar-link" href="#compliance"><span class="sidebar-dot"></span>Compliance</a>
+
+  <div class="sidebar-section">Foundation</div>
+  <a class="sidebar-link active" href="#colors"><span class="sidebar-dot"></span>色彩系统</a>
+  <a class="sidebar-link" href="#typography"><span class="sidebar-dot"></span>字体规范</a>
+  <a class="sidebar-link" href="#spacing"><span class="sidebar-dot"></span>间距系统</a>
+  <a class="sidebar-link" href="#layout"><span class="sidebar-dot"></span>页面布局</a>
+
+  <div class="sidebar-section">Components</div>
+  <a class="sidebar-link" href="#buttons"><span class="sidebar-dot"></span>按钮</a>
+  <a class="sidebar-link" href="#chips"><span class="sidebar-dot"></span>Chip &amp; Tag</a>
+  <a class="sidebar-link" href="#navigation"><span class="sidebar-dot"></span>导航栏</a>
+  <a class="sidebar-link" href="#tabs"><span class="sidebar-dot"></span>Tabs</a>
+  <a class="sidebar-link" href="#cards"><span class="sidebar-dot"></span>Cards</a>
+  <a class="sidebar-link" href="#tables"><span class="sidebar-dot"></span>数据表格</a>
+  <a class="sidebar-link" href="#forms"><span class="sidebar-dot"></span>输入 &amp; 控件</a>
+
+  <div class="sidebar-section">Patterns</div>
+  <a class="sidebar-link" href="#motion"><span class="sidebar-dot"></span>动效规范</a>
+  <a class="sidebar-link" href="#data-display"><span class="sidebar-dot"></span>数据展示</a>
+  <a class="sidebar-link" href="#principles"><span class="sidebar-dot"></span>使用原则</a>
+</nav>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main">
+  <h1 class="page-title">Binance Design System</h1>
+  <p class="page-sub">
+    Binance 品牌规范 + DEX Web 产品视觉语言。<br>
+    上半部分为 <strong style="color:var(--text)">Brand Guidelines</strong>（Logo、字体、品牌色、视觉元素、合规清单），适用于所有 Binance 品牌物料。<br>
+    下半部分为 <strong style="color:var(--text)">DEX Web UI</strong> 规范（色彩系统、组件、数据展示、动效），适用于 Topic Rush、Meme Rush、Markets 等模块。
+  </p>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- ═══ BRAND GUIDELINES ═══ -->
+  <!-- ══════════════════════════════════════════════════ -->
+
+  <!-- ════ BRAND COLOURS ════ -->
+  <section class="section" id="brand-colors">
+    <h2 class="section-title">Brand Colours</h2>
+    <p class="section-desc">Binance 品牌核心色板。所有品牌物料（线上/线下/周边）必须使用以下色值。<br>Source: <a href="https://design.binance.vision/882e92a34/p/516370-binance-brand-style" style="color:var(--yellow);" target="_blank">Binance Brand Style Guide</a></p>
+
+    <div class="subsection">
+      <div class="subsection-title">Core Palette</div>
+      <div class="demo-block">
+        <div class="color-grid">
+          <div class="color-swatch" onclick="copyColor('#000000', this)">
+            <div class="swatch-bar" style="background:#000000;border:1px solid var(--border);"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Binance Black</div>
+              <div class="swatch-hex">#000000</div>
+              <div class="swatch-role">C60 M40 Y40 K100 · Pantone Black C</div>
+            </div>
+          </div>
+          <div class="color-swatch" onclick="copyColor('#F0B90B', this)">
+            <div class="swatch-bar" style="background:#F0B90B;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Binance Yellow</div>
+              <div class="swatch-hex">#F0B90B</div>
+              <div class="swatch-role">C0 M26 Y100 K0 · Pantone 116C/109U</div>
+            </div>
+          </div>
+          <div class="color-swatch" onclick="copyColor('#FFFFFF', this)">
+            <div class="swatch-bar" style="background:#FFFFFF;border:1px solid var(--border);"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Binance White</div>
+              <div class="swatch-hex">#FFFFFF</div>
+              <div class="swatch-role">纯白 · 黑+黄的底色</div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--text2);margin-top:12px;">Black + Yellow 是品牌主组合，所有传播物料以此为锚点。</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Secondary Palette</div>
+      <div class="demo-block">
+        <div class="color-grid">
+          <div class="color-swatch" onclick="copyColor('#FCEA9C', this)">
+            <div class="swatch-bar" style="background:#FCEA9C;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Light Yellow</div>
+              <div class="swatch-hex">#FCEA9C</div>
+              <div class="swatch-role">搭配 Yellow 使用的浅色强调</div>
+            </div>
+          </div>
+          <div class="color-swatch" onclick="copyColor('#EA9501', this)">
+            <div class="swatch-bar" style="background:#EA9501;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Dark Yellow</div>
+              <div class="swatch-hex">#EA9501</div>
+              <div class="swatch-role">搭配 Yellow 使用的深色强调</div>
+            </div>
+          </div>
+          <div class="color-swatch" onclick="copyColor('#E6E8EA', this)">
+            <div class="swatch-bar" style="background:#E6E8EA;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Light Gray</div>
+              <div class="swatch-hex">#E6E8EA</div>
+              <div class="swatch-role">免责声明 / 次要信息</div>
+            </div>
+          </div>
+          <div class="color-swatch" onclick="copyColor('#76808F', this)">
+            <div class="swatch-bar" style="background:#76808F;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Dark Gray</div>
+              <div class="swatch-hex">#76808F</div>
+              <div class="swatch-role">免责声明 / 次要信息</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dd-grid">
+      <div class="dd-block do">
+        <div class="dd-header">USAGE RULES</div>
+        <div class="dd-body"><ul>
+          <li>Yellow / Black / White 是主色 — 用于所有品牌物料</li>
+          <li>Gray 仅用于免责声明和次要信息</li>
+          <li>Light/Dark Yellow 仅作为 Yellow 的搭配强调色</li>
+          <li>Logo 只允许三种配色：Yellow-on-Black / Yellow-on-White / Black-on-Yellow</li>
+        </ul></div>
+      </div>
+      <div class="dd-block dont">
+        <div class="dd-header">NEVER</div>
+        <div class="dd-body"><ul>
+          <li>Yellow 不能作为主字体颜色</li>
+          <li>不能在低对比度背景上用黄色 Logo</li>
+          <li>不能在黄色背景上用白色 Logo</li>
+          <li>不能使用多色 Logo</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ BRAND TYPOGRAPHY ════ -->
+  <section class="section" id="brand-typography">
+    <h2 class="section-title">Brand Typography</h2>
+    <p class="section-desc">品牌层面的字体规范，适用于所有 Binance 品牌物料（营销、活动、社交媒体）。DEX Web 产品字体见下方 Foundation 板块。</p>
+
+    <div class="subsection">
+      <div class="subsection-title">Font Stack</div>
+      <div class="demo-block">
+        <table class="data-table">
+          <thead><tr><th>Font</th><th>Role</th><th>Scripts</th></tr></thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:700;color:var(--yellow);">Gotham</td>
+              <td>Primary — 所有品牌物料</td>
+              <td>Latin / Cyrillic</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:var(--yellow);">Noto Sans</td>
+              <td>Secondary — Gotham 不支持的语言</td>
+              <td>All other scripts</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:var(--text2);">Binance Nova</td>
+              <td>仅产品页面 — 禁止用于营销</td>
+              <td>Latin</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Language Routing</div>
+      <div class="demo-block">
+        <div style="margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:600;color:var(--yellow);margin-bottom:6px;">Gotham</div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.7;">English, French, Polish, Portuguese, Spanish, Turkish, Ukrainian, Russian, Kazakh, Indonesian, Italian</div>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--blue);margin-bottom:6px;">Noto Sans</div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.7;">Chinese, Japanese, Korean, Arabic, Thai, Hindi, Vietnamese — 其他所有语言</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Type Specs — Print & Marketing</div>
+      <div class="demo-block">
+        <table class="data-table">
+          <thead><tr><th>Element</th><th>Font</th><th>Case</th><th>Line Height</th><th>Spacing</th></tr></thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:600;">Headline (&le;6 words)</td>
+              <td>Gotham Ultra</td>
+              <td>UPPERCASE</td>
+              <td>100% (120% w/ accents)</td>
+              <td>2%</td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;">Headline (&gt;6 words)</td>
+              <td>Gotham Ultra</td>
+              <td>Title Case</td>
+              <td>100%</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;">Subtitle</td>
+              <td>Gotham Bold</td>
+              <td>UPPERCASE</td>
+              <td>110%</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;">Body copy</td>
+              <td>Gotham Book</td>
+              <td>Sentence case</td>
+              <td>115% (125% w/ accents)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;">Button</td>
+              <td>Gotham Bold</td>
+              <td>UPPERCASE</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="font-size:12px;color:var(--text2);margin-top:10px;">
+          Approved weights — <strong style="color:var(--text);">Gotham:</strong> Ultra, Black, Bold, Medium, Book + Italic variants &nbsp;|&nbsp;
+          <strong style="color:var(--text);">Noto Sans:</strong> Black, Bold, Semi Bold, Medium, Regular + Italic variants
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Date Format</div>
+      <div class="demo-block" style="display:flex;gap:24px;">
+        <div>
+          <div style="font-size:12px;color:var(--green);margin-bottom:4px;">Correct</div>
+          <div style="font-size:14px;font-weight:600;">February 20, 2024</div>
+        </div>
+        <div class="divider-v"></div>
+        <div>
+          <div style="font-size:12px;color:var(--red);margin-bottom:4px;">Incorrect</div>
+          <div style="font-size:14px;color:var(--text2);text-decoration:line-through;">Feb 20, 2024 / March 2'24 / 02/03/2024</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dd-grid">
+      <div class="dd-block do">
+        <div class="dd-header">APPROVED</div>
+        <div class="dd-body"><ul>
+          <li>Gotham (Latin/Cyrillic) + Noto Sans (others)</li>
+          <li>Headline &le;6 words: UPPERCASE</li>
+          <li>Headline &gt;6 words: Title Case, max 4 lines</li>
+          <li>Body copy max 3 lines</li>
+          <li>Rounded corner buttons only</li>
+        </ul></div>
+      </div>
+      <div class="dd-block dont">
+        <div class="dd-header">FORBIDDEN</div>
+        <div class="dd-body"><ul>
+          <li>IBM Plex Sans</li>
+          <li>渐变文字或按钮</li>
+          <li>Headline &gt;6 words 用 UPPERCASE</li>
+          <li>Gotham Book 做品牌大标题</li>
+          <li>矩形按钮（必须圆角）</li>
+          <li>Yellow 做主字体颜色</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ LOGO ════ -->
+  <section class="section" id="logo">
+    <h2 class="section-title">Logo System</h2>
+    <p class="section-desc">
+      Binance Logo = Icon（两个方块 = 买/卖盘 + "binary"）+ Wordmark（几何字母）。<br>
+      Figma: <a href="https://www.figma.com/file/pNL2h8p6zBgJntkNiz4I8Q/Binance-Logos" style="color:var(--yellow);" target="_blank">Binance-Logos</a> &nbsp;|&nbsp;
+      语言仅限 English 和 Traditional Chinese。
+    </p>
+
+    <div class="subsection">
+      <div class="subsection-title">Colour Configs (ALL Lockups)</div>
+      <div class="demo-block">
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <div style="padding:20px 28px;border-radius:8px;background:#000;text-align:center;">
+            <div style="font-size:20px;font-weight:800;color:#F0B90B;">B</div>
+            <div style="font-size:10px;color:#848E9C;margin-top:4px;">Yellow on Black</div>
+          </div>
+          <div style="padding:20px 28px;border-radius:8px;background:#fff;text-align:center;">
+            <div style="font-size:20px;font-weight:800;color:#F0B90B;">B</div>
+            <div style="font-size:10px;color:#76808F;margin-top:4px;">Yellow on White</div>
+          </div>
+          <div style="padding:20px 28px;border-radius:8px;background:#F0B90B;text-align:center;">
+            <div style="font-size:20px;font-weight:800;color:#000;">B</div>
+            <div style="font-size:10px;color:#000;opacity:.6;margin-top:4px;">Black on Yellow</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--text2);margin-top:10px;">One-colour version 仅允许用于 swag / hot-stamping。</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Lockup Types & Minimum Sizes</div>
+      <div class="demo-block" style="padding:0;overflow:hidden;">
+        <table class="data-table">
+          <thead><tr><th>Lockup</th><th>Priority</th><th>Print Min</th><th>Digital Min</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:600;">Horizontal</td>
+              <td><span class="badge badge-yellow">PRIMARY</span></td>
+              <td class="num">30mm W</td>
+              <td class="num">150px W</td>
+              <td style="color:var(--text2);">Icon left + Wordmark right</td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;">Vertical</td>
+              <td><span class="badge badge-gray">SECONDARY</span></td>
+              <td class="num">25mm W</td>
+              <td class="num">100px W</td>
+              <td style="color:var(--text2);">Icon above Wordmark — tight spaces</td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;">Icon-only</td>
+              <td><span class="badge badge-gray">TERTIARY</span></td>
+              <td class="num">15mm W</td>
+              <td class="num">35px W</td>
+              <td style="color:var(--text2);">Binance mentioned elsewhere + creative request</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Clearance Space</div>
+      <div class="demo-block">
+        <div style="font-size:13px;color:var(--text2);line-height:1.8;">
+          Standard lockups: clearance = <strong style="color:var(--text);">half icon width</strong> on all sides<br>
+          Initiatives lockups: clearance = <strong style="color:var(--text);">full icon width</strong>（更宽）
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Logo by Entity Type</div>
+      <div class="demo-block" style="padding:0;overflow:hidden;">
+        <table class="data-table">
+          <thead><tr><th>Entity</th><th>Logo Rule</th><th>Font</th></tr></thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:600;">Master Brand</td>
+              <td>Full logo or icon-only</td>
+              <td style="color:var(--text2);">—</td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;">Co-Branding</td>
+              <td>Thin divider, Binance left/top, equal size</td>
+              <td style="color:var(--text2);">—</td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;">Endorsement</td>
+              <td>Stamp template, min 15mm, never all caps</td>
+              <td style="color:var(--text2);">—</td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;">Fiat Partner</td>
+              <td>Binance logo + partner name</td>
+              <td>Gotham HTF Book</td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;">Core Product</td>
+              <td>Binance logo + product name (e.g. Futures)</td>
+              <td>Gotham HTF Medium</td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;">Independent Product</td>
+              <td>Binance logo + product name (e.g. Academy)</td>
+              <td>Gotham HTF Medium</td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;">Initiative / Event</td>
+              <td>Binance logo + initiative info</td>
+              <td>HTF Medium + Book</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="dd-grid">
+      <div class="dd-block do">
+        <div class="dd-header">LOGO RULES</div>
+        <div class="dd-body"><ul>
+          <li>Consumer-facing: 始终使用完整 logo（icon + wordmark）</li>
+          <li>Icon-only 需要 creative request 且 Binance 在同一素材别处被提及</li>
+          <li>仅 English 或 Traditional Chinese</li>
+        </ul></div>
+      </div>
+      <div class="dd-block dont">
+        <div class="dd-header">INCORRECT USAGE</div>
+        <div class="dd-body"><ul>
+          <li>不改颜色 / 不加效果 / 不描边</li>
+          <li>不加阴影 / 不拉伸 / 不裁切</li>
+          <li>不重新排列 icon 与 wordmark 的关系</li>
+          <li>不重新输入 wordmark 字体</li>
+          <li>不更改比例 / 不叠加其他元素</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ VISUAL ELEMENTS ════ -->
+  <section class="section" id="visual-elements">
+    <h2 class="section-title">Visual Elements</h2>
+    <p class="section-desc">品牌摄影、图标、插画的统一风格要求。</p>
+
+    <div class="subsection">
+      <div class="subsection-title">Photography</div>
+      <div class="demo-block">
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <div class="motion-card" style="flex:1;min-width:180px;">
+            <div class="motion-label">Tone</div>
+            <div style="font-size:13px;color:var(--text2);line-height:1.7;">Blue skies + yellow accents, vibrant, optimistic</div>
+          </div>
+          <div class="motion-card" style="flex:1;min-width:180px;">
+            <div class="motion-label">People</div>
+            <div style="font-size:13px;color:var(--text2);line-height:1.7;">Expressive, energetic, positive, diverse (wide range of ethnicities)</div>
+          </div>
+          <div class="motion-card" style="flex:1;min-width:180px;">
+            <div class="motion-label">Keywords</div>
+            <div style="font-size:13px;color:var(--text2);line-height:1.7;">Modern, confident, human</div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--text2);margin-top:10px;">Figma: <a href="https://www.figma.com/design/GoRDPNytjYWxiWhmGUg2rW/Photography-Guidelines" style="color:var(--yellow);" target="_blank">Photography Guidelines</a></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Iconography</div>
+      <div class="demo-block">
+        <div style="font-size:13px;color:var(--text2);line-height:1.8;">
+          Style: linear, concise, legible<br>
+          Grid: <strong style="color:var(--text);">24x24 px</strong>（可缩至 22px / 20px）<br><br>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <div class="motion-card" style="min-width:160px;">
+            <div class="motion-label">Functional Icons</div>
+            <div style="font-size:13px;color:var(--text2);">Single colour, flexible</div>
+          </div>
+          <div class="motion-card" style="min-width:160px;">
+            <div class="motion-label">Service Icons</div>
+            <div style="font-size:13px;color:var(--text2);">Max 2 colours: Black/1000 (80%) + Yellow/200 (20%)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Illustration</div>
+      <div class="demo-block">
+        <div style="font-size:13px;color:var(--text2);line-height:1.8;">
+          Style: futuristic, intelligent, sophisticated, refined<br>
+          Grid: <strong style="color:var(--text);">780x780 px</strong><br>
+          Colours: <strong style="color:var(--yellow);">#F0B90B</strong> + <strong style="color:var(--text);">#000000</strong> only<br>
+          Stroke weight: <strong style="color:var(--text);">4px</strong> · Rounded corners<br>
+          Integrates outline + filled details. Optional glass texture for depth.
+        </div>
+        <div style="font-size:11px;color:var(--text2);margin-top:10px;">Figma: <a href="https://www.figma.com/design/uPI0jYC3uqBZ8wi3gzFfka/Binance-Illustration-Library-2025" style="color:var(--yellow);" target="_blank">Illustration Library 2025</a></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Brand Personality</div>
+      <div class="demo-block" style="padding:0;overflow:hidden;">
+        <table class="data-table">
+          <thead><tr><th>Personality</th><th>Visual Expression</th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight:600;">Sophisticated</td><td style="color:var(--text2);">Elegant infographics, refined illustration, high-quality educational design</td></tr>
+            <tr><td style="font-weight:600;">Empowering</td><td style="color:var(--text2);">Clean, assertive designs, strong typography, high contrast</td></tr>
+            <tr><td style="font-weight:600;">Optimistic</td><td style="color:var(--text2);">Vibrant colour, uplifting imagery</td></tr>
+            <tr><td style="font-weight:600;">Inclusive</td><td style="color:var(--text2);">Accessible design, diverse imagery across regions/backgrounds</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ COMPLIANCE ════ -->
+  <section class="section" id="compliance">
+    <h2 class="section-title">Brand Compliance Checklist</h2>
+    <p class="section-desc">品牌物料上线前的快速自检清单。逐条检查，任何一条未通过 = 打回修改。</p>
+
+    <div class="demo-block">
+      <div style="font-size:13px;color:var(--text2);line-height:2.2;">
+        <div style="font-size:12px;font-weight:600;color:var(--yellow);margin-bottom:8px;">COLOUR</div>
+        ☐ &nbsp;Core palette: Black #000000, Yellow #F0B90B, White #FFFFFF<br>
+        ☐ &nbsp;Logo 仅 3 种配色之一（Yellow-on-Black / Yellow-on-White / Black-on-Yellow）<br>
+        ☐ &nbsp;Yellow 未被用作主字体颜色<br>
+        ☐ &nbsp;无低对比度背景上的黄色 Logo<br>
+        ☐ &nbsp;无黄色背景上的白色 Logo<br>
+        ☐ &nbsp;无多色 Logo
+      </div>
+    </div>
+
+    <div class="demo-block">
+      <div style="font-size:13px;color:var(--text2);line-height:2.2;">
+        <div style="font-size:12px;font-weight:600;color:var(--yellow);margin-bottom:8px;">TYPOGRAPHY</div>
+        ☐ &nbsp;Primary font: Gotham (Latin/Cyrillic) / Noto Sans (others)<br>
+        ☐ &nbsp;Headline &le;6 words: Gotham Ultra, UPPERCASE<br>
+        ☐ &nbsp;Headline &gt;6 words: Gotham Ultra, Title Case, max 4 lines<br>
+        ☐ &nbsp;Body: Gotham Book, sentence case, max 3 lines<br>
+        ☐ &nbsp;Buttons: Gotham Bold, UPPERCASE, rounded corners<br>
+        ☐ &nbsp;无 IBM Plex Sans<br>
+        ☐ &nbsp;无渐变文字或按钮<br>
+        ☐ &nbsp;Date format: Month DD, YYYY
+      </div>
+    </div>
+
+    <div class="demo-block">
+      <div style="font-size:13px;color:var(--text2);line-height:2.2;">
+        <div style="font-size:12px;font-weight:600;color:var(--yellow);margin-bottom:8px;">LOGO</div>
+        ☐ &nbsp;Logo 未被重绘 / 修改 / 裁切 / 拉伸 / 描边 / 重新上色<br>
+        ☐ &nbsp;无阴影<br>
+        ☐ &nbsp;Icon 与 Wordmark 位置关系未被改动<br>
+        ☐ &nbsp;比例未被更改<br>
+        ☐ &nbsp;Clearance space 满足要求<br>
+        ☐ &nbsp;最小尺寸满足要求<br>
+        ☐ &nbsp;Logo 语言仅 English 或 Traditional Chinese
+      </div>
+    </div>
+
+    <div class="demo-block">
+      <div style="font-size:13px;color:var(--text2);line-height:2.2;">
+        <div style="font-size:12px;font-weight:600;color:var(--yellow);margin-bottom:8px;">FONT BY LANGUAGE</div>
+        ☐ &nbsp;EN/FR/PL/PT/ES/TR/UK/RU/KZ/ID/IT → Gotham<br>
+        ☐ &nbsp;All other languages → Noto Sans<br>
+        ☐ &nbsp;Binance Nova 仅用于产品页面（不用于营销）
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- ═══ DEX WEB UI ═══ -->
+  <!-- ══════════════════════════════════════════════════ -->
+
+  <div style="margin:48px 0 32px;padding:16px 24px;background:rgba(240,185,11,.08);border:1px solid rgba(240,185,11,.25);border-radius:8px;">
+    <div style="font-size:14px;font-weight:700;color:var(--yellow);margin-bottom:4px;">DEX Web Product UI</div>
+    <div style="font-size:13px;color:var(--text2);">以下为 BW DEX Web 产品的 UI 组件规范，构建在上方品牌规范之上，适用于 Topic Rush / Meme Rush / Markets 等模块。</div>
+  </div>
+
+  <!-- ════ COLORS ════ -->
+  <section class="section" id="colors">
+    <h2 class="section-title">色彩系统</h2>
+    <p class="section-desc">每一个颜色都承载精确的语义。颜色是数据信号，不是装饰。严禁使用规范外的色值。</p>
+
+    <div class="subsection">
+      <div class="subsection-title">背景层级</div>
+      <div class="color-grid">
+        <div class="color-swatch" onclick="copyColor('#181A20', this)">
+          <div class="swatch-bar" style="background:#181A20;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Background</div>
+            <div class="swatch-hex">#181A20</div>
+            <div class="swatch-role">页面底层</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyColor('#1E2026', this)">
+          <div class="swatch-bar" style="background:#1E2026;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Surface</div>
+            <div class="swatch-hex">#1E2026</div>
+            <div class="swatch-role">卡片 / 面板</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyColor('#22262E', this)">
+          <div class="swatch-bar" style="background:#22262E;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Surface Hover</div>
+            <div class="swatch-hex">#22262E</div>
+            <div class="swatch-role">卡片悬停态</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyColor('#2B2F36', this)">
+          <div class="swatch-bar" style="background:#2B2F36; border: 1px solid #3a4049;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Border</div>
+            <div class="swatch-hex">#2B2F36</div>
+            <div class="swatch-role">分割线 / 边框</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyColor('#474D57', this)">
+          <div class="swatch-bar" style="background:#474D57;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Active Surface</div>
+            <div class="swatch-hex">#474D57</div>
+            <div class="swatch-role">选中 / 激活态</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">品牌色</div>
+      <div class="color-grid">
+        <div class="color-swatch" onclick="copyColor('#F0B90B', this)">
+          <div class="swatch-bar" style="background:#F0B90B;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Binance Yellow</div>
+            <div class="swatch-hex">#F0B90B</div>
+            <div class="swatch-role">主 CTA / 激活状态</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyColor('#d4a309', this)">
+          <div class="swatch-bar" style="background:#d4a309;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Yellow Hover</div>
+            <div class="swatch-hex">#d4a309</div>
+            <div class="swatch-role">黄色按钮悬停</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyColor('rgba(240,185,11,0.15)', this)">
+          <div class="swatch-bar" style="background:rgba(240,185,11,0.15); border: 1px dashed #F0B90B44;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Yellow Alpha</div>
+            <div class="swatch-hex">rgba(240,185,11,.15)</div>
+            <div class="swatch-role">Chip 背景</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">功能色</div>
+      <div class="color-grid">
+        <div class="color-swatch" onclick="copyColor('#0ECB81', this)">
+          <div class="swatch-bar" style="background:#0ECB81;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Gain</div>
+            <div class="swatch-hex">#0ECB81</div>
+            <div class="swatch-role">涨 / 正向 / 成功</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyColor('#F6465D', this)">
+          <div class="swatch-bar" style="background:#F6465D;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Loss</div>
+            <div class="swatch-hex">#F6465D</div>
+            <div class="swatch-role">跌 / 负向 / 警告</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyColor('#5BB8FF', this)">
+          <div class="swatch-bar" style="background:#5BB8FF;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Blue</div>
+            <div class="swatch-hex">#5BB8FF</div>
+            <div class="swatch-role">链接 / DeFi 标签</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyColor('#B39DDB', this)">
+          <div class="swatch-bar" style="background:#B39DDB;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Purple</div>
+            <div class="swatch-hex">#B39DDB</div>
+            <div class="swatch-role">Layer2 / 分类标签</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">文字色</div>
+      <div class="color-grid">
+        <div class="color-swatch" onclick="copyColor('#EAECEF', this)">
+          <div class="swatch-bar" style="background:#EAECEF;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Text Primary</div>
+            <div class="swatch-hex">#EAECEF</div>
+            <div class="swatch-role">主要文字</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyColor('#848E9C', this)">
+          <div class="swatch-bar" style="background:#848E9C;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Text Secondary</div>
+            <div class="swatch-hex">#848E9C</div>
+            <div class="swatch-role">辅助文字 / 标签</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyColor('#000000', this)">
+          <div class="swatch-bar" style="background:#000;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">On Yellow</div>
+            <div class="swatch-hex">#000000</div>
+            <div class="swatch-role">黄色背景上的文字</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ TYPOGRAPHY ════ -->
+  <section class="section" id="typography">
+    <h2 class="section-title">字体规范</h2>
+    <p class="section-desc">
+      字体栈：<code style="color:var(--yellow);font-size:12px">-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif</code><br>
+      中文优先展示 PingFang SC，英文使用系统默认 Sans-serif。等宽数字场景使用 <code style="color:var(--yellow);font-size:12px">font-variant-numeric: tabular-nums</code>。
+    </p>
+
+    <div class="demo-block">
+      <div class="type-row">
+        <div class="type-meta">
+          <b>Page Title</b>
+          28px · 700<br>color: text
+        </div>
+        <div class="type-sample" style="font-size:28px;font-weight:700;">BTC 突破 10 万 USDT</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <b>Section Title</b>
+          18px · 700<br>color: text
+        </div>
+        <div class="type-sample" style="font-size:18px;font-weight:700;">Markets Overview</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <b>Card Title</b>
+          15px · 700<br>color: text
+        </div>
+        <div class="type-sample" style="font-size:15px;font-weight:700;">Topic Rush · 热门话题</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <b>Body / Nav</b>
+          13–14px · 400/600<br>color: text / text2
+        </div>
+        <div class="type-sample" style="font-size:13px;">PEPE · Binance Alpha 新代币上线，过去 24h 净流入 +$2.4M</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <b>Caption / Label</b>
+          11–12px · 400<br>color: text2
+        </div>
+        <div class="type-sample" style="font-size:11px;color:var(--text2);">更新于 2 分钟前 · BSC 链 · 市值 $240M</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <b>Micro / Badge</b>
+          9–10px · 700<br>color: on-yellow / text2
+        </div>
+        <div class="type-sample" style="font-size:10px;font-weight:700;display:flex;gap:8px;align-items:center;">
+          <span style="background:var(--yellow);color:#000;padding:1px 5px;border-radius:3px;font-size:9px;">HOT</span>
+          <span style="background:var(--active);color:var(--text2);padding:1px 5px;border-radius:3px;font-size:9px;">NEW</span>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <b>Price / Number</b>
+          13–17px · 600–700<br>tabular-nums
+        </div>
+        <div class="type-sample" style="font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;">
+          $104,523.80 <span style="font-size:14px;color:var(--green);font-weight:600;">+3.24%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-block" style="margin-top:16px;">
+      <div class="subsection-title" style="margin-bottom:12px;">层级原则示例</div>
+      <div style="background:var(--bg);border-radius:6px;padding:16px;">
+        <div style="font-size:12px;color:var(--text2);margin-bottom:2px;">TRENDING · 过去 1 小时</div>
+        <div style="font-size:16px;font-weight:700;margin-bottom:4px;">$PEPE <span style="color:var(--text2);font-weight:400;font-size:13px;">Pepe Token</span></div>
+        <div style="display:flex;gap:16px;align-items:center;">
+          <span style="font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;">$0.00001823</span>
+          <span style="font-size:14px;color:var(--green);font-weight:600;">▲ +12.4%</span>
+          <span style="font-size:12px;color:var(--text2);">净流入 <span style="color:var(--green)">+$3.8M</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ SPACING ════ -->
+  <section class="section" id="spacing">
+    <h2 class="section-title">间距系统</h2>
+    <p class="section-desc">基于 4px 基础网格。内容区默认水平 padding 24px，垂直方向组件间距 8–16px。</p>
+    <div class="demo-block">
+      <div class="spacing-grid">
+        <div class="spacing-row">
+          <div class="spacing-label">--space-1</div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:4px;"></div></div>
+          <div class="spacing-value">4px</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-label">--space-2</div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:8px;"></div></div>
+          <div class="spacing-value">8px</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-label">--space-3</div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:12px;"></div></div>
+          <div class="spacing-value">12px</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-label">--space-4</div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:16px;"></div></div>
+          <div class="spacing-value">16px</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-label">--space-6</div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:24px;"></div></div>
+          <div class="spacing-value">24px</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-label">--space-8</div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:32px;"></div></div>
+          <div class="spacing-value">32px</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-label">--space-10</div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:40px;"></div></div>
+          <div class="spacing-value">40px</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-label">--space-12</div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:48px;"></div></div>
+          <div class="spacing-value">48px</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-block" style="margin-top:12px;">
+      <div class="subsection-title" style="margin-bottom:10px;">关键尺寸规范</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;">
+        <div style="background:var(--bg);border-radius:6px;padding:12px;">
+          <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">页面最大宽度</div>
+          <div style="font-size:16px;font-weight:700;color:var(--yellow);">1440px</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:12px;">
+          <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">顶部导航高度</div>
+          <div style="font-size:16px;font-weight:700;color:var(--yellow);">56px</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:12px;">
+          <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">内容区水平 padding</div>
+          <div style="font-size:16px;font-weight:700;color:var(--yellow);">24px</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:12px;">
+          <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">卡片圆角</div>
+          <div style="font-size:16px;font-weight:700;color:var(--yellow);">8px</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:12px;">
+          <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">按钮圆角</div>
+          <div style="font-size:16px;font-weight:700;color:var(--yellow);">6px</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:12px;">
+          <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">Chip 圆角</div>
+          <div style="font-size:16px;font-weight:700;color:var(--yellow);">4px</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ LAYOUT ════ -->
+  <section class="section" id="layout">
+    <h2 class="section-title">页面布局</h2>
+    <p class="section-desc">1440px 固定宽度，水平居中。深色背景不开白边。层级从下至上：Background → Surface → Surface Hover → Overlay。</p>
+    <div class="demo-block">
+      <div style="font-size:12px;color:var(--text2);margin-bottom:12px;">页面层级示意</div>
+      <div style="position:relative;height:160px;border-radius:8px;overflow:hidden;background:#181A20;border:1px solid var(--border);">
+        <div style="position:absolute;top:0;left:0;right:0;height:40px;background:#1E2026;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;font-size:11px;color:var(--text2);">Top Nav · Surface · 56px</div>
+        <div style="position:absolute;top:40px;left:0;right:0;bottom:0;display:flex;">
+          <div style="flex:1;padding:12px;font-size:11px;color:var(--text2);">Content · Background · padding 24px</div>
+          <div style="width:140px;background:#1E2026;border-left:1px solid var(--border);padding:12px;font-size:11px;color:var(--text2);">Side Panel · Surface</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ BUTTONS ════ -->
+  <section class="section" id="buttons">
+    <h2 class="section-title">按钮</h2>
+    <p class="section-desc">四种变体对应不同场景权重。黄色 Primary 是页面唯一主入口，同页面不应出现两个 Primary。</p>
+
+    <div class="subsection">
+      <div class="subsection-title">变体 Variants</div>
+      <div class="demo-block">
+        <div class="btn-row">
+          <button class="btn btn-primary">Buy / Connect Wallet</button>
+          <button class="btn btn-secondary">Filter</button>
+          <button class="btn btn-ghost">View More</button>
+          <button class="btn btn-danger">Remove</button>
+          <button class="btn btn-primary" disabled>Disabled</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">尺寸 Sizes</div>
+      <div class="demo-block">
+        <div class="btn-row" style="align-items:flex-end;">
+          <button class="btn btn-primary btn-lg">Large · 15px</button>
+          <button class="btn btn-primary">Default · 13px</button>
+          <button class="btn btn-primary btn-sm">Small · 12px</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dd-grid">
+      <div class="dd-block do">
+        <div class="dd-header">✓ DO</div>
+        <div class="dd-body"><ul>
+          <li>每个功能区只有一个 Primary</li>
+          <li>CTA 文字动词开头：Buy、Swap、Connect</li>
+          <li>按钮宽度自适应内容，不要强制等宽</li>
+        </ul></div>
+      </div>
+      <div class="dd-block dont">
+        <div class="dd-header">✗ DON'T</div>
+        <div class="dd-body"><ul>
+          <li>不要并列多个黄色 Primary 按钮</li>
+          <li>不要使用白色或浅色背景按钮</li>
+          <li>不要在按钮上加图标（除非必要）</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ CHIPS ════ -->
+  <section class="section" id="chips">
+    <h2 class="section-title">Chip &amp; Tag</h2>
+    <p class="section-desc">Chip 用于筛选选择；Tag/Badge 用于状态标注。颜色对应数据类别，不能随意更换。</p>
+
+    <div class="subsection">
+      <div class="subsection-title">Filter Chips</div>
+      <div class="demo-block">
+        <div class="chip-row">
+          <div class="chip chip-active">All <span style="font-weight:700;">✓</span></div>
+          <div class="chip chip-default">Trending</div>
+          <div class="chip chip-default">New Listed</div>
+          <div class="chip chip-default">BSC</div>
+          <div class="chip chip-default">Solana</div>
+          <div class="chip chip-default">Base</div>
+          <div class="chip chip-default">1h</div>
+          <div class="chip chip-default">24h</div>
+          <div class="chip chip-default">7d</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Category Tags</div>
+      <div class="demo-block">
+        <div class="tag-bar">
+          <span class="category-tag tag-meme">Meme</span>
+          <span class="category-tag tag-defi">DeFi</span>
+          <span class="category-tag tag-layer2">Layer2</span>
+          <span class="category-tag tag-rwa">RWA</span>
+          <span class="category-tag tag-ai">AI</span>
+          <span class="chip chip-blue">Alpha</span>
+          <span class="chip chip-green">KOL Pick</span>
+          <span class="chip chip-red">High Risk</span>
+          <span class="chip chip-purple">New</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Badges (Compact)</div>
+      <div class="demo-block">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <span class="badge badge-yellow">HOT</span>
+          <span class="badge badge-yellow">NEW</span>
+          <span class="badge badge-green">+12.4%</span>
+          <span class="badge badge-red">-5.1%</span>
+          <span class="badge badge-gray">ALPHA</span>
+          <span class="badge" style="background:rgba(91,184,255,.18);color:var(--blue);">LIVE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ NAVIGATION ════ -->
+  <section class="section" id="navigation">
+    <h2 class="section-title">导航栏</h2>
+    <p class="section-desc">固定高度 56px，Surface 背景，底部 1px Border 分割。激活项底部黄色 2px underline，不用背景色块。</p>
+
+    <div class="nav-demo">
+      <div class="nav-bar">
+        <div class="nav-logo-demo">
+          <div class="nav-logo-icon"></div>
+          <div>
+            <div class="nav-logo-text">BW DEX</div>
+          </div>
+        </div>
+        <div class="nav-links-demo">
+          <div class="nav-item">Swap</div>
+          <div class="nav-item active">Markets <span class="badge badge-yellow" style="font-size:9px;margin-left:3px;">LIVE</span></div>
+          <div class="nav-item">Perps</div>
+          <div class="nav-item">Bridge</div>
+          <div class="nav-item">Learn</div>
+        </div>
+        <div class="nav-right-demo">
+          <div class="chain-btn">
+            <div class="chain-dot"></div>
+            BSC
+          </div>
+          <button class="btn btn-primary btn-sm">Connect Wallet</button>
+        </div>
+      </div>
+      <div style="padding:12px 20px;font-size:11px;color:var(--text2);border-top:1px solid var(--border);">
+        ↑ 导航栏预览（高度 56px · Surface #1E2026 · 激活态黄色下划线 2px）
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ TABS ════ -->
+  <section class="section" id="tabs">
+    <h2 class="section-title">Tabs</h2>
+    <p class="section-desc">Sub-tabs 高度 44px，与 Nav 一致用黄色 underline 表示激活态。不使用背景色块区分。Tab 间距 padding 12px 16px。</p>
+
+    <div class="demo-block" style="padding:0;overflow:hidden;">
+      <div class="tabs-demo" style="padding:0 16px;">
+        <div class="tab-item active">Topic Rush <span class="badge badge-yellow" style="font-size:9px;margin-left:3px;">3</span></div>
+        <div class="tab-item">Meme Rush</div>
+        <div class="tab-item">Gainers</div>
+        <div class="tab-item">Losers</div>
+        <div class="tab-item">New Listed</div>
+      </div>
+      <div style="padding:16px;font-size:11px;color:var(--text2);">↑ Sub-tabs 示例（下划线激活态 · badge 标注新内容数量）</div>
+    </div>
+  </section>
+
+  <!-- ════ CARDS ════ -->
+  <section class="section" id="cards">
+    <h2 class="section-title">Cards</h2>
+    <p class="section-desc">统一 8px 圆角、1px Border #2B2F36、Surface #1E2026 背景。左侧黄色 3px accent 用于强调核心信息卡。</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div>
+        <div class="subsection-title">Standard Card</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Trending Topics</div>
+            <div class="card-more">View All →</div>
+          </div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.6;">
+            PEPE · Layer2 突破历史新高 · AI Agent 新赛道入局……
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="subsection-title">Accent Card（左边框）</div>
+        <div class="card card-left-accent">
+          <div style="font-size:11px;color:var(--text2);margin-bottom:4px;">KOL ALERT · @WhaleMaker</div>
+          <div style="font-size:14px;font-weight:700;">$PEPE 正在突破关键阻力位</div>
+          <div style="font-size:12px;color:var(--green);margin-top:4px;">▲ +12.4% · 1h净流入 $3.8M</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ TABLES ════ -->
+  <section class="section" id="tables">
+    <h2 class="section-title">数据表格</h2>
+    <p class="section-desc">表头 11px 大写、text2 颜色；数据行 13px；价格数字使用 tabular-nums；涨跌强制使用 gain/loss 色，绝不使用其他颜色。</p>
+
+    <div class="demo-block" style="padding:0;overflow:hidden;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Token</th>
+            <th style="text-align:right;">Price</th>
+            <th style="text-align:right;">24h Change</th>
+            <th style="text-align:right;">1h Net Flow</th>
+            <th style="text-align:right;">Market Cap</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--text2);">1</td>
+            <td>
+              <div class="token-cell">
+                <div class="token-logo" style="background:#F3BA2F;">B</div>
+                <div>
+                  <div style="font-weight:600;">BTC</div>
+                  <div style="font-size:11px;color:var(--text2);">Bitcoin</div>
+                </div>
+              </div>
+            </td>
+            <td class="num" style="text-align:right;">$104,523.80</td>
+            <td class="num gain" style="text-align:right;">+3.24%</td>
+            <td class="num gain" style="text-align:right;">+$8.4M</td>
+            <td class="num" style="text-align:right;color:var(--text2);">$2.07T</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text2);">2</td>
+            <td>
+              <div class="token-cell">
+                <div class="token-logo" style="background:#627EEA;">E</div>
+                <div>
+                  <div style="font-weight:600;">ETH</div>
+                  <div style="font-size:11px;color:var(--text2);">Ethereum</div>
+                </div>
+              </div>
+            </td>
+            <td class="num" style="text-align:right;">$3,287.40</td>
+            <td class="num loss" style="text-align:right;">-1.18%</td>
+            <td class="num loss" style="text-align:right;">-$2.1M</td>
+            <td class="num" style="text-align:right;color:var(--text2);">$395B</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text2);">3</td>
+            <td>
+              <div class="token-cell">
+                <div class="token-logo" style="background:#26A17B;">T</div>
+                <div>
+                  <div style="font-weight:600;">PEPE</div>
+                  <div style="font-size:11px;color:var(--text2);">Pepe Token</div>
+                </div>
+              </div>
+            </td>
+            <td class="num" style="text-align:right;">$0.00001823</td>
+            <td class="num gain" style="text-align:right;">+12.40%</td>
+            <td class="num gain" style="text-align:right;">+$3.8M</td>
+            <td class="num" style="text-align:right;color:var(--text2);">$7.7B</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ════ FORMS ════ -->
+  <section class="section" id="forms">
+    <h2 class="section-title">输入 &amp; 控件</h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div>
+        <div class="subsection-title">Search Input</div>
+        <div class="demo-block">
+          <input class="input-demo" type="text" placeholder="搜索代币、话题…" />
+          <div style="font-size:11px;color:var(--text2);margin-top:8px;">Focus → 边框变 #F0B90B</div>
+        </div>
+      </div>
+      <div>
+        <div class="subsection-title">Toggle Switch</div>
+        <div class="demo-block" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="toggle-wrap" onclick="this.querySelector('.toggle').classList.toggle('on')">
+            <div class="toggle"><div class="toggle-knob"></div></div>
+            <span>Smart Money Only</span>
+          </div>
+          <div class="toggle-wrap" onclick="this.querySelector('.toggle').classList.toggle('on')">
+            <div class="toggle on"><div class="toggle-knob"></div></div>
+            <span style="color:var(--text);">Show All Chains</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ MOTION ════ -->
+  <section class="section" id="motion">
+    <h2 class="section-title">动效规范</h2>
+    <p class="section-desc">遵循"快速响应"原则。交互反馈在 150ms 内完成，不使用超过 300ms 的动画。过渡曲线统一使用 ease 或 ease-out。</p>
+
+    <div class="motion-row">
+      <div class="motion-card">
+        <div class="motion-label">Micro Interaction</div>
+        <div class="motion-val">150ms ease</div>
+        <div class="motion-desc">hover 颜色、边框、背景变化</div>
+      </div>
+      <div class="motion-card">
+        <div class="motion-label">Toggle / Switch</div>
+        <div class="motion-val">200ms ease</div>
+        <div class="motion-desc">开关滑块位移</div>
+      </div>
+      <div class="motion-card">
+        <div class="motion-label">Panel Expand</div>
+        <div class="motion-val">250ms ease-out</div>
+        <div class="motion-desc">折叠面板展开/收起</div>
+      </div>
+      <div class="motion-card">
+        <div class="motion-label">Toast / Alert</div>
+        <div class="motion-val">200ms ease</div>
+        <div class="motion-desc">通知出现/消失，translateY</div>
+      </div>
+      <div class="motion-card">
+        <div class="motion-label">Pulse Dot</div>
+        <div class="motion-val">2s infinite</div>
+        <div class="motion-desc">实时数据存活状态指示</div>
+      </div>
+    </div>
+
+    <div class="demo-block" style="margin-top:16px;">
+      <div class="subsection-title" style="margin-bottom:10px;">禁止使用</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.8;">
+        ✗ &nbsp;旋转、翻转、弹跳等"花哨"动画 — 增加认知负担<br>
+        ✗ &nbsp;超过 300ms 的延迟过渡 — 让交易者感到迟钝<br>
+        ✗ &nbsp;数字跳动动画（如 count-up）— 模糊真实价格<br>
+        ✗ &nbsp;页面加载骨架屏超过 500ms — 优先展示真实内容
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ DATA DISPLAY ════ -->
+  <section class="section" id="data-display">
+    <h2 class="section-title">数据展示</h2>
+    <p class="section-desc">涨跌颜色是强制规范，任何价格变动数据必须使用 Gain / Loss 色，不受其他视觉因素影响。</p>
+
+    <div class="subsection">
+      <div class="subsection-title">涨跌规范</div>
+      <div class="demo-block">
+        <div style="display:flex;gap:24px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:11px;color:var(--text2);margin-bottom:6px;">正向 / 涨</div>
+            <div style="font-size:24px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;">+12.40%</div>
+            <div style="font-size:12px;color:var(--green);">▲ $0.00001823</div>
+            <div style="font-size:11px;color:var(--text2);margin-top:4px;">color: #0ECB81</div>
+          </div>
+          <div class="divider-v" style="height:60px;margin:0 8px;"></div>
+          <div>
+            <div style="font-size:11px;color:var(--text2);margin-bottom:6px;">负向 / 跌</div>
+            <div style="font-size:24px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;">-5.18%</div>
+            <div style="font-size:12px;color:var(--red);">▼ $3,287.40</div>
+            <div style="font-size:11px;color:var(--text2);margin-top:4px;">color: #F6465D</div>
+          </div>
+          <div class="divider-v" style="height:60px;margin:0 8px;"></div>
+          <div>
+            <div style="font-size:11px;color:var(--text2);margin-bottom:6px;">净流入 / 净流出</div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <span style="font-size:14px;color:var(--green);font-variant-numeric:tabular-nums;">+$3.8M 净流入</span>
+              <span style="font-size:14px;color:var(--red);font-variant-numeric:tabular-nums;">-$1.2M 净流出</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">实时状态标识</div>
+      <div class="demo-block">
+        <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--yellow);animation:pulse 2s infinite;"></div>
+            LIVE 实时更新
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--green);"></div>
+            在线
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--active);"></div>
+            离线 / 关闭
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ PRINCIPLES ════ -->
+  <section class="section" id="principles">
+    <h2 class="section-title">使用原则</h2>
+    <p class="section-desc">五条设计原则不是建议，是约束条件。每个设计决策都应能对应其中至少一条。</p>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card" style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-size:24px;font-weight:800;color:var(--yellow);width:32px;flex-shrink:0;">1</div>
+        <div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:4px;">速度优于优雅</div>
+          <div style="font-size:13px;color:var(--text2);">每个交互要缩短「发现趋势」到「下单」的距离。减少点击层级，把最可操作的信息前置展示。</div>
+        </div>
+      </div>
+      <div class="card" style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-size:24px;font-weight:800;color:var(--yellow);width:32px;flex-shrink:0;">2</div>
+        <div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:4px;">颜色传递信号，不是装饰</div>
+          <div style="font-size:13px;color:var(--text2);">绿色 = 正向。红色 = 负向。黄色 = 主要操作或激活。如果一个颜色没有数据意义，移除它。</div>
+        </div>
+      </div>
+      <div class="card" style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-size:24px;font-weight:800;color:var(--yellow);width:32px;flex-shrink:0;">3</div>
+        <div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:4px;">密度与层级并存</div>
+          <div style="font-size:13px;color:var(--text2);">信息可以密集，但阅读顺序必须清晰。用字号、字重、颜色建立无歧义的视觉优先级。</div>
+        </div>
+      </div>
+      <div class="card" style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-size:24px;font-weight:800;color:var(--yellow);width:32px;flex-shrink:0;">4</div>
+        <div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:4px;">Binance 原生熟悉感</div>
+          <div style="font-size:13px;color:var(--text2);">遵循 Binance 设计系统的间距、组件模式和交互行为。只在解决真实问题时才引入新模式。</div>
+        </div>
+      </div>
+      <div class="card" style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-size:24px;font-weight:800;color:var(--yellow);width:32px;flex-shrink:0;">5</div>
+        <div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:4px;">活跃，不冷漠</div>
+          <div style="font-size:13px;color:var(--text2);">使用边框、分类 chip、彩色 accent 给界面注入能量和权威感。交易工具应该感觉强大精准，不是极简空洞。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-block" style="margin-top:20px;">
+      <div style="font-size:13px;font-weight:700;margin-bottom:10px;">快速自检清单</div>
+      <div style="font-size:13px;color:var(--text2);line-height:2;">
+        ☐ &nbsp;有没有不携带语义的颜色？<br>
+        ☐ &nbsp;最重要的操作是否视觉最突出？<br>
+        ☐ &nbsp;用户能否在 3 秒内找到「下单」入口？<br>
+        ☐ &nbsp;是否使用了规范之外的色值？<br>
+        ☐ &nbsp;动画时长是否超过 300ms？<br>
+        ☐ &nbsp;是否出现了两个或以上的 Primary 按钮？<br>
+        ☐ &nbsp;数字是否使用了 tabular-nums？
+      </div>
+    </div>
+  </section>
+
+  <div style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);font-size:12px;color:var(--text2);">
+    Binance Design System v2.0 · 维护人：Phoebe · 最后更新：2026-04-02<br>
+    Brand guidelines source: <a href="https://design.binance.vision/882e92a34/p/516370-binance-brand-style" style="color:var(--yellow);" target="_blank">Binance Brand Style Guide</a> +
+    <a href="https://confluence.toolsfdg.net/pages/viewpage.action?pageId=540396329" style="color:var(--yellow);" target="_blank">Binance Design Skill Pack</a><br>
+    DEX UI reference: Binance Spot/Futures Web UI · 颜色值基于 .impeccable.md 及原型代码提炼
+  </div>
+</main>
+
+<!-- ─── Copy Toast ─── -->
+<div class="copied-toast" id="toast">✓ 已复制</div>
+
+<style>
+@keyframes pulse {
+  0%,100%{opacity:1;transform:scale(1);}
+  50%{opacity:.5;transform:scale(1.3);}
+}
+</style>
+
+<script>
+// Copy color value on click
+function copyColor(value, el) {
+  navigator.clipboard.writeText(value).then(() => {
+    const hex = el.querySelector('.swatch-hex');
+    const orig = hex.textContent;
+    hex.textContent = '✓ 已复制';
+    hex.style.color = 'var(--green)';
+    setTimeout(() => {
+      hex.textContent = orig;
+      hex.style.color = '';
+    }, 1200);
+  });
+}
+
+// Active sidebar link on scroll
+const sections = document.querySelectorAll('.section');
+const links = document.querySelectorAll('.sidebar-link');
+
+function onScroll() {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 60) current = s.id;
+  });
+  links.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+  });
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+</script>
+</body>
+</html>
