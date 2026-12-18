@@ -11,9 +11,9 @@
 # Typefree 的工程已经在本机，可以先作为验证项。
 
 APPS=(
-  "ledger|$HOME/Desktop/Cursor/projects/ledger|Ledger|com.phoebep310.ledger"
+  "ledger|$HOME/Desktop/Cursor/side-projects/ledger|Ledger|com.phoebep310.ledger"
   "reflect|$HOME/Desktop/Cursor/projects/reflect|Reflect|com.phoebep310.reflect"
-  "typefree|$HOME/Desktop/Cursor/projects/typefree-private/ios|Typefree|com.phoebep310.typefree"
+  "typefree|$HOME/Desktop/Cursor/side-projects/typefree-private/ios|Typefree|com.phoebep310.typefree"
 )
 
 # 免费签名 7 天过期；留 1 天缓冲，6 天续一次

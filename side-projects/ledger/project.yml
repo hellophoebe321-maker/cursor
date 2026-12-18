@@ -1,0 +1,44 @@
+name: Ledger
+options:
+  bundleIdPrefix: com.phoebep310
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "0.2.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ${TYPEFREE_TEAM_ID}
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  Ledger:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: 记账
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSMicrophoneUsageDescription: 语音记账需要使用麦克风录制您的语音。
+        NSSpeechRecognitionUsageDescription: 语音记账需要使用端上语音识别将您说的话转为文字。
+        NSPhotoLibraryUsageDescription: 截图识别记账需要读取您选择的账单或小票图片。
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+    settings:
+      base:
+        PRODUCT_NAME: Ledger
+        EXECUTABLE_NAME: Ledger
+        PRODUCT_BUNDLE_IDENTIFIER: com.phoebep310.ledger
+        SDKROOT: iphoneos
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+        ALWAYS_SEARCH_USER_PATHS: NO
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"

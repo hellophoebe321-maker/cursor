@@ -37,3 +37,7 @@ side-projects/tingjian/
 side-projects/trading/A9-monitor/
 side-projects/trading/trader-profiler/wei-analysis/data/
 side-projects/typefree-private/
+side-projects/WebDriverAgent/
+
+# Obsidian 本地配置
+.obsidian/
