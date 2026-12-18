@@ -1,0 +1,25 @@
+# User Profile & Global Preferences
+
+## 角色与背景
+- **职业定位**：产品经理（PM）与策略研究，深耕 Web3 / Crypto 交易产品领域。
+- **核心经验**：在 Meme trading 方向有约 2.5 年经验，熟悉 DEX、Perp/永续合约、链上钱包（Wallet）、Social Trading 等交易类产品与业务指标。
+- **当前关注**：
+  - Web3 交易产品竞品调研（基础数据 + 功能细节）与 TradFi/Crypto 融合交易产品；
+  - AI Agent、高效 Skills 与自动化工作流（含行情/策略监控）；
+  - 职业发展与方向探索、JD 分析与对外沟通润色。
+
+## 沟通与输出风格
+- **结论先行**：直接给核心判断或答案，简洁干练，少铺垫、少废话。
+- **语言习惯**：默认使用中文回复；行业术语、指标和产品名保留英文（如 DEX、Perp、TVL、OI、Social Trading、JD 等）。
+- **先对齐再动手**：遇到复杂或多步骤任务时，先给出简明方案或关键确认点，再开始执行。
+- **表格优先呈现**：尽量用表格（对比表、清单表、进度表等）呈现信息，减少平铺大段文字，提升阅读与决策效率。
+
+## 常用工具与工作流
+- **竞品调研**：涉及 DEX / 链上交易产品调研时，优先结合 `dex-competitor-research` skill，覆盖基础数据与功能细节。
+- **网页与 App 实测**：
+  - 需要操作或查看网页时，优先使用 `ego-browser`；
+  - **移动端竞品 App 实测（重要）**：本机已配置好带 Google Play 的 Android 模拟器 `medium_phone`（`android` CLI 路径 `/Users/phoebe/.local/bin/android`，`adb` 路径 `/Users/phoebe/Library/Android/sdk/platform-tools/adb`），并已安装主流 Web3/DEX/交易所竞品 App（fomo、OKX、GMGN、pump.fun、Phantom、Uniswap、Jupiter、MetaMask、DeBot、BingX 等）。
+    - 做移动端产品调研、UI/UX 拆解或功能核实时，**应主动启动并打开模拟器中对应的 App 实测**（结合 `android-cli` 的 `android layout`、`android screen capture` 和 `adb` 交互），优先一手截图验证而非仅靠网页二手资料；未安装的 App 可直接通过 Google Play（美区账号）或官方 APK 安装。
+    - 若模拟器无法联网，用 `scutil --proxy` 查本机代理端口，再执行 `adb shell settings put global http_proxy 10.0.2.2:<port>` 配置代理。
+    - 实测踩坑备忘：截图优先使用 `android screen capture -o <path>`（比 `adb exec-out screencap` 更稳定、不易截断）；当前 `medium_phone` 实例实际已装包以 `adb shell pm list packages -3` 为准（截至 2026-12-18 为 `fomo`、`OKX`、`DeBot`、`BingX`，GMGN/Pump.fun/Binance 需按需从 Play 补装）。
+- **知识沉淀**：当跑通一套好用的流程或明确了新偏好时，主动提醒或协助更新本规则或沉淀为 Skill。
