@@ -2,8 +2,9 @@
 
 ```text
 resumes/
-├── base/                      # 主简历，不要直接改
-└── 2026-12-bitget-wallet-web3-pm/   # 岗位定制版
+├── base/                            # 主简历，不要直接改
+├── 2026-12-bitget-wallet-web3-pm/   # 岗位定制版（Web3 产品经理）
+└── 2026-12-okx-pmm-web3/            # 岗位定制版（产品营销高级经理）
 ```
 
 - `base/` 是主简历，不要直接改。

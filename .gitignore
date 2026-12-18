@@ -27,6 +27,9 @@ work/binance/prd/trenches-kb-rules.md
 _system/scripts/setup-macmini.sh
 .claude/settings.local.json
 
+# 个人隐私资料与出行档案（仅本地保留）
+personal-info.md
+
 # 嵌套的独立 git 仓库，不纳入本仓库
 side-projects/opennews-mcp/
 side-projects/opentwitter-mcp/

@@ -4,12 +4,11 @@
 
 ## 目录
 
-- `applications.md` — 主投递跟踪表（先看这个）
-- `applications.csv` — 可导入 Numbers / Excel 的版本
-- `roles/` — 每个岗位一个文件夹：JD、公司研究、简历定制、学习计划、面试记录
-- `resumes/` — 简历版本：`base/` 是主简历，`公司-岗位/` 是定制版
-- `learning/` — 可复用的学习笔记（DEX、TradFi、AI、指标体系等）
-- `archive/` — 已结束 / 不投的岗位
+- `applications.md` — 主投递跟踪表（唯一维护入口，需要表格时再导出 csv）
+- `roles/` — 当前在推进的岗位，每个岗位一个文件夹，推荐极简 3 件套：`jd.md`、`面试准备.md`、`面试记录.md`（有专项调研再加专题 md）
+- `resumes/` — 简历版本与修改笔记：`base/` 是主简历，`公司-岗位/` 是定制版（含 `resume-notes.md`）
+- `learning/` — 可跨岗位复用的学习笔记（TradFi、DEX、AI、指标体系等）
+- `archive/` — 已结束 / 历史岗位归档
 
 ## 工作流
 
