@@ -13,6 +13,13 @@
 - **语言习惯**：默认使用中文回复；行业术语、指标和产品名保留英文（如 DEX、Perp、TVL、OI、Social Trading、JD 等）。
 - **先对齐再动手**：遇到复杂或多步骤任务时，先给出简明方案或关键确认点，再开始执行。
 - **表格优先呈现**：尽量用表格（对比表、清单表、进度表等）呈现信息，减少平铺大段文字，提升阅读与决策效率。
+- **短指令直接识别意图**：我的指令通常很短（如「收尾」「wrap up」），先结合上下文、已有 skill 和最近的文件改动推断意图并执行；只有真的无法判断时才问，并且只问一次。
+
+## 偏好实时沉淀（每个会话都适用）
+- **随时捕捉**：对话中只要我表达偏好（「以后都… / 不要… / 默认… / 记住…」）或纠正了你的做法，就要识别为偏好，不必等收尾。
+- **明确偏好当场写入**：通用偏好写入本文件（源文件 `/Users/phoebe/Desktop/cursor/antigravity-config/GEMINI.md`），只适用于某个 skill 的写进该 skill 的 `SKILL.md`；写完用一句话告诉我写了什么、写在哪。
+- **推断出的偏好先攒着**：从我的行为推断、我没明说的偏好，不要直接写，留到 `session-wrapup` 的变更清单里让我确认。
+- **改写而非堆叠**：新偏好和旧条目冲突时直接改写旧条目，保持本文件精炼。
 
 ## 常用工具与工作流
 - **竞品调研**：涉及 DEX / 链上交易产品调研时，优先结合 `dex-competitor-research` skill，覆盖基础数据与功能细节。
@@ -22,4 +29,4 @@
     - 做移动端产品调研、UI/UX 拆解或功能核实时，**应主动启动并打开模拟器中对应的 App 实测**（结合 `android-cli` 的 `android layout`、`android screen capture` 和 `adb` 交互），优先一手截图验证而非仅靠网页二手资料；未安装的 App 可直接通过 Google Play（美区账号）或官方 APK 安装。
     - 若模拟器无法联网，用 `scutil --proxy` 查本机代理端口，再执行 `adb shell settings put global http_proxy 10.0.2.2:<port>` 配置代理。
     - 实测踩坑备忘：截图优先使用 `android screen capture -o <path>`（比 `adb exec-out screencap` 更稳定、不易截断）；当前 `medium_phone` 实例实际已装包以 `adb shell pm list packages -3` 为准（截至 2026-12-18 为 `fomo`、`OKX`、`DeBot`、`BingX`，GMGN/Pump.fun/Binance 需按需从 Play 补装）。
-- **知识沉淀**：当跑通一套好用的流程或明确了新偏好时，主动提醒或协助更新本规则或沉淀为 Skill。
+- **知识沉淀**：当跑通一套好用的流程时，主动提醒或协助沉淀为 Skill；会话结束时我会说「收尾」，触发 `session-wrapup` skill。

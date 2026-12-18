@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OKX Web3 App — Social Trading 核心原型图</title>
+  <style>
+    :root {
+      --bg-canvas: #060709;
+      --bg-phone: #0c0d10;
+      --bg-card: #15171c;
+      --bg-card-2: #1c1f26;
+      --border: #262a33;
+      --text-primary: #f5f7fa;
+      --text-secondary: #9aa3b2;
+      --text-muted: #687182;
+      --green: #00d26a;
+      --green-bg: rgba(0, 210, 106, 0.12);
+      --red: #ff4d4f;
+      --red-bg: rgba(255, 77, 79, 0.14);
+      --gold: #f5b942;
+      --gold-bg: rgba(245, 185, 66, 0.14);
+      --blue: #4c8dff;
+      --blue-bg: rgba(76, 141, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 10%, #12151f 0%, var(--bg-canvas) 55%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 36px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+      max-width: 920px;
+    }
+
+    .header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .stage {
+      display: flex;
+      gap: 44px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .screen-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #14171e;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .screen-label span {
+      color: var(--text-primary);
+    }
+
+    .phone {
+      width: 390px;
+      height: 812px;
+      background: var(--bg-phone);
+      border-radius: 44px;
+      border: 6px solid #23262f;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .status-bar {
+      height: 44px;
+      padding: 12px 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .notch {
+      width: 112px;
+      height: 24px;
+      background: #000;
+      border-radius: 14px;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Left Screen: Callout Feed */
+    .top-tabs {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 10px 18px 8px;
+      border-bottom: 1px solid #1b1e25;
+      flex-shrink: 0;
+    }
+
+    .top-tab {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-weight: 600;
+      position: relative;
+      padding-bottom: 6px;
+    }
+
+    .top-tab.active {
+      color: var(--text-primary);
+      font-size: 16px;
+    }
+
+    .top-tab.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--text-primary);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px;
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .pill.active {
+      background: var(--text-primary);
+      color: #0b0c0e;
+      font-weight: 600;
+    }
+
+    .feed-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feed-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-consensus {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding-bottom: 8px;
+      border-bottom: 1px solid #20232b;
+    }
+
+    .consensus-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #e4e8f0;
+      font-weight: 500;
+    }
+
+    .first-call-tag {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--blue-bg);
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .bounty-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, rgba(245, 185, 66, 0.16), rgba(245, 185, 66, 0.04));
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .bounty-sub {
+      font-size: 10px;
+      color: #f8d486;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    .author-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .author-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .avatar.green {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .avatar.orange {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+    }
+
+    .author-name {
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .source-badge {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #232732;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .source-badge.fomo {
+      background: rgba(168, 85, 247, 0.18);
+      color: #c084fc;
+    }
+
+    .author-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .author-meta b {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .score-pill {
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--green-bg);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .post-text {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #dce1ea;
+    }
+
+    .translate-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .translate-toggle {
+      color: var(--blue);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .token-box {
+      background: var(--bg-card-2);
+      border: 1px solid #292e38;
+      border-radius: 12px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .token-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .token-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .token-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #2a3140;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .token-symbol {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .token-mc {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .token-gain {
+      text-align: right;
+    }
+
+    .gain-pct {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .gain-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .risk-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      padding-top: 7px;
+      border-top: 1px solid #262b35;
+      color: var(--text-secondary);
+    }
+
+    .risk-ok {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .risk-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+
+    .holding-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(0, 210, 106, 0.08);
+      color: #c8f5dc;
+    }
+
+    .holding-strip.warn {
+      background: var(--red-bg);
+      color: #ffb3b4;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2px;
+    }
+
+    .action-icons {
+      display: flex;
+      gap: 14px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .btn-follow {
+      background: #ffffff;
+      color: #0b0c0e;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn-follow:active {
+      transform: scale(0.96);
+    }
+
+    /* Right Screen: KOL Group Chat */
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px 10px;
+      border-bottom: 1px solid #1b1e25;
+      flex-shrink: 0;
+    }
+
+    .chat-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rank-tag {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--gold-bg);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .chat-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .redpacket-bar {
+      margin: 10px 14px 4px;
+      background: linear-gradient(90deg, #25171b, #1d1522);
+      border: 1px solid rgba(255, 92, 92, 0.35);
+      border-radius: 12px;
+      padding: 9px 11px;
+      flex-shrink: 0;
+    }
+
+    .rp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #ffd0d0;
+      margin-bottom: 6px;
+    }
+
+    .rp-progress-bg {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+
+    .rp-progress-fill {
+      width: 84%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff5c5c, #f5b942);
+      border-radius: 999px;
+    }
+
+    .rp-sub {
+      font-size: 10px;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .chat-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-body::-webkit-scrollbar {
+      display: none;
+    }
+
+    .msg-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .msg-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .msg-sender {
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .owner-tag {
+      font-size: 9.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--gold-bg);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .first-kill-tag {
+      font-size: 9.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(168, 85, 247, 0.2);
+      color: #d8b4fe;
+      font-weight: 600;
+    }
+
+    .msg-bubble {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px 14px 14px 14px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #e2e6ef;
+    }
+
+    .system-broadcast {
+      align-self: center;
+      background: rgba(0, 210, 106, 0.1);
+      border: 1px solid rgba(0, 210, 106, 0.28);
+      color: #a6f4c5;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    .pnl-card {
+      background: linear-gradient(135deg, #10241b 0%, #14171f 65%);
+      border: 1px solid rgba(0, 210, 106, 0.35);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pnl-left h4 {
+      font-size: 12px;
+      color: #9aa3b2;
+      font-weight: 500;
+    }
+
+    .pnl-left .big-pnl {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--green);
+      margin: 2px 0;
+    }
+
+    .pnl-left .pnl-meta {
+      font-size: 10.5px;
+      color: #cbd5e1;
+    }
+
+    .pnl-qr {
+      width: 54px;
+      height: 54px;
+      border-radius: 8px;
+      background: #fff;
+      color: #0b0c0e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.2;
+      padding: 4px;
+    }
+
+    .chat-input-bar {
+      padding: 10px 14px 20px;
+      border-top: 1px solid #1b1e25;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0e1014;
+      flex-shrink: 0;
+    }
+
+    .fake-input {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .input-chip {
+      font-size: 11px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .bottom-nav {
+      height: 58px;
+      border-top: 1px solid #1b1e25;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding-bottom: 8px;
+      background: #0d0e12;
+      font-size: 10px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .bottom-nav .active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .toast {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #00d26a;
+      color: #06130c;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      box-shadow: 0 10px 30px rgba(0, 210, 106, 0.35);
+      z-index: 20;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>OKX Web3 App — Social Trading 核心交互原型</h1>
+    <p>左屏：下一期「Callout 发现流 + 龙头打赏定调」 · 右屏：长期「个人 IP 粉丝群聊 + 合力播报与阶梯红包」（点击按钮可体验 TEE 一键跟随与中英翻译切换）</p>
+  </div>
+
+  <div class="stage">
+    <!-- 左屏：发现流 Callout -->
+    <div class="phone-wrap">
+      <div class="screen-label"><span>页面 A</span> · 发现流（聚合降噪 + 发射台打赏定调）</div>
+      <div class="phone" id="phone-left">
+        <div class="toast" id="toast-left">⚡ TEE 静默签名已成交 · 买单上链中</div>
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>17:25</span>
+          <span>5G 100%</span>
+        </div>
+
+        <div class="top-tabs">
+          <div class="top-tab">行情</div>
+          <div class="top-tab active">发现流</div>
+          <div class="top-tab">榜单</div>
+        </div>
+
+        <div class="filter-row">
+          <div class="pill active">全部</div>
+          <div class="pill">关注</div>
+          <div class="pill">多源共识</div>
+          <div class="pill">中文圈</div>
+          <div class="pill">英文圈</div>
+        </div>
+
+        <div class="feed-scroll">
+          <!-- 卡片 1：多源共识 + 发射台打赏定调 -->
+          <div class="card">
+            <div class="card-consensus">
+              <div class="consensus-left">
+                <span>🔥 5 KOLs + 2 TG 频道提及</span>
+              </div>
+              <span class="first-call-tag">First Call $180K</span>
+            </div>
+
+            <div class="bounty-banner">
+              <span>🏆 获 Four.meme 官方打赏 2,000 USDC</span>
+              <span class="bounty-sub">龙头加权</span>
+            </div>
+
+            <div class="author-row">
+              <div class="author-info">
+                <div class="avatar">CW</div>
+                <div>
+                  <div class="author-name">
+                    CryptoWizard
+                    <span class="source-badge">X · 无地址</span>
+                  </div>
+                  <div class="author-meta">30d 胜率 <b>68%</b> · 平均最高 <b>4.2x</b> · 4 分钟前</div>
+                </div>
+              </div>
+              <div class="score-pill">精选信号</div>
+            </div>
+
+            <div>
+              <div class="post-text" id="post-translate">
+                同名盘里唯一一个池子过百万、老外大户持续加仓的正统龙头，叙事刚开始发酵，先看 5M 市值。
+              </div>
+              <div class="translate-bar">
+                <span>AI 已自动翻译英文原帖</span>
+                <span>·</span>
+                <span class="translate-toggle" onclick="toggleTranslate()">查看原文</span>
+              </div>
+            </div>
+
+            <div class="token-box">
+              <div class="token-top">
+                <div class="token-left">
+                  <div class="token-icon">🐸</div>
+                  <div>
+                    <div class="token-symbol">$PEPEAI <span style="font-size:10px;color:#687182;font-weight:500;">BSC</span></div>
+                    <div class="token-mc">喊单 MC $180K → 现 $1.42M</div>
+                  </div>
+                </div>
+                <div class="token-gain">
+                  <div class="gain-pct">+688%</div>
+                  <div class="gain-sub">实时最高 7.8x</div>
+                </div>
+              </div>
+              <div class="risk-strip">
+                <span class="risk-ok"><i class="risk-dot"></i>AI 体检通过</span>
+                <span>老鼠仓 1.2% · Dev 0 归零 · 推特未改名</span>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <div class="action-icons">
+                <span>👍 186</span>
+                <span>💬 42</span>
+                <span>🎁 打赏</span>
+              </div>
+              <button class="btn-follow" onclick="showToast('toast-left', '⚡ TEE 静默签名已触发：一键跟随买入 $PEPEAI')">⚡ 一键跟随</button>
+            </div>
+          </div>
+
+          <!-- 卡片 2：Fomo 实盘源（有地址，展示真实持仓与砸盘红标示例） -->
+          <div class="card">
+            <div class="author-row">
+              <div class="author-info">
+                <div class="avatar green">AL</div>
+                <div>
+                  <div class="author-name">
+                    Alex.sol
+                    <span class="source-badge fomo">Fomo · 实盘</span>
+                  </div>
+                  <div class="author-meta">已绑链上地址 · 12 分钟前</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="post-text">
+              链上资金刚切到这个 AI Agent 龙头，我已实盘建仓，目标先翻倍出本。
+            </div>
+
+            <div class="holding-strip">
+              <span>🟢 实盘持仓 $14,200（浮盈 +215%）</span>
+              <span style="font-weight:600;">未减仓</span>
+            </div>
+
+            <div class="holding-strip warn">
+              <span>🔴 防割示例：若作者卖出 &gt;50% 实时标红「已减仓/清仓」</span>
+            </div>
+
+            <div class="card-actions">
+              <div class="action-icons">
+                <span>👍 94</span>
+                <span>↗ 晒单</span>
+              </div>
+              <button class="btn-follow" onclick="showToast('toast-left', '⚡ TEE 静默签名已触发：一键跟随买入')">⚡ 一键跟随</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <span>钱包</span>
+          <span class="active">行情 / 发现</span>
+          <span>交易</span>
+          <span>DeFi</span>
+          <span>探索</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右屏：个人 IP 粉丝群聊 -->
+    <div class="phone-wrap">
+      <div class="screen-label"><span>页面 B</span> · 个人 IP 专属群聊（跟单播报 + 阶梯红包 + 晒单）</div>
+      <div class="phone" id="phone-right">
+        <div class="toast" id="toast-right">⚡ TEE 静默签名已成交 · 已计入群红包进度</div>
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>17:25</span>
+          <span>5G 100%</span>
+        </div>
+
+        <div class="chat-header">
+          <div class="chat-title-wrap">
+            <span style="font-size:18px;color:#9aa3b2;">‹</span>
+            <div class="avatar orange" style="width:32px;height:32px;font-size:12px;">老陈</div>
+            <div>
+              <div class="chat-title">
+                老陈实盘冲狗群
+                <span class="rank-tag">群聊榜 #3</span>
+              </div>
+              <div class="chat-sub">1,286 成员 · 入群门槛：近 7 日链上交易</div>
+            </div>
+          </div>
+          <span style="font-size:16px;color:#9aa3b2;">⋯</span>
+        </div>
+
+        <!-- 交易阶梯红包池 -->
+        <div class="redpacket-bar">
+          <div class="rp-top">
+            <span>🧧 群交易阶梯红包池 · 满 50 SOL 开抢</span>
+            <span style="color:#f5b942;">42.3 / 50 SOL</span>
+          </div>
+          <div class="rp-progress-bg">
+            <div class="rp-progress-fill"></div>
+          </div>
+          <div class="rp-sub">
+            <span>本轮奖池：500 USDC（手续费抽成）</span>
+            <span>仅群内跟买用户可抢</span>
+          </div>
+        </div>
+
+        <div class="chat-body">
+          <!-- 大哥发实盘 Callout 卡片 -->
+          <div class="msg-row">
+            <div class="avatar orange" style="width:30px;height:30px;font-size:11px;">老陈</div>
+            <div class="msg-content">
+              <div class="msg-sender">
+                <strong style="color:#f5f7fa;">老陈.sol</strong>
+                <span class="owner-tag">群主</span>
+                <span class="first-kill-tag">🏅 金狗首杀</span>
+              </div>
+              <div class="msg-bubble">
+                刚扫到这个新叙事盘，筹码很干净，我自己先上车了，跟不跟自己看，设好止损 👇
+              </div>
+              <div class="token-box" style="margin-top:2px;">
+                <div class="token-top">
+                  <div class="token-left">
+                    <div class="token-icon">🐱</div>
+                    <div>
+                      <div class="token-symbol">$GIGACAT <span style="font-size:10px;color:#687182;font-weight:500;">SOL</span></div>
+                      <div class="token-mc">喊单 MC $320K → 现 $1.18M</div>
+                    </div>
+                  </div>
+                  <div class="token-gain">
+                    <div class="gain-pct">3.6x</div>
+                    <div class="gain-sub">实盘 $8,500 未卖</div>
+                  </div>
+                </div>
+                <div class="risk-strip">
+                  <span class="risk-ok"><i class="risk-dot"></i>安全 · 群主跟买归因返佣</span>
+                  <button class="btn-follow" style="padding:5px 11px;font-size:11px;" onclick="showToast('toast-right', '⚡ 已一键跟随 $GIGACAT · 红包进度 +1 SOL')">⚡ 一键跟随</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 实时跟买合力播报 -->
+          <div class="system-broadcast">
+            ⚡ 群内已有 18 人跟买 $GIGACAT，累计买入 42.3 SOL
+          </div>
+
+          <!-- 群友晒单裂变卡 -->
+          <div class="msg-row">
+            <div class="avatar" style="width:30px;height:30px;font-size:11px;">K</div>
+            <div class="msg-content">
+              <div class="msg-sender">
+                <strong style="color:#f5f7fa;">Kevin_99</strong>
+                <span>刚刚 · 晒出战绩</span>
+              </div>
+              <div class="pnl-card">
+                <div class="pnl-left">
+                  <h4>跟买 @老陈.sol · $GIGACAT</h4>
+                  <div class="big-pnl">+245.8%</div>
+                  <div class="pnl-meta">入场 MC $340K · OKX Web3</div>
+                </div>
+                <div class="pnl-qr">
+                  OKX QR<br/>扫码同买
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-bar">
+          <div class="fake-input">发消息或粘贴 CA...</div>
+          <div class="input-chip">晒战绩</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isCn = true;
+    function toggleTranslate() {
+      const el = document.getElementById("post-translate");
+      const btn = document.querySelector(".translate-toggle");
+      if (isCn) {
+        el.textContent = "Only authentic leader among copycats with $1M+ LP and heavy smart money accumulation. Narrative just starting, eyeing $5M MC.";
+        btn.textContent = "查看中文";
+      } else {
+        el.textContent = "同名盘里唯一一个池子过百万、老外大户持续加仓的正统龙头，叙事刚开始发酵，先看 5M 市值。";
+        btn.textContent = "查看原文";
+      }
+      isCn = !isCn;
+    }
+
+    function showToast(id, msg) {
+      const t = document.getElementById(id);
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+  </script>
+</body>
+</html>
