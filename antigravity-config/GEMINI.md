@@ -29,4 +29,8 @@
     - 做移动端产品调研、UI/UX 拆解或功能核实时，**应主动启动并打开模拟器中对应的 App 实测**（结合 `android-cli` 的 `android layout`、`android screen capture` 和 `adb` 交互），优先一手截图验证而非仅靠网页二手资料；未安装的 App 可直接通过 Google Play（美区账号）或官方 APK 安装。
     - 若模拟器无法联网，用 `scutil --proxy` 查本机代理端口，再执行 `adb shell settings put global http_proxy 10.0.2.2:<port>` 配置代理。
     - 实测踩坑备忘：截图优先使用 `android screen capture -o <path>`（比 `adb exec-out screencap` 更稳定、不易截断）；当前 `medium_phone` 实例实际已装包以 `adb shell pm list packages -3` 为准（截至 2026-12-18 为 `fomo`、`OKX`、`DeBot`、`BingX`，GMGN/Pump.fun/Binance 需按需从 Play 补装）。
-- **知识沉淀**：当跑通一套好用的流程时，主动提醒或协助沉淀为 Skill；会话结束时我会说「收尾」，触发 `session-wrapup` skill。
+- **知识沉淀**：
+  - **交易/市场机制知识库（Obsidian）**：学习到的交易所机制、指数、ETF、IPO/筹码、衍生品等交易基础知识，统一沉淀到 `/Users/phoebe/Desktop/cursor/side-projects/trading/knowledge-base/`（总览见 `INDEX.md`），遵循 Obsidian 规范（YAML frontmatter + `[[双向链接]]`），并与已有笔记、策略库和指标库互相串联。
+  - **交易笔记与复盘日志（Obsidian）**：每次深度讨论完具体交易标的、计划或复盘心得后，主动沉淀（或提醒沉淀）到 `/Users/phoebe/Desktop/cursor/side-projects/trading/journal/`（命名 `YYYY-MM-DD-标的-主题.md`，总览见 `INDEX.md`），并与 `knowledge-base/` 及监控台账建立双向链接。
+  - **交易分析与监控偏好**：设计行情/事件监控时默认优先做**提前预判（Front-running）**而非事后报新闻（聚焦官宣前 1–8 周领先指标、硬门槛倒计时与预期差）；分析美股筹码与解禁时沿用 **Tokenomics 拆解法**（区分真实抛压与战略锁定筹码并测算占流通盘比例）。
+  - 当跑通一套好用的流程时，主动提醒或协助沉淀为 Skill；会话结束时我会说「收尾」，触发 `session-wrapup` skill。
