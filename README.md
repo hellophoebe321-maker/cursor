@@ -44,7 +44,9 @@ Cursor/
 │
 ├── learning/              学习
 │   ├── ai/                AI 学习计划（Manus 版）、OpenMAIC 逆向、AI 心理咨询论文摘要
-│   └── ai-workflow/       长工作流 Skill（Superpower + GSD）
+│   ├── ai-workflow/       长工作流 Skill（Superpower + GSD）
+│   ├── traders/           交易员侧写档案库（SOP 模板 + 个案侧写）
+│   └── poker/             德州扑克学习与实战方法论（孔明的打牌方法论与案例库）
 │
 ├── people/                人物档案库（朋友与工作物理隔离）
 │   ├── friends/           个人朋友档案（总览表 INDEX.md + 单人 .md 档案）
