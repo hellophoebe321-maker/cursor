@@ -10,9 +10,24 @@ Checks daily candles for:
 
 import json
 import math
+import os
+import ssl
 import sys
 import urllib.request
 from datetime import datetime, timezone
+
+
+def _build_ssl_context() -> ssl.SSLContext:
+    paths = ssl.get_default_verify_paths()
+    if paths.cafile or paths.capath:
+        return ssl.create_default_context()
+    for candidate in ("/etc/ssl/cert.pem", "/opt/homebrew/etc/openssl@3/cert.pem"):
+        if os.path.exists(candidate):
+            return ssl.create_default_context(cafile=candidate)
+    return ssl.create_default_context()
+
+
+SSL_CONTEXT = _build_ssl_context()
 
 SYMBOLS = [
     {"name": "BTC", "okx": "BTC-USDT", "hl": "BTC"},
@@ -27,7 +42,7 @@ SYMBOLS = [
 def fetch_okx_daily(inst_id: str, limit: int = 120):
     url = f"https://www.okx.com/api/v5/market/candles?instId={inst_id}&bar=1Dutc&limit={limit}"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
+    with urllib.request.urlopen(req, timeout=15, context=SSL_CONTEXT) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     if data.get("code") != "0" or not data.get("data"):
         raise RuntimeError(f"OKX API error for {inst_id}: {data.get('msg')}")
@@ -180,7 +195,7 @@ def analyze_symbol(sym):
 def fetch_yahoo_daily(ticker: str, range_str: str = "6mo"):
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range={range_str}&interval=1d"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
+    with urllib.request.urlopen(req, timeout=15, context=SSL_CONTEXT) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     result = data.get("chart", {}).get("result")
     if not result:

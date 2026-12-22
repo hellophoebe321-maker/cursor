@@ -16,6 +16,7 @@ import json
 import logging
 import os
 import re
+import ssl
 import time
 import urllib.error
 import urllib.request
@@ -119,6 +120,17 @@ def _split_text(text: str, limit: int = MAX_MESSAGE_LENGTH) -> list[str]:
     return chunks
 
 
+def _build_ssl_context() -> ssl.SSLContext:
+    """兼容 macOS Python.org 安装包缺少默认 CA bundle 的情况。"""
+    paths = ssl.get_default_verify_paths()
+    if paths.cafile or paths.capath:
+        return ssl.create_default_context()
+    for candidate in ("/etc/ssl/cert.pem", "/opt/homebrew/etc/openssl@3/cert.pem"):
+        if os.path.exists(candidate):
+            return ssl.create_default_context(cafile=candidate)
+    return ssl.create_default_context()
+
+
 class TelegramNotifier:
     def __init__(
         self,
@@ -147,13 +159,11 @@ class TelegramNotifier:
             for k, v in channels.items():
                 self.channels[k] = str(v)
 
+        handlers: list[Any] = [urllib.request.HTTPSHandler(context=_build_ssl_context())]
         proxy_url = (proxy if proxy is not None else os.getenv("TG_PROXY", "")).strip()
         if proxy_url:
-            self._opener = urllib.request.build_opener(
-                urllib.request.ProxyHandler({"http": proxy_url, "https": proxy_url})
-            )
-        else:
-            self._opener = urllib.request.build_opener()
+            handlers.append(urllib.request.ProxyHandler({"http": proxy_url, "https": proxy_url}))
+        self._opener = urllib.request.build_opener(*handlers)
 
         self.timeout = timeout
         self.max_retries = max_retries
