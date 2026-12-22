@@ -36,6 +36,6 @@
   - **交易/市场机制知识库（Obsidian）**：学习到的交易所机制、指数、ETF、IPO/筹码、衍生品等交易基础知识，统一沉淀到 `/Users/phoebe/Desktop/cursor/side-projects/trading/knowledge-base/`（总览见 `INDEX.md`），遵循 Obsidian 规范（YAML frontmatter + `[[双向链接]]`），并与已有笔记、策略库和指标库互相串联。
   - **交易笔记与复盘日志（Obsidian）**：每次深度讨论完具体交易标的、计划或复盘心得后，主动沉淀（或提醒沉淀）到 `/Users/phoebe/Desktop/cursor/side-projects/trading/journal/`（命名 `YYYY-MM-DD-标的-主题.md`，总览见 `INDEX.md`），并与 `knowledge-base/` 及监控台账建立双向链接。
   - **交易分析与监控偏好**：设计行情/事件监控时默认优先做**提前预判（Front-running）**而非事后报新闻（聚焦官宣前 1–8 周领先指标、硬门槛倒计时与预期差）；分析美股筹码与解禁时沿用 **Tokenomics 拆解法**（区分真实抛压与战略锁定筹码并测算占流通盘比例）；山寨币与合约监控默认优先使用 **Binance 永续合约**数据（OI / 资金费率 / 底部放量），不用小所接口。
-  - **监控与 Telegram 推送**：TG 推送优先高可读性手机排版（结论前置 + 分组要点，忌大段平铺），各监控频道**保持分开发送**不合并；计划后续将纯脚本类监控迁至 Mac mini 7×24 运行。
+  - **监控与 Telegram 推送**：4 个交易定时监控已迁至 **Mac mini 7×24** 运行；各监控频道**保持分开发送**不合并。每日快报走高可读性手机排版（结论前置 + 分级降噪 + 无效标的压缩单行，忌大段平铺；港股打新仅在出现 ≥7 分可打标的/当日暗盘上市/重磅预热时推群，平时静默）；**深度图文周报**（如 BTC 威科夫量价周报）优先导出**浅色研报风无水印 PDF**（Chrome Headless `--no-pdf-header-footer`）发群，不用深色散图拼聊天流；Mac mini 上 python.org 版 Python 3.14 标准库 `urllib` 需显式兼容 `/etc/ssl/cert.pem`。
   - **面试复盘预警**：复盘面试录音或文字记录时，若发现「岗位意愿表达跑偏 / 熟人局过于放松 / 弱化核心匹配度」等风险倾向，须第一时间直接指出并给出挽回话术。
   - 当跑通一套好用的流程时，主动提醒或协助沉淀为 Skill；会话结束时我会说「收尾」，触发 `session-wrapup` skill。

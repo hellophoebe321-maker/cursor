@@ -340,6 +340,136 @@ class TelegramNotifier:
             disable_notification=disable_notification,
         )
 
+    def send_photo(
+        self,
+        photo_path: str | Path,
+        caption: str | None = None,
+        target: str | int | None = None,
+        parse_mode: str | None = "HTML",
+        disable_notification: bool = False,
+    ) -> dict[str, Any]:
+        """发送本地图片（PNG/JPG）到指定群聊/私聊，纯标准库 multipart/form-data 实现。"""
+        import mimetypes
+        import uuid
+
+        path = Path(photo_path)
+        if not path.is_file():
+            raise FileNotFoundError(f"图片不存在: {path}")
+
+        chat_id = self.resolve_chat_id(target)
+        boundary = f"----TGPhoto{uuid.uuid4().hex}"
+        parts: list[bytes] = []
+
+        def _add_field(name: str, val: str) -> None:
+            parts.append(
+                f"--{boundary}\r\n"
+                f'Content-Disposition: form-data; name="{name}"\r\n\r\n'
+                f"{val}\r\n".encode("utf-8")
+            )
+
+        _add_field("chat_id", chat_id)
+        if caption:
+            _add_field("caption", caption[:1024])
+            if parse_mode:
+                _add_field("parse_mode", parse_mode)
+        if disable_notification:
+            _add_field("disable_notification", "true")
+
+        mime_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        parts.append(
+            f"--{boundary}\r\n"
+            f'Content-Disposition: form-data; name="photo"; filename="{path.name}"\r\n'
+            f"Content-Type: {mime_type}\r\n\r\n".encode("utf-8")
+            + path.read_bytes()
+            + b"\r\n"
+        )
+        parts.append(f"--{boundary}--\r\n".encode("utf-8"))
+        body = b"".join(parts)
+
+        url = self._endpoint("sendPhoto")
+        req = urllib.request.Request(
+            url,
+            data=body,
+            headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+            method="POST",
+        )
+        with self._opener.open(req, timeout=max(self.timeout, 25.0)) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            if not data.get("ok"):
+                raise RuntimeError(f"Telegram sendPhoto 失败: {data}")
+            logger.info(
+                "图片发送成功 | chat_id=%s | file=%s | message_id=%s",
+                chat_id,
+                path.name,
+                data["result"].get("message_id"),
+            )
+            return data["result"]
+
+    def send_document(
+        self,
+        file_path: str | Path,
+        caption: str | None = None,
+        target: str | int | None = None,
+        parse_mode: str | None = "HTML",
+        disable_notification: bool = False,
+    ) -> dict[str, Any]:
+        """发送本地文件（如 PDF 研报）到指定群聊/私聊，纯标准库 multipart/form-data 实现。"""
+        import mimetypes
+        import uuid
+
+        path = Path(file_path)
+        if not path.is_file():
+            raise FileNotFoundError(f"文件不存在: {path}")
+
+        chat_id = self.resolve_chat_id(target)
+        boundary = f"----TGDoc{uuid.uuid4().hex}"
+        parts: list[bytes] = []
+
+        def _add_field(name: str, val: str) -> None:
+            parts.append(
+                f"--{boundary}\r\n"
+                f'Content-Disposition: form-data; name="{name}"\r\n\r\n'
+                f"{val}\r\n".encode("utf-8")
+            )
+
+        _add_field("chat_id", chat_id)
+        if caption:
+            _add_field("caption", caption[:1024])
+            if parse_mode:
+                _add_field("parse_mode", parse_mode)
+        if disable_notification:
+            _add_field("disable_notification", "true")
+
+        mime_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        parts.append(
+            f"--{boundary}\r\n"
+            f'Content-Disposition: form-data; name="document"; filename="{path.name}"\r\n'
+            f"Content-Type: {mime_type}\r\n\r\n".encode("utf-8")
+            + path.read_bytes()
+            + b"\r\n"
+        )
+        parts.append(f"--{boundary}--\r\n".encode("utf-8"))
+        body = b"".join(parts)
+
+        url = self._endpoint("sendDocument")
+        req = urllib.request.Request(
+            url,
+            data=body,
+            headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+            method="POST",
+        )
+        with self._opener.open(req, timeout=max(self.timeout, 30.0)) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            if not data.get("ok"):
+                raise RuntimeError(f"Telegram sendDocument 失败: {data}")
+            logger.info(
+                "文件发送成功 | chat_id=%s | file=%s | message_id=%s",
+                chat_id,
+                path.name,
+                data["result"].get("message_id"),
+            )
+            return data["result"]
+
 
 def send_message(
     text: str,
