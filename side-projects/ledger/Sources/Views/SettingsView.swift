@@ -7,98 +7,131 @@ struct SettingsView: View {
     @State private var showingFolderPicker = false
     @State private var showingCSVImporter = false
     @State private var exportURL: URL?
-    @State private var hkdRateText: String = String(FXRates.defaultRate(for: "HKD"))
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section(header: Text("iCloud Drive 账本文件夹"), footer: Text("选择 iCloud Drive 中的文件夹后，账单会实时同步为该文件夹下的 ledger.csv，换机或重装不丢数据。")) {
-                    HStack {
-                        Text("当前文件夹")
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("设置")
+                    .font(.system(size: 17, weight: .bold))
+                    .foregroundStyle(LedgerTheme.ink)
+                    .padding(.horizontal, 2)
+
+                // iCloud
+                VStack(spacing: 10) {
+                    HStack(spacing: 10) {
+                        EmojiSquare(emoji: "☁️")
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("iCloud Drive 同步").font(.system(size: 13, weight: .semibold))
+                            Text(store.isICloudBound ? "\(store.folderName) / ledger.csv" : "选择 iCloud Drive 里的文件夹")
+                                .font(.system(size: 11))
+                                .foregroundStyle(LedgerTheme.muted)
+                        }
                         Spacer()
-                        Text(store.folderName)
-                            .foregroundStyle(.secondary)
+                        Text(store.isICloudBound ? "已同步" : "未绑定")
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(store.isICloudBound ? LedgerTheme.green : LedgerTheme.muted)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(store.isICloudBound ? LedgerTheme.greenSoft : LedgerTheme.subtleFill))
                     }
-                    Button("选择 iCloud Drive 文件夹") {
-                        showingFolderPicker = true
-                    }
-                    Button("重新从文件夹读取") {
-                        store.load()
+                    .foregroundStyle(LedgerTheme.ink)
+
+                    HStack(spacing: 8) {
+                        pillButton(store.isICloudBound ? "切换文件夹" : "选择文件夹") { showingFolderPicker = true }
+                        pillButton("重新读取") { store.load() }
                     }
                 }
+                .padding(14)
+                .frostedCard(cornerRadius: 20)
 
-                Section(header: Text("历史账单 CSV")) {
-                    Button("一次性导入历史 CSV") {
-                        showingCSVImporter = true
-                    }
+                // Data
+                VStack(spacing: 0) {
+                    row("账单总数", value: "\(store.transactions.count) 笔")
+                    Divider().overlay(LedgerTheme.hairline)
+                    Button { showingCSVImporter = true } label: { row("导入历史 CSV", value: "›") }
+                        .buttonStyle(.plain)
+                    Divider().overlay(LedgerTheme.hairline)
+                    Button { exportURL = store.exportCSVToTemp() } label: { row("导出当前账本", value: "›") }
+                        .buttonStyle(.plain)
                     if let url = exportURL {
-                        ShareLink("分享导出的 CSV", item: url)
-                    }
-                    Button("导出当前账本为 CSV") {
-                        exportURL = store.exportCSVToTemp()
-                    }
-                    HStack {
-                        Text("当前总笔数")
-                        Spacer()
-                        Text("\(store.transactions.count) 笔")
-                            .foregroundStyle(.secondary)
+                        Divider().overlay(LedgerTheme.hairline)
+                        ShareLink(item: url) { row("分享导出的 CSV", value: "↗") }
                     }
                 }
+                .frostedCard(cornerRadius: 20)
 
-                Section(header: Text("DeepSeek API")) {
-                    SecureField("API Key (sk-...)", text: $store.apiKey)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                    TextField("Base URL", text: $store.apiBaseURL)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                    TextField("Model", text: $store.apiModel)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                }
-
-                Section(header: Text("默认汇率（对 CNY）")) {
-                    HStack {
-                        Text("1 HKD =")
-                        TextField("0.92", text: $hkdRateText)
-                            .keyboardType(.decimalPad)
-                            .multilineTextAlignment(.trailing)
-                            .onChange(of: hkdRateText) { val in
-                                if let rate = Double(val), rate > 0 {
-                                    FXRates.saveRate(rate, for: "HKD")
-                                }
-                            }
-                        Text("CNY")
+                // AI
+                VStack(spacing: 0) {
+                    field("DeepSeek Key") {
+                        SecureField("sk-...", text: $store.apiKey)
                     }
+                    Divider().overlay(LedgerTheme.hairline)
+                    field("Base URL") {
+                        TextField("https://api.deepseek.com", text: $store.apiBaseURL)
+                    }
+                    Divider().overlay(LedgerTheme.hairline)
+                    field("模型") {
+                        TextField("deepseek-chat", text: $store.apiModel)
+                    }
+                    Divider().overlay(LedgerTheme.hairline)
+                    row("外币汇率", value: "自动按账单当日汇率", valueColor: LedgerTheme.green)
                 }
+                .frostedCard(cornerRadius: 20)
 
                 if !store.statusMessage.isEmpty {
-                    Section(header: Text("状态")) {
-                        Text(store.statusMessage)
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    }
+                    Text(store.statusMessage)
+                        .font(.system(size: 11))
+                        .foregroundStyle(LedgerTheme.muted)
+                        .padding(.horizontal, 4)
                 }
             }
-            .navigationTitle("设置")
-            .fileImporter(
-                isPresented: $showingFolderPicker,
-                allowedContentTypes: [.folder],
-                allowsMultipleSelection: false
-            ) { result in
-                if case .success(let urls) = result, let url = urls.first {
-                    store.setFolder(url: url)
-                }
-            }
-            .fileImporter(
-                isPresented: $showingCSVImporter,
-                allowedContentTypes: [.commaSeparatedText, .plainText],
-                allowsMultipleSelection: false
-            ) { result in
-                if case .success(let urls) = result, let url = urls.first {
-                    _ = store.importCSV(from: url)
-                }
-            }
+            .padding(.horizontal, 14)
+            .padding(.top, 8)
+            .padding(.bottom, 96)
         }
+        .fileImporter(isPresented: $showingFolderPicker, allowedContentTypes: [.folder], allowsMultipleSelection: false) { result in
+            if case .success(let urls) = result, let url = urls.first { store.setFolder(url: url) }
+        }
+        .fileImporter(isPresented: $showingCSVImporter, allowedContentTypes: [.commaSeparatedText, .plainText], allowsMultipleSelection: false) { result in
+            if case .success(let urls) = result, let url = urls.first { _ = store.importCSV(from: url) }
+        }
+    }
+
+    private func pillButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(LedgerTheme.ink)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                .background(RoundedRectangle(cornerRadius: 12).fill(LedgerTheme.subtleFill))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func row(_ title: String, value: String, valueColor: Color = LedgerTheme.muted) -> some View {
+        HStack {
+            Text(title).font(.system(size: 13)).foregroundStyle(LedgerTheme.ink)
+            Spacer()
+            Text(value).font(.system(size: 12).monospacedDigit()).foregroundStyle(valueColor)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 11)
+        .contentShape(Rectangle())
+    }
+
+    private func field<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+        HStack {
+            Text(title).font(.system(size: 13)).foregroundStyle(LedgerTheme.ink)
+            Spacer(minLength: 16)
+            content()
+                .font(.system(size: 12))
+                .multilineTextAlignment(.trailing)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .foregroundStyle(LedgerTheme.muted)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 11)
     }
 }

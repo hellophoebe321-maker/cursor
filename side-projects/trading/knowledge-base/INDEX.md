@@ -41,6 +41,9 @@ updated: 2026-12-19
 - 延伸已有笔记：[[job-search/learning/tradfi-basics|TradFi 基础知识（Covered Call / Put-Call）]]、[[indicator-watchlist/期权偏度|期权偏度]]、[[indicator-watchlist/资金费率|资金费率]]
 - 待建节点：`[[四巫日与期权到期Gamma挤压]]`
 
+### 5. 量价结构与交易方法论
+- [[威科夫量价交易框架与防伪滤镜]] — 威科夫核心事件（SC/AR/ST/LPS/UTAD/SOW）、分段均量法、跨资产防伪滤镜与三套互斥条件单 SOP（提炼自 [[trader-profiler/profiles/kevinz|KevinZ]]）
+
 ---
 
 ## 维护约定（Obsidian 串联规范）

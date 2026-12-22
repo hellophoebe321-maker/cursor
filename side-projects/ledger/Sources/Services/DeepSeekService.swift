@@ -12,17 +12,20 @@ struct ParsedTransactionDraft: Identifiable, Codable {
     var description: String
     var note: String?
     var tags: String?
+    var isFixed: Bool?
 
     enum CodingKeys: String, CodingKey {
         case date, time, type, currency, amount, category, subcategory, description, note, tags
+        case isFixed = "is_fixed"
     }
 
     func toTransaction(source: String) -> Transaction {
         let txType = TransactionType(rawValue: (type ?? "expense").lowercased()) ?? .expense
         let curr = (currency ?? "CNY").uppercased()
-        let fx = FXRates.defaultRate(for: curr)
+        let txDate = (date?.isEmpty == false) ? date! : DateFormatters.todayString()
+        let fx = FXRates.cachedRate(for: curr, date: txDate)
         return Transaction(
-            date: (date?.isEmpty == false) ? date! : DateFormatters.todayString(),
+            date: txDate,
             time: (time?.isEmpty == false) ? time! : DateFormatters.nowTimeString(),
             type: txType,
             currency: curr,
@@ -34,7 +37,8 @@ struct ParsedTransactionDraft: Identifiable, Codable {
             description: description,
             source: source,
             note: note ?? "",
-            tags: tags ?? ""
+            tags: tags ?? "",
+            isFixedOverride: isFixed
         )
     }
 }
@@ -60,7 +64,7 @@ enum DeepSeekError: LocalizedError {
 }
 
 enum DeepSeekService {
-    // MARK: - 1. Parse Transactions (Voice / Text / OCR)
+    // MARK: - 1. Parse Transactions (Voice / Text / OCR) + Live Date FX
 
     static func parseTransactions(
         input: String,
@@ -93,7 +97,8 @@ enum DeepSeekService {
         - amount: 数字（正数）
         - category: 一级分类（必须完全匹配上面列表）
         - subcategory: 二级分类（必须完全匹配上面列表，保留 emoji）
-        - description: 简短描述（如"打车"、"麦当劳"、"猫砂"）
+        - description: 简短描述（如"老乡鸡"、"打车"、"12月车贷"、"猫砂"）
+        - is_fixed: 布尔值（true 表示房租、车贷、月供、水电网话费、长期固定订阅等周期性固定支出；日常消费如餐饮、打车、买衣服、停车加油填 false）
         - note: 补充备注（可空字符串）
         - tags: 标签（可空字符串）
         """
@@ -119,15 +124,30 @@ enum DeepSeekService {
         guard let jsonData = cleaned.data(using: .utf8) else {
             throw DeepSeekError.parseError("返回内容不是有效 UTF-8")
         }
+
+        let drafts: [Transaction]
         do {
             let wrapper = try JSONDecoder().decode(Wrapper.self, from: jsonData)
-            return wrapper.transactions.map { $0.toTransaction(source: source) }
+            drafts = wrapper.transactions.map { $0.toTransaction(source: source) }
         } catch {
             throw DeepSeekError.parseError("\(error.localizedDescription)\n原文：\(cleaned.prefix(200))")
         }
+
+        // Automatically query the real FX rate on each transaction's exact date for HKD/USD/JPY/etc.
+        var enriched: [Transaction] = []
+        enriched.reserveCapacity(drafts.count)
+        for var tx in drafts {
+            if tx.currency != "CNY" {
+                let liveRate = await FXRates.fetchRate(for: tx.currency, date: tx.date)
+                tx.fxToCNY = liveRate
+                tx.amountCNY = (tx.amount * liveRate).rounded2()
+            }
+            enriched.append(tx)
+        }
+        return enriched
     }
 
-    // MARK: - 2. Ask AI with Local Function Calling
+    // MARK: - 2. Ask AI with Local Function Calling (Supports Fixed vs Daily filtering)
 
     static func askAI(
         question: String,
@@ -144,8 +164,8 @@ enum DeepSeekService {
         let today = DateFormatters.todayString()
         let systemPrompt = """
         你是用户的个人财务分析助手。今天是 \(today)。
-        你可以通过调用本地工具查询用户的真实账单数据（所有金额均已折算为人民币 CNY）。
-        回答要求：结论先行、数据准确、简洁清晰；涉及金额请注明单位（默认人民币 ¥）。不要编造没有查到的数据。
+        你可以通过调用本地工具查询用户的真实账单数据（所有金额均已折算为人民币 CNY，且支持区分「日常支出」与「固定支出（房租、车贷、水电网、订阅）」）。
+        回答要求：结论先行、数据准确、简洁干练；涉及金额注明单位（默认 ¥）。不要编造未查到的数据。
         """
 
         var messages: [[String: Any]] = [["role": "system", "content": systemPrompt]]
@@ -159,15 +179,16 @@ enum DeepSeekService {
                 "type": "function",
                 "function": [
                     "name": "query_summary",
-                    "description": "按时间范围、类型、分类统计总金额、笔数以及各分类明细汇总（折算为 CNY）",
+                    "description": "按时间范围、是否剔除固定支出、大类/小类统计总金额、笔数及分类与月度汇总（CNY）",
                     "parameters": [
                         "type": "object",
                         "properties": [
                             "start_date": ["type": "string", "description": "开始日期 YYYY-MM-DD，可选"],
                             "end_date": ["type": "string", "description": "结束日期 YYYY-MM-DD，可选"],
                             "type": ["type": "string", "enum": ["expense", "income", "all"], "description": "默认 expense"],
-                            "category": ["type": "string", "description": "按一级分类过滤，可选"],
-                            "keyword": ["type": "string", "description": "按描述/备注/标签/二级分类关键词过滤，可选"],
+                            "fixed_filter": ["type": "string", "enum": ["all", "daily_only", "fixed_only"], "description": "all=全部，daily_only=不含固定支出，fixed_only=仅看固定支出。默认 all"],
+                            "category": ["type": "string", "description": "按大类或小类名称过滤，可选"],
+                            "keyword": ["type": "string", "description": "按描述/备注/标签关键词过滤，可选"],
                         ],
                     ],
                 ],
@@ -182,10 +203,11 @@ enum DeepSeekService {
                         "properties": [
                             "start_date": ["type": "string", "description": "开始日期 YYYY-MM-DD，可选"],
                             "end_date": ["type": "string", "description": "结束日期 YYYY-MM-DD，可选"],
-                            "category": ["type": "string", "description": "一级分类，可选"],
+                            "fixed_filter": ["type": "string", "enum": ["all", "daily_only", "fixed_only"], "description": "默认 all"],
+                            "category": ["type": "string", "description": "大类或小类，可选"],
                             "keyword": ["type": "string", "description": "关键词，可选"],
-                            "sort_by": ["type": "string", "enum": ["date_desc", "amount_desc"], "description": "排序方式，默认 date_desc"],
-                            "limit": ["type": "integer", "description": "返回条数上限，默认 20，最大 40"],
+                            "sort_by": ["type": "string", "enum": ["date_desc", "amount_desc"], "description": "默认 date_desc"],
+                            "limit": ["type": "integer", "description": "默认 20，最大 40"],
                         ],
                     ],
                 ],
@@ -228,7 +250,7 @@ enum DeepSeekService {
             }
         }
 
-        return ("查询步骤过多，请尝试缩小时间范围再问一次。", totalToolCalls)
+        return ("查询步骤过多，请缩小时间范围再试一次。", totalToolCalls)
     }
 
     // MARK: - Local Tool Execution
@@ -238,6 +260,7 @@ enum DeepSeekService {
         let startDate = args["start_date"] as? String
         let endDate = args["end_date"] as? String
         let typeFilter = (args["type"] as? String) ?? "expense"
+        let fixedFilter = (args["fixed_filter"] as? String) ?? "all"
         let category = args["category"] as? String
         let keyword = args["keyword"] as? String
 
@@ -245,6 +268,8 @@ enum DeepSeekService {
             if let s = startDate, !s.isEmpty, tx.date < s { return false }
             if let e = endDate, !e.isEmpty, tx.date > e { return false }
             if name == "query_summary" && typeFilter != "all" && tx.type.rawValue != typeFilter { return false }
+            if fixedFilter == "daily_only" && tx.isFixed { return false }
+            if fixedFilter == "fixed_only" && !tx.isFixed { return false }
             if let c = category, !c.isEmpty, !tx.category.contains(c) && !tx.subcategory.contains(c) { return false }
             if let k = keyword, !k.isEmpty {
                 let hay = "\(tx.description) \(tx.subcategory) \(tx.category) \(tx.note) \(tx.tags)".lowercased()
@@ -255,46 +280,56 @@ enum DeepSeekService {
 
         if name == "query_summary" {
             let totalCNY = filtered.reduce(0.0) { $0 + $1.amountCNY }.rounded2()
+            let fixedCNY = filtered.filter(\.isFixed).reduce(0.0) { $0 + $1.amountCNY }.rounded2()
+            var byMajor: [String: Double] = [:]
             var bySub: [String: (sum: Double, count: Int)] = [:]
             var byMonth: [String: Double] = [:]
+
             for tx in filtered {
+                byMajor[tx.category] = ((byMajor[tx.category] ?? 0) + tx.amountCNY).rounded2()
                 let key = "\(tx.category)/\(tx.subcategory)"
                 let cur = bySub[key] ?? (0, 0)
                 bySub[key] = ((cur.sum + tx.amountCNY).rounded2(), cur.count + 1)
                 byMonth[tx.yearMonth] = ((byMonth[tx.yearMonth] ?? 0) + tx.amountCNY).rounded2()
             }
-            let topCats = bySub
+            let majorList = byMajor
+                .sorted { $0.value > $1.value }
+                .map { ["category": $0.key, "amount_cny": $0.value] }
+            let topSubs = bySub
                 .sorted { $0.value.sum > $1.value.sum }
                 .prefix(15)
                 .map { ["name": $0.key, "amount_cny": $0.value.sum, "count": $0.value.count] }
             let monthly = byMonth
                 .sorted { $0.key > $1.key }
-                .prefix(12)
+                .prefix(15)
                 .map { ["month": $0.key, "amount_cny": $0.value] }
 
             let out: [String: Any] = [
                 "count": filtered.count,
                 "total_cny": totalCNY,
-                "by_category": topCats,
+                "fixed_cny": fixedCNY,
+                "daily_cny": (totalCNY - fixedCNY).rounded2(),
+                "by_major_category": majorList,
+                "by_subcategory": topSubs,
                 "by_month": monthly,
             ]
             return toJSONString(out)
         } else {
             let sortBy = (args["sort_by"] as? String) ?? "date_desc"
             let limit = min(max((args["limit"] as? Int) ?? 20, 1), 40)
-            let sorted: [Transaction]
-            if sortBy == "amount_desc" {
-                sorted = filtered.sorted { $0.amountCNY > $1.amountCNY }
-            } else {
-                sorted = filtered.sorted { $0.sortKey > $1.sortKey }
-            }
+            let sorted = (sortBy == "amount_desc")
+                ? filtered.sorted { $0.amountCNY > $1.amountCNY }
+                : filtered.sorted { $0.sortKey > $1.sortKey }
+
             let items: [[String: Any]] = sorted.prefix(limit).map { tx in
                 [
                     "date": tx.date,
                     "time": tx.time,
                     "type": tx.type.rawValue,
+                    "is_fixed": tx.isFixed,
                     "currency": tx.currency,
                     "amount": tx.amount,
+                    "fx_to_cny": tx.fxToCNY,
                     "amount_cny": tx.amountCNY,
                     "category": tx.category,
                     "subcategory": tx.subcategory,

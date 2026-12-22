@@ -28,3 +28,8 @@ Never deliver a "happy-path only" mockup. Include interactive toggles or realist
 - **Trading Terminal**: Top ticker bar (Price, 24h Change, OI, Funding/Countdown) -> Left/Center Chart + Bottom Positions/Orders tabs -> Right Orderbook + Order Entry panel.
 - **Analytics / Competitor Dashboard**: Top KPI summary strip (4 cards max, with delta % and sparkline) -> Main comparison chart -> Sortable/filterable data table with sticky header.
 - **Mobile Wallet / Meme App**: Bottom tab bar, thumb-friendly primary CTA, quick-buy preset chips (`0.1 / 0.5 / 1 SOL`), clear token safety badges (Audit / LP Burned / Top 10 Holders %).
+
+## User Aesthetic Preferences (2026-12 更新)
+- **Visual Style**: For consumer/personal apps (e.g., ledger, mobile tools), prefer **warm white + ink black (暖白墨黑)**, restrained & clean layouts, and subtle **blurred gradients / glassmorphism (模糊渐变、毛玻璃)** for depth.
+- **Strict Avoids**: Never use **skeuomorphic / realistic simulation effects (拟物/仿真效果)** or redundant explanatory small subtitles/captions (注释型小标题).
+- **Workflow**: For homepages or key screens, present **3–4 distinct lightweight layout options** for comparison and selection before building.

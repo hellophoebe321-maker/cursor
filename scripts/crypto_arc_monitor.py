@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Crypto Daily Arc-Bottom Breakout Monitor (BTC, ETH, HYPE)
+Crypto Daily Arc-Bottom Breakout Monitor (BTC, ETH, HYPE, BNB, SOL, AAVE) + QQQ US ETF tracker
 Checks daily candles for:
 1. Consolidation / volatility squeeze (Bollinger Band Width & range compression)
 2. Consecutive 3-5 day rising closes & rising lows ("arc step-up" / 圆弧抬步上升)
@@ -18,6 +18,9 @@ SYMBOLS = [
     {"name": "BTC", "okx": "BTC-USDT", "hl": "BTC"},
     {"name": "ETH", "okx": "ETH-USDT", "hl": "ETH"},
     {"name": "HYPE", "okx": "HYPE-USDT", "hl": "HYPE"},
+    {"name": "BNB", "okx": "BNB-USDT", "hl": "BNB"},
+    {"name": "SOL", "okx": "SOL-USDT", "hl": "SOL"},
+    {"name": "AAVE", "okx": "AAVE-USDT", "hl": "AAVE"},
 ]
 
 
@@ -174,6 +177,75 @@ def analyze_symbol(sym):
     }
 
 
+def fetch_yahoo_daily(ticker: str, range_str: str = "6mo"):
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range={range_str}&interval=1d"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    result = data.get("chart", {}).get("result")
+    if not result:
+        raise RuntimeError(f"Yahoo Finance API error for {ticker}")
+    meta = result[0].get("meta", {})
+    timestamps = result[0].get("timestamp", [])
+    quote = result[0].get("indicators", {}).get("quote", [{}])[0]
+    closes_raw = quote.get("close", [])
+    highs_raw = quote.get("high", [])
+    lows_raw = quote.get("low", [])
+    candles = []
+    for ts, h, l, c in zip(timestamps, highs_raw, lows_raw, closes_raw):
+        if c is None or h is None or l is None:
+            continue
+        candles.append({"ts": int(ts), "high": float(h), "low": float(l), "close": float(c)})
+    return candles, meta
+
+
+def analyze_qqq():
+    candles, _ = fetch_yahoo_daily("QQQ", range_str="6mo")
+    if len(candles) < 60:
+        return {"name": "QQQ", "error": "Insufficient candle history"}
+    closes = [c["close"] for c in candles]
+    highs = [c["high"] for c in candles]
+    lows = [c["low"] for c in candles]
+    ema20 = ema(closes, 20)
+    ema60 = ema(closes, 60)
+    last_close = closes[-1]
+    last_ema20 = ema20[-1]
+    prev_ema20 = ema20[-4]
+    ema20_slope_pct = (last_ema20 - prev_ema20) / prev_ema20 * 100
+    last_ema60 = ema60[-1]
+    high_60 = max(highs[-60:])
+    low_60 = min(lows[-60:])
+    drawdown_60_pct = (last_close - high_60) / high_60 * 100
+    if drawdown_60_pct <= -8.0 or last_close < last_ema60:
+        status = "DIP_BUY"
+    elif last_close < last_ema20:
+        status = "MILD_DIP"
+    else:
+        status = "DCA"
+    last_date = datetime.fromtimestamp(candles[-1]["ts"], tz=timezone.utc).strftime("%Y-%m-%d")
+    return {
+        "name": "QQQ",
+        "type": "us_etf",
+        "date": last_date,
+        "close": last_close,
+        "ema20": last_ema20,
+        "ema20_slope_pct": ema20_slope_pct,
+        "ema60": last_ema60,
+        "high_60": high_60,
+        "low_60": low_60,
+        "drawdown_60_pct": drawdown_60_pct,
+        "status": status,
+    }
+
+
+def fmt_price(val: float) -> str:
+    if val >= 1000:
+        return f"${val:,.0f}"
+    if val >= 10:
+        return f"${val:,.2f}"
+    return f"${val:,.4f}"
+
+
 def main():
     results = []
     for sym in SYMBOLS:
@@ -182,8 +254,13 @@ def main():
         except Exception as e:
             results.append({"name": sym["name"], "error": str(e)})
 
+    try:
+        qqq = analyze_qqq()
+    except Exception as e:
+        qqq = {"name": "QQQ", "type": "us_etf", "error": str(e)}
+
     if "--json" in sys.argv:
-        print(json.dumps(results, indent=2, ensure_ascii=False))
+        print(json.dumps({"crypto": results, "us_etf": [qqq]}, indent=2, ensure_ascii=False))
         return
 
     print("=== 日线圆弧抬步上升监控简报 ===")
@@ -193,9 +270,9 @@ def main():
             continue
         badge = {"TRIGGERED": "🟢 触发信号", "WATCH": "🟡 重点观察", "WAIT": "⚪ 观望"}[r["status"]]
         print(f"\n[{r['name']}] {badge} (最新日线: {r['date']})")
-        print(f"  收盘价: {r['close']:.4g} | 当前价: {r['live_price']:.4g} | EMA20: {r['ema20']:.4g} (3日斜率: {r['ema20_slope_pct']:+.2f}%)")
+        print(f"  收盘价: {fmt_price(r['close'])} | 当前价: {fmt_price(r['live_price'])} | EMA20: {fmt_price(r['ema20'])} (3日斜率: {r['ema20_slope_pct']:+.2f}%)")
         print(f"  连续收阳/抬高: {r['rising_close_days']}天 | 低点抬高: {r['rising_low_days']}天")
-        print(f"  布林带宽度: {r['bbw_pct']:.1f}% (90日分位: {r['bbw_percentile']:.0f}%) | 60日区间: {r['low_60']:.4g} ~ {r['high_60']:.4g} (当前位于 {r['pos_in_60d_range']:.0f}%)")
+        print(f"  布林带宽度: {r['bbw_pct']:.1f}% (90日分位: {r['bbw_percentile']:.0f}%) | 60日区间: {fmt_price(r['low_60'])} ~ {fmt_price(r['high_60'])} (当前位于 {r['pos_in_60d_range']:.0f}%)")
         print(f"  近3日量能/20日均量: {r['vol_ratio']:.2f}x")
         checks = [
             f"圆弧抬步({'✓' if r['cond_arc'] else '✗'})",
@@ -204,6 +281,15 @@ def main():
             f"温和放量({'✓' if r['cond_vol'] else '✗'})",
         ]
         print(f"  条件检查: {' | '.join(checks)}")
+
+    print("\n=== 美股底仓观察 (QQQ) ===")
+    if "error" in qqq:
+        print(f"\n[QQQ] 获取失败: {qqq['error']}")
+    else:
+        q_badge = {"DIP_BUY": "🟢 回调加仓区", "MILD_DIP": "🟡 轻度回调", "DCA": "⚪ 正常定投"}[qqq["status"]]
+        print(f"\n[QQQ] {q_badge} (最新日线: {qqq['date']})")
+        print(f"  收盘价: {fmt_price(qqq['close'])} | EMA20: {fmt_price(qqq['ema20'])} (3日斜率: {qqq['ema20_slope_pct']:+.2f}%) | EMA60: {fmt_price(qqq['ema60'])}")
+        print(f"  60日区间: {fmt_price(qqq['low_60'])} ~ {fmt_price(qqq['high_60'])} | 距60日高点回撤: {qqq['drawdown_60_pct']:+.2f}%")
 
 
 if __name__ == "__main__":

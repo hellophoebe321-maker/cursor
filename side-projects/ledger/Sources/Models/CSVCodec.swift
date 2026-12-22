@@ -14,7 +14,7 @@ enum CSVCodec {
                 tx.type.rawValue,
                 tx.currency,
                 formatNumber(tx.amount),
-                formatNumber(tx.fxToCNY),
+                formatRate(tx.fxToCNY),
                 formatNumber(tx.amountCNY),
                 tx.category,
                 tx.subcategory,
@@ -30,7 +30,13 @@ enum CSVCodec {
     }
 
     static func decode(_ content: String) -> [Transaction] {
-        let rows = parseCSVRows(content)
+        // Normalize UTF-8 BOM and CRLF ("\r\n" is a single Swift Character grapheme cluster!)
+        let normalized = content
+            .replacingOccurrences(of: "\u{FEFF}", with: "")
+            .replacingOccurrences(of: "\r\n", with: "\n")
+            .replacingOccurrences(of: "\r", with: "\n")
+
+        let rows = parseCSVRows(normalized)
         guard !rows.isEmpty else { return [] }
 
         let firstRow = rows[0].map { $0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
@@ -52,7 +58,7 @@ enum CSVCodec {
             let type = TransactionType(rawValue: col(3).lowercased()) ?? .expense
             let currency = col(4).isEmpty ? "CNY" : col(4).uppercased()
             let amount = Double(col(5)) ?? 0
-            let fx = Double(col(6)) ?? FXRates.defaultRate(for: currency)
+            let fx = Double(col(6)) ?? FXRates.cachedRate(for: currency, date: date)
             let amountCNY = Double(col(7)) ?? (amount * fx).rounded2()
             let category = col(8).isEmpty ? "生活" : col(8)
             let subcategory = col(9).isEmpty ? "🍽️ 餐饮" : col(9)
@@ -91,6 +97,14 @@ enum CSVCodec {
         return String(format: "%.2f", rounded)
     }
 
+    private static func formatRate(_ value: Double) -> String {
+        let r4 = (value * 10000).rounded() / 10000
+        if r4 == r4.rounded() {
+            return String(format: "%.1f", r4)
+        }
+        return String(format: "%.4f", r4).replacingOccurrences(of: #"0+$"#, with: "", options: .regularExpression)
+    }
+
     private static func escape(_ field: String) -> String {
         if field.contains(",") || field.contains("\"") || field.contains("\n") || field.contains("\r") {
             let escaped = field.replacingOccurrences(of: "\"", with: "\"\"")
@@ -116,7 +130,7 @@ enum CSVCodec {
                             inQuotes = false
                             currentRow.append(currentField)
                             currentField = ""
-                        } else if next == "\n" || next == "\r" {
+                        } else if next.isNewline {
                             inQuotes = false
                             currentRow.append(currentField)
                             currentField = ""
@@ -140,7 +154,7 @@ enum CSVCodec {
                 } else if ch == "," {
                     currentRow.append(currentField)
                     currentField = ""
-                } else if ch == "\n" || ch == "\r" {
+                } else if ch.isNewline {
                     currentRow.append(currentField)
                     currentField = ""
                     if !currentRow.allSatisfy({ $0.isEmpty }) {
