@@ -24,6 +24,7 @@
 - **改写而非堆叠**：新偏好和旧条目冲突时直接改写旧条目，保持本文件精炼。
 
 ## 常用工具与工作流
+- **GitHub 账号**：统一使用 `hellophoebe321-maker`（邮箱 `hellophoebe321@gmail.com`）；旧账号 `PhoebeP310` 已弃用，不再向其推送或建仓。
 - **竞品调研**：涉及 DEX / 链上交易产品调研时，优先结合 `dex-competitor-research` skill，覆盖基础数据与功能细节。
 - **网页与 App 实测**：
   - 需要操作或查看网页时，优先使用 `ego-browser`；
